@@ -1,0 +1,29 @@
+# Text files use LF in the repository and in the working tree on every platform, whatever each
+# machine's core.autocrlf says. Editors follow .editorconfig (end_of_line = lf).
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files are never converted or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.snk binary
+*.pfx binary
+*.dll binary
+*.exe binary
+*.nupkg binary
+*.snupkg binary
+*.woff binary
+*.woff2 binary
+
+# Files written by tools: GitHub shows their diffs collapsed in pull requests and leaves them out
+# of the language statistics. Git versions and diffs them as usual.
+**/packages.lock.json linguist-generated=true
