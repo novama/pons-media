@@ -21,6 +21,9 @@ package is versioned and released on its own; install only what you need.
 
 Each package depends on no other Pons package.
 
+What each API documents, and what it did when called, is in `docs/`:
+[TMDB](docs/tmdb-api.md), [OpenSubtitles](docs/opensubtitles-api.md) and [Plex Media Server](docs/plex-api.md).
+
 Pons is not affiliated with or endorsed by the services it calls. Applications that use a package
 must follow that service's terms of use; each package README says what they require (for TMDB, an
 attribution).
