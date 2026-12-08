@@ -1,4 +1,5 @@
 using System.Net;
+using Pons.OpenSubtitles.Http;
 
 namespace Pons.OpenSubtitles.Tests;
 
@@ -178,7 +179,7 @@ public sealed class OpenSubtitlesClientTests : IDisposable
     [InlineData("https://vip-api.opensubtitles.com", "https://vip-api.opensubtitles.com/api/v1/")]
     [InlineData("https://vip-api.opensubtitles.com/api/v1", "https://vip-api.opensubtitles.com/api/v1/")]
     public void ResolveBaseAddress_AcceptsAHostOrAnAddress(string? baseUrl, string expected) =>
-        OpenSubtitlesClient.ResolveBaseAddress(baseUrl, new Uri(Api)).AbsoluteUri.ShouldBe(expected);
+        OpenSubtitlesSession.ResolveBaseAddress(baseUrl, new Uri(Api)).AbsoluteUri.ShouldBe(expected);
 
     [Fact]
     public async Task Logout_DestroysTheTokenAndTheNextRequestLogsInAgain()
