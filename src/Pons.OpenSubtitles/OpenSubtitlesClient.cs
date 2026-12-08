@@ -1,9 +1,9 @@
 using System.Net;
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Microsoft.Extensions.Options;
+using Pons.OpenSubtitles.Http;
+using Pons.OpenSubtitles.Serialization;
 
 namespace Pons.OpenSubtitles;
 
@@ -29,18 +29,10 @@ public sealed class OpenSubtitlesClient : IDisposable
     public const string HttpClientName = "Pons.OpenSubtitles";
 
     private const long MaxFileLength = 10 * 1024 * 1024;
-    private static readonly TimeSpan LoginInterval = TimeSpan.FromSeconds(1);
 
-    private readonly Func<HttpClient> _http;
     private readonly OpenSubtitlesOptions _options;
-    private readonly TimeProvider _time;
-    private readonly SemaphoreSlim _session = new(1, 1);
-    private readonly SemaphoreSlim _pace = new(1, 1);
-    private DateTimeOffset _nextRequest;
-    private DateTimeOffset _nextLogin;
-    private string? _token;
-    private Uri _baseAddress;
-    private bool _loginRefused;
+    private readonly OpenSubtitlesTransport _transport;
+    private readonly OpenSubtitlesSession _session;
 
     /// <summary>Initializes a new instance of the <see cref="OpenSubtitlesClient" /> class.</summary>
     /// <param name="httpClientFactory">Creates the <see cref="HttpClient" /> named <see cref="HttpClientName" />.</param>
@@ -56,56 +48,27 @@ public sealed class OpenSubtitlesClient : IDisposable
 
     internal OpenSubtitlesClient(Func<HttpClient> http, OpenSubtitlesOptions options, TimeProvider time)
     {
-        _http = http;
+        ArgumentNullException.ThrowIfNull(time);
         _options = options;
-        _time = time ?? throw new ArgumentNullException(nameof(time));
-        _baseAddress = WithSlash(options.BaseAddress);
+        _transport = new OpenSubtitlesTransport(http, options, time);
+        _session = new OpenSubtitlesSession(_transport, options, time);
     }
 
     /// <summary>Gets the account that logged in, once logged in.</summary>
-    public OpenSubtitlesUser? User { get; private set; }
+    public OpenSubtitlesUser? User => _session.Current.User;
 
     /// <summary>Logs in with the account of the settings, if not logged in yet.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The account; <see langword="null" /> when the settings have no account.</returns>
     /// <exception cref="OpenSubtitlesException">The login failed (<see cref="OpenSubtitlesException.LoginRefused" /> for wrong credentials).</exception>
-    public async Task<OpenSubtitlesUser?> LoginAsync(CancellationToken cancellationToken = default)
-    {
-        await EnsureLoggedInAsync(cancellationToken).ConfigureAwait(false);
-        return User;
-    }
+    public async Task<OpenSubtitlesUser?> LoginAsync(CancellationToken cancellationToken = default) =>
+        (await _session.EnsureAsync(cancellationToken).ConfigureAwait(false)).User;
 
     /// <summary>Logs out, if logged in: the API destroys the token. A later request logs in again.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A task that completes when the session is closed.</returns>
     /// <exception cref="OpenSubtitlesException">The API refused the logout for a reason other than an expired token.</exception>
-    public async Task LogoutAsync(CancellationToken cancellationToken = default)
-    {
-        await _session.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            if (_token is not { } token)
-            {
-                return;
-            }
-
-            using var request = Request(HttpMethod.Delete, new Uri(_baseAddress, "logout"), null, token);
-            using var response = await PacedSendAsync(request, cancellationToken).ConfigureAwait(false);
-            // A refused token is already gone.
-            if (!response.IsSuccessStatusCode && response.StatusCode != HttpStatusCode.Unauthorized)
-            {
-                throw await ErrorAsync(response, "logout", false, cancellationToken).ConfigureAwait(false);
-            }
-
-            _token = null;
-            User = null;
-            _baseAddress = WithSlash(_options.BaseAddress);
-        }
-        finally
-        {
-            _session.Release();
-        }
-    }
+    public Task LogoutAsync(CancellationToken cancellationToken = default) => _session.LogOutAsync(cancellationToken);
 
     /// <summary>Gets the account and its download quota today, without spending a download. Needs an account.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -193,7 +156,7 @@ public sealed class OpenSubtitlesClient : IDisposable
         ArgumentNullException.ThrowIfNull(download);
         using var request = new HttpRequestMessage(HttpMethod.Get, download.Link);
         request.Headers.UserAgent.ParseAdd(_options.UserAgent);
-        using var response = await PacedSendAsync(request, cancellationToken).ConfigureAwait(false);
+        using var response = await _transport.SendAsync(request, cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
         {
             throw new OpenSubtitlesException(response.StatusCode,
@@ -212,7 +175,7 @@ public sealed class OpenSubtitlesClient : IDisposable
     public void Dispose()
     {
         _session.Dispose();
-        _pace.Dispose();
+        _transport.Dispose();
     }
 
     private async Task<T> SendAsync<T>(HttpMethod method, string path, Func<HttpContent>? content,
@@ -222,203 +185,26 @@ public sealed class OpenSubtitlesClient : IDisposable
         var endpoint = path.Split('?')[0];
         for (var attempt = 1; ; attempt++)
         {
-            await EnsureLoggedInAsync(cancellationToken).ConfigureAwait(false);
-            var token = _token;
-            using var request = Request(method, new Uri(_baseAddress, path), content?.Invoke(), token);
-            using var response = await PacedSendAsync(request, cancellationToken).ConfigureAwait(false);
+            var session = await _session.EnsureAsync(cancellationToken).ConfigureAwait(false);
+            using var request = _transport.CreateRequest(method, new Uri(session.BaseAddress, path), content?.Invoke(),
+                session.Token);
+            using var response = await _transport.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
-            if (response.StatusCode == HttpStatusCode.Unauthorized && token is not null && attempt == 1)
+            if (response.StatusCode == HttpStatusCode.Unauthorized && session.Token is { } token && attempt == 1)
             {
                 // The token expired or was revoked: log in again once.
-                await ForgetTokenAsync(token, cancellationToken).ConfigureAwait(false);
+                await _session.ForgetAsync(token, cancellationToken).ConfigureAwait(false);
                 continue;
             }
 
             if (!response.IsSuccessStatusCode)
             {
-                throw await ErrorAsync(response, endpoint, countsDownload, cancellationToken).ConfigureAwait(false);
+                throw await OpenSubtitlesTransport.ErrorAsync(response, endpoint, countsDownload, cancellationToken)
+                    .ConfigureAwait(false);
             }
 
-            return await ReadAsync(response, typeInfo, endpoint, cancellationToken).ConfigureAwait(false);
+            return await OpenSubtitlesTransport.ReadAsync(response, typeInfo, endpoint, cancellationToken)
+                .ConfigureAwait(false);
         }
     }
-
-    private async Task EnsureLoggedInAsync(CancellationToken cancellationToken)
-    {
-        if (!_options.HasAccount || _token is not null)
-        {
-            return;
-        }
-
-        await _session.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            if (_token is not null)
-            {
-                return;
-            }
-
-            if (_loginRefused)
-            {
-                throw new OpenSubtitlesException(HttpStatusCode.Unauthorized,
-                    "OpenSubtitles refused the user name or password; fix them and restart.")
-                { LoginRefused = true };
-            }
-
-            var wait = _nextLogin - _time.GetUtcNow();
-            if (wait > TimeSpan.Zero)
-            {
-                await Task.Delay(wait, _time, cancellationToken).ConfigureAwait(false);
-            }
-
-            _nextLogin = _time.GetUtcNow() + LoginInterval;
-            var body = new LoginRequest(_options.Username!, _options.Password!);
-            using var request = Request(HttpMethod.Post, new Uri(WithSlash(_options.BaseAddress), "login"),
-                JsonContent.Create(body, OpenSubtitlesJsonContext.Default.LoginRequest), null);
-            using var response = await PacedSendAsync(request, cancellationToken).ConfigureAwait(false);
-            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
-            {
-                _loginRefused = true;
-                throw new OpenSubtitlesException(response.StatusCode,
-                    "OpenSubtitles refused the user name or password; fix them and restart.")
-                { LoginRefused = true };
-            }
-
-            if (!response.IsSuccessStatusCode)
-            {
-                throw await ErrorAsync(response, "login", false, cancellationToken).ConfigureAwait(false);
-            }
-
-            var login = await ReadAsync(response, OpenSubtitlesJsonContext.Default.OpenSubtitlesLogin, "login",
-                cancellationToken).ConfigureAwait(false);
-            if (string.IsNullOrWhiteSpace(login.Token))
-            {
-                throw new OpenSubtitlesException("OpenSubtitles answered the login without a token.");
-            }
-
-            _baseAddress = ResolveBaseAddress(login.BaseUrl, _options.BaseAddress);
-            User = login.User;
-            _token = login.Token;
-        }
-        finally
-        {
-            _session.Release();
-        }
-    }
-
-    private async Task ForgetTokenAsync(string token, CancellationToken cancellationToken)
-    {
-        await _session.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            if (_token == token)
-            {
-                _token = null;
-            }
-        }
-        finally
-        {
-            _session.Release();
-        }
-    }
-
-    private HttpRequestMessage Request(HttpMethod method, Uri uri, HttpContent? content, string? token)
-    {
-        var request = new HttpRequestMessage(method, uri) { Content = content };
-        request.Headers.Add("Api-Key", _options.ApiKey);
-        request.Headers.UserAgent.ParseAdd(_options.UserAgent);
-        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        if (token is not null)
-        {
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        }
-
-        return request;
-    }
-
-    private async Task<HttpResponseMessage> PacedSendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-    {
-        await _pace.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            var wait = _nextRequest - _time.GetUtcNow();
-            if (wait > TimeSpan.Zero)
-            {
-                await Task.Delay(wait, _time, cancellationToken).ConfigureAwait(false);
-            }
-
-            _nextRequest = _time.GetUtcNow() + _options.MinRequestInterval;
-        }
-        finally
-        {
-            _pace.Release();
-        }
-
-        return await _http().SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
-            .ConfigureAwait(false);
-    }
-
-    private static async Task<T> ReadAsync<T>(HttpResponseMessage response, JsonTypeInfo<T> typeInfo, string endpoint,
-        CancellationToken cancellationToken)
-        where T : class
-    {
-        try
-        {
-            return await response.Content.ReadFromJsonAsync(typeInfo, cancellationToken).ConfigureAwait(false)
-                   ?? throw new OpenSubtitlesException($"OpenSubtitles answered an empty body for '{endpoint}'.");
-        }
-        catch (JsonException e)
-        {
-            throw new OpenSubtitlesException($"OpenSubtitles answered a body that is not valid for '{endpoint}'.", e);
-        }
-    }
-
-    private static async Task<OpenSubtitlesException> ErrorAsync(HttpResponseMessage response, string endpoint,
-        bool countsDownload, CancellationToken cancellationToken)
-    {
-        OpenSubtitlesError? error = null;
-        try
-        {
-            error = await response.Content.ReadFromJsonAsync(OpenSubtitlesJsonContext.Default.OpenSubtitlesError,
-                cancellationToken).ConfigureAwait(false);
-        }
-        catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException)
-        {
-            // Not JSON: keep the status alone.
-        }
-
-        var text = error?.Message ?? (error?.Errors is { Count: > 0 } errors ? string.Join("; ", errors) : null) ??
-            response.ReasonPhrase ?? "no message";
-        var status = (int)response.StatusCode;
-        // The quota answer is not documented; a 406, or any refusal that reports no download left, is taken as it.
-        var quota = countsDownload && (status == 406 || error?.Remaining <= 0);
-        return new OpenSubtitlesException(response.StatusCode,
-            quota
-                ? $"The OpenSubtitles download quota is used up{(error?.ResetTimeUtc is { } at ? $" until {at:u}" : "")}: {text}"
-                : $"OpenSubtitles answered {status} for '{endpoint}': {text}")
-        {
-            QuotaExceeded = quota,
-            QuotaResetsAt = quota ? error?.ResetTimeUtc : null,
-        };
-    }
-
-    /// <summary>The address later requests go to: the login's <c>base_url</c> (a host or an address), else the configured one.</summary>
-    internal static Uri ResolveBaseAddress(string? baseUrl, Uri configured)
-    {
-        if (string.IsNullOrWhiteSpace(baseUrl))
-        {
-            return WithSlash(configured);
-        }
-
-        if (Uri.TryCreate(baseUrl, UriKind.Absolute, out var absolute) && absolute.Scheme is "https" or "http")
-        {
-            return WithSlash(absolute.AbsolutePath is "/" or "" ? new Uri(absolute, configured.AbsolutePath) : absolute);
-        }
-
-        var builder = new UriBuilder(configured) { Host = baseUrl.Trim().TrimEnd('/') };
-        return WithSlash(builder.Uri);
-    }
-
-    private static Uri WithSlash(Uri uri) =>
-        uri.AbsoluteUri.EndsWith('/') ? uri : new Uri(uri.AbsoluteUri + "/");
 }

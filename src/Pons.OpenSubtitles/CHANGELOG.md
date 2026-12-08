@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Internal serialization types moved to the `Pons.OpenSubtitles.Serialization` namespace, one type per file. The public API
+  is unchanged.
+- The session (login, token, re-login after a refused token, logout) and the spacing of requests moved out of
+  `OpenSubtitlesClient` into internal types in `Pons.OpenSubtitles.Http`. Requests now read the token and the address
+  the login returned as one value, so a request can no longer pair a new token with the old address.
+
 ## [1.0.0] - 2026-12-07
 
 This package targets .NET 10 only.

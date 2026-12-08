@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Pons.Plex;
+namespace Pons.Plex.Serialization;
 
 /// <summary>Reads a time given in seconds since 1970 (as a number or a string); 0 is <see langword="null" />.</summary>
 internal sealed class UnixTimeConverter : JsonConverter<DateTimeOffset?>

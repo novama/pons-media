@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Pons.OpenSubtitles;
+namespace Pons.OpenSubtitles.Serialization;
 
 /// <summary>Reads a list of strings given as a list or as a single string.</summary>
 internal sealed class StringListConverter : JsonConverter<IReadOnlyList<string>>

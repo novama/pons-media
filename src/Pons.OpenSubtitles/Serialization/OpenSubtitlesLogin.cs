@@ -1,4 +1,4 @@
-namespace Pons.OpenSubtitles;
+namespace Pons.OpenSubtitles.Serialization;
 
 /// <summary>The answer of <c>POST /login</c>.</summary>
 internal sealed record OpenSubtitlesLogin

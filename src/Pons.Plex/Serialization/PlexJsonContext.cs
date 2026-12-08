@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Pons.Plex;
+namespace Pons.Plex.Serialization;
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     NumberHandling = JsonNumberHandling.AllowReadingFromString,

@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Pons.Plex;
+namespace Pons.Plex.Serialization;
 
 /// <summary>
 /// Reads a flag that Plex writes as <see langword="true" />/<see langword="false" />, as 0/1 (for

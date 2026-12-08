@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Pons.Tmdb;
+namespace Pons.Tmdb.Serialization;
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower)]
 [JsonSerializable(typeof(TmdbPage<TmdbMovieResult>))]

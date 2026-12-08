@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Pons.OpenSubtitles;
+namespace Pons.OpenSubtitles.Serialization;
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     NumberHandling = JsonNumberHandling.AllowReadingFromString)]

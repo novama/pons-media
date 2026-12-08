@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Pons.Plex;
+namespace Pons.Plex.Serialization;
 
 /// <summary>Reads a duration given in milliseconds (as a number or a string).</summary>
 internal sealed class MillisecondsConverter : JsonConverter<TimeSpan?>
