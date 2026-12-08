@@ -1,1 +1,344 @@
 #nullable enable
+const Pons.Plex.PlexClient.HttpClientName = "Pons.Plex" -> string!
+override Pons.Plex.PlexGuid.Equals(object? obj) -> bool
+override Pons.Plex.PlexGuid.GetHashCode() -> int
+override Pons.Plex.PlexGuid.ToString() -> string!
+override Pons.Plex.PlexHub.Equals(object? obj) -> bool
+override Pons.Plex.PlexHub.GetHashCode() -> int
+override Pons.Plex.PlexHub.ToString() -> string!
+override Pons.Plex.PlexIdentity.Equals(object? obj) -> bool
+override Pons.Plex.PlexIdentity.GetHashCode() -> int
+override Pons.Plex.PlexIdentity.ToString() -> string!
+override Pons.Plex.PlexLibrarySection.Equals(object? obj) -> bool
+override Pons.Plex.PlexLibrarySection.GetHashCode() -> int
+override Pons.Plex.PlexLibrarySection.ToString() -> string!
+override Pons.Plex.PlexLocation.Equals(object? obj) -> bool
+override Pons.Plex.PlexLocation.GetHashCode() -> int
+override Pons.Plex.PlexLocation.ToString() -> string!
+override Pons.Plex.PlexMedia.Equals(object? obj) -> bool
+override Pons.Plex.PlexMedia.GetHashCode() -> int
+override Pons.Plex.PlexMedia.ToString() -> string!
+override Pons.Plex.PlexMetadata.Equals(object? obj) -> bool
+override Pons.Plex.PlexMetadata.GetHashCode() -> int
+override Pons.Plex.PlexMetadata.ToString() -> string!
+override Pons.Plex.PlexPage<T>.Equals(object? obj) -> bool
+override Pons.Plex.PlexPage<T>.GetHashCode() -> int
+override Pons.Plex.PlexPage<T>.ToString() -> string!
+override Pons.Plex.PlexPart.Equals(object? obj) -> bool
+override Pons.Plex.PlexPart.GetHashCode() -> int
+override Pons.Plex.PlexPart.ToString() -> string!
+override Pons.Plex.PlexServerInfo.Equals(object? obj) -> bool
+override Pons.Plex.PlexServerInfo.GetHashCode() -> int
+override Pons.Plex.PlexServerInfo.ToString() -> string!
+override Pons.Plex.PlexTag.Equals(object? obj) -> bool
+override Pons.Plex.PlexTag.GetHashCode() -> int
+override Pons.Plex.PlexTag.ToString() -> string!
+Pons.Plex.PlexClient
+Pons.Plex.PlexClient.CancelSectionRefreshAsync(int sectionId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Plex.PlexClient.GetIdentityAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexIdentity!>!
+Pons.Plex.PlexClient.GetLibrarySectionsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexLibrarySection!>!>!
+Pons.Plex.PlexClient.GetMetadataAsync(string! ratingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexMetadata?>!
+Pons.Plex.PlexClient.GetSectionItemsAsync(int sectionId, int start = 0, int size = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexPage<Pons.Plex.PlexMetadata!>!>!
+Pons.Plex.PlexClient.GetServerInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexServerInfo!>!
+Pons.Plex.PlexClient.PlexClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Plex.PlexOptions!>! options) -> void
+Pons.Plex.PlexClient.RefreshMetadataAsync(string! ratingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Plex.PlexClient.RefreshSectionAsync(int sectionId, string? path = null, bool force = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Plex.PlexClient.SearchAsync(string! query, int? sectionId = null, int? limit = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexHub!>!>!
+Pons.Plex.PlexException
+Pons.Plex.PlexException.PlexException() -> void
+Pons.Plex.PlexException.PlexException(string! message) -> void
+Pons.Plex.PlexException.PlexException(string! message, System.Exception! innerException) -> void
+Pons.Plex.PlexException.PlexException(System.Net.HttpStatusCode statusCode, string! message) -> void
+Pons.Plex.PlexException.StatusCode.get -> System.Net.HttpStatusCode?
+Pons.Plex.PlexGuid
+Pons.Plex.PlexGuid.<Clone>$() -> Pons.Plex.PlexGuid!
+Pons.Plex.PlexGuid.Equals(Pons.Plex.PlexGuid? other) -> bool
+Pons.Plex.PlexGuid.Id.get -> string!
+Pons.Plex.PlexGuid.Id.init -> void
+Pons.Plex.PlexGuid.PlexGuid() -> void
+Pons.Plex.PlexHub
+Pons.Plex.PlexHub.<Clone>$() -> Pons.Plex.PlexHub!
+Pons.Plex.PlexHub.Equals(Pons.Plex.PlexHub? other) -> bool
+Pons.Plex.PlexHub.HubIdentifier.get -> string?
+Pons.Plex.PlexHub.HubIdentifier.init -> void
+Pons.Plex.PlexHub.Items.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexMetadata!>!
+Pons.Plex.PlexHub.Items.init -> void
+Pons.Plex.PlexHub.More.get -> bool
+Pons.Plex.PlexHub.More.init -> void
+Pons.Plex.PlexHub.PlexHub() -> void
+Pons.Plex.PlexHub.Size.get -> int
+Pons.Plex.PlexHub.Size.init -> void
+Pons.Plex.PlexHub.Title.get -> string?
+Pons.Plex.PlexHub.Title.init -> void
+Pons.Plex.PlexHub.Type.get -> string?
+Pons.Plex.PlexHub.Type.init -> void
+Pons.Plex.PlexIdentity
+Pons.Plex.PlexIdentity.<Clone>$() -> Pons.Plex.PlexIdentity!
+Pons.Plex.PlexIdentity.Claimed.get -> bool
+Pons.Plex.PlexIdentity.Claimed.init -> void
+Pons.Plex.PlexIdentity.Equals(Pons.Plex.PlexIdentity? other) -> bool
+Pons.Plex.PlexIdentity.MachineIdentifier.get -> string!
+Pons.Plex.PlexIdentity.MachineIdentifier.init -> void
+Pons.Plex.PlexIdentity.PlexIdentity() -> void
+Pons.Plex.PlexIdentity.Version.get -> string?
+Pons.Plex.PlexIdentity.Version.init -> void
+Pons.Plex.PlexLibrarySection
+Pons.Plex.PlexLibrarySection.<Clone>$() -> Pons.Plex.PlexLibrarySection!
+Pons.Plex.PlexLibrarySection.Agent.get -> string?
+Pons.Plex.PlexLibrarySection.Agent.init -> void
+Pons.Plex.PlexLibrarySection.Contains(string! path) -> bool
+Pons.Plex.PlexLibrarySection.ContentChangedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexLibrarySection.ContentChangedAt.init -> void
+Pons.Plex.PlexLibrarySection.CreatedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexLibrarySection.CreatedAt.init -> void
+Pons.Plex.PlexLibrarySection.Equals(Pons.Plex.PlexLibrarySection? other) -> bool
+Pons.Plex.PlexLibrarySection.Hidden.get -> bool
+Pons.Plex.PlexLibrarySection.Hidden.init -> void
+Pons.Plex.PlexLibrarySection.Id.get -> int
+Pons.Plex.PlexLibrarySection.Id.init -> void
+Pons.Plex.PlexLibrarySection.Language.get -> string?
+Pons.Plex.PlexLibrarySection.Language.init -> void
+Pons.Plex.PlexLibrarySection.Locations.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexLocation!>!
+Pons.Plex.PlexLibrarySection.Locations.init -> void
+Pons.Plex.PlexLibrarySection.PlexLibrarySection() -> void
+Pons.Plex.PlexLibrarySection.Refreshing.get -> bool
+Pons.Plex.PlexLibrarySection.Refreshing.init -> void
+Pons.Plex.PlexLibrarySection.ScannedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexLibrarySection.ScannedAt.init -> void
+Pons.Plex.PlexLibrarySection.Scanner.get -> string?
+Pons.Plex.PlexLibrarySection.Scanner.init -> void
+Pons.Plex.PlexLibrarySection.Title.get -> string!
+Pons.Plex.PlexLibrarySection.Title.init -> void
+Pons.Plex.PlexLibrarySection.Type.get -> string!
+Pons.Plex.PlexLibrarySection.Type.init -> void
+Pons.Plex.PlexLibrarySection.Uuid.get -> string?
+Pons.Plex.PlexLibrarySection.Uuid.init -> void
+Pons.Plex.PlexLocation
+Pons.Plex.PlexLocation.<Clone>$() -> Pons.Plex.PlexLocation!
+Pons.Plex.PlexLocation.Equals(Pons.Plex.PlexLocation? other) -> bool
+Pons.Plex.PlexLocation.Id.get -> int
+Pons.Plex.PlexLocation.Id.init -> void
+Pons.Plex.PlexLocation.Path.get -> string!
+Pons.Plex.PlexLocation.Path.init -> void
+Pons.Plex.PlexLocation.PlexLocation() -> void
+Pons.Plex.PlexMedia
+Pons.Plex.PlexMedia.<Clone>$() -> Pons.Plex.PlexMedia!
+Pons.Plex.PlexMedia.AspectRatio.get -> double?
+Pons.Plex.PlexMedia.AspectRatio.init -> void
+Pons.Plex.PlexMedia.AudioChannels.get -> int?
+Pons.Plex.PlexMedia.AudioChannels.init -> void
+Pons.Plex.PlexMedia.AudioCodec.get -> string?
+Pons.Plex.PlexMedia.AudioCodec.init -> void
+Pons.Plex.PlexMedia.Bitrate.get -> int?
+Pons.Plex.PlexMedia.Bitrate.init -> void
+Pons.Plex.PlexMedia.Container.get -> string?
+Pons.Plex.PlexMedia.Container.init -> void
+Pons.Plex.PlexMedia.Duration.get -> System.TimeSpan?
+Pons.Plex.PlexMedia.Duration.init -> void
+Pons.Plex.PlexMedia.Equals(Pons.Plex.PlexMedia? other) -> bool
+Pons.Plex.PlexMedia.Height.get -> int?
+Pons.Plex.PlexMedia.Height.init -> void
+Pons.Plex.PlexMedia.Id.get -> int
+Pons.Plex.PlexMedia.Id.init -> void
+Pons.Plex.PlexMedia.Parts.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexPart!>!
+Pons.Plex.PlexMedia.Parts.init -> void
+Pons.Plex.PlexMedia.PlexMedia() -> void
+Pons.Plex.PlexMedia.VideoCodec.get -> string?
+Pons.Plex.PlexMedia.VideoCodec.init -> void
+Pons.Plex.PlexMedia.VideoFrameRate.get -> string?
+Pons.Plex.PlexMedia.VideoFrameRate.init -> void
+Pons.Plex.PlexMedia.VideoResolution.get -> string?
+Pons.Plex.PlexMedia.VideoResolution.init -> void
+Pons.Plex.PlexMedia.Width.get -> int?
+Pons.Plex.PlexMedia.Width.init -> void
+Pons.Plex.PlexMetadata
+Pons.Plex.PlexMetadata.<Clone>$() -> Pons.Plex.PlexMetadata!
+Pons.Plex.PlexMetadata.AddedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexMetadata.AddedAt.init -> void
+Pons.Plex.PlexMetadata.Art.get -> string?
+Pons.Plex.PlexMetadata.Art.init -> void
+Pons.Plex.PlexMetadata.AudienceRating.get -> double?
+Pons.Plex.PlexMetadata.AudienceRating.init -> void
+Pons.Plex.PlexMetadata.ChildCount.get -> int?
+Pons.Plex.PlexMetadata.ChildCount.init -> void
+Pons.Plex.PlexMetadata.ContentRating.get -> string?
+Pons.Plex.PlexMetadata.ContentRating.init -> void
+Pons.Plex.PlexMetadata.Countries.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexTag!>!
+Pons.Plex.PlexMetadata.Countries.init -> void
+Pons.Plex.PlexMetadata.Directors.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexTag!>!
+Pons.Plex.PlexMetadata.Directors.init -> void
+Pons.Plex.PlexMetadata.Duration.get -> System.TimeSpan?
+Pons.Plex.PlexMetadata.Duration.init -> void
+Pons.Plex.PlexMetadata.Equals(Pons.Plex.PlexMetadata? other) -> bool
+Pons.Plex.PlexMetadata.ExternalId(string! catalog) -> string?
+Pons.Plex.PlexMetadata.Genres.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexTag!>!
+Pons.Plex.PlexMetadata.Genres.init -> void
+Pons.Plex.PlexMetadata.GrandparentRatingKey.get -> string?
+Pons.Plex.PlexMetadata.GrandparentRatingKey.init -> void
+Pons.Plex.PlexMetadata.GrandparentTitle.get -> string?
+Pons.Plex.PlexMetadata.GrandparentTitle.init -> void
+Pons.Plex.PlexMetadata.Guids.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexGuid!>!
+Pons.Plex.PlexMetadata.Guids.init -> void
+Pons.Plex.PlexMetadata.Index.get -> int?
+Pons.Plex.PlexMetadata.Index.init -> void
+Pons.Plex.PlexMetadata.Key.get -> string?
+Pons.Plex.PlexMetadata.Key.init -> void
+Pons.Plex.PlexMetadata.LastViewedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexMetadata.LastViewedAt.init -> void
+Pons.Plex.PlexMetadata.LeafCount.get -> int?
+Pons.Plex.PlexMetadata.LeafCount.init -> void
+Pons.Plex.PlexMetadata.LibrarySectionId.get -> int?
+Pons.Plex.PlexMetadata.LibrarySectionId.init -> void
+Pons.Plex.PlexMetadata.LibrarySectionTitle.get -> string?
+Pons.Plex.PlexMetadata.LibrarySectionTitle.init -> void
+Pons.Plex.PlexMetadata.Media.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexMedia!>!
+Pons.Plex.PlexMetadata.Media.init -> void
+Pons.Plex.PlexMetadata.OriginallyAvailableAt.get -> System.DateOnly?
+Pons.Plex.PlexMetadata.OriginallyAvailableAt.init -> void
+Pons.Plex.PlexMetadata.OriginalTitle.get -> string?
+Pons.Plex.PlexMetadata.OriginalTitle.init -> void
+Pons.Plex.PlexMetadata.ParentIndex.get -> int?
+Pons.Plex.PlexMetadata.ParentIndex.init -> void
+Pons.Plex.PlexMetadata.ParentRatingKey.get -> string?
+Pons.Plex.PlexMetadata.ParentRatingKey.init -> void
+Pons.Plex.PlexMetadata.ParentTitle.get -> string?
+Pons.Plex.PlexMetadata.ParentTitle.init -> void
+Pons.Plex.PlexMetadata.PlexId.get -> string?
+Pons.Plex.PlexMetadata.PlexId.init -> void
+Pons.Plex.PlexMetadata.PlexMetadata() -> void
+Pons.Plex.PlexMetadata.Rating.get -> double?
+Pons.Plex.PlexMetadata.Rating.init -> void
+Pons.Plex.PlexMetadata.RatingKey.get -> string!
+Pons.Plex.PlexMetadata.RatingKey.init -> void
+Pons.Plex.PlexMetadata.Roles.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexTag!>!
+Pons.Plex.PlexMetadata.Roles.init -> void
+Pons.Plex.PlexMetadata.Studio.get -> string?
+Pons.Plex.PlexMetadata.Studio.init -> void
+Pons.Plex.PlexMetadata.Summary.get -> string?
+Pons.Plex.PlexMetadata.Summary.init -> void
+Pons.Plex.PlexMetadata.Tagline.get -> string?
+Pons.Plex.PlexMetadata.Tagline.init -> void
+Pons.Plex.PlexMetadata.Thumb.get -> string?
+Pons.Plex.PlexMetadata.Thumb.init -> void
+Pons.Plex.PlexMetadata.Title.get -> string!
+Pons.Plex.PlexMetadata.Title.init -> void
+Pons.Plex.PlexMetadata.TitleSort.get -> string?
+Pons.Plex.PlexMetadata.TitleSort.init -> void
+Pons.Plex.PlexMetadata.Type.get -> string!
+Pons.Plex.PlexMetadata.Type.init -> void
+Pons.Plex.PlexMetadata.UpdatedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexMetadata.UpdatedAt.init -> void
+Pons.Plex.PlexMetadata.ViewCount.get -> int?
+Pons.Plex.PlexMetadata.ViewCount.init -> void
+Pons.Plex.PlexMetadata.ViewedLeafCount.get -> int?
+Pons.Plex.PlexMetadata.ViewedLeafCount.init -> void
+Pons.Plex.PlexMetadata.Writers.get -> System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexTag!>!
+Pons.Plex.PlexMetadata.Writers.init -> void
+Pons.Plex.PlexMetadata.Year.get -> int?
+Pons.Plex.PlexMetadata.Year.init -> void
+Pons.Plex.PlexOptions
+Pons.Plex.PlexOptions.BaseAddress.get -> System.Uri?
+Pons.Plex.PlexOptions.BaseAddress.set -> void
+Pons.Plex.PlexOptions.ClientIdentifier.get -> string!
+Pons.Plex.PlexOptions.ClientIdentifier.set -> void
+Pons.Plex.PlexOptions.PlexOptions() -> void
+Pons.Plex.PlexOptions.Product.get -> string!
+Pons.Plex.PlexOptions.Product.set -> void
+Pons.Plex.PlexOptions.Token.get -> string!
+Pons.Plex.PlexOptions.Token.set -> void
+Pons.Plex.PlexOptions.Version.get -> string?
+Pons.Plex.PlexOptions.Version.set -> void
+Pons.Plex.PlexPage<T>
+Pons.Plex.PlexPage<T>.<Clone>$() -> Pons.Plex.PlexPage<T>!
+Pons.Plex.PlexPage<T>.Equals(Pons.Plex.PlexPage<T>? other) -> bool
+Pons.Plex.PlexPage<T>.Items.get -> System.Collections.Generic.IReadOnlyList<T>!
+Pons.Plex.PlexPage<T>.Items.init -> void
+Pons.Plex.PlexPage<T>.Offset.get -> int
+Pons.Plex.PlexPage<T>.Offset.init -> void
+Pons.Plex.PlexPage<T>.PlexPage() -> void
+Pons.Plex.PlexPage<T>.TotalSize.get -> int
+Pons.Plex.PlexPage<T>.TotalSize.init -> void
+Pons.Plex.PlexPart
+Pons.Plex.PlexPart.<Clone>$() -> Pons.Plex.PlexPart!
+Pons.Plex.PlexPart.Container.get -> string?
+Pons.Plex.PlexPart.Container.init -> void
+Pons.Plex.PlexPart.Duration.get -> System.TimeSpan?
+Pons.Plex.PlexPart.Duration.init -> void
+Pons.Plex.PlexPart.Equals(Pons.Plex.PlexPart? other) -> bool
+Pons.Plex.PlexPart.File.get -> string?
+Pons.Plex.PlexPart.File.init -> void
+Pons.Plex.PlexPart.Id.get -> int
+Pons.Plex.PlexPart.Id.init -> void
+Pons.Plex.PlexPart.Key.get -> string?
+Pons.Plex.PlexPart.Key.init -> void
+Pons.Plex.PlexPart.PlexPart() -> void
+Pons.Plex.PlexPart.Size.get -> long
+Pons.Plex.PlexPart.Size.init -> void
+Pons.Plex.PlexServerInfo
+Pons.Plex.PlexServerInfo.<Clone>$() -> Pons.Plex.PlexServerInfo!
+Pons.Plex.PlexServerInfo.CountryCode.get -> string?
+Pons.Plex.PlexServerInfo.CountryCode.init -> void
+Pons.Plex.PlexServerInfo.Equals(Pons.Plex.PlexServerInfo? other) -> bool
+Pons.Plex.PlexServerInfo.FriendlyName.get -> string?
+Pons.Plex.PlexServerInfo.FriendlyName.init -> void
+Pons.Plex.PlexServerInfo.MachineIdentifier.get -> string!
+Pons.Plex.PlexServerInfo.MachineIdentifier.init -> void
+Pons.Plex.PlexServerInfo.Multiuser.get -> bool
+Pons.Plex.PlexServerInfo.Multiuser.init -> void
+Pons.Plex.PlexServerInfo.MyPlex.get -> bool
+Pons.Plex.PlexServerInfo.MyPlex.init -> void
+Pons.Plex.PlexServerInfo.MyPlexSigninState.get -> string?
+Pons.Plex.PlexServerInfo.MyPlexSigninState.init -> void
+Pons.Plex.PlexServerInfo.MyPlexSubscription.get -> bool
+Pons.Plex.PlexServerInfo.MyPlexSubscription.init -> void
+Pons.Plex.PlexServerInfo.Platform.get -> string?
+Pons.Plex.PlexServerInfo.Platform.init -> void
+Pons.Plex.PlexServerInfo.PlatformVersion.get -> string?
+Pons.Plex.PlexServerInfo.PlatformVersion.init -> void
+Pons.Plex.PlexServerInfo.PlexServerInfo() -> void
+Pons.Plex.PlexServerInfo.TranscoderActiveVideoSessions.get -> int
+Pons.Plex.PlexServerInfo.TranscoderActiveVideoSessions.init -> void
+Pons.Plex.PlexServerInfo.UpdatedAt.get -> System.DateTimeOffset?
+Pons.Plex.PlexServerInfo.UpdatedAt.init -> void
+Pons.Plex.PlexServerInfo.Version.get -> string?
+Pons.Plex.PlexServerInfo.Version.init -> void
+Pons.Plex.PlexServiceCollectionExtensions
+Pons.Plex.PlexServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Pons.Plex.PlexServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddPlex(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Plex.PlexServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddPlex(System.Action<Pons.Plex.PlexOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Plex.PlexTag
+Pons.Plex.PlexTag.<Clone>$() -> Pons.Plex.PlexTag!
+Pons.Plex.PlexTag.Equals(Pons.Plex.PlexTag? other) -> bool
+Pons.Plex.PlexTag.Id.get -> int?
+Pons.Plex.PlexTag.Id.init -> void
+Pons.Plex.PlexTag.PlexTag() -> void
+Pons.Plex.PlexTag.Role.get -> string?
+Pons.Plex.PlexTag.Role.init -> void
+Pons.Plex.PlexTag.Tag.get -> string!
+Pons.Plex.PlexTag.Tag.init -> void
+Pons.Plex.PlexTag.Thumb.get -> string?
+Pons.Plex.PlexTag.Thumb.init -> void
+static Pons.Plex.PlexGuid.operator !=(Pons.Plex.PlexGuid? left, Pons.Plex.PlexGuid? right) -> bool
+static Pons.Plex.PlexGuid.operator ==(Pons.Plex.PlexGuid? left, Pons.Plex.PlexGuid? right) -> bool
+static Pons.Plex.PlexHub.operator !=(Pons.Plex.PlexHub? left, Pons.Plex.PlexHub? right) -> bool
+static Pons.Plex.PlexHub.operator ==(Pons.Plex.PlexHub? left, Pons.Plex.PlexHub? right) -> bool
+static Pons.Plex.PlexIdentity.operator !=(Pons.Plex.PlexIdentity? left, Pons.Plex.PlexIdentity? right) -> bool
+static Pons.Plex.PlexIdentity.operator ==(Pons.Plex.PlexIdentity? left, Pons.Plex.PlexIdentity? right) -> bool
+static Pons.Plex.PlexLibrarySection.operator !=(Pons.Plex.PlexLibrarySection? left, Pons.Plex.PlexLibrarySection? right) -> bool
+static Pons.Plex.PlexLibrarySection.operator ==(Pons.Plex.PlexLibrarySection? left, Pons.Plex.PlexLibrarySection? right) -> bool
+static Pons.Plex.PlexLocation.operator !=(Pons.Plex.PlexLocation? left, Pons.Plex.PlexLocation? right) -> bool
+static Pons.Plex.PlexLocation.operator ==(Pons.Plex.PlexLocation? left, Pons.Plex.PlexLocation? right) -> bool
+static Pons.Plex.PlexMedia.operator !=(Pons.Plex.PlexMedia? left, Pons.Plex.PlexMedia? right) -> bool
+static Pons.Plex.PlexMedia.operator ==(Pons.Plex.PlexMedia? left, Pons.Plex.PlexMedia? right) -> bool
+static Pons.Plex.PlexMetadata.operator !=(Pons.Plex.PlexMetadata? left, Pons.Plex.PlexMetadata? right) -> bool
+static Pons.Plex.PlexMetadata.operator ==(Pons.Plex.PlexMetadata? left, Pons.Plex.PlexMetadata? right) -> bool
+static Pons.Plex.PlexPage<T>.operator !=(Pons.Plex.PlexPage<T>? left, Pons.Plex.PlexPage<T>? right) -> bool
+static Pons.Plex.PlexPage<T>.operator ==(Pons.Plex.PlexPage<T>? left, Pons.Plex.PlexPage<T>? right) -> bool
+static Pons.Plex.PlexPart.operator !=(Pons.Plex.PlexPart? left, Pons.Plex.PlexPart? right) -> bool
+static Pons.Plex.PlexPart.operator ==(Pons.Plex.PlexPart? left, Pons.Plex.PlexPart? right) -> bool
+static Pons.Plex.PlexServerInfo.operator !=(Pons.Plex.PlexServerInfo? left, Pons.Plex.PlexServerInfo? right) -> bool
+static Pons.Plex.PlexServerInfo.operator ==(Pons.Plex.PlexServerInfo? left, Pons.Plex.PlexServerInfo? right) -> bool
+static Pons.Plex.PlexServiceCollectionExtensions.AddPlex(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Plex.PlexServiceCollectionExtensions.AddPlex(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Plex.PlexOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Plex.PlexTag.operator !=(Pons.Plex.PlexTag? left, Pons.Plex.PlexTag? right) -> bool
+static Pons.Plex.PlexTag.operator ==(Pons.Plex.PlexTag? left, Pons.Plex.PlexTag? right) -> bool
