@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Pons.OpenSubtitles;
+namespace Pons.OpenSubtitles.Serialization;
 
 /// <summary>
 ///     Reads a number given as a number, as a string, as an empty string (which is <see langword="null" />) or as a list

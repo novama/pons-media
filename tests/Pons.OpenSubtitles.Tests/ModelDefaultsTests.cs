@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Pons.OpenSubtitles.Serialization;
 
 namespace Pons.OpenSubtitles.Tests;
 
