@@ -1,0 +1,65 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/cemjdP7HrUyJAry85vRT19Hidbi.jpg",
+      "genre_ids": [
+        27
+      ],
+      "id": 138,
+      "title": "Dracula",
+      "original_language": "en",
+      "original_title": "Dracula",
+      "overview": "A British estate agent travels to Transylvania to meet with the mysterious Count Dracula, who is interested in leasing a London castle. After Dracula enslaves and drives the agent to insanity, the pair return to London together, where Dracula, a secret bloodsucker, begins preying on socialites.",
+      "popularity": 5.885,
+      "poster_path": "/ueVSPt7vAba0XScHWTDWS5tNxYX.jpg",
+      "release_date": "1931-02-12",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.162,
+      "vote_count": 1458
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/7z9swUmSsfMjmgSds1TUoELWqHr.jpg",
+      "genre_ids": [
+        27
+      ],
+      "id": 39259,
+      "title": "Drácula",
+      "original_language": "es",
+      "original_title": "Drácula",
+      "overview": "A British estate agent travels to Transylvania to meet the mysterious Count Dracula, who is interested in leasing a London castle. After Dracula enslaves the agent and drives him to insanity, the pair return to London together, where Dracula, a secret bloodsucker, begins preying on socialites.",
+      "popularity": 1.2877,
+      "poster_path": "/vXpPf8MFLqp4f9KdUyjL7tSYDmd.jpg",
+      "release_date": "1931-03-01",
+      "softcore": false,
+      "video": false,
+      "vote_average": 6.759,
+      "vote_count": 147
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/cA9iGtvjRGJHzDBfrq48l0eyCvA.jpg",
+      "genre_ids": [
+        27,
+        14
+      ],
+      "id": 653,
+      "title": "Nosferatu",
+      "original_language": "de",
+      "original_title": "Nosferatu, eine Symphonie des Grauens",
+      "overview": "The mysterious Count Orlok summons a happily married real estate agent to his castle, located up in the Transylvanian mountains, to finalise a terrifying deal.",
+      "popularity": 7.3594,
+      "poster_path": "/zv7J85D8CC9qYagAEhPM63CIG6j.jpg",
+      "release_date": "1922-02-16",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.637,
+      "vote_count": 2610
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 3
+}

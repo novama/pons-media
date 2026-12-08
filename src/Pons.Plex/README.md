@@ -1,0 +1,97 @@
+# Pons.Plex
+
+[![NuGet](https://img.shields.io/nuget/v/Pons.Plex?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Pons.Plex)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
+
+A small, resilient client for the [Plex Media Server API](https://developer.plex.tv/pms/):
+
+- the identity and setup of the server;
+- the library sections with their folders, and which section a path belongs to (`PlexLibrarySection.Contains`);
+- a scan of a whole section or of one folder of it, and its cancellation;
+- the items of a section page by page, an item with its external ids, people and files, and a metadata refresh;
+- search across every section or one.
+
+How it works:
+
+- Built on `IHttpClientFactory` with the standard resilience pipeline of `Microsoft.Extensions.Http.Resilience`
+  (Polly): retries with backoff on 429, 5xx and timeouts, a circuit breaker, timeouts per attempt and in total.
+- Asks for JSON, sends the token and the client identification headers (`X-Plex-Client-Identifier`,
+  `X-Plex-Product`, `X-Plex-Version`) with every request.
+- `System.Text.Json` source generation: no reflection over the models.
+- An item that does not exist is `null`; any other error throws `PlexException`, never with the token.
+
+It covers what is listed above, not the whole API (no plex.tv sign-in, playback, transcoding, playlists, collections
+or users).
+
+## Use
+
+```csharp
+builder.Services.AddPlex(builder.Configuration, "Plex");
+
+var plex = app.Services.GetRequiredService<PlexClient>();
+var identity = await plex.GetIdentityAsync();                       // version and machine id
+
+var sections = await plex.GetLibrarySectionsAsync();
+var folder = "/data/movies/Dracula (1931)";
+var movies = sections.First(s => s.Contains(folder));
+await plex.RefreshSectionAsync(movies.Id, folder);                 // scans only that folder
+
+var page = await plex.GetSectionItemsAsync(movies.Id, start: 0, size: 50);
+var item = await plex.GetMetadataAsync(page.Items[0].RatingKey);
+var imdb = item!.ExternalId("imdb");                                // tt0021814
+var hubs = await plex.SearchAsync("dracula");
+```
+
+```json
+{
+  "Plex": {
+    "BaseAddress": "http://192.168.1.10:32400/",
+    "Token": "",
+    "ClientIdentifier": "a GUID generated once for this installation",
+    "Product": "MyApp",
+    "Version": "1.0.0"
+  }
+}
+```
+
+The token is the `X-Plex-Token` of an account with access to the server; calls that change the server, such as a
+scan, need the owner's or an administrator's. Plex explains how to find it in
+[Finding an authentication token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
+Keep it out of files in a repository: user secrets, environment variables (`Plex__Token`) or a secret store. The
+options are validated when the host starts.
+
+`RefreshSectionAsync` uses `POST`, as the published API document says (Plex Media Server 1.43 accepts it); a server
+that answers 405 to it is asked again with `GET`, as older servers expect.
+
+Search results group items by kind. Besides movies, shows and episodes they can hold tags, such as actors and
+collections: such an item has `Type` `tag`, its name in `Title`, and in `Key` the path that lists the items that
+carry it.
+
+## Resilience
+
+`AddPlex` gives the client's `HttpClient` (named `PlexClient.HttpClientName`) the standard resilience pipeline of
+`Microsoft.Extensions.Http.Resilience`, with its defaults: a total timeout of 30 s, up to 3 retries with exponential
+backoff and jitter for 408, 429, 5xx and network errors (honoring `Retry-After`), a circuit breaker and a timeout of
+10 s per attempt.
+
+Change it through the named options `<HttpClientName>-standard`:
+
+```csharp
+builder.Services.AddPlex(builder.Configuration, "Plex");
+builder.Services.Configure<HttpStandardResilienceOptions>(PlexClient.HttpClientName + "-standard", options =>
+{
+    options.Retry.MaxRetryAttempts = 5;
+    options.TotalRequestTimeout.Timeout = TimeSpan.FromMinutes(1);
+});
+```
+
+Or replace it with a pipeline of your own (`RemoveAllResilienceHandlers` is still marked experimental, EXTEXP0001):
+
+```csharp
+builder.Services.AddHttpClient(PlexClient.HttpClientName)
+    .RemoveAllResilienceHandlers()
+    .AddResilienceHandler("custom", pipeline => pipeline.AddTimeout(TimeSpan.FromSeconds(20)));
+```
+
+This package is not affiliated with or endorsed by Plex.

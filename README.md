@@ -1,7 +1,60 @@
 # Pons Media
 
-Small, resilient .NET clients for movie, TV, subtitle and media server APIs. The code arrives with
-the first pull request.
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![C# 14](https://img.shields.io/badge/C%23-14-239120)
+![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
+[![CI/CD GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=githubactions)](https://github.com/novama/pons-media/actions)
+
+*Pons* is Latin for bridge. Pons is a set of small, resilient .NET clients for public web APIs:
+each one is the bridge between your application and one service. Every client is built on
+`IHttpClientFactory` with the standard resilience pipeline (Polly), registers with one call on
+`IServiceCollection`, validates its options at startup and covers the endpoints it names, not the
+whole API. This repository holds the Pons clients for movie, TV, subtitle and media server
+services. Each
+package is versioned and released on its own; install only what you need.
+
+| Package | What it gives you | NuGet |
+| --- | --- | --- |
+| [`Pons.Tmdb`](src/Pons.Tmdb/README.md) | The Movie Database (TMDB) API v3: search, find by IMDb or TVDB id, movie, series, season and episode details, credits, translations, certifications, images | [![Pons.Tmdb](https://img.shields.io/nuget/v/Pons.Tmdb?label=)](https://www.nuget.org/packages/Pons.Tmdb) |
+| [`Pons.OpenSubtitles`](src/Pons.OpenSubtitles/README.md) | OpenSubtitles.com REST API: login, subtitle and title search, download with the daily quota, languages, file-name parsing | [![Pons.OpenSubtitles](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |
+| [`Pons.Plex`](src/Pons.Plex/README.md) | Plex Media Server API: server identity, library sections and their folders, section scans (whole or one folder), items, metadata refresh, search | [![Pons.Plex](https://img.shields.io/nuget/v/Pons.Plex?label=)](https://www.nuget.org/packages/Pons.Plex) |
+
+Each package depends on no other Pons package.
+
+Pons is not affiliated with or endorsed by the services it calls. Applications that use a package
+must follow that service's terms of use; each package README says what they require (for TMDB, an
+attribution).
+
+## Building
+
+```shell
+dotnet build -c Release
+dotnet test -c Release
+dotnet pack -c Release -o artifacts
+```
+
+Requires the .NET SDK pinned in `global.json`. The tests use recorded responses and make no network
+calls.
+
+## Releasing
+
+Each package has its own version and is released on its own by pushing its tag; the release
+workflow builds, tests and publishes only that package to nuget.org.
+
+1. In a pull request, move the package's `Unreleased` CHANGELOG section to
+   `## [x.y.z] - YYYY-MM-DD` and its `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt`.
+2. After the merge, create the annotated tag `<PackageId>/vx.y.z` on the merge commit and push it.
+3. Push at most three tags at a time, ideally one per push: GitHub creates no events, and so
+   starts no release, for a push of more than three tags. A tag pushed that way can be deleted
+   from GitHub and pushed again while it has no release yet.
+
+## Support and contributions
+
+Pons is maintained by one person. Bug reports and questions are welcome as GitHub issues and are
+answered on a best-effort basis. Pull requests from outside the project are not accepted for now.
+To report a security problem, see [SECURITY.md](SECURITY.md).
+
+Conventions, layout and release process: see [AGENTS.md](AGENTS.md).
 
 ## License
 

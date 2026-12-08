@@ -1,0 +1,256 @@
+using System.Globalization;
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Options;
+
+namespace Pons.Plex;
+
+/// <summary>
+///     Client for the Plex Media Server API: server identity, library sections, section scans, items, metadata
+///     refreshes and search.
+/// </summary>
+/// <remarks>
+///     Every request carries the token and the client identification headers and asks for JSON. An item that does not
+///     exist is <see langword="null" />; any other error throws <see cref="PlexException" />, never with the token.
+///     Retries belong to the <see cref="HttpClient" /> pipeline, as <c>AddPlex</c> sets them up.
+/// </remarks>
+/// <param name="httpClient">The HTTP client; its base address is not used.</param>
+/// <param name="options">The settings.</param>
+public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> options)
+{
+    /// <summary>The name of the <see cref="HttpClient" /> this client uses, to configure its resilience pipeline.</summary>
+    public const string HttpClientName = "Pons.Plex";
+
+    private readonly PlexOptions _options = (options ?? throw new ArgumentNullException(nameof(options))).Value;
+
+    /// <summary>Gets the identity of the server: its unique id and version. Also a quick check of the connection.</summary>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The identity.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    public async Task<PlexIdentity> GetIdentityAsync(CancellationToken cancellationToken = default) =>
+        await SendAsync(HttpMethod.Get, "identity", PlexJsonContext.Default.PlexEnvelopePlexIdentity, false, cancellationToken)
+            .ConfigureAwait(false) is { MediaContainer: { } identity }
+            ? identity
+            : throw new PlexException("Plex answered 'identity' without a MediaContainer.");
+
+    /// <summary>Gets the setup of the server: name, version, platform, sign-in state.</summary>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The setup.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    public async Task<PlexServerInfo> GetServerInfoAsync(CancellationToken cancellationToken = default) =>
+        await SendAsync(HttpMethod.Get, "", PlexJsonContext.Default.PlexEnvelopePlexServerInfo, false, cancellationToken)
+            .ConfigureAwait(false) is { MediaContainer: { } info }
+            ? info
+            : throw new PlexException("Plex answered '/' without a MediaContainer.");
+
+    /// <summary>Gets the library sections with their folders.</summary>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The sections.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    public async Task<IReadOnlyList<PlexLibrarySection>> GetLibrarySectionsAsync(
+        CancellationToken cancellationToken = default) =>
+        (await SendAsync(HttpMethod.Get, "library/sections/all", PlexJsonContext.Default.PlexEnvelopePlexSectionsContainer,
+            false, cancellationToken).ConfigureAwait(false))?.MediaContainer?.Directory ?? [];
+
+    /// <summary>
+    ///     Starts a scan of a library section for new, changed or removed files: of the whole section, or only of one
+    ///     folder of it. The scan runs on the server after this call returns.
+    /// </summary>
+    /// <param name="sectionId">The <see cref="PlexLibrarySection.Id" />.</param>
+    /// <param name="path">
+    ///     A folder of the section, as the server sees it, to scan only that folder (much faster in a large
+    ///     library); <see langword="null" /> scans the whole section.
+    /// </param>
+    /// <param name="force">Whether to refresh the metadata of every item even when its files did not change.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>A task that completes when the server accepted the scan.</returns>
+    /// <exception cref="PlexException">The server refused it, such as for an unknown section (404).</exception>
+    public async Task RefreshSectionAsync(int sectionId, string? path = null, bool force = false,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
+        var target = Path($"library/sections/{Number(sectionId)}/refresh", ("force", force ? "1" : null),
+            ("path", string.IsNullOrWhiteSpace(path) ? null : path));
+        await SendAsync<PlexEnvelope<PlexIdentity>>(HttpMethod.Post, target, null, true, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Cancels the scan of a library section.</summary>
+    /// <param name="sectionId">The <see cref="PlexLibrarySection.Id" />.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>A task that completes when the server accepted the cancellation.</returns>
+    /// <exception cref="PlexException">The server refused it.</exception>
+    public async Task CancelSectionRefreshAsync(int sectionId, CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
+        await SendAsync<PlexEnvelope<PlexIdentity>>(HttpMethod.Delete, $"library/sections/{Number(sectionId)}/refresh",
+            null, false, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Gets the items of a library section, one page at a time.</summary>
+    /// <param name="sectionId">The <see cref="PlexLibrarySection.Id" />.</param>
+    /// <param name="start">The index of the first item, from 0.</param>
+    /// <param name="size">The number of items to get.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The page; empty when the section does not exist.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    public async Task<PlexPage<PlexMetadata>> GetSectionItemsAsync(int sectionId, int start = 0, int size = 50,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
+        ArgumentOutOfRangeException.ThrowIfNegative(start);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
+        var container = (await SendAsync(HttpMethod.Get,
+                Path($"library/sections/{Number(sectionId)}/all", ("X-Plex-Container-Start", Number(start)),
+                    ("X-Plex-Container-Size", Number(size))),
+                PlexJsonContext.Default.PlexEnvelopePlexMetadataContainer, false, cancellationToken).ConfigureAwait(false))
+            ?.MediaContainer;
+        var items = container?.Metadata ?? [];
+        return new PlexPage<PlexMetadata>
+        {
+            Offset = container?.Offset ?? start,
+            TotalSize = container?.TotalSize ?? items.Count,
+            Items = items,
+        };
+    }
+
+    /// <summary>Gets an item with its details, external ids, people and files.</summary>
+    /// <param name="ratingKey">The <see cref="PlexMetadata.RatingKey" />.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The item, or <see langword="null" /> when it does not exist.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    public async Task<PlexMetadata?> GetMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(ratingKey);
+        var container = (await SendAsync(HttpMethod.Get, $"library/metadata/{Uri.EscapeDataString(ratingKey)}",
+            PlexJsonContext.Default.PlexEnvelopePlexMetadataContainer, false, cancellationToken).ConfigureAwait(false))
+            ?.MediaContainer;
+        return container?.Metadata is { Count: > 0 } items ? items[0] : null;
+    }
+
+    /// <summary>Asks the server to refresh the metadata of an item from its agent. It runs after this call returns.</summary>
+    /// <param name="ratingKey">The <see cref="PlexMetadata.RatingKey" />.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>A task that completes when the server accepted the refresh.</returns>
+    /// <exception cref="PlexException">The server refused it, such as for an unknown item (404).</exception>
+    public async Task RefreshMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(ratingKey);
+        await SendAsync<PlexEnvelope<PlexIdentity>>(HttpMethod.Put,
+            $"library/metadata/{Uri.EscapeDataString(ratingKey)}/refresh", null, false, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Searches every library section, or one, and groups the results by kind (movies, shows, episodes...).</summary>
+    /// <param name="query">The text to search.</param>
+    /// <param name="sectionId">A section to search in; every section when <see langword="null" />.</param>
+    /// <param name="limit">The most items per kind.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The hubs, best results first; empty when nothing matches.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    public async Task<IReadOnlyList<PlexHub>> SearchAsync(string query, int? sectionId = null, int? limit = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(query);
+        return (await SendAsync(HttpMethod.Get,
+                Path("hubs/search", ("query", query), ("sectionId", Number(sectionId)), ("limit", Number(limit))),
+                PlexJsonContext.Default.PlexEnvelopePlexHubsContainer, false, cancellationToken).ConfigureAwait(false))
+            ?.MediaContainer?.Hub ?? [];
+    }
+
+    private static string Path(string path, params (string Name, string? Value)[] query)
+    {
+        var builder = new StringBuilder(path);
+        var separator = '?';
+        foreach (var (name, value) in query)
+        {
+            if (value is null)
+            {
+                continue;
+            }
+
+            builder.Append(separator).Append(name).Append('=').Append(Uri.EscapeDataString(value));
+            separator = '&';
+        }
+
+        return builder.ToString();
+    }
+
+    private async Task<T?> SendAsync<T>(HttpMethod method, string path, JsonTypeInfo<T>? typeInfo,
+        bool getWhenNotAllowed, CancellationToken cancellationToken)
+        where T : class
+    {
+        var endpoint = "/" + path.Split('?')[0];
+        using var response = await SendRawAsync(method, path, cancellationToken).ConfigureAwait(false);
+        var answer = response;
+        HttpResponseMessage? retried = null;
+        try
+        {
+            if (getWhenNotAllowed && response.StatusCode == HttpStatusCode.MethodNotAllowed)
+            {
+                // Servers older than the published API document take GET for this call.
+                retried = await SendRawAsync(HttpMethod.Get, path, cancellationToken).ConfigureAwait(false);
+                answer = retried;
+            }
+
+            if (answer.StatusCode == HttpStatusCode.NotFound && method == HttpMethod.Get)
+            {
+                return null;
+            }
+
+            if (!answer.IsSuccessStatusCode)
+            {
+                var reason = answer.StatusCode == HttpStatusCode.Unauthorized
+                    ? "the token was refused"
+                    : answer.ReasonPhrase ?? "no message";
+                throw new PlexException(answer.StatusCode,
+                    $"Plex answered {(int)answer.StatusCode} for '{method} {endpoint}': {reason}.");
+            }
+
+            if (typeInfo is null || answer.Content.Headers.ContentLength == 0)
+            {
+                return null;
+            }
+
+            try
+            {
+                return await answer.Content.ReadFromJsonAsync(typeInfo, cancellationToken).ConfigureAwait(false);
+            }
+            catch (JsonException e)
+            {
+                throw new PlexException($"Plex answered a body that is not valid JSON for '{endpoint}'.", e);
+            }
+        }
+        finally
+        {
+            retried?.Dispose();
+        }
+    }
+
+    private async Task<HttpResponseMessage> SendRawAsync(HttpMethod method, string path,
+        CancellationToken cancellationToken)
+    {
+        var baseAddress = _options.BaseAddress ?? throw new InvalidOperationException("PlexOptions.BaseAddress is not set.");
+        if (!baseAddress.AbsoluteUri.EndsWith('/'))
+        {
+            baseAddress = new Uri(baseAddress.AbsoluteUri + "/");
+        }
+
+        using var request = new HttpRequestMessage(method, new Uri(baseAddress, path));
+        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        request.Headers.Add("X-Plex-Token", _options.Token);
+        request.Headers.Add("X-Plex-Client-Identifier", _options.ClientIdentifier);
+        request.Headers.Add("X-Plex-Product", _options.Product);
+        if (!string.IsNullOrWhiteSpace(_options.Version))
+        {
+            request.Headers.Add("X-Plex-Version", _options.Version);
+        }
+
+        return await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    private static string? Number(int? value) => value?.ToString(CultureInfo.InvariantCulture);
+}

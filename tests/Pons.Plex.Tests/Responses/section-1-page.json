@@ -1,0 +1,390 @@
+{
+  "MediaContainer": {
+    "size": 3,
+    "totalSize": 1143,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/movie-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 1,
+    "librarySectionTitle": "Movies",
+    "librarySectionUUID": "00000000-0000-4000-8000-000000000004",
+    "thumb": "/:/resources/movie.png",
+    "title1": "Movies",
+    "title2": "All Movies",
+    "viewGroup": "movie",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "1864",
+        "key": "/library/metadata/1864",
+        "guid": "plex://movie/5d7768314de0ee001fccaa5f",
+        "slug": "8mm-1999",
+        "studio": "Global Medien KG",
+        "type": "movie",
+        "title": "8MM",
+        "contentRating": "R",
+        "summary": "A small, seemingly innocuous plastic reel of film leads surveillance specialist Tom Welles down an increasingly dark and frightening path. With the help of the streetwise Max, Welles relentlessly follows a bizarre trail of evidence to determine the fate of a complete stranger. As his work turns into obsession, he drifts farther and farther away from his wife, family and simple life as a small-town private eye.",
+        "rating": 2.3,
+        "audienceRating": 5.2,
+        "year": 1999,
+        "tagline": "You can't prepare for where the truth will take you.",
+        "thumb": "/library/metadata/1864/thumb/1788077069",
+        "art": "/library/metadata/1864/art/1788077069",
+        "duration": 7399475,
+        "originallyAvailableAt": "1999-02-25",
+        "addedAt": 1644607256,
+        "updatedAt": 1788077069,
+        "audienceRatingImage": "rottentomatoes://image.rating.spilled",
+        "loudnessAnalysisVersion": "0.02",
+        "primaryExtraKey": "/library/metadata/2887",
+        "ratingImage": "rottentomatoes://image.rating.rotten",
+        "Media": [
+          {
+            "id": 4006,
+            "duration": 7399475,
+            "bitrate": 2315,
+            "width": 1920,
+            "height": 800,
+            "aspectRatio": 2.35,
+            "audioChannels": 2,
+            "audioCodec": "aac",
+            "videoCodec": "h264",
+            "videoResolution": "1080",
+            "container": "mp4",
+            "videoFrameRate": "24p",
+            "optimizedForStreaming": 1,
+            "audioProfile": "lc",
+            "has64bitOffsets": false,
+            "videoProfile": "high",
+            "hasVoiceActivity": false,
+            "Part": [
+              {
+                "id": 4006,
+                "key": "/library/parts/4006/1644607256/file.mp4",
+                "duration": 7399475,
+                "file": "/data/library/movies/8MM (1999) {tmdb-8224}/8MM (1999) - 1080p.mp4",
+                "size": 2140772604,
+                "audioProfile": "lc",
+                "container": "mp4",
+                "has64bitOffsets": false,
+                "optimizedForStreaming": true,
+                "videoProfile": "high"
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "8MM",
+            "type": "coverPoster",
+            "url": "/library/metadata/1864/thumb/1788077069"
+          },
+          {
+            "alt": "8MM",
+            "type": "background",
+            "url": "/library/metadata/1864/art/1788077069"
+          },
+          {
+            "alt": "8MM",
+            "type": "clearLogo",
+            "url": "/library/metadata/1864/clearLogo/1788077069"
+          },
+          {
+            "alt": "8MM",
+            "type": "backgroundSquare",
+            "url": "/library/metadata/1864/squareArt/1788077069"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "121110",
+          "topRight": "373635",
+          "bottomRight": "171718",
+          "bottomLeft": "292a29"
+        },
+        "Genre": [
+          {
+            "tag": "Mystery"
+          },
+          {
+            "tag": "Thriller"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "Germany"
+          },
+          {
+            "tag": "United States of America"
+          }
+        ],
+        "Collection": [
+          {
+            "tag": "Nicolas Cage"
+          }
+        ],
+        "Director": [
+          {
+            "tag": "Joel Schumacher"
+          }
+        ],
+        "Writer": [
+          {
+            "tag": "Andrew Kevin Walker"
+          }
+        ],
+        "Role": [
+          {
+            "tag": "Nicolas Cage"
+          },
+          {
+            "tag": "Joaquin Phoenix"
+          },
+          {
+            "tag": "James Gandolfini"
+          }
+        ]
+      },
+      {
+        "ratingKey": "2",
+        "key": "/library/metadata/2",
+        "guid": "plex://movie/5d9f352badeb7a0021ce13a2",
+        "slug": "10-to-midnight",
+        "studio": "Y & M Productions",
+        "type": "movie",
+        "title": "10 To Midnight",
+        "contentRating": "R",
+        "summary": "Warren Stacy, an office equipment repairman, begins murdering women after they reject his advances. To minimize the evidence, Stacy always kills while naked, wearing nothing but gloves, and further evades the law with his strong alibis. Veteran detective Leo Kessler is convinced of Stacy's guilt and begins using questionable methods to catch him.",
+        "rating": 4.0,
+        "audienceRating": 5.3,
+        "year": 1983,
+        "tagline": "A cop... A killer... A deadline...",
+        "thumb": "/library/metadata/2/thumb/1793962154",
+        "art": "/library/metadata/2/art/1793962154",
+        "duration": 6141013,
+        "originallyAvailableAt": "1983-03-11",
+        "addedAt": 1635299076,
+        "updatedAt": 1793962154,
+        "audienceRatingImage": "rottentomatoes://image.rating.spilled",
+        "loudnessAnalysisVersion": "0.02",
+        "primaryExtraKey": "/library/metadata/34",
+        "ratingImage": "rottentomatoes://image.rating.rotten",
+        "Media": [
+          {
+            "id": 1,
+            "duration": 6141013,
+            "bitrate": 2383,
+            "width": 1920,
+            "height": 1024,
+            "aspectRatio": 1.85,
+            "audioChannels": 2,
+            "audioCodec": "aac",
+            "videoCodec": "h264",
+            "videoResolution": "1080",
+            "container": "mp4",
+            "videoFrameRate": "24p",
+            "optimizedForStreaming": 1,
+            "audioProfile": "lc",
+            "has64bitOffsets": false,
+            "videoProfile": "high",
+            "hasVoiceActivity": false,
+            "Part": [
+              {
+                "id": 1,
+                "key": "/library/parts/1/1635299076/file.mp4",
+                "duration": 6141013,
+                "file": "/data/library/movies/10 To Midnight (1983) {tmdb-18587}/10 To Midnight (1983) - 1080p.mp4",
+                "size": 1829087031,
+                "audioProfile": "lc",
+                "container": "mp4",
+                "has64bitOffsets": false,
+                "optimizedForStreaming": true,
+                "videoProfile": "high"
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "10 To Midnight",
+            "type": "coverPoster",
+            "url": "/library/metadata/2/thumb/1793962154"
+          },
+          {
+            "alt": "10 To Midnight",
+            "type": "background",
+            "url": "/library/metadata/2/art/1793962154"
+          },
+          {
+            "alt": "10 To Midnight",
+            "type": "clearLogo",
+            "url": "/library/metadata/2/clearLogo/1793962154"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "0b3244",
+          "topRight": "5f2f17",
+          "bottomRight": "204f62",
+          "bottomLeft": "153b45"
+        },
+        "Genre": [
+          {
+            "tag": "Crime"
+          },
+          {
+            "tag": "Thriller"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United States of America"
+          }
+        ],
+        "Director": [
+          {
+            "tag": "J. Lee Thompson"
+          }
+        ],
+        "Writer": [
+          {
+            "tag": "William Roberts"
+          }
+        ],
+        "Role": [
+          {
+            "tag": "Charles Bronson"
+          },
+          {
+            "tag": "Lisa Eilbacher"
+          },
+          {
+            "tag": "Andrew Stevens"
+          }
+        ]
+      },
+      {
+        "ratingKey": "3",
+        "key": "/library/metadata/3",
+        "guid": "plex://movie/5d776d147a53e9001e75042e",
+        "slug": "12-angry-men",
+        "studio": "Orion-Nova Productions",
+        "type": "movie",
+        "title": "12 Angry Men",
+        "contentRating": "Not Rated",
+        "contentRatingAge": 12,
+        "summary": "The defense and the prosecution have rested and the jury is filing into the jury room to decide if a young Spanish-American is guilty or innocent of murdering his father. What begins as an open and shut case soon becomes a mini-drama of each of the jurors' prejudices and preconceptions about the trial, the accused, and each other.",
+        "rating": 10.0,
+        "audienceRating": 9.7,
+        "year": 1957,
+        "tagline": "It explodes like 12 sticks of dynamite!",
+        "thumb": "/library/metadata/3/thumb/1793962992",
+        "art": "/library/metadata/3/art/1793962992",
+        "duration": 5781856,
+        "originallyAvailableAt": "1957-04-10",
+        "addedAt": 1691686838,
+        "updatedAt": 1793962992,
+        "audienceRatingImage": "rottentomatoes://image.rating.upright",
+        "loudnessAnalysisVersion": "0.02",
+        "primaryExtraKey": "/library/metadata/11",
+        "ratingImage": "rottentomatoes://image.rating.ripe",
+        "Media": [
+          {
+            "id": 2,
+            "duration": 5781856,
+            "bitrate": 2259,
+            "width": 1792,
+            "height": 1072,
+            "aspectRatio": 1.66,
+            "audioChannels": 2,
+            "audioCodec": "aac",
+            "videoCodec": "h264",
+            "videoResolution": "1080",
+            "container": "mp4",
+            "videoFrameRate": "24p",
+            "optimizedForStreaming": 1,
+            "audioProfile": "lc",
+            "has64bitOffsets": false,
+            "videoProfile": "high",
+            "hasVoiceActivity": false,
+            "Part": [
+              {
+                "id": 2,
+                "key": "/library/parts/2/1691686838/file.mp4",
+                "duration": 5781856,
+                "file": "/data/library/movies/12 Angry Men (1957) {tmdb-389}/12 Angry Men (1957) - 1080p.mp4",
+                "size": 1632613057,
+                "audioProfile": "lc",
+                "container": "mp4",
+                "has64bitOffsets": false,
+                "optimizedForStreaming": true,
+                "videoProfile": "high"
+              }
+            ]
+          }
+        ],
+        "Image": [
+          {
+            "alt": "12 Angry Men",
+            "type": "coverPoster",
+            "url": "/library/metadata/3/thumb/1793962992"
+          },
+          {
+            "alt": "12 Angry Men",
+            "type": "background",
+            "url": "/library/metadata/3/art/1793962992"
+          },
+          {
+            "alt": "12 Angry Men",
+            "type": "clearLogo",
+            "url": "/library/metadata/3/clearLogo/1793962992"
+          },
+          {
+            "alt": "12 Angry Men",
+            "type": "backgroundSquare",
+            "url": "/library/metadata/3/squareArt/1793962992"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "492013",
+          "topRight": "8f4435",
+          "bottomRight": "285948",
+          "bottomLeft": "733d25"
+        },
+        "Genre": [
+          {
+            "tag": "Drama"
+          },
+          {
+            "tag": "Crime"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "United States of America"
+          }
+        ],
+        "Director": [
+          {
+            "tag": "Sidney Lumet"
+          }
+        ],
+        "Writer": [
+          {
+            "tag": "Reginald Rose"
+          }
+        ],
+        "Role": [
+          {
+            "tag": "Martin Balsam"
+          },
+          {
+            "tag": "John Fiedler"
+          },
+          {
+            "tag": "Lee J. Cobb"
+          }
+        ]
+      }
+    ]
+  }
+}

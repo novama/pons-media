@@ -1,0 +1,125 @@
+{
+  "id": 138,
+  "titles": [
+    {
+      "iso_3166_1": "BR",
+      "title": "Drácula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "BG",
+      "title": "Дракула",
+      "type": "Bulgarian title"
+    },
+    {
+      "iso_3166_1": "ES",
+      "title": "Drácula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "FI",
+      "title": "Dracula",
+      "type": "DVD title"
+    },
+    {
+      "iso_3166_1": "FI",
+      "title": "Dracula - vanha vampyyri",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "FR",
+      "title": "Dracula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "GR",
+      "title": "Drakoulas",
+      "type": "reissue title"
+    },
+    {
+      "iso_3166_1": "GR",
+      "title": "O kapetan Vrykolakas",
+      "type": "transliterated ISO-LATIN-1 title"
+    },
+    {
+      "iso_3166_1": "GR",
+      "title": "Δράκουλας",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "HU",
+      "title": "Drakula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "JP",
+      "title": "Majin Dorakyura",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "MX",
+      "title": "Drácula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "NL",
+      "title": "Dracula de vampier",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "PL",
+      "title": "Książę Dracula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "PT",
+      "title": "Drácula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "RO",
+      "title": "Dracula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "RS",
+      "title": "Drakula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "SE",
+      "title": "Mysteriet 'Dracula'",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "SU",
+      "title": "Дракула",
+      "type": "Russian title"
+    },
+    {
+      "iso_3166_1": "TR",
+      "title": "Drakula",
+      "type": "Turkish title"
+    },
+    {
+      "iso_3166_1": "UY",
+      "title": "Drácula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "DE",
+      "title": "Dracula",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "JP",
+      "title": "魔人ドラキュラ",
+      "type": ""
+    },
+    {
+      "iso_3166_1": "US",
+      "title": "Dracula: Anniversary 75th Edition",
+      "type": "75th anniversary"
+    }
+  ]
+}

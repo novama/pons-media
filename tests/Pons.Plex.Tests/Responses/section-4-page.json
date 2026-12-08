@@ -1,0 +1,95 @@
+{
+  "MediaContainer": {
+    "size": 1,
+    "totalSize": 1,
+    "offset": 0,
+    "allowSync": true,
+    "art": "/:/resources/show-fanart.jpg",
+    "identifier": "com.plexapp.plugins.library",
+    "librarySectionID": 4,
+    "librarySectionTitle": "Anime Shows",
+    "librarySectionUUID": "00000000-0000-4000-8000-000000000006",
+    "nocache": true,
+    "thumb": "/:/resources/show.png",
+    "title1": "Anime Shows",
+    "title2": "All Shows",
+    "viewGroup": "show",
+    "viewMode": 65592,
+    "Metadata": [
+      {
+        "ratingKey": "5555",
+        "key": "/library/metadata/5555/children",
+        "guid": "plex://show/5d9c08027d06d9001ffced56",
+        "slug": "ulysses-31",
+        "studio": "Franceâ¢3",
+        "type": "show",
+        "title": "Ulysses 31",
+        "originalTitle": "Ulysse 31",
+        "contentRating": "TV-Y7",
+        "summary": "To return home and restore his cursed crew, a great hero of space and his child companions must find the Kingdom of Hades against all evil opposition.",
+        "index": 1,
+        "audienceRating": 8.0,
+        "year": 1981,
+        "tagline": "An epic space odyssey to defy the gods!",
+        "thumb": "/library/metadata/5555/thumb/1796035458",
+        "art": "/library/metadata/5555/art/1796035458",
+        "theme": "/library/metadata/5555/theme/1796035458",
+        "duration": 1440000,
+        "originallyAvailableAt": "1981-09-12",
+        "leafCount": 26,
+        "viewedLeafCount": 26,
+        "childCount": 1,
+        "addedAt": 1771662854,
+        "updatedAt": 1796035458,
+        "audienceRatingImage": "themoviedb://image.rating",
+        "Image": [
+          {
+            "alt": "Ulysses 31",
+            "type": "coverPoster",
+            "url": "/library/metadata/5555/thumb/1796035458"
+          },
+          {
+            "alt": "Ulysses 31",
+            "type": "background",
+            "url": "/library/metadata/5555/art/1796035458"
+          },
+          {
+            "alt": "Ulysses 31",
+            "type": "clearLogo",
+            "url": "/library/metadata/5555/clearLogo/1796035458"
+          }
+        ],
+        "UltraBlurColors": {
+          "topLeft": "50142d",
+          "topRight": "325ca0",
+          "bottomRight": "1f2e5b",
+          "bottomLeft": "234079"
+        },
+        "Genre": [
+          {
+            "tag": "Adventure"
+          },
+          {
+            "tag": "Animation"
+          }
+        ],
+        "Country": [
+          {
+            "tag": "France"
+          }
+        ],
+        "Role": [
+          {
+            "tag": "Claude Giraud"
+          },
+          {
+            "tag": "Jacques Ebner"
+          },
+          {
+            "tag": "AmÃ©lie Morin"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "total_pages": 1,
+  "total_count": 2,
+  "per_page": 60,
+  "page": 1,
+  "data": [
+    {
+      "id": "5001",
+      "type": "subtitle",
+      "attributes": {
+        "subtitle_id": "5001",
+        "language": "es",
+        "download_count": 1520,
+        "new_download_count": 12,
+        "hearing_impaired": false,
+        "hd": true,
+        "format": null,
+        "fps": 23.976,
+        "votes": 3,
+        "points": 0,
+        "ratings": 8.5,
+        "from_trusted": true,
+        "foreign_parts_only": false,
+        "upload_date": "2019-05-01T10:00:00Z",
+        "ai_translated": false,
+        "machine_translated": false,
+        "moviehash_match": true,
+        "release": "Dracula.1931.1080p.BluRay.x264",
+        "comments": "",
+        "legacy_subtitle_id": 3001,
+        "uploader": { "uploader_id": 9, "name": "someone", "rank": "trusted" },
+        "feature_details": {
+          "feature_id": 700,
+          "feature_type": "Movie",
+          "year": 1931,
+          "title": "Dracula",
+          "movie_name": "1931 - Dracula",
+          "imdb_id": 21814,
+          "tmdb_id": 138,
+          "season_number": null,
+          "episode_number": null,
+          "parent_imdb_id": null,
+          "parent_title": null,
+          "parent_tmdb_id": null,
+          "parent_feature_id": null
+        },
+        "url": "https://www.opensubtitles.com/es/subtitles/legacy/3001",
+        "related_links": [],
+        "files": [ { "file_id": 9001, "cd_number": 1, "file_name": "Dracula.1931.1080p.BluRay.x264.srt" } ]
+      }
+    },
+    {
+      "id": "5002",
+      "type": "subtitle",
+      "attributes": {
+        "subtitle_id": "5002",
+        "language": "en",
+        "download_count": 4210,
+        "new_download_count": 30,
+        "hearing_impaired": true,
+        "hd": false,
+        "fps": 0,
+        "votes": 0,
+        "points": 0,
+        "ratings": 0,
+        "from_trusted": null,
+        "foreign_parts_only": false,
+        "upload_date": "2010-02-03T04:05:06Z",
+        "ai_translated": false,
+        "machine_translated": false,
+        "release": "Dracula 1931 DVDRip",
+        "feature_details": { "feature_id": 700, "feature_type": "Movie", "year": 1931, "title": "Dracula", "imdb_id": 21814, "tmdb_id": 138 },
+        "files": [ { "file_id": 9002, "cd_number": 1, "file_name": "Dracula 1931 DVDRip.srt" } ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "id": 138,
+  "translations": [
+    {
+      "iso_3166_1": "US",
+      "iso_639_1": "en",
+      "name": "English",
+      "english_name": "English",
+      "data": {
+        "homepage": "",
+        "overview": "A British estate agent travels to Transylvania to meet with the mysterious Count Dracula, who is interested in leasing a London castle. After Dracula enslaves and drives the agent to insanity, the pair return to London together, where Dracula, a secret bloodsucker, begins preying on socialites.",
+        "runtime": 74,
+        "tagline": "The story of the strangest passion the world has ever known!",
+        "title": ""
+      }
+    },
+    {
+      "iso_3166_1": "FR",
+      "iso_639_1": "fr",
+      "name": "français",
+      "english_name": "French",
+      "data": {
+        "homepage": "",
+        "overview": "Renfield, chargé de conclure une transaction immobilière avec le comte Dracula, se rend dans son château des Carpathes, où l'aristocrate, qui s'avère être un vampire, va l'hypnotiser pour le mettre sous ses ordres. Débarqué en Angleterre, Dracula ne tarde pas à créer de nouveaux semblables parmi la société locale en commençant par la jeune Lucy, fille du directeur de l'asile...",
+        "runtime": 75,
+        "tagline": "L'histoire de la passion la plus étrange que le monde ait jamais connue !",
+        "title": "Dracula"
+      }
+    },
+    {
+      "iso_3166_1": "DE",
+      "iso_639_1": "de",
+      "name": "Deutsch",
+      "english_name": "German",
+      "data": {
+        "homepage": "",
+        "overview": "Ende des 19. Jahrhunderts reist der Makler Renfield im Auftrag des englischen Geschäftsmannes Jonathan Harker nach Transsylvanien. Er soll dort mit Graf Dracula ein Immobiliengeschäft abschließen. Der Graf entpuppt sich als Vampir, kerkert Harker ein und reist an seiner Stelle nach London zurück, wo sein Begehr auf Harkers Geliebte Mina fällt. Doch bevor Dracula sie beißen und zu seiner Sklavin machen kann, schreitet der Vampirjäger Van Helsing ein.",
+        "runtime": 75,
+        "tagline": "Die Geschichte der seltsamsten Leidenschaft, die die Welt je gesehen hat !",
+        "title": ""
+      }
+    },
+    {
+      "iso_3166_1": "ES",
+      "iso_639_1": "es",
+      "name": "Español",
+      "english_name": "Spanish",
+      "data": {
+        "homepage": "",
+        "overview": "El conde Drácula abandona los Cárpatos y se traslada a Londres, llevándose como sirviente a un contable. Una vez instalado, se enamora de una joven que ya está prometida. Empieza a a visitarla por las noches y va bebiendo su sangre poco a poco para convertirla así en su esposa. Pero el malestar que sufre la joven alerta a su familia, que busca la ayuda del doctor Van Helsing.",
+        "runtime": 72,
+        "tagline": "¡La historia de pasión más extraña que el mundo haya conocido!",
+        "title": "Drácula"
+      }
+    },
+    {
+      "iso_3166_1": "IT",
+      "iso_639_1": "it",
+      "name": "Italiano",
+      "english_name": "Italian",
+      "data": {
+        "homepage": "",
+        "overview": "Il Conte Dracula arriva in Inghilterra ed inizia ad insidiare la giovane e virtuosa Mina. La leggenda del Conte Vampiro comicia da questa pellicola del 1931, del regista Tod Browning.",
+        "runtime": 72,
+        "tagline": "Un incubo di terrore!",
+        "title": "Dracula"
+      }
+    },
+    {
+      "iso_3166_1": "SE",
+      "iso_639_1": "sv",
+      "name": "Svenska",
+      "english_name": "Swedish",
+      "data": {
+        "homepage": "",
+        "overview": "Londonmäklaren Renfield åker till ett mytomspunnet slott i Transsylvanien där en greve Dracula ska skriva på köpekontraktet till ett hus utanför London. Renfield blir galen och åker med greven till England, där Renfield blir intagen på mentalsjukhus. Greven blir bekant med två damer, Lucy och Mina som han snart har i sitt våld.",
+        "runtime": 0,
+        "tagline": "",
+        "title": "Mysteriet 'Dracula'"
+      }
+    },
+    {
+      "iso_3166_1": "PT",
+      "iso_639_1": "pt",
+      "name": "Português",
+      "english_name": "Portuguese",
+      "data": {
+        "homepage": "",
+        "overview": "Entre as sombras dos Cárpatos, o castelo do Conde Drácula aterroriza os habitantes da Transilvânia. Renfield vai até lá para ultimar a compra de uma propriedade em Londres mas fica sob o poder. Já na capital britânica, Drácula transforma a jovem Lucy numa vampira e vira depois a sua atenção para Mina. Só o Doutor Van Helsing poderá tentar pôr fim à tragédia.",
+        "runtime": 75,
+        "tagline": "A mais estranha história de amor que o mundo já conheceu",
+        "title": "Drácula"
+      }
+    },
+    {
+      "iso_3166_1": "RU",
+      "iso_639_1": "ru",
+      "name": "русский",
+      "english_name": "Russian",
+      "data": {
+        "homepage": "",
+        "overview": "Агент по недвижимости Ренфилд приезжает в Трансильванию, чтобы подписать с графом Дракулой договор о покупке им старого аббатства Карфакс в Лондоне. Местные жители предупреждают Ренфилда, что замок Дракулы — логово нечисти, но тот игнорирует предупреждения и отправляется в замок. На перевале Борго его подбирает карета с молчаливым кучером. Выглянув по дороге из кареты, Ренфилд видит, что кучер исчез, а над упряжкой машет крыльями летучая мышь…",
+        "runtime": 75,
+        "tagline": "",
+        "title": "Дракула"
+      }
+    },
+    {
+      "iso_3166_1": "HU",
+      "iso_639_1": "hu",
+      "name": "magyar",
+      "english_name": "Hungarian",
+      "data": {
+        "homepage": "",
+        "overview": "A horrorfilm műfajának ez a korai klasszikusa Bram Stoker ismert regényének színpadi változatán alapul. A német némafilm egyik legjobb operatőre, Karl Freund sejtelmesen ködös képeihez Csajkovszkijtól kölcsönözték a zenét. A film sikere számtalan folytatást szült, és világsztárrá tette a vérszívó erdélyi grófot alakító Lugosi Bélát. \"A gróf éppen akkor lép be a szobába, amikor Harker a tükör előtt borotválkozik. Borotválkozás közben Harker nézi magát a tükörben, maga mögött pedig nem látja Drakulát, hiszen az igazi vámpír nem látszik a tükörben, mivel nincs lelke. A lélek ugyanis olyan alak, melyet a hívő csak az isteni tükörben láthat.\" (Jure Mikuž: A tükör és a film)",
+        "runtime": 0,
+        "tagline": "A világ valaha is ismert legkülönösebb szenvedélyének története!",
+        "title": "Drakula"
+      }
+    },
+    {
+      "iso_3166_1": "IL",
+      "iso_639_1": "he",
+      "name": "עברית",
+      "english_name": "Hebrew",
+      "data": {
+        "homepage": "",
+        "overview": "בלה לוגסי עושה את הופעתו הבלתי נשכחת בעיבוד משנת 1931 לספר הערפדים הקלאסי מאת בראם סטוקר. טרנסילבניה מעולם לא נראתה כל כך מצמררת ואפלולית, תודות לצילום הנפלא וגילומו המעולה של לוגסי כרוזן דרוקלה. דוויט פריי בתפקיד רנפילד מגדיר מחדש את תפקיד העוזר הגרוטסקי.",
+        "runtime": 0,
+        "tagline": "",
+        "title": "דרקולה"
+      }
+    },
+    {
+      "iso_3166_1": "CZ",
+      "iso_639_1": "cs",
+      "name": "čeština",
+      "english_name": "Czech",
+      "data": {
+        "homepage": "",
+        "overview": "Legendární příběh Brama Stokera byl pro filmové plátno zpracován bezpočtukrát, ale žádný snímek se nesetkal s tak velkým ohlasem jako ten první z roku 1931. Na nejtemnějším místě Karpatských hor se tyčí hrad hraběte Draculy a děsí vesničany v přilehlém okolí Transylvánie. Bela Lugosi proslul jako ten nejlepší představitel Draculy všech dob. Spolu se specialistou na horory, režisérem Todem Browningem, výstižně zachytili plíživou atmosféru příběhu, při kterém vám stydne krev v žilách. Dracula zůstává jedním z největších drahokamů v pokladnici světové kinematografie.",
+        "runtime": 0,
+        "tagline": "Příběh nejbizarnější vášně, jakou svět kdy poznal!",
+        "title": ""
+      }
+    },
+    {
+      "iso_3166_1": "BR",
+      "iso_639_1": "pt",
+      "name": "Português",
+      "english_name": "Portuguese",
+      "data": {
+        "homepage": "",
+        "overview": "Drácula é um conde vindo dos Cárpatos que aterroriza Londres por carregar uma maldição que o obriga a beber sangue humano para sobreviver. Após transformar uma jovem em vampira, ele concentra suas atenções em uma amiga dela, mas o pai da próxima vítima se chama Van Helsing, um cientista holandês especialista em vampiros que pode acabar com seu reinado de terror.",
+        "runtime": 75,
+        "tagline": "A história da paixão mais estranha que o mundo já conheceu!",
+        "title": "Drácula"
+      }
+    },
+    {
+      "iso_3166_1": "TR",
+      "iso_639_1": "tr",
+      "name": "Türkçe",
+      "english_name": "Turkish",
+      "data": {
+        "homepage": "",
+        "overview": "John Harker, gizemli ve kolay kolay ele geçmeyen Kont Drakula'yla bir emlâk anlaşması yapmak için Transilvanya'ya gönderilir. Ama ev sahibi bir vampir, insanların kanıyla beslenen bir hortlaktır ve taşınma fikri ona pek de cazip gelmemektedir. Yüzlerce yıllık cehennemi, hayaletlere özgü bir varoluşun ardından, tek istediği huzura ermektir. Yine de, John'ın genç eşi Mina'nın fotoğrafını görüp heyecanlanınca, gemiyle batıya doğru yolculuğa çıkar.",
+        "runtime": 74,
+        "tagline": "",
+        "title": "Drakula"
+      }
+    },
+    {
+      "iso_3166_1": "PL",
+      "iso_639_1": "pl",
+      "name": "polski",
+      "english_name": "Polish",
+      "data": {
+        "homepage": "",
+        "overview": "Po męczącej podróży poprzez Karpaty Renfield dociera do mrocznego zamku Draculi, aby sfinalizować sprzedaż opactwa Carfax w Londynie hrabiemu, który okazuje się wampirem. Odurzony przez hrabiego Renfield staje się jego sługusem i pomaga Draculi dotrzeć do Anglii. W Londynie hrabia wypija krew młodej Lucy Weston, zamieniając ją w wampirzycę, a następnie zwraca swoje zainteresowanie w stronę jej przyjaciółki Miny Seward. Ojciec Miny wzywa specjalistę, doktora Van Helsinga. Wspólnie z narzeczonym Miny, Johnem Harkerem, postanawiają unicestwić Draculę.",
+        "runtime": 73,
+        "tagline": "",
+        "title": "Książę Dracula"
+      }
+    },
+    {
+      "iso_3166_1": "BG",
+      "iso_639_1": "bg",
+      "name": "Български",
+      "english_name": "Bulgarian",
+      "data": {
+        "homepage": "",
+        "overview": "В края на XV в. граф Дракула проклина Бог и става вампир, след като жена му, мислейки че е загинал в битка, се е самоубила; след 400 години в Лондон той се влюбва в жена, в която счита че се е преродила съпругата му.",
+        "runtime": 84,
+        "tagline": "",
+        "title": "Дракула"
+      }
+    },
+    {
+      "iso_3166_1": "MX",
+      "iso_639_1": "es",
+      "name": "Español",
+      "english_name": "Spanish",
+      "data": {
+        "homepage": "",
+        "overview": "Ésta es una de las primeras versiones sobre el mítico vampiro. Fue realizada por la Universal, productora especializada en el cine de terror. El conde Drácula abandona los Cárpatos y se traslada a Occidente, llevándose como sirviente a un contable. Una vez instalado, se enamora de una joven que ya está prometida. Empieza a a visitarla por las noches y va bebiendo su sangre poco a poco para convertirla así en su esposa. Pero el malestar que sufre la joven alerta a su familia, que busca la ayuda del doctor Van Helsing.",
+        "runtime": 0,
+        "tagline": "",
+        "title": "Drácula"
+      }
+    },
+    {
+      "iso_3166_1": "KR",
+      "iso_639_1": "ko",
+      "name": "한국어",
+      "english_name": "Korean",
+      "data": {
+        "homepage": "",
+        "overview": "영국의 카팩스 수도원 임대 문제로 트란실바니아를 찾은 변호사 렌필드는 흡혈귀가 산다며 말리는 마을 사람들의 경고를 뿌리치고 드라큘라 백작의 성으로 향한다. 기묘하고 매혹적인 백작에게 최면이 걸린 렌필드는 그의 충실한 노예가 되어 함께 영국으로 건너간다. 수도원에 자리 잡은 백작은 이웃한 요양원의 원장 시워드 박사와 그의 딸 미나, 미나의 약혼자 하커, 그리고 친구 루시에게 접근하고, 얼마 지나지 않아 루시가 원인 모를 죽음을 맞는다. 렌필드의 기이한 증상을 연구하던 반 헬싱 교수는 흡혈귀의 존재를 의심하기 시작하고, 거울에 비치지 않는 백작의 비밀을 하나씩 파헤치며 어둠의 존재에 맞설 준비를 한다.",
+        "runtime": 75,
+        "tagline": "",
+        "title": "드라큘라"
+      }
+    },
+    {
+      "iso_3166_1": "DK",
+      "iso_639_1": "da",
+      "name": "dansk",
+      "english_name": "Danish",
+      "data": {
+        "homepage": "",
+        "overview": "Renfield er ankommet til Rumænien, for at sælge et gods i London til en velhavende greve. Men greven er en blodtørstig vampyr, og Renfield bliver gjort til hans slave. I London møder greven hans nye naboer, og bliver interesseret i den unge datter, Mina.",
+        "runtime": 0,
+        "tagline": "",
+        "title": ""
+      }
+    },
+    {
+      "iso_3166_1": "UA",
+      "iso_639_1": "uk",
+      "name": "українська",
+      "english_name": "Ukrainian",
+      "data": {
+        "homepage": "",
+        "overview": "Агент з нерухомості Ренфилд приїжджає в Трансільванію, щоб підписати з графом Дракулою договір про купівлю ним старого абатства Карфакс в Лондоні. Місцеві мешканці попереджають Ренфилда, що замок Дракули - лігво нечисті, але той ігнорує попередження і відправляється в замок. На перевалі Борго його підбирає карета з мовчазним кучером. Виглянувши по дорозі з карети, Ренфилд бачить, що кучер зник, а над упряжкою махає крилами кажан...",
+        "runtime": 75,
+        "tagline": "",
+        "title": "Дракула"
+      }
+    },
+    {
+      "iso_3166_1": "NL",
+      "iso_639_1": "nl",
+      "name": "Nederlands",
+      "english_name": "Dutch; Flemish",
+      "data": {
+        "homepage": "",
+        "overview": "De vastgoedmakelaar Renfield reist van Londen naar Transsylvanië om Graaf Dracula te spreken, hoewel hij door dorpsgenoten wordt gewaarschuwd om niet naar het kasteel te gaan. Zeker niet tijdens de 'Walpurgisnacht', de nacht van de duivel. Maar Renfield zet door en nodigt graaf Dracula uit om mee naar Londen te komen. Helaas heeft dat bezoek nare gevolgen.",
+        "runtime": 0,
+        "tagline": "",
+        "title": ""
+      }
+    },
+    {
+      "iso_3166_1": "CN",
+      "iso_639_1": "zh",
+      "name": "汉语",
+      "english_name": "Chinese",
+      "data": {
+        "homepage": "",
+        "overview": "吸血鬼德古拉伯爵住在喀尔巴千山的深处,一个年轻地产经纪帮他把房产迁到伦敦,却被他惑为奴役并一路护送吸血鬼到伦敦。年轻女子露西被他吸血沦为吸血鬼，同时还危及其朋友米娜，米娜父亲终于识破吸血鬼真面目，决心要保护米娜……",
+        "runtime": 0,
+        "tagline": "",
+        "title": "德古拉"
+      }
+    },
+    {
+      "iso_3166_1": "GR",
+      "iso_639_1": "el",
+      "name": "Ελληνικά",
+      "english_name": "Greek",
+      "data": {
+        "homepage": "",
+        "overview": "Ο συμβολαιογράφος Renfield καταφθάνει στον πύργο του Κόμη Dracula για να υπογράψουν τα συμβόλαια για την αγορά ενός οικήματος στην Αγγλία. Ο Κόμης κάνει υποχείριό του τον Renfield και μαζί ξεκινάνε για την Αγγλία. Φτάνοντας εκεί, ο Κόμης γοητευμένος από την όμορφη Mina προσπαθεί να την κάνει δική του.",
+        "runtime": 0,
+        "tagline": "Δράκουλας",
+        "title": "Δράκουλας"
+      }
+    },
+    {
+      "iso_3166_1": "RO",
+      "iso_639_1": "ro",
+      "name": "Română",
+      "english_name": "Romanian",
+      "data": {
+        "homepage": "",
+        "overview": "Agentul imobiliar britanic Renfield călătorește în Transilvania pentru a se întâlni cu misteriosul Conte Dracula, care este interesat să închirieze un castel în Londra și este, fără să știe Renfield, un vampir. După ce Dracula îl înrobește pe Renfield și îl împinge la nebunie, cei doi navighează împreună spre Londra și, pe măsură ce Dracula începe să-i ucidă pe oameni din lume, cei doi devin subiectul de studiu al unui profesor supranaturalist, Abraham Van Helsing.",
+        "runtime": 0,
+        "tagline": "Povestea celei mai ciudate pasiuni pe care a cunoscut-o lumea vreodată!",
+        "title": "Dracula"
+      }
+    },
+    {
+      "iso_3166_1": "JP",
+      "iso_639_1": "ja",
+      "name": "日本語",
+      "english_name": "Japanese",
+      "data": {
+        "homepage": "",
+        "overview": "トランシルバニアの古城から霧煙るロンドンへ上陸したドラキュラ伯爵(ベラ・ルゴシ)。その正体は恐るべき吸血鬼だった。彼に見初められた美しい令娘ミナ(ヘレン・チャンドラー)は、夜ごと血を吸われて病気がちになる。次第に衰弱していく彼女の身を案じた婚約者ハーカー(デヴィッド・マナーズ)は、超常現象の研究家ヘルシング教授(エドワード・スローン)と共にドラキュラ退治に乗り出すが…。",
+        "runtime": 75,
+        "tagline": "",
+        "title": "魔人ドラキュラ"
+      }
+    },
+    {
+      "iso_3166_1": "ES",
+      "iso_639_1": "ca",
+      "name": "català; valencià",
+      "english_name": "Catalan; Valencian",
+      "data": {
+        "homepage": "",
+        "overview": "El comte Dràcula abandona els Carpats i es trasllada a Londres, portant-se com a servent a un comptable. Un cop instal·lat, s'enamora d'una jove que ja està promesa. Comença a visitar-la a les nits i va bevent la seva sang a poc a poc per convertir-la així en la seva dona. Però el malestar que pateix la noia alerta la seva família, que busca l'ajuda del doctor Van Helsing.",
+        "runtime": 0,
+        "tagline": "La història de passió més estranya que el món hagi conegut!",
+        "title": "Dràcula"
+      }
+    },
+    {
+      "iso_3166_1": "TH",
+      "iso_639_1": "th",
+      "name": "ไทย",
+      "english_name": "Thai",
+      "data": {
+        "homepage": "",
+        "overview": "เคานท์ แดร็กคูล่า (Bela Lugosi) ได้เดินทางมายังลอนดอนครับ แล้วที่นั่นเขาก็ได้ก่อคดีสยองไล่ดูดเลือดสาวๆ ทำให้ ศจ. อับราฮัม แวน เฮลซิ่ง (Edward Van Sloan) เดินทางมาเพื่อต่อกรกับมัน...",
+        "runtime": 0,
+        "tagline": "",
+        "title": "แดร็กคูลา"
+      }
+    },
+    {
+      "iso_3166_1": "RS",
+      "iso_639_1": "sr",
+      "name": "српски",
+      "english_name": "Serbian",
+      "data": {
+        "homepage": "",
+        "overview": "Ренфилд је лондонски агент за некретнине који путује у забачену Трансилванију како би са мистериозним грофом Дракулом финализовао уговор о закупу имања у Енглеској. Упркос језивим упозорењима локалних мештана, он одлази у оронули грофов замак, несвестан да је његов домаћин заправо древни вампир. Дракула убрзо баца клетву на наивног агента, потпуно поробљава његов ум и претвара га у свог суманутог слугу. Њих двојица заједно крећу бродом ка Лондону, а након доласка, гроф почиње ноћу да вреба младе жене из високог друштва. Када његова нова жртва постане прелепа Мина, аномалије у њеној крви привлаче пажњу професора Ван Хелсинга, који брзо схвата да се суочавају са натприродним бићем и покреће опасну борбу за спасење Минине душе.",
+        "runtime": 0,
+        "tagline": "",
+        "title": "Дракула"
+      }
+    },
+    {
+      "iso_3166_1": "LV",
+      "iso_639_1": "lv",
+      "name": "Latviešu",
+      "english_name": "Latvian",
+      "data": {
+        "homepage": "",
+        "overview": "",
+        "runtime": 0,
+        "tagline": "",
+        "title": "Drakula"
+      }
+    }
+  ]
+}

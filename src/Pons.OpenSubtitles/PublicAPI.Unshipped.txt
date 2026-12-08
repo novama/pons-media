@@ -1,0 +1,424 @@
+#nullable enable
+const Pons.OpenSubtitles.OpenSubtitlesClient.HttpClientName = "Pons.OpenSubtitles" -> string!
+override Pons.OpenSubtitles.Feature.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.Feature.GetHashCode() -> int
+override Pons.OpenSubtitles.Feature.ToString() -> string!
+override Pons.OpenSubtitles.FeatureAttributes.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.FeatureAttributes.GetHashCode() -> int
+override Pons.OpenSubtitles.FeatureAttributes.ToString() -> string!
+override Pons.OpenSubtitles.FeatureEpisode.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.FeatureEpisode.GetHashCode() -> int
+override Pons.OpenSubtitles.FeatureEpisode.ToString() -> string!
+override Pons.OpenSubtitles.FeatureSeason.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.FeatureSeason.GetHashCode() -> int
+override Pons.OpenSubtitles.FeatureSeason.ToString() -> string!
+override Pons.OpenSubtitles.FileNameGuess.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.FileNameGuess.GetHashCode() -> int
+override Pons.OpenSubtitles.FileNameGuess.ToString() -> string!
+override Pons.OpenSubtitles.OpenSubtitlesUser.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.OpenSubtitlesUser.GetHashCode() -> int
+override Pons.OpenSubtitles.OpenSubtitlesUser.ToString() -> string!
+override Pons.OpenSubtitles.OpenSubtitlesUserInfo.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.OpenSubtitlesUserInfo.GetHashCode() -> int
+override Pons.OpenSubtitles.OpenSubtitlesUserInfo.ToString() -> string!
+override Pons.OpenSubtitles.Subtitle.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.Subtitle.GetHashCode() -> int
+override Pons.OpenSubtitles.Subtitle.ToString() -> string!
+override Pons.OpenSubtitles.SubtitleAttributes.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitleAttributes.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitleAttributes.ToString() -> string!
+override Pons.OpenSubtitles.SubtitleDownload.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitleDownload.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitleDownload.ToString() -> string!
+override Pons.OpenSubtitles.SubtitleFeature.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitleFeature.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitleFeature.ToString() -> string!
+override Pons.OpenSubtitles.SubtitleFile.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitleFile.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitleFile.ToString() -> string!
+override Pons.OpenSubtitles.SubtitleLanguage.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitleLanguage.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitleLanguage.ToString() -> string!
+override Pons.OpenSubtitles.SubtitlePage.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitlePage.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitlePage.ToString() -> string!
+override Pons.OpenSubtitles.SubtitleSearch.Equals(object? obj) -> bool
+override Pons.OpenSubtitles.SubtitleSearch.GetHashCode() -> int
+override Pons.OpenSubtitles.SubtitleSearch.ToString() -> string!
+Pons.OpenSubtitles.Feature
+Pons.OpenSubtitles.Feature.<Clone>$() -> Pons.OpenSubtitles.Feature!
+Pons.OpenSubtitles.Feature.Attributes.get -> Pons.OpenSubtitles.FeatureAttributes!
+Pons.OpenSubtitles.Feature.Attributes.init -> void
+Pons.OpenSubtitles.Feature.Equals(Pons.OpenSubtitles.Feature? other) -> bool
+Pons.OpenSubtitles.Feature.Feature() -> void
+Pons.OpenSubtitles.Feature.Id.get -> string!
+Pons.OpenSubtitles.Feature.Id.init -> void
+Pons.OpenSubtitles.FeatureAttributes
+Pons.OpenSubtitles.FeatureAttributes.<Clone>$() -> Pons.OpenSubtitles.FeatureAttributes!
+Pons.OpenSubtitles.FeatureAttributes.EpisodeNumber.get -> int?
+Pons.OpenSubtitles.FeatureAttributes.EpisodeNumber.init -> void
+Pons.OpenSubtitles.FeatureAttributes.Equals(Pons.OpenSubtitles.FeatureAttributes? other) -> bool
+Pons.OpenSubtitles.FeatureAttributes.FeatureAttributes() -> void
+Pons.OpenSubtitles.FeatureAttributes.FeatureType.get -> string?
+Pons.OpenSubtitles.FeatureAttributes.FeatureType.init -> void
+Pons.OpenSubtitles.FeatureAttributes.ImdbId.get -> int?
+Pons.OpenSubtitles.FeatureAttributes.ImdbId.init -> void
+Pons.OpenSubtitles.FeatureAttributes.ImgUrl.get -> System.Uri?
+Pons.OpenSubtitles.FeatureAttributes.ImgUrl.init -> void
+Pons.OpenSubtitles.FeatureAttributes.OriginalTitle.get -> string?
+Pons.OpenSubtitles.FeatureAttributes.OriginalTitle.init -> void
+Pons.OpenSubtitles.FeatureAttributes.ParentImdbId.get -> int?
+Pons.OpenSubtitles.FeatureAttributes.ParentImdbId.init -> void
+Pons.OpenSubtitles.FeatureAttributes.ParentTitle.get -> string?
+Pons.OpenSubtitles.FeatureAttributes.ParentTitle.init -> void
+Pons.OpenSubtitles.FeatureAttributes.SeasonNumber.get -> int?
+Pons.OpenSubtitles.FeatureAttributes.SeasonNumber.init -> void
+Pons.OpenSubtitles.FeatureAttributes.Seasons.get -> System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.FeatureSeason!>!
+Pons.OpenSubtitles.FeatureAttributes.Seasons.init -> void
+Pons.OpenSubtitles.FeatureAttributes.SubtitlesCount.get -> int
+Pons.OpenSubtitles.FeatureAttributes.SubtitlesCount.init -> void
+Pons.OpenSubtitles.FeatureAttributes.SubtitlesCounts.get -> System.Collections.Generic.IReadOnlyDictionary<string!, int>!
+Pons.OpenSubtitles.FeatureAttributes.SubtitlesCounts.init -> void
+Pons.OpenSubtitles.FeatureAttributes.Title.get -> string?
+Pons.OpenSubtitles.FeatureAttributes.Title.init -> void
+Pons.OpenSubtitles.FeatureAttributes.TitleAka.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.OpenSubtitles.FeatureAttributes.TitleAka.init -> void
+Pons.OpenSubtitles.FeatureAttributes.TmdbId.get -> int?
+Pons.OpenSubtitles.FeatureAttributes.TmdbId.init -> void
+Pons.OpenSubtitles.FeatureAttributes.Url.get -> System.Uri?
+Pons.OpenSubtitles.FeatureAttributes.Url.init -> void
+Pons.OpenSubtitles.FeatureAttributes.Year.get -> int?
+Pons.OpenSubtitles.FeatureAttributes.Year.init -> void
+Pons.OpenSubtitles.FeatureEpisode
+Pons.OpenSubtitles.FeatureEpisode.<Clone>$() -> Pons.OpenSubtitles.FeatureEpisode!
+Pons.OpenSubtitles.FeatureEpisode.EpisodeNumber.get -> int
+Pons.OpenSubtitles.FeatureEpisode.EpisodeNumber.init -> void
+Pons.OpenSubtitles.FeatureEpisode.Equals(Pons.OpenSubtitles.FeatureEpisode? other) -> bool
+Pons.OpenSubtitles.FeatureEpisode.FeatureEpisode() -> void
+Pons.OpenSubtitles.FeatureEpisode.FeatureId.get -> int?
+Pons.OpenSubtitles.FeatureEpisode.FeatureId.init -> void
+Pons.OpenSubtitles.FeatureEpisode.FeatureImdbId.get -> int?
+Pons.OpenSubtitles.FeatureEpisode.FeatureImdbId.init -> void
+Pons.OpenSubtitles.FeatureEpisode.Title.get -> string?
+Pons.OpenSubtitles.FeatureEpisode.Title.init -> void
+Pons.OpenSubtitles.FeatureSearch
+Pons.OpenSubtitles.FeatureSearch.FeatureId.get -> int?
+Pons.OpenSubtitles.FeatureSearch.FeatureId.init -> void
+Pons.OpenSubtitles.FeatureSearch.FeatureSearch() -> void
+Pons.OpenSubtitles.FeatureSearch.ImdbId.get -> int?
+Pons.OpenSubtitles.FeatureSearch.ImdbId.init -> void
+Pons.OpenSubtitles.FeatureSearch.Query.get -> string?
+Pons.OpenSubtitles.FeatureSearch.Query.init -> void
+Pons.OpenSubtitles.FeatureSearch.TmdbId.get -> int?
+Pons.OpenSubtitles.FeatureSearch.TmdbId.init -> void
+Pons.OpenSubtitles.FeatureSearch.Type.get -> string?
+Pons.OpenSubtitles.FeatureSearch.Type.init -> void
+Pons.OpenSubtitles.FeatureSearch.Year.get -> int?
+Pons.OpenSubtitles.FeatureSearch.Year.init -> void
+Pons.OpenSubtitles.FeatureSeason
+Pons.OpenSubtitles.FeatureSeason.<Clone>$() -> Pons.OpenSubtitles.FeatureSeason!
+Pons.OpenSubtitles.FeatureSeason.Episodes.get -> System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.FeatureEpisode!>!
+Pons.OpenSubtitles.FeatureSeason.Episodes.init -> void
+Pons.OpenSubtitles.FeatureSeason.Equals(Pons.OpenSubtitles.FeatureSeason? other) -> bool
+Pons.OpenSubtitles.FeatureSeason.FeatureSeason() -> void
+Pons.OpenSubtitles.FeatureSeason.SeasonNumber.get -> int
+Pons.OpenSubtitles.FeatureSeason.SeasonNumber.init -> void
+Pons.OpenSubtitles.FileNameGuess
+Pons.OpenSubtitles.FileNameGuess.<Clone>$() -> Pons.OpenSubtitles.FileNameGuess!
+Pons.OpenSubtitles.FileNameGuess.AudioCodec.get -> string?
+Pons.OpenSubtitles.FileNameGuess.AudioCodec.init -> void
+Pons.OpenSubtitles.FileNameGuess.Container.get -> string?
+Pons.OpenSubtitles.FileNameGuess.Container.init -> void
+Pons.OpenSubtitles.FileNameGuess.Episode.get -> int?
+Pons.OpenSubtitles.FileNameGuess.Episode.init -> void
+Pons.OpenSubtitles.FileNameGuess.EpisodeTitle.get -> string?
+Pons.OpenSubtitles.FileNameGuess.EpisodeTitle.init -> void
+Pons.OpenSubtitles.FileNameGuess.Equals(Pons.OpenSubtitles.FileNameGuess? other) -> bool
+Pons.OpenSubtitles.FileNameGuess.FileNameGuess() -> void
+Pons.OpenSubtitles.FileNameGuess.Mimetype.get -> string?
+Pons.OpenSubtitles.FileNameGuess.Mimetype.init -> void
+Pons.OpenSubtitles.FileNameGuess.Other.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.OpenSubtitles.FileNameGuess.Other.init -> void
+Pons.OpenSubtitles.FileNameGuess.ReleaseGroup.get -> string?
+Pons.OpenSubtitles.FileNameGuess.ReleaseGroup.init -> void
+Pons.OpenSubtitles.FileNameGuess.ScreenSize.get -> string?
+Pons.OpenSubtitles.FileNameGuess.ScreenSize.init -> void
+Pons.OpenSubtitles.FileNameGuess.Season.get -> int?
+Pons.OpenSubtitles.FileNameGuess.Season.init -> void
+Pons.OpenSubtitles.FileNameGuess.Source.get -> string?
+Pons.OpenSubtitles.FileNameGuess.Source.init -> void
+Pons.OpenSubtitles.FileNameGuess.StreamingService.get -> string?
+Pons.OpenSubtitles.FileNameGuess.StreamingService.init -> void
+Pons.OpenSubtitles.FileNameGuess.Title.get -> string?
+Pons.OpenSubtitles.FileNameGuess.Title.init -> void
+Pons.OpenSubtitles.FileNameGuess.Type.get -> string?
+Pons.OpenSubtitles.FileNameGuess.Type.init -> void
+Pons.OpenSubtitles.FileNameGuess.VideoCodec.get -> string?
+Pons.OpenSubtitles.FileNameGuess.VideoCodec.init -> void
+Pons.OpenSubtitles.FileNameGuess.Year.get -> int?
+Pons.OpenSubtitles.FileNameGuess.Year.init -> void
+Pons.OpenSubtitles.MovieHash
+Pons.OpenSubtitles.OpenSubtitlesClient
+Pons.OpenSubtitles.OpenSubtitlesClient.Dispose() -> void
+Pons.OpenSubtitles.OpenSubtitlesClient.DownloadFileAsync(Pons.OpenSubtitles.SubtitleDownload! download, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.GetDownloadAsync(int fileId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.SubtitleDownload!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.GetLanguagesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.SubtitleLanguage!>!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.GetUserInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.OpenSubtitlesUserInfo!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.GuessFileNameAsync(string! fileName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.FileNameGuess!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.LoginAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.OpenSubtitlesUser?>!
+Pons.OpenSubtitles.OpenSubtitlesClient.LogoutAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.OpenSubtitles.OpenSubtitlesClient.OpenSubtitlesClient(System.Net.Http.IHttpClientFactory! httpClientFactory, Microsoft.Extensions.Options.IOptions<Pons.OpenSubtitles.OpenSubtitlesOptions!>! options, System.TimeProvider! time) -> void
+Pons.OpenSubtitles.OpenSubtitlesClient.SearchAsync(Pons.OpenSubtitles.SubtitleSearch! search, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.SubtitlePage!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.SearchFeaturesAsync(Pons.OpenSubtitles.FeatureSearch! search, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.Feature!>!>!
+Pons.OpenSubtitles.OpenSubtitlesClient.User.get -> Pons.OpenSubtitles.OpenSubtitlesUser?
+Pons.OpenSubtitles.OpenSubtitlesException
+Pons.OpenSubtitles.OpenSubtitlesException.LoginRefused.get -> bool
+Pons.OpenSubtitles.OpenSubtitlesException.LoginRefused.init -> void
+Pons.OpenSubtitles.OpenSubtitlesException.OpenSubtitlesException() -> void
+Pons.OpenSubtitles.OpenSubtitlesException.OpenSubtitlesException(string! message) -> void
+Pons.OpenSubtitles.OpenSubtitlesException.OpenSubtitlesException(string! message, System.Exception! innerException) -> void
+Pons.OpenSubtitles.OpenSubtitlesException.OpenSubtitlesException(System.Net.HttpStatusCode statusCode, string! message) -> void
+Pons.OpenSubtitles.OpenSubtitlesException.QuotaExceeded.get -> bool
+Pons.OpenSubtitles.OpenSubtitlesException.QuotaExceeded.init -> void
+Pons.OpenSubtitles.OpenSubtitlesException.QuotaResetsAt.get -> System.DateTimeOffset?
+Pons.OpenSubtitles.OpenSubtitlesException.QuotaResetsAt.init -> void
+Pons.OpenSubtitles.OpenSubtitlesException.StatusCode.get -> System.Net.HttpStatusCode?
+Pons.OpenSubtitles.OpenSubtitlesOptions
+Pons.OpenSubtitles.OpenSubtitlesOptions.ApiKey.get -> string!
+Pons.OpenSubtitles.OpenSubtitlesOptions.ApiKey.set -> void
+Pons.OpenSubtitles.OpenSubtitlesOptions.BaseAddress.get -> System.Uri!
+Pons.OpenSubtitles.OpenSubtitlesOptions.BaseAddress.set -> void
+Pons.OpenSubtitles.OpenSubtitlesOptions.HasAccount.get -> bool
+Pons.OpenSubtitles.OpenSubtitlesOptions.MinRequestInterval.get -> System.TimeSpan
+Pons.OpenSubtitles.OpenSubtitlesOptions.MinRequestInterval.set -> void
+Pons.OpenSubtitles.OpenSubtitlesOptions.OpenSubtitlesOptions() -> void
+Pons.OpenSubtitles.OpenSubtitlesOptions.Password.get -> string?
+Pons.OpenSubtitles.OpenSubtitlesOptions.Password.set -> void
+Pons.OpenSubtitles.OpenSubtitlesOptions.UserAgent.get -> string!
+Pons.OpenSubtitles.OpenSubtitlesOptions.UserAgent.set -> void
+Pons.OpenSubtitles.OpenSubtitlesOptions.Username.get -> string?
+Pons.OpenSubtitles.OpenSubtitlesOptions.Username.set -> void
+Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions
+Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOpenSubtitles(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOpenSubtitles(System.Action<Pons.OpenSubtitles.OpenSubtitlesOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.OpenSubtitles.OpenSubtitlesUser
+Pons.OpenSubtitles.OpenSubtitlesUser.<Clone>$() -> Pons.OpenSubtitles.OpenSubtitlesUser!
+Pons.OpenSubtitles.OpenSubtitlesUser.AllowedDownloads.get -> int?
+Pons.OpenSubtitles.OpenSubtitlesUser.AllowedDownloads.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUser.Equals(Pons.OpenSubtitles.OpenSubtitlesUser? other) -> bool
+Pons.OpenSubtitles.OpenSubtitlesUser.Level.get -> string?
+Pons.OpenSubtitles.OpenSubtitlesUser.Level.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUser.OpenSubtitlesUser() -> void
+Pons.OpenSubtitles.OpenSubtitlesUser.UserId.get -> int
+Pons.OpenSubtitles.OpenSubtitlesUser.UserId.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUser.Vip.get -> bool
+Pons.OpenSubtitles.OpenSubtitlesUser.Vip.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.<Clone>$() -> Pons.OpenSubtitles.OpenSubtitlesUserInfo!
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.AllowedDownloads.get -> int
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.AllowedDownloads.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.DownloadsCount.get -> int
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.DownloadsCount.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Equals(Pons.OpenSubtitles.OpenSubtitlesUserInfo? other) -> bool
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Level.get -> string?
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Level.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.OpenSubtitlesUserInfo() -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.RemainingDownloads.get -> int
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.RemainingDownloads.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.ResetTimeUtc.get -> System.DateTimeOffset?
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.ResetTimeUtc.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.UserId.get -> int
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.UserId.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Username.get -> string?
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Username.init -> void
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Vip.get -> bool
+Pons.OpenSubtitles.OpenSubtitlesUserInfo.Vip.init -> void
+Pons.OpenSubtitles.Subtitle
+Pons.OpenSubtitles.Subtitle.<Clone>$() -> Pons.OpenSubtitles.Subtitle!
+Pons.OpenSubtitles.Subtitle.Attributes.get -> Pons.OpenSubtitles.SubtitleAttributes!
+Pons.OpenSubtitles.Subtitle.Attributes.init -> void
+Pons.OpenSubtitles.Subtitle.Equals(Pons.OpenSubtitles.Subtitle? other) -> bool
+Pons.OpenSubtitles.Subtitle.Id.get -> string!
+Pons.OpenSubtitles.Subtitle.Id.init -> void
+Pons.OpenSubtitles.Subtitle.Subtitle() -> void
+Pons.OpenSubtitles.SubtitleAttributes
+Pons.OpenSubtitles.SubtitleAttributes.<Clone>$() -> Pons.OpenSubtitles.SubtitleAttributes!
+Pons.OpenSubtitles.SubtitleAttributes.AiTranslated.get -> bool
+Pons.OpenSubtitles.SubtitleAttributes.AiTranslated.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.DownloadCount.get -> int
+Pons.OpenSubtitles.SubtitleAttributes.DownloadCount.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Equals(Pons.OpenSubtitles.SubtitleAttributes? other) -> bool
+Pons.OpenSubtitles.SubtitleAttributes.FeatureDetails.get -> Pons.OpenSubtitles.SubtitleFeature?
+Pons.OpenSubtitles.SubtitleAttributes.FeatureDetails.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Files.get -> System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.SubtitleFile!>!
+Pons.OpenSubtitles.SubtitleAttributes.Files.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.ForeignPartsOnly.get -> bool
+Pons.OpenSubtitles.SubtitleAttributes.ForeignPartsOnly.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Fps.get -> double
+Pons.OpenSubtitles.SubtitleAttributes.Fps.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.FromTrusted.get -> bool?
+Pons.OpenSubtitles.SubtitleAttributes.FromTrusted.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Hd.get -> bool
+Pons.OpenSubtitles.SubtitleAttributes.Hd.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.HearingImpaired.get -> bool
+Pons.OpenSubtitles.SubtitleAttributes.HearingImpaired.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Language.get -> string!
+Pons.OpenSubtitles.SubtitleAttributes.Language.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.MachineTranslated.get -> bool
+Pons.OpenSubtitles.SubtitleAttributes.MachineTranslated.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.MoviehashMatch.get -> bool?
+Pons.OpenSubtitles.SubtitleAttributes.MoviehashMatch.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Ratings.get -> double
+Pons.OpenSubtitles.SubtitleAttributes.Ratings.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Release.get -> string?
+Pons.OpenSubtitles.SubtitleAttributes.Release.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.SubtitleAttributes() -> void
+Pons.OpenSubtitles.SubtitleAttributes.UploadDate.get -> System.DateTimeOffset?
+Pons.OpenSubtitles.SubtitleAttributes.UploadDate.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Url.get -> System.Uri?
+Pons.OpenSubtitles.SubtitleAttributes.Url.init -> void
+Pons.OpenSubtitles.SubtitleAttributes.Votes.get -> int
+Pons.OpenSubtitles.SubtitleAttributes.Votes.init -> void
+Pons.OpenSubtitles.SubtitleDownload
+Pons.OpenSubtitles.SubtitleDownload.<Clone>$() -> Pons.OpenSubtitles.SubtitleDownload!
+Pons.OpenSubtitles.SubtitleDownload.Equals(Pons.OpenSubtitles.SubtitleDownload? other) -> bool
+Pons.OpenSubtitles.SubtitleDownload.FileName.get -> string?
+Pons.OpenSubtitles.SubtitleDownload.FileName.init -> void
+Pons.OpenSubtitles.SubtitleDownload.Link.get -> System.Uri!
+Pons.OpenSubtitles.SubtitleDownload.Link.init -> void
+Pons.OpenSubtitles.SubtitleDownload.Message.get -> string?
+Pons.OpenSubtitles.SubtitleDownload.Message.init -> void
+Pons.OpenSubtitles.SubtitleDownload.Remaining.get -> int
+Pons.OpenSubtitles.SubtitleDownload.Remaining.init -> void
+Pons.OpenSubtitles.SubtitleDownload.Requests.get -> int
+Pons.OpenSubtitles.SubtitleDownload.Requests.init -> void
+Pons.OpenSubtitles.SubtitleDownload.ResetTimeUtc.get -> System.DateTimeOffset?
+Pons.OpenSubtitles.SubtitleDownload.ResetTimeUtc.init -> void
+Pons.OpenSubtitles.SubtitleDownload.SubtitleDownload() -> void
+Pons.OpenSubtitles.SubtitleFeature
+Pons.OpenSubtitles.SubtitleFeature.<Clone>$() -> Pons.OpenSubtitles.SubtitleFeature!
+Pons.OpenSubtitles.SubtitleFeature.EpisodeNumber.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.EpisodeNumber.init -> void
+Pons.OpenSubtitles.SubtitleFeature.Equals(Pons.OpenSubtitles.SubtitleFeature? other) -> bool
+Pons.OpenSubtitles.SubtitleFeature.FeatureType.get -> string?
+Pons.OpenSubtitles.SubtitleFeature.FeatureType.init -> void
+Pons.OpenSubtitles.SubtitleFeature.ImdbId.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.ImdbId.init -> void
+Pons.OpenSubtitles.SubtitleFeature.ParentImdbId.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.ParentImdbId.init -> void
+Pons.OpenSubtitles.SubtitleFeature.ParentTmdbId.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.ParentTmdbId.init -> void
+Pons.OpenSubtitles.SubtitleFeature.SeasonNumber.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.SeasonNumber.init -> void
+Pons.OpenSubtitles.SubtitleFeature.SubtitleFeature() -> void
+Pons.OpenSubtitles.SubtitleFeature.Title.get -> string?
+Pons.OpenSubtitles.SubtitleFeature.Title.init -> void
+Pons.OpenSubtitles.SubtitleFeature.TmdbId.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.TmdbId.init -> void
+Pons.OpenSubtitles.SubtitleFeature.Year.get -> int?
+Pons.OpenSubtitles.SubtitleFeature.Year.init -> void
+Pons.OpenSubtitles.SubtitleFile
+Pons.OpenSubtitles.SubtitleFile.<Clone>$() -> Pons.OpenSubtitles.SubtitleFile!
+Pons.OpenSubtitles.SubtitleFile.CdNumber.get -> int?
+Pons.OpenSubtitles.SubtitleFile.CdNumber.init -> void
+Pons.OpenSubtitles.SubtitleFile.Equals(Pons.OpenSubtitles.SubtitleFile? other) -> bool
+Pons.OpenSubtitles.SubtitleFile.FileId.get -> int
+Pons.OpenSubtitles.SubtitleFile.FileId.init -> void
+Pons.OpenSubtitles.SubtitleFile.FileName.get -> string?
+Pons.OpenSubtitles.SubtitleFile.FileName.init -> void
+Pons.OpenSubtitles.SubtitleFile.SubtitleFile() -> void
+Pons.OpenSubtitles.SubtitleFilter
+Pons.OpenSubtitles.SubtitleFilter.Exclude = 1 -> Pons.OpenSubtitles.SubtitleFilter
+Pons.OpenSubtitles.SubtitleFilter.Include = 0 -> Pons.OpenSubtitles.SubtitleFilter
+Pons.OpenSubtitles.SubtitleFilter.Only = 2 -> Pons.OpenSubtitles.SubtitleFilter
+Pons.OpenSubtitles.SubtitleLanguage
+Pons.OpenSubtitles.SubtitleLanguage.<Clone>$() -> Pons.OpenSubtitles.SubtitleLanguage!
+Pons.OpenSubtitles.SubtitleLanguage.Equals(Pons.OpenSubtitles.SubtitleLanguage? other) -> bool
+Pons.OpenSubtitles.SubtitleLanguage.LanguageCode.get -> string!
+Pons.OpenSubtitles.SubtitleLanguage.LanguageCode.init -> void
+Pons.OpenSubtitles.SubtitleLanguage.LanguageName.get -> string!
+Pons.OpenSubtitles.SubtitleLanguage.LanguageName.init -> void
+Pons.OpenSubtitles.SubtitleLanguage.SubtitleLanguage() -> void
+Pons.OpenSubtitles.SubtitlePage
+Pons.OpenSubtitles.SubtitlePage.<Clone>$() -> Pons.OpenSubtitles.SubtitlePage!
+Pons.OpenSubtitles.SubtitlePage.Data.get -> System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.Subtitle!>!
+Pons.OpenSubtitles.SubtitlePage.Data.init -> void
+Pons.OpenSubtitles.SubtitlePage.Equals(Pons.OpenSubtitles.SubtitlePage? other) -> bool
+Pons.OpenSubtitles.SubtitlePage.Page.get -> int
+Pons.OpenSubtitles.SubtitlePage.Page.init -> void
+Pons.OpenSubtitles.SubtitlePage.SubtitlePage() -> void
+Pons.OpenSubtitles.SubtitlePage.TotalCount.get -> int
+Pons.OpenSubtitles.SubtitlePage.TotalCount.init -> void
+Pons.OpenSubtitles.SubtitlePage.TotalPages.get -> int
+Pons.OpenSubtitles.SubtitlePage.TotalPages.init -> void
+Pons.OpenSubtitles.SubtitleSearch
+Pons.OpenSubtitles.SubtitleSearch.<Clone>$() -> Pons.OpenSubtitles.SubtitleSearch!
+Pons.OpenSubtitles.SubtitleSearch.AiTranslated.get -> bool
+Pons.OpenSubtitles.SubtitleSearch.AiTranslated.init -> void
+Pons.OpenSubtitles.SubtitleSearch.EpisodeNumber.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.EpisodeNumber.init -> void
+Pons.OpenSubtitles.SubtitleSearch.Equals(Pons.OpenSubtitles.SubtitleSearch? other) -> bool
+Pons.OpenSubtitles.SubtitleSearch.ForeignPartsOnly.get -> Pons.OpenSubtitles.SubtitleFilter
+Pons.OpenSubtitles.SubtitleSearch.ForeignPartsOnly.init -> void
+Pons.OpenSubtitles.SubtitleSearch.HearingImpaired.get -> Pons.OpenSubtitles.SubtitleFilter
+Pons.OpenSubtitles.SubtitleSearch.HearingImpaired.init -> void
+Pons.OpenSubtitles.SubtitleSearch.ImdbId.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.ImdbId.init -> void
+Pons.OpenSubtitles.SubtitleSearch.Languages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.OpenSubtitles.SubtitleSearch.Languages.init -> void
+Pons.OpenSubtitles.SubtitleSearch.MachineTranslated.get -> bool
+Pons.OpenSubtitles.SubtitleSearch.MachineTranslated.init -> void
+Pons.OpenSubtitles.SubtitleSearch.MovieHash.get -> string?
+Pons.OpenSubtitles.SubtitleSearch.MovieHash.init -> void
+Pons.OpenSubtitles.SubtitleSearch.Page.get -> int
+Pons.OpenSubtitles.SubtitleSearch.Page.init -> void
+Pons.OpenSubtitles.SubtitleSearch.ParentImdbId.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.ParentImdbId.init -> void
+Pons.OpenSubtitles.SubtitleSearch.ParentTmdbId.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.ParentTmdbId.init -> void
+Pons.OpenSubtitles.SubtitleSearch.Query.get -> string?
+Pons.OpenSubtitles.SubtitleSearch.Query.init -> void
+Pons.OpenSubtitles.SubtitleSearch.SeasonNumber.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.SeasonNumber.init -> void
+Pons.OpenSubtitles.SubtitleSearch.SubtitleSearch() -> void
+Pons.OpenSubtitles.SubtitleSearch.TmdbId.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.TmdbId.init -> void
+Pons.OpenSubtitles.SubtitleSearch.TrustedSourcesOnly.get -> bool
+Pons.OpenSubtitles.SubtitleSearch.TrustedSourcesOnly.init -> void
+Pons.OpenSubtitles.SubtitleSearch.Year.get -> int?
+Pons.OpenSubtitles.SubtitleSearch.Year.init -> void
+static Pons.OpenSubtitles.Feature.operator !=(Pons.OpenSubtitles.Feature? left, Pons.OpenSubtitles.Feature? right) -> bool
+static Pons.OpenSubtitles.Feature.operator ==(Pons.OpenSubtitles.Feature? left, Pons.OpenSubtitles.Feature? right) -> bool
+static Pons.OpenSubtitles.FeatureAttributes.operator !=(Pons.OpenSubtitles.FeatureAttributes? left, Pons.OpenSubtitles.FeatureAttributes? right) -> bool
+static Pons.OpenSubtitles.FeatureAttributes.operator ==(Pons.OpenSubtitles.FeatureAttributes? left, Pons.OpenSubtitles.FeatureAttributes? right) -> bool
+static Pons.OpenSubtitles.FeatureEpisode.operator !=(Pons.OpenSubtitles.FeatureEpisode? left, Pons.OpenSubtitles.FeatureEpisode? right) -> bool
+static Pons.OpenSubtitles.FeatureEpisode.operator ==(Pons.OpenSubtitles.FeatureEpisode? left, Pons.OpenSubtitles.FeatureEpisode? right) -> bool
+static Pons.OpenSubtitles.FeatureSeason.operator !=(Pons.OpenSubtitles.FeatureSeason? left, Pons.OpenSubtitles.FeatureSeason? right) -> bool
+static Pons.OpenSubtitles.FeatureSeason.operator ==(Pons.OpenSubtitles.FeatureSeason? left, Pons.OpenSubtitles.FeatureSeason? right) -> bool
+static Pons.OpenSubtitles.FileNameGuess.operator !=(Pons.OpenSubtitles.FileNameGuess? left, Pons.OpenSubtitles.FileNameGuess? right) -> bool
+static Pons.OpenSubtitles.FileNameGuess.operator ==(Pons.OpenSubtitles.FileNameGuess? left, Pons.OpenSubtitles.FileNameGuess? right) -> bool
+static Pons.OpenSubtitles.MovieHash.Compute(string! path) -> string?
+static Pons.OpenSubtitles.MovieHash.Compute(System.IO.Stream! stream) -> string?
+static Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.AddOpenSubtitles(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.AddOpenSubtitles(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.OpenSubtitles.OpenSubtitlesOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.OpenSubtitles.OpenSubtitlesUser.operator !=(Pons.OpenSubtitles.OpenSubtitlesUser? left, Pons.OpenSubtitles.OpenSubtitlesUser? right) -> bool
+static Pons.OpenSubtitles.OpenSubtitlesUser.operator ==(Pons.OpenSubtitles.OpenSubtitlesUser? left, Pons.OpenSubtitles.OpenSubtitlesUser? right) -> bool
+static Pons.OpenSubtitles.OpenSubtitlesUserInfo.operator !=(Pons.OpenSubtitles.OpenSubtitlesUserInfo? left, Pons.OpenSubtitles.OpenSubtitlesUserInfo? right) -> bool
+static Pons.OpenSubtitles.OpenSubtitlesUserInfo.operator ==(Pons.OpenSubtitles.OpenSubtitlesUserInfo? left, Pons.OpenSubtitles.OpenSubtitlesUserInfo? right) -> bool
+static Pons.OpenSubtitles.Subtitle.operator !=(Pons.OpenSubtitles.Subtitle? left, Pons.OpenSubtitles.Subtitle? right) -> bool
+static Pons.OpenSubtitles.Subtitle.operator ==(Pons.OpenSubtitles.Subtitle? left, Pons.OpenSubtitles.Subtitle? right) -> bool
+static Pons.OpenSubtitles.SubtitleAttributes.operator !=(Pons.OpenSubtitles.SubtitleAttributes? left, Pons.OpenSubtitles.SubtitleAttributes? right) -> bool
+static Pons.OpenSubtitles.SubtitleAttributes.operator ==(Pons.OpenSubtitles.SubtitleAttributes? left, Pons.OpenSubtitles.SubtitleAttributes? right) -> bool
+static Pons.OpenSubtitles.SubtitleDownload.operator !=(Pons.OpenSubtitles.SubtitleDownload? left, Pons.OpenSubtitles.SubtitleDownload? right) -> bool
+static Pons.OpenSubtitles.SubtitleDownload.operator ==(Pons.OpenSubtitles.SubtitleDownload? left, Pons.OpenSubtitles.SubtitleDownload? right) -> bool
+static Pons.OpenSubtitles.SubtitleFeature.operator !=(Pons.OpenSubtitles.SubtitleFeature? left, Pons.OpenSubtitles.SubtitleFeature? right) -> bool
+static Pons.OpenSubtitles.SubtitleFeature.operator ==(Pons.OpenSubtitles.SubtitleFeature? left, Pons.OpenSubtitles.SubtitleFeature? right) -> bool
+static Pons.OpenSubtitles.SubtitleFile.operator !=(Pons.OpenSubtitles.SubtitleFile? left, Pons.OpenSubtitles.SubtitleFile? right) -> bool
+static Pons.OpenSubtitles.SubtitleFile.operator ==(Pons.OpenSubtitles.SubtitleFile? left, Pons.OpenSubtitles.SubtitleFile? right) -> bool
+static Pons.OpenSubtitles.SubtitleLanguage.operator !=(Pons.OpenSubtitles.SubtitleLanguage? left, Pons.OpenSubtitles.SubtitleLanguage? right) -> bool
+static Pons.OpenSubtitles.SubtitleLanguage.operator ==(Pons.OpenSubtitles.SubtitleLanguage? left, Pons.OpenSubtitles.SubtitleLanguage? right) -> bool
+static Pons.OpenSubtitles.SubtitlePage.operator !=(Pons.OpenSubtitles.SubtitlePage? left, Pons.OpenSubtitles.SubtitlePage? right) -> bool
+static Pons.OpenSubtitles.SubtitlePage.operator ==(Pons.OpenSubtitles.SubtitlePage? left, Pons.OpenSubtitles.SubtitlePage? right) -> bool
+static Pons.OpenSubtitles.SubtitleSearch.operator !=(Pons.OpenSubtitles.SubtitleSearch? left, Pons.OpenSubtitles.SubtitleSearch? right) -> bool
+static Pons.OpenSubtitles.SubtitleSearch.operator ==(Pons.OpenSubtitles.SubtitleSearch? left, Pons.OpenSubtitles.SubtitleSearch? right) -> bool

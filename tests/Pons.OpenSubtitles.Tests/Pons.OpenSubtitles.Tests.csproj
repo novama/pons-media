@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Pons.OpenSubtitles\Pons.OpenSubtitles.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Responses\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
