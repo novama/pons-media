@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-07
+
 ### Changed
 
 - Internal serialization types moved to the `Pons.Tmdb.Serialization` namespace, one type per file. The public API
