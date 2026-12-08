@@ -1,0 +1,699 @@
+#nullable enable
+override Pons.Tmdb.TmdbAlternativeTitle.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbAlternativeTitle.GetHashCode() -> int
+override Pons.Tmdb.TmdbAlternativeTitle.ToString() -> string!
+override Pons.Tmdb.TmdbAlternativeTitles.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbAlternativeTitles.GetHashCode() -> int
+override Pons.Tmdb.TmdbAlternativeTitles.ToString() -> string!
+override Pons.Tmdb.TmdbCastMember.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbCastMember.GetHashCode() -> int
+override Pons.Tmdb.TmdbCastMember.ToString() -> string!
+override Pons.Tmdb.TmdbCollectionSummary.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbCollectionSummary.GetHashCode() -> int
+override Pons.Tmdb.TmdbCollectionSummary.ToString() -> string!
+override Pons.Tmdb.TmdbConfiguration.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbConfiguration.GetHashCode() -> int
+override Pons.Tmdb.TmdbConfiguration.ToString() -> string!
+override Pons.Tmdb.TmdbContentRating.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbContentRating.GetHashCode() -> int
+override Pons.Tmdb.TmdbContentRating.ToString() -> string!
+override Pons.Tmdb.TmdbContentRatings.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbContentRatings.GetHashCode() -> int
+override Pons.Tmdb.TmdbContentRatings.ToString() -> string!
+override Pons.Tmdb.TmdbCountryReleaseDates.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbCountryReleaseDates.GetHashCode() -> int
+override Pons.Tmdb.TmdbCountryReleaseDates.ToString() -> string!
+override Pons.Tmdb.TmdbCredits.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbCredits.GetHashCode() -> int
+override Pons.Tmdb.TmdbCredits.ToString() -> string!
+override Pons.Tmdb.TmdbCrewMember.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbCrewMember.GetHashCode() -> int
+override Pons.Tmdb.TmdbCrewMember.ToString() -> string!
+override Pons.Tmdb.TmdbEpisode.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbEpisode.GetHashCode() -> int
+override Pons.Tmdb.TmdbEpisode.ToString() -> string!
+override Pons.Tmdb.TmdbExternalIds.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbExternalIds.GetHashCode() -> int
+override Pons.Tmdb.TmdbExternalIds.ToString() -> string!
+override Pons.Tmdb.TmdbFindResult.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbFindResult.GetHashCode() -> int
+override Pons.Tmdb.TmdbFindResult.ToString() -> string!
+override Pons.Tmdb.TmdbGenre.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbGenre.GetHashCode() -> int
+override Pons.Tmdb.TmdbGenre.ToString() -> string!
+override Pons.Tmdb.TmdbGenreList.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbGenreList.GetHashCode() -> int
+override Pons.Tmdb.TmdbGenreList.ToString() -> string!
+override Pons.Tmdb.TmdbImage.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbImage.GetHashCode() -> int
+override Pons.Tmdb.TmdbImage.ToString() -> string!
+override Pons.Tmdb.TmdbImageConfiguration.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbImageConfiguration.GetHashCode() -> int
+override Pons.Tmdb.TmdbImageConfiguration.ToString() -> string!
+override Pons.Tmdb.TmdbImages.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbImages.GetHashCode() -> int
+override Pons.Tmdb.TmdbImages.ToString() -> string!
+override Pons.Tmdb.TmdbMovie.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbMovie.GetHashCode() -> int
+override Pons.Tmdb.TmdbMovie.ToString() -> string!
+override Pons.Tmdb.TmdbMovieResult.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbMovieResult.GetHashCode() -> int
+override Pons.Tmdb.TmdbMovieResult.ToString() -> string!
+override Pons.Tmdb.TmdbPage<T>.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbPage<T>.GetHashCode() -> int
+override Pons.Tmdb.TmdbPage<T>.ToString() -> string!
+override Pons.Tmdb.TmdbReleaseDate.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbReleaseDate.GetHashCode() -> int
+override Pons.Tmdb.TmdbReleaseDate.ToString() -> string!
+override Pons.Tmdb.TmdbReleaseDates.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbReleaseDates.GetHashCode() -> int
+override Pons.Tmdb.TmdbReleaseDates.ToString() -> string!
+override Pons.Tmdb.TmdbSeason.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbSeason.GetHashCode() -> int
+override Pons.Tmdb.TmdbSeason.ToString() -> string!
+override Pons.Tmdb.TmdbSeasonSummary.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbSeasonSummary.GetHashCode() -> int
+override Pons.Tmdb.TmdbSeasonSummary.ToString() -> string!
+override Pons.Tmdb.TmdbTranslation.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbTranslation.GetHashCode() -> int
+override Pons.Tmdb.TmdbTranslation.ToString() -> string!
+override Pons.Tmdb.TmdbTranslationData.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbTranslationData.GetHashCode() -> int
+override Pons.Tmdb.TmdbTranslationData.ToString() -> string!
+override Pons.Tmdb.TmdbTranslations.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbTranslations.GetHashCode() -> int
+override Pons.Tmdb.TmdbTranslations.ToString() -> string!
+override Pons.Tmdb.TmdbTv.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbTv.GetHashCode() -> int
+override Pons.Tmdb.TmdbTv.ToString() -> string!
+override Pons.Tmdb.TmdbTvResult.Equals(object? obj) -> bool
+override Pons.Tmdb.TmdbTvResult.GetHashCode() -> int
+override Pons.Tmdb.TmdbTvResult.ToString() -> string!
+Pons.Tmdb.TmdbAlternativeTitle
+Pons.Tmdb.TmdbAlternativeTitle.<Clone>$() -> Pons.Tmdb.TmdbAlternativeTitle!
+Pons.Tmdb.TmdbAlternativeTitle.Country.get -> string!
+Pons.Tmdb.TmdbAlternativeTitle.Country.init -> void
+Pons.Tmdb.TmdbAlternativeTitle.Equals(Pons.Tmdb.TmdbAlternativeTitle? other) -> bool
+Pons.Tmdb.TmdbAlternativeTitle.Title.get -> string!
+Pons.Tmdb.TmdbAlternativeTitle.Title.init -> void
+Pons.Tmdb.TmdbAlternativeTitle.TmdbAlternativeTitle() -> void
+Pons.Tmdb.TmdbAlternativeTitle.Type.get -> string?
+Pons.Tmdb.TmdbAlternativeTitle.Type.init -> void
+Pons.Tmdb.TmdbAlternativeTitles
+Pons.Tmdb.TmdbAlternativeTitles.<Clone>$() -> Pons.Tmdb.TmdbAlternativeTitles!
+Pons.Tmdb.TmdbAlternativeTitles.Equals(Pons.Tmdb.TmdbAlternativeTitles? other) -> bool
+Pons.Tmdb.TmdbAlternativeTitles.Titles.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbAlternativeTitle!>!
+Pons.Tmdb.TmdbAlternativeTitles.Titles.init -> void
+Pons.Tmdb.TmdbAlternativeTitles.TmdbAlternativeTitles() -> void
+Pons.Tmdb.TmdbCastMember
+Pons.Tmdb.TmdbCastMember.<Clone>$() -> Pons.Tmdb.TmdbCastMember!
+Pons.Tmdb.TmdbCastMember.Character.get -> string?
+Pons.Tmdb.TmdbCastMember.Character.init -> void
+Pons.Tmdb.TmdbCastMember.CreditId.get -> string?
+Pons.Tmdb.TmdbCastMember.CreditId.init -> void
+Pons.Tmdb.TmdbCastMember.Equals(Pons.Tmdb.TmdbCastMember? other) -> bool
+Pons.Tmdb.TmdbCastMember.Id.get -> int
+Pons.Tmdb.TmdbCastMember.Id.init -> void
+Pons.Tmdb.TmdbCastMember.KnownForDepartment.get -> string?
+Pons.Tmdb.TmdbCastMember.KnownForDepartment.init -> void
+Pons.Tmdb.TmdbCastMember.Name.get -> string!
+Pons.Tmdb.TmdbCastMember.Name.init -> void
+Pons.Tmdb.TmdbCastMember.Order.get -> int
+Pons.Tmdb.TmdbCastMember.Order.init -> void
+Pons.Tmdb.TmdbCastMember.OriginalName.get -> string?
+Pons.Tmdb.TmdbCastMember.OriginalName.init -> void
+Pons.Tmdb.TmdbCastMember.ProfilePath.get -> string?
+Pons.Tmdb.TmdbCastMember.ProfilePath.init -> void
+Pons.Tmdb.TmdbCastMember.TmdbCastMember() -> void
+Pons.Tmdb.TmdbClient
+Pons.Tmdb.TmdbClient.FindAsync(string! externalId, string! externalSource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbFindResult!>!
+Pons.Tmdb.TmdbClient.GetConfigurationAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbConfiguration!>!
+Pons.Tmdb.TmdbClient.GetEpisodeAsync(int seriesId, int season, int episode, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbEpisode?>!
+Pons.Tmdb.TmdbClient.GetMovieAlternativeTitlesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbAlternativeTitles?>!
+Pons.Tmdb.TmdbClient.GetMovieAsync(int id, Pons.Tmdb.TmdbMovieExtras extras = Pons.Tmdb.TmdbMovieExtras.None, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbMovie?>!
+Pons.Tmdb.TmdbClient.GetMovieAsync(int id, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbMovie?>!
+Pons.Tmdb.TmdbClient.GetMovieCreditsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbCredits?>!
+Pons.Tmdb.TmdbClient.GetMovieExternalIdsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbExternalIds?>!
+Pons.Tmdb.TmdbClient.GetMovieGenresAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!>!
+Pons.Tmdb.TmdbClient.GetMovieImagesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbImages?>!
+Pons.Tmdb.TmdbClient.GetMovieReleaseDatesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbReleaseDates?>!
+Pons.Tmdb.TmdbClient.GetMovieTranslationsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTranslations?>!
+Pons.Tmdb.TmdbClient.GetSeasonAsync(int seriesId, int season, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbSeason?>!
+Pons.Tmdb.TmdbClient.GetTvAlternativeTitlesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbAlternativeTitles?>!
+Pons.Tmdb.TmdbClient.GetTvAsync(int id, Pons.Tmdb.TmdbTvExtras extras = Pons.Tmdb.TmdbTvExtras.None, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTv?>!
+Pons.Tmdb.TmdbClient.GetTvAsync(int id, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTv?>!
+Pons.Tmdb.TmdbClient.GetTvContentRatingsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbContentRatings?>!
+Pons.Tmdb.TmdbClient.GetTvCreditsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbCredits?>!
+Pons.Tmdb.TmdbClient.GetTvExternalIdsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbExternalIds?>!
+Pons.Tmdb.TmdbClient.GetTvGenresAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!>!
+Pons.Tmdb.TmdbClient.GetTvImagesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbImages?>!
+Pons.Tmdb.TmdbClient.GetTvTranslationsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTranslations?>!
+Pons.Tmdb.TmdbClient.SearchMoviesAsync(string! query, int? year = null, int page = 1, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbPage<Pons.Tmdb.TmdbMovieResult!>!>!
+Pons.Tmdb.TmdbClient.SearchTvAsync(string! query, int? firstAirYear = null, int page = 1, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbPage<Pons.Tmdb.TmdbTvResult!>!>!
+Pons.Tmdb.TmdbClient.TmdbClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Tmdb.TmdbOptions!>! options) -> void
+Pons.Tmdb.TmdbCollectionSummary
+Pons.Tmdb.TmdbCollectionSummary.<Clone>$() -> Pons.Tmdb.TmdbCollectionSummary!
+Pons.Tmdb.TmdbCollectionSummary.BackdropPath.get -> string?
+Pons.Tmdb.TmdbCollectionSummary.BackdropPath.init -> void
+Pons.Tmdb.TmdbCollectionSummary.Equals(Pons.Tmdb.TmdbCollectionSummary? other) -> bool
+Pons.Tmdb.TmdbCollectionSummary.Id.get -> int
+Pons.Tmdb.TmdbCollectionSummary.Id.init -> void
+Pons.Tmdb.TmdbCollectionSummary.Name.get -> string!
+Pons.Tmdb.TmdbCollectionSummary.Name.init -> void
+Pons.Tmdb.TmdbCollectionSummary.PosterPath.get -> string?
+Pons.Tmdb.TmdbCollectionSummary.PosterPath.init -> void
+Pons.Tmdb.TmdbCollectionSummary.TmdbCollectionSummary() -> void
+Pons.Tmdb.TmdbConfiguration
+Pons.Tmdb.TmdbConfiguration.<Clone>$() -> Pons.Tmdb.TmdbConfiguration!
+Pons.Tmdb.TmdbConfiguration.Equals(Pons.Tmdb.TmdbConfiguration? other) -> bool
+Pons.Tmdb.TmdbConfiguration.Images.get -> Pons.Tmdb.TmdbImageConfiguration!
+Pons.Tmdb.TmdbConfiguration.Images.init -> void
+Pons.Tmdb.TmdbConfiguration.TmdbConfiguration() -> void
+Pons.Tmdb.TmdbContentRating
+Pons.Tmdb.TmdbContentRating.<Clone>$() -> Pons.Tmdb.TmdbContentRating!
+Pons.Tmdb.TmdbContentRating.Country.get -> string!
+Pons.Tmdb.TmdbContentRating.Country.init -> void
+Pons.Tmdb.TmdbContentRating.Descriptors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbContentRating.Descriptors.init -> void
+Pons.Tmdb.TmdbContentRating.Equals(Pons.Tmdb.TmdbContentRating? other) -> bool
+Pons.Tmdb.TmdbContentRating.Rating.get -> string!
+Pons.Tmdb.TmdbContentRating.Rating.init -> void
+Pons.Tmdb.TmdbContentRating.TmdbContentRating() -> void
+Pons.Tmdb.TmdbContentRatings
+Pons.Tmdb.TmdbContentRatings.<Clone>$() -> Pons.Tmdb.TmdbContentRatings!
+Pons.Tmdb.TmdbContentRatings.Equals(Pons.Tmdb.TmdbContentRatings? other) -> bool
+Pons.Tmdb.TmdbContentRatings.RatingFor(string! country) -> string?
+Pons.Tmdb.TmdbContentRatings.Results.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbContentRating!>!
+Pons.Tmdb.TmdbContentRatings.Results.init -> void
+Pons.Tmdb.TmdbContentRatings.TmdbContentRatings() -> void
+Pons.Tmdb.TmdbCountryReleaseDates
+Pons.Tmdb.TmdbCountryReleaseDates.<Clone>$() -> Pons.Tmdb.TmdbCountryReleaseDates!
+Pons.Tmdb.TmdbCountryReleaseDates.Country.get -> string!
+Pons.Tmdb.TmdbCountryReleaseDates.Country.init -> void
+Pons.Tmdb.TmdbCountryReleaseDates.Equals(Pons.Tmdb.TmdbCountryReleaseDates? other) -> bool
+Pons.Tmdb.TmdbCountryReleaseDates.ReleaseDates.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbReleaseDate!>!
+Pons.Tmdb.TmdbCountryReleaseDates.ReleaseDates.init -> void
+Pons.Tmdb.TmdbCountryReleaseDates.TmdbCountryReleaseDates() -> void
+Pons.Tmdb.TmdbCredits
+Pons.Tmdb.TmdbCredits.<Clone>$() -> Pons.Tmdb.TmdbCredits!
+Pons.Tmdb.TmdbCredits.Cast.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbCastMember!>!
+Pons.Tmdb.TmdbCredits.Cast.init -> void
+Pons.Tmdb.TmdbCredits.Crew.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbCrewMember!>!
+Pons.Tmdb.TmdbCredits.Crew.init -> void
+Pons.Tmdb.TmdbCredits.Equals(Pons.Tmdb.TmdbCredits? other) -> bool
+Pons.Tmdb.TmdbCredits.TmdbCredits() -> void
+Pons.Tmdb.TmdbCrewMember
+Pons.Tmdb.TmdbCrewMember.<Clone>$() -> Pons.Tmdb.TmdbCrewMember!
+Pons.Tmdb.TmdbCrewMember.CreditId.get -> string?
+Pons.Tmdb.TmdbCrewMember.CreditId.init -> void
+Pons.Tmdb.TmdbCrewMember.Department.get -> string?
+Pons.Tmdb.TmdbCrewMember.Department.init -> void
+Pons.Tmdb.TmdbCrewMember.Equals(Pons.Tmdb.TmdbCrewMember? other) -> bool
+Pons.Tmdb.TmdbCrewMember.Id.get -> int
+Pons.Tmdb.TmdbCrewMember.Id.init -> void
+Pons.Tmdb.TmdbCrewMember.Job.get -> string?
+Pons.Tmdb.TmdbCrewMember.Job.init -> void
+Pons.Tmdb.TmdbCrewMember.KnownForDepartment.get -> string?
+Pons.Tmdb.TmdbCrewMember.KnownForDepartment.init -> void
+Pons.Tmdb.TmdbCrewMember.Name.get -> string!
+Pons.Tmdb.TmdbCrewMember.Name.init -> void
+Pons.Tmdb.TmdbCrewMember.OriginalName.get -> string?
+Pons.Tmdb.TmdbCrewMember.OriginalName.init -> void
+Pons.Tmdb.TmdbCrewMember.ProfilePath.get -> string?
+Pons.Tmdb.TmdbCrewMember.ProfilePath.init -> void
+Pons.Tmdb.TmdbCrewMember.TmdbCrewMember() -> void
+Pons.Tmdb.TmdbEpisode
+Pons.Tmdb.TmdbEpisode.<Clone>$() -> Pons.Tmdb.TmdbEpisode!
+Pons.Tmdb.TmdbEpisode.AirDate.get -> string?
+Pons.Tmdb.TmdbEpisode.AirDate.init -> void
+Pons.Tmdb.TmdbEpisode.EpisodeNumber.get -> int
+Pons.Tmdb.TmdbEpisode.EpisodeNumber.init -> void
+Pons.Tmdb.TmdbEpisode.Equals(Pons.Tmdb.TmdbEpisode? other) -> bool
+Pons.Tmdb.TmdbEpisode.Id.get -> int
+Pons.Tmdb.TmdbEpisode.Id.init -> void
+Pons.Tmdb.TmdbEpisode.Name.get -> string?
+Pons.Tmdb.TmdbEpisode.Name.init -> void
+Pons.Tmdb.TmdbEpisode.Overview.get -> string?
+Pons.Tmdb.TmdbEpisode.Overview.init -> void
+Pons.Tmdb.TmdbEpisode.Runtime.get -> int?
+Pons.Tmdb.TmdbEpisode.Runtime.init -> void
+Pons.Tmdb.TmdbEpisode.SeasonNumber.get -> int
+Pons.Tmdb.TmdbEpisode.SeasonNumber.init -> void
+Pons.Tmdb.TmdbEpisode.StillPath.get -> string?
+Pons.Tmdb.TmdbEpisode.StillPath.init -> void
+Pons.Tmdb.TmdbEpisode.TmdbEpisode() -> void
+Pons.Tmdb.TmdbEpisode.VoteAverage.get -> double
+Pons.Tmdb.TmdbEpisode.VoteAverage.init -> void
+Pons.Tmdb.TmdbEpisode.VoteCount.get -> int
+Pons.Tmdb.TmdbEpisode.VoteCount.init -> void
+Pons.Tmdb.TmdbException
+Pons.Tmdb.TmdbException.StatusCode.get -> System.Net.HttpStatusCode?
+Pons.Tmdb.TmdbException.TmdbException() -> void
+Pons.Tmdb.TmdbException.TmdbException(string! message) -> void
+Pons.Tmdb.TmdbException.TmdbException(string! message, System.Exception! innerException) -> void
+Pons.Tmdb.TmdbException.TmdbException(System.Net.HttpStatusCode statusCode, string! message) -> void
+Pons.Tmdb.TmdbExternalIds
+Pons.Tmdb.TmdbExternalIds.<Clone>$() -> Pons.Tmdb.TmdbExternalIds!
+Pons.Tmdb.TmdbExternalIds.Equals(Pons.Tmdb.TmdbExternalIds? other) -> bool
+Pons.Tmdb.TmdbExternalIds.FacebookId.get -> string?
+Pons.Tmdb.TmdbExternalIds.FacebookId.init -> void
+Pons.Tmdb.TmdbExternalIds.ImdbId.get -> string?
+Pons.Tmdb.TmdbExternalIds.ImdbId.init -> void
+Pons.Tmdb.TmdbExternalIds.InstagramId.get -> string?
+Pons.Tmdb.TmdbExternalIds.InstagramId.init -> void
+Pons.Tmdb.TmdbExternalIds.TmdbExternalIds() -> void
+Pons.Tmdb.TmdbExternalIds.TvdbId.get -> int?
+Pons.Tmdb.TmdbExternalIds.TvdbId.init -> void
+Pons.Tmdb.TmdbExternalIds.TwitterId.get -> string?
+Pons.Tmdb.TmdbExternalIds.TwitterId.init -> void
+Pons.Tmdb.TmdbExternalIds.WikidataId.get -> string?
+Pons.Tmdb.TmdbExternalIds.WikidataId.init -> void
+Pons.Tmdb.TmdbFindResult
+Pons.Tmdb.TmdbFindResult.<Clone>$() -> Pons.Tmdb.TmdbFindResult!
+Pons.Tmdb.TmdbFindResult.Equals(Pons.Tmdb.TmdbFindResult? other) -> bool
+Pons.Tmdb.TmdbFindResult.MovieResults.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbMovieResult!>!
+Pons.Tmdb.TmdbFindResult.MovieResults.init -> void
+Pons.Tmdb.TmdbFindResult.TmdbFindResult() -> void
+Pons.Tmdb.TmdbFindResult.TvResults.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbTvResult!>!
+Pons.Tmdb.TmdbFindResult.TvResults.init -> void
+Pons.Tmdb.TmdbGenre
+Pons.Tmdb.TmdbGenre.<Clone>$() -> Pons.Tmdb.TmdbGenre!
+Pons.Tmdb.TmdbGenre.Equals(Pons.Tmdb.TmdbGenre? other) -> bool
+Pons.Tmdb.TmdbGenre.Id.get -> int
+Pons.Tmdb.TmdbGenre.Id.init -> void
+Pons.Tmdb.TmdbGenre.Name.get -> string!
+Pons.Tmdb.TmdbGenre.Name.init -> void
+Pons.Tmdb.TmdbGenre.TmdbGenre() -> void
+Pons.Tmdb.TmdbGenreList
+Pons.Tmdb.TmdbGenreList.<Clone>$() -> Pons.Tmdb.TmdbGenreList!
+Pons.Tmdb.TmdbGenreList.Equals(Pons.Tmdb.TmdbGenreList? other) -> bool
+Pons.Tmdb.TmdbGenreList.Genres.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!
+Pons.Tmdb.TmdbGenreList.Genres.init -> void
+Pons.Tmdb.TmdbGenreList.TmdbGenreList() -> void
+Pons.Tmdb.TmdbImage
+Pons.Tmdb.TmdbImage.<Clone>$() -> Pons.Tmdb.TmdbImage!
+Pons.Tmdb.TmdbImage.AspectRatio.get -> double
+Pons.Tmdb.TmdbImage.AspectRatio.init -> void
+Pons.Tmdb.TmdbImage.Equals(Pons.Tmdb.TmdbImage? other) -> bool
+Pons.Tmdb.TmdbImage.FilePath.get -> string!
+Pons.Tmdb.TmdbImage.FilePath.init -> void
+Pons.Tmdb.TmdbImage.Height.get -> int
+Pons.Tmdb.TmdbImage.Height.init -> void
+Pons.Tmdb.TmdbImage.Language.get -> string?
+Pons.Tmdb.TmdbImage.Language.init -> void
+Pons.Tmdb.TmdbImage.TmdbImage() -> void
+Pons.Tmdb.TmdbImage.VoteAverage.get -> double
+Pons.Tmdb.TmdbImage.VoteAverage.init -> void
+Pons.Tmdb.TmdbImage.VoteCount.get -> int
+Pons.Tmdb.TmdbImage.VoteCount.init -> void
+Pons.Tmdb.TmdbImage.Width.get -> int
+Pons.Tmdb.TmdbImage.Width.init -> void
+Pons.Tmdb.TmdbImageConfiguration
+Pons.Tmdb.TmdbImageConfiguration.<Clone>$() -> Pons.Tmdb.TmdbImageConfiguration!
+Pons.Tmdb.TmdbImageConfiguration.BackdropSizes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbImageConfiguration.BackdropSizes.init -> void
+Pons.Tmdb.TmdbImageConfiguration.Equals(Pons.Tmdb.TmdbImageConfiguration? other) -> bool
+Pons.Tmdb.TmdbImageConfiguration.ImageUrl(string! filePath, string! size = "original") -> System.Uri!
+Pons.Tmdb.TmdbImageConfiguration.LogoSizes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbImageConfiguration.LogoSizes.init -> void
+Pons.Tmdb.TmdbImageConfiguration.PosterSizes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbImageConfiguration.PosterSizes.init -> void
+Pons.Tmdb.TmdbImageConfiguration.ProfileSizes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbImageConfiguration.ProfileSizes.init -> void
+Pons.Tmdb.TmdbImageConfiguration.SecureBaseUrl.get -> System.Uri?
+Pons.Tmdb.TmdbImageConfiguration.SecureBaseUrl.init -> void
+Pons.Tmdb.TmdbImageConfiguration.StillSizes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbImageConfiguration.StillSizes.init -> void
+Pons.Tmdb.TmdbImageConfiguration.TmdbImageConfiguration() -> void
+Pons.Tmdb.TmdbImages
+Pons.Tmdb.TmdbImages.<Clone>$() -> Pons.Tmdb.TmdbImages!
+Pons.Tmdb.TmdbImages.Backdrops.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbImage!>!
+Pons.Tmdb.TmdbImages.Backdrops.init -> void
+Pons.Tmdb.TmdbImages.Equals(Pons.Tmdb.TmdbImages? other) -> bool
+Pons.Tmdb.TmdbImages.Id.get -> int
+Pons.Tmdb.TmdbImages.Id.init -> void
+Pons.Tmdb.TmdbImages.Logos.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbImage!>!
+Pons.Tmdb.TmdbImages.Logos.init -> void
+Pons.Tmdb.TmdbImages.Posters.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbImage!>!
+Pons.Tmdb.TmdbImages.Posters.init -> void
+Pons.Tmdb.TmdbImages.TmdbImages() -> void
+Pons.Tmdb.TmdbMovie
+Pons.Tmdb.TmdbMovie.<Clone>$() -> Pons.Tmdb.TmdbMovie!
+Pons.Tmdb.TmdbMovie.AlternativeTitles.get -> Pons.Tmdb.TmdbAlternativeTitles?
+Pons.Tmdb.TmdbMovie.AlternativeTitles.init -> void
+Pons.Tmdb.TmdbMovie.BackdropPath.get -> string?
+Pons.Tmdb.TmdbMovie.BackdropPath.init -> void
+Pons.Tmdb.TmdbMovie.BelongsToCollection.get -> Pons.Tmdb.TmdbCollectionSummary?
+Pons.Tmdb.TmdbMovie.BelongsToCollection.init -> void
+Pons.Tmdb.TmdbMovie.Credits.get -> Pons.Tmdb.TmdbCredits?
+Pons.Tmdb.TmdbMovie.Credits.init -> void
+Pons.Tmdb.TmdbMovie.Equals(Pons.Tmdb.TmdbMovie? other) -> bool
+Pons.Tmdb.TmdbMovie.ExternalIds.get -> Pons.Tmdb.TmdbExternalIds?
+Pons.Tmdb.TmdbMovie.ExternalIds.init -> void
+Pons.Tmdb.TmdbMovie.Genres.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!
+Pons.Tmdb.TmdbMovie.Genres.init -> void
+Pons.Tmdb.TmdbMovie.Id.get -> int
+Pons.Tmdb.TmdbMovie.Id.init -> void
+Pons.Tmdb.TmdbMovie.Images.get -> Pons.Tmdb.TmdbImages?
+Pons.Tmdb.TmdbMovie.Images.init -> void
+Pons.Tmdb.TmdbMovie.ImdbId.get -> string?
+Pons.Tmdb.TmdbMovie.ImdbId.init -> void
+Pons.Tmdb.TmdbMovie.OriginalLanguage.get -> string?
+Pons.Tmdb.TmdbMovie.OriginalLanguage.init -> void
+Pons.Tmdb.TmdbMovie.OriginalTitle.get -> string?
+Pons.Tmdb.TmdbMovie.OriginalTitle.init -> void
+Pons.Tmdb.TmdbMovie.Overview.get -> string?
+Pons.Tmdb.TmdbMovie.Overview.init -> void
+Pons.Tmdb.TmdbMovie.PosterPath.get -> string?
+Pons.Tmdb.TmdbMovie.PosterPath.init -> void
+Pons.Tmdb.TmdbMovie.ReleaseDate.get -> string?
+Pons.Tmdb.TmdbMovie.ReleaseDate.init -> void
+Pons.Tmdb.TmdbMovie.ReleaseDates.get -> Pons.Tmdb.TmdbReleaseDates?
+Pons.Tmdb.TmdbMovie.ReleaseDates.init -> void
+Pons.Tmdb.TmdbMovie.Runtime.get -> int?
+Pons.Tmdb.TmdbMovie.Runtime.init -> void
+Pons.Tmdb.TmdbMovie.Status.get -> string?
+Pons.Tmdb.TmdbMovie.Status.init -> void
+Pons.Tmdb.TmdbMovie.Tagline.get -> string?
+Pons.Tmdb.TmdbMovie.Tagline.init -> void
+Pons.Tmdb.TmdbMovie.Title.get -> string!
+Pons.Tmdb.TmdbMovie.Title.init -> void
+Pons.Tmdb.TmdbMovie.TmdbMovie() -> void
+Pons.Tmdb.TmdbMovie.Translations.get -> Pons.Tmdb.TmdbTranslations?
+Pons.Tmdb.TmdbMovie.Translations.init -> void
+Pons.Tmdb.TmdbMovie.VoteAverage.get -> double
+Pons.Tmdb.TmdbMovie.VoteAverage.init -> void
+Pons.Tmdb.TmdbMovie.VoteCount.get -> int
+Pons.Tmdb.TmdbMovie.VoteCount.init -> void
+Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieExtras.AlternativeTitles = 4 -> Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieExtras.Credits = 1 -> Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieExtras.Images = 2 -> Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieExtras.None = 0 -> Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieExtras.ReleaseDates = 16 -> Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieExtras.Translations = 8 -> Pons.Tmdb.TmdbMovieExtras
+Pons.Tmdb.TmdbMovieResult
+Pons.Tmdb.TmdbMovieResult.<Clone>$() -> Pons.Tmdb.TmdbMovieResult!
+Pons.Tmdb.TmdbMovieResult.BackdropPath.get -> string?
+Pons.Tmdb.TmdbMovieResult.BackdropPath.init -> void
+Pons.Tmdb.TmdbMovieResult.Equals(Pons.Tmdb.TmdbMovieResult? other) -> bool
+Pons.Tmdb.TmdbMovieResult.GenreIds.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Tmdb.TmdbMovieResult.GenreIds.init -> void
+Pons.Tmdb.TmdbMovieResult.Id.get -> int
+Pons.Tmdb.TmdbMovieResult.Id.init -> void
+Pons.Tmdb.TmdbMovieResult.OriginalLanguage.get -> string?
+Pons.Tmdb.TmdbMovieResult.OriginalLanguage.init -> void
+Pons.Tmdb.TmdbMovieResult.OriginalTitle.get -> string?
+Pons.Tmdb.TmdbMovieResult.OriginalTitle.init -> void
+Pons.Tmdb.TmdbMovieResult.Overview.get -> string?
+Pons.Tmdb.TmdbMovieResult.Overview.init -> void
+Pons.Tmdb.TmdbMovieResult.Popularity.get -> double
+Pons.Tmdb.TmdbMovieResult.Popularity.init -> void
+Pons.Tmdb.TmdbMovieResult.PosterPath.get -> string?
+Pons.Tmdb.TmdbMovieResult.PosterPath.init -> void
+Pons.Tmdb.TmdbMovieResult.ReleaseDate.get -> string?
+Pons.Tmdb.TmdbMovieResult.ReleaseDate.init -> void
+Pons.Tmdb.TmdbMovieResult.Title.get -> string!
+Pons.Tmdb.TmdbMovieResult.Title.init -> void
+Pons.Tmdb.TmdbMovieResult.TmdbMovieResult() -> void
+Pons.Tmdb.TmdbMovieResult.VoteAverage.get -> double
+Pons.Tmdb.TmdbMovieResult.VoteAverage.init -> void
+Pons.Tmdb.TmdbMovieResult.VoteCount.get -> int
+Pons.Tmdb.TmdbMovieResult.VoteCount.init -> void
+Pons.Tmdb.TmdbOptions
+Pons.Tmdb.TmdbOptions.AccessToken.get -> string!
+Pons.Tmdb.TmdbOptions.AccessToken.set -> void
+Pons.Tmdb.TmdbOptions.BaseAddress.get -> System.Uri!
+Pons.Tmdb.TmdbOptions.BaseAddress.set -> void
+Pons.Tmdb.TmdbOptions.Language.get -> string?
+Pons.Tmdb.TmdbOptions.Language.set -> void
+Pons.Tmdb.TmdbOptions.TmdbOptions() -> void
+Pons.Tmdb.TmdbPage<T>
+Pons.Tmdb.TmdbPage<T>.<Clone>$() -> Pons.Tmdb.TmdbPage<T>!
+Pons.Tmdb.TmdbPage<T>.Equals(Pons.Tmdb.TmdbPage<T>? other) -> bool
+Pons.Tmdb.TmdbPage<T>.Page.get -> int
+Pons.Tmdb.TmdbPage<T>.Page.init -> void
+Pons.Tmdb.TmdbPage<T>.Results.get -> System.Collections.Generic.IReadOnlyList<T>!
+Pons.Tmdb.TmdbPage<T>.Results.init -> void
+Pons.Tmdb.TmdbPage<T>.TmdbPage() -> void
+Pons.Tmdb.TmdbPage<T>.TotalPages.get -> int
+Pons.Tmdb.TmdbPage<T>.TotalPages.init -> void
+Pons.Tmdb.TmdbPage<T>.TotalResults.get -> int
+Pons.Tmdb.TmdbPage<T>.TotalResults.init -> void
+Pons.Tmdb.TmdbReleaseDate
+Pons.Tmdb.TmdbReleaseDate.<Clone>$() -> Pons.Tmdb.TmdbReleaseDate!
+Pons.Tmdb.TmdbReleaseDate.Certification.get -> string?
+Pons.Tmdb.TmdbReleaseDate.Certification.init -> void
+Pons.Tmdb.TmdbReleaseDate.Descriptors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbReleaseDate.Descriptors.init -> void
+Pons.Tmdb.TmdbReleaseDate.Equals(Pons.Tmdb.TmdbReleaseDate? other) -> bool
+Pons.Tmdb.TmdbReleaseDate.Language.get -> string?
+Pons.Tmdb.TmdbReleaseDate.Language.init -> void
+Pons.Tmdb.TmdbReleaseDate.Note.get -> string?
+Pons.Tmdb.TmdbReleaseDate.Note.init -> void
+Pons.Tmdb.TmdbReleaseDate.ReleaseDate.get -> System.DateTimeOffset?
+Pons.Tmdb.TmdbReleaseDate.ReleaseDate.init -> void
+Pons.Tmdb.TmdbReleaseDate.TmdbReleaseDate() -> void
+Pons.Tmdb.TmdbReleaseDate.Type.get -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseDate.Type.init -> void
+Pons.Tmdb.TmdbReleaseDates
+Pons.Tmdb.TmdbReleaseDates.<Clone>$() -> Pons.Tmdb.TmdbReleaseDates!
+Pons.Tmdb.TmdbReleaseDates.CertificationFor(string! country) -> string?
+Pons.Tmdb.TmdbReleaseDates.Equals(Pons.Tmdb.TmdbReleaseDates? other) -> bool
+Pons.Tmdb.TmdbReleaseDates.Results.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbCountryReleaseDates!>!
+Pons.Tmdb.TmdbReleaseDates.Results.init -> void
+Pons.Tmdb.TmdbReleaseDates.TmdbReleaseDates() -> void
+Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.Digital = 4 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.None = 0 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.Physical = 5 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.Premiere = 1 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.Theatrical = 3 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.TheatricalLimited = 2 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbReleaseType.TV = 6 -> Pons.Tmdb.TmdbReleaseType
+Pons.Tmdb.TmdbSeason
+Pons.Tmdb.TmdbSeason.<Clone>$() -> Pons.Tmdb.TmdbSeason!
+Pons.Tmdb.TmdbSeason.AirDate.get -> string?
+Pons.Tmdb.TmdbSeason.AirDate.init -> void
+Pons.Tmdb.TmdbSeason.Episodes.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbEpisode!>!
+Pons.Tmdb.TmdbSeason.Episodes.init -> void
+Pons.Tmdb.TmdbSeason.Equals(Pons.Tmdb.TmdbSeason? other) -> bool
+Pons.Tmdb.TmdbSeason.Id.get -> int
+Pons.Tmdb.TmdbSeason.Id.init -> void
+Pons.Tmdb.TmdbSeason.Name.get -> string?
+Pons.Tmdb.TmdbSeason.Name.init -> void
+Pons.Tmdb.TmdbSeason.Overview.get -> string?
+Pons.Tmdb.TmdbSeason.Overview.init -> void
+Pons.Tmdb.TmdbSeason.PosterPath.get -> string?
+Pons.Tmdb.TmdbSeason.PosterPath.init -> void
+Pons.Tmdb.TmdbSeason.SeasonNumber.get -> int
+Pons.Tmdb.TmdbSeason.SeasonNumber.init -> void
+Pons.Tmdb.TmdbSeason.TmdbSeason() -> void
+Pons.Tmdb.TmdbSeasonSummary
+Pons.Tmdb.TmdbSeasonSummary.<Clone>$() -> Pons.Tmdb.TmdbSeasonSummary!
+Pons.Tmdb.TmdbSeasonSummary.AirDate.get -> string?
+Pons.Tmdb.TmdbSeasonSummary.AirDate.init -> void
+Pons.Tmdb.TmdbSeasonSummary.EpisodeCount.get -> int
+Pons.Tmdb.TmdbSeasonSummary.EpisodeCount.init -> void
+Pons.Tmdb.TmdbSeasonSummary.Equals(Pons.Tmdb.TmdbSeasonSummary? other) -> bool
+Pons.Tmdb.TmdbSeasonSummary.Id.get -> int
+Pons.Tmdb.TmdbSeasonSummary.Id.init -> void
+Pons.Tmdb.TmdbSeasonSummary.Name.get -> string?
+Pons.Tmdb.TmdbSeasonSummary.Name.init -> void
+Pons.Tmdb.TmdbSeasonSummary.Overview.get -> string?
+Pons.Tmdb.TmdbSeasonSummary.Overview.init -> void
+Pons.Tmdb.TmdbSeasonSummary.PosterPath.get -> string?
+Pons.Tmdb.TmdbSeasonSummary.PosterPath.init -> void
+Pons.Tmdb.TmdbSeasonSummary.SeasonNumber.get -> int
+Pons.Tmdb.TmdbSeasonSummary.SeasonNumber.init -> void
+Pons.Tmdb.TmdbSeasonSummary.TmdbSeasonSummary() -> void
+Pons.Tmdb.TmdbServiceCollectionExtensions
+Pons.Tmdb.TmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Pons.Tmdb.TmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTmdb(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Tmdb.TmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTmdb(System.Action<Pons.Tmdb.TmdbOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Tmdb.TmdbTranslation
+Pons.Tmdb.TmdbTranslation.<Clone>$() -> Pons.Tmdb.TmdbTranslation!
+Pons.Tmdb.TmdbTranslation.Country.get -> string!
+Pons.Tmdb.TmdbTranslation.Country.init -> void
+Pons.Tmdb.TmdbTranslation.Data.get -> Pons.Tmdb.TmdbTranslationData!
+Pons.Tmdb.TmdbTranslation.Data.init -> void
+Pons.Tmdb.TmdbTranslation.EnglishName.get -> string?
+Pons.Tmdb.TmdbTranslation.EnglishName.init -> void
+Pons.Tmdb.TmdbTranslation.Equals(Pons.Tmdb.TmdbTranslation? other) -> bool
+Pons.Tmdb.TmdbTranslation.Language.get -> string!
+Pons.Tmdb.TmdbTranslation.Language.init -> void
+Pons.Tmdb.TmdbTranslation.Name.get -> string?
+Pons.Tmdb.TmdbTranslation.Name.init -> void
+Pons.Tmdb.TmdbTranslation.TmdbTranslation() -> void
+Pons.Tmdb.TmdbTranslationData
+Pons.Tmdb.TmdbTranslationData.<Clone>$() -> Pons.Tmdb.TmdbTranslationData!
+Pons.Tmdb.TmdbTranslationData.Equals(Pons.Tmdb.TmdbTranslationData? other) -> bool
+Pons.Tmdb.TmdbTranslationData.Homepage.get -> string?
+Pons.Tmdb.TmdbTranslationData.Homepage.init -> void
+Pons.Tmdb.TmdbTranslationData.Name.get -> string?
+Pons.Tmdb.TmdbTranslationData.Name.init -> void
+Pons.Tmdb.TmdbTranslationData.Overview.get -> string?
+Pons.Tmdb.TmdbTranslationData.Overview.init -> void
+Pons.Tmdb.TmdbTranslationData.Tagline.get -> string?
+Pons.Tmdb.TmdbTranslationData.Tagline.init -> void
+Pons.Tmdb.TmdbTranslationData.Title.get -> string?
+Pons.Tmdb.TmdbTranslationData.Title.init -> void
+Pons.Tmdb.TmdbTranslationData.TmdbTranslationData() -> void
+Pons.Tmdb.TmdbTranslations
+Pons.Tmdb.TmdbTranslations.<Clone>$() -> Pons.Tmdb.TmdbTranslations!
+Pons.Tmdb.TmdbTranslations.Equals(Pons.Tmdb.TmdbTranslations? other) -> bool
+Pons.Tmdb.TmdbTranslations.TmdbTranslations() -> void
+Pons.Tmdb.TmdbTranslations.Translations.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbTranslation!>!
+Pons.Tmdb.TmdbTranslations.Translations.init -> void
+Pons.Tmdb.TmdbTv
+Pons.Tmdb.TmdbTv.<Clone>$() -> Pons.Tmdb.TmdbTv!
+Pons.Tmdb.TmdbTv.AlternativeTitles.get -> Pons.Tmdb.TmdbAlternativeTitles?
+Pons.Tmdb.TmdbTv.AlternativeTitles.init -> void
+Pons.Tmdb.TmdbTv.BackdropPath.get -> string?
+Pons.Tmdb.TmdbTv.BackdropPath.init -> void
+Pons.Tmdb.TmdbTv.ContentRatings.get -> Pons.Tmdb.TmdbContentRatings?
+Pons.Tmdb.TmdbTv.ContentRatings.init -> void
+Pons.Tmdb.TmdbTv.Credits.get -> Pons.Tmdb.TmdbCredits?
+Pons.Tmdb.TmdbTv.Credits.init -> void
+Pons.Tmdb.TmdbTv.Equals(Pons.Tmdb.TmdbTv? other) -> bool
+Pons.Tmdb.TmdbTv.ExternalIds.get -> Pons.Tmdb.TmdbExternalIds?
+Pons.Tmdb.TmdbTv.ExternalIds.init -> void
+Pons.Tmdb.TmdbTv.FirstAirDate.get -> string?
+Pons.Tmdb.TmdbTv.FirstAirDate.init -> void
+Pons.Tmdb.TmdbTv.Genres.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!
+Pons.Tmdb.TmdbTv.Genres.init -> void
+Pons.Tmdb.TmdbTv.Id.get -> int
+Pons.Tmdb.TmdbTv.Id.init -> void
+Pons.Tmdb.TmdbTv.Images.get -> Pons.Tmdb.TmdbImages?
+Pons.Tmdb.TmdbTv.Images.init -> void
+Pons.Tmdb.TmdbTv.InProduction.get -> bool
+Pons.Tmdb.TmdbTv.InProduction.init -> void
+Pons.Tmdb.TmdbTv.LastAirDate.get -> string?
+Pons.Tmdb.TmdbTv.LastAirDate.init -> void
+Pons.Tmdb.TmdbTv.Name.get -> string!
+Pons.Tmdb.TmdbTv.Name.init -> void
+Pons.Tmdb.TmdbTv.NumberOfEpisodes.get -> int
+Pons.Tmdb.TmdbTv.NumberOfEpisodes.init -> void
+Pons.Tmdb.TmdbTv.NumberOfSeasons.get -> int
+Pons.Tmdb.TmdbTv.NumberOfSeasons.init -> void
+Pons.Tmdb.TmdbTv.OriginalLanguage.get -> string?
+Pons.Tmdb.TmdbTv.OriginalLanguage.init -> void
+Pons.Tmdb.TmdbTv.OriginalName.get -> string?
+Pons.Tmdb.TmdbTv.OriginalName.init -> void
+Pons.Tmdb.TmdbTv.Overview.get -> string?
+Pons.Tmdb.TmdbTv.Overview.init -> void
+Pons.Tmdb.TmdbTv.PosterPath.get -> string?
+Pons.Tmdb.TmdbTv.PosterPath.init -> void
+Pons.Tmdb.TmdbTv.Seasons.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbSeasonSummary!>!
+Pons.Tmdb.TmdbTv.Seasons.init -> void
+Pons.Tmdb.TmdbTv.Status.get -> string?
+Pons.Tmdb.TmdbTv.Status.init -> void
+Pons.Tmdb.TmdbTv.Tagline.get -> string?
+Pons.Tmdb.TmdbTv.Tagline.init -> void
+Pons.Tmdb.TmdbTv.TmdbTv() -> void
+Pons.Tmdb.TmdbTv.Translations.get -> Pons.Tmdb.TmdbTranslations?
+Pons.Tmdb.TmdbTv.Translations.init -> void
+Pons.Tmdb.TmdbTv.VoteAverage.get -> double
+Pons.Tmdb.TmdbTv.VoteAverage.init -> void
+Pons.Tmdb.TmdbTv.VoteCount.get -> int
+Pons.Tmdb.TmdbTv.VoteCount.init -> void
+Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvExtras.AlternativeTitles = 4 -> Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvExtras.ContentRatings = 16 -> Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvExtras.Credits = 1 -> Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvExtras.Images = 2 -> Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvExtras.None = 0 -> Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvExtras.Translations = 8 -> Pons.Tmdb.TmdbTvExtras
+Pons.Tmdb.TmdbTvResult
+Pons.Tmdb.TmdbTvResult.<Clone>$() -> Pons.Tmdb.TmdbTvResult!
+Pons.Tmdb.TmdbTvResult.BackdropPath.get -> string?
+Pons.Tmdb.TmdbTvResult.BackdropPath.init -> void
+Pons.Tmdb.TmdbTvResult.Equals(Pons.Tmdb.TmdbTvResult? other) -> bool
+Pons.Tmdb.TmdbTvResult.FirstAirDate.get -> string?
+Pons.Tmdb.TmdbTvResult.FirstAirDate.init -> void
+Pons.Tmdb.TmdbTvResult.GenreIds.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Tmdb.TmdbTvResult.GenreIds.init -> void
+Pons.Tmdb.TmdbTvResult.Id.get -> int
+Pons.Tmdb.TmdbTvResult.Id.init -> void
+Pons.Tmdb.TmdbTvResult.Name.get -> string!
+Pons.Tmdb.TmdbTvResult.Name.init -> void
+Pons.Tmdb.TmdbTvResult.OriginalLanguage.get -> string?
+Pons.Tmdb.TmdbTvResult.OriginalLanguage.init -> void
+Pons.Tmdb.TmdbTvResult.OriginalName.get -> string?
+Pons.Tmdb.TmdbTvResult.OriginalName.init -> void
+Pons.Tmdb.TmdbTvResult.OriginCountry.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tmdb.TmdbTvResult.OriginCountry.init -> void
+Pons.Tmdb.TmdbTvResult.Overview.get -> string?
+Pons.Tmdb.TmdbTvResult.Overview.init -> void
+Pons.Tmdb.TmdbTvResult.Popularity.get -> double
+Pons.Tmdb.TmdbTvResult.Popularity.init -> void
+Pons.Tmdb.TmdbTvResult.PosterPath.get -> string?
+Pons.Tmdb.TmdbTvResult.PosterPath.init -> void
+Pons.Tmdb.TmdbTvResult.TmdbTvResult() -> void
+Pons.Tmdb.TmdbTvResult.VoteAverage.get -> double
+Pons.Tmdb.TmdbTvResult.VoteAverage.init -> void
+Pons.Tmdb.TmdbTvResult.VoteCount.get -> int
+Pons.Tmdb.TmdbTvResult.VoteCount.init -> void
+static Pons.Tmdb.TmdbAlternativeTitle.operator !=(Pons.Tmdb.TmdbAlternativeTitle? left, Pons.Tmdb.TmdbAlternativeTitle? right) -> bool
+static Pons.Tmdb.TmdbAlternativeTitle.operator ==(Pons.Tmdb.TmdbAlternativeTitle? left, Pons.Tmdb.TmdbAlternativeTitle? right) -> bool
+static Pons.Tmdb.TmdbAlternativeTitles.operator !=(Pons.Tmdb.TmdbAlternativeTitles? left, Pons.Tmdb.TmdbAlternativeTitles? right) -> bool
+static Pons.Tmdb.TmdbAlternativeTitles.operator ==(Pons.Tmdb.TmdbAlternativeTitles? left, Pons.Tmdb.TmdbAlternativeTitles? right) -> bool
+static Pons.Tmdb.TmdbCastMember.operator !=(Pons.Tmdb.TmdbCastMember? left, Pons.Tmdb.TmdbCastMember? right) -> bool
+static Pons.Tmdb.TmdbCastMember.operator ==(Pons.Tmdb.TmdbCastMember? left, Pons.Tmdb.TmdbCastMember? right) -> bool
+static Pons.Tmdb.TmdbCollectionSummary.operator !=(Pons.Tmdb.TmdbCollectionSummary? left, Pons.Tmdb.TmdbCollectionSummary? right) -> bool
+static Pons.Tmdb.TmdbCollectionSummary.operator ==(Pons.Tmdb.TmdbCollectionSummary? left, Pons.Tmdb.TmdbCollectionSummary? right) -> bool
+static Pons.Tmdb.TmdbConfiguration.operator !=(Pons.Tmdb.TmdbConfiguration? left, Pons.Tmdb.TmdbConfiguration? right) -> bool
+static Pons.Tmdb.TmdbConfiguration.operator ==(Pons.Tmdb.TmdbConfiguration? left, Pons.Tmdb.TmdbConfiguration? right) -> bool
+static Pons.Tmdb.TmdbContentRating.operator !=(Pons.Tmdb.TmdbContentRating? left, Pons.Tmdb.TmdbContentRating? right) -> bool
+static Pons.Tmdb.TmdbContentRating.operator ==(Pons.Tmdb.TmdbContentRating? left, Pons.Tmdb.TmdbContentRating? right) -> bool
+static Pons.Tmdb.TmdbContentRatings.operator !=(Pons.Tmdb.TmdbContentRatings? left, Pons.Tmdb.TmdbContentRatings? right) -> bool
+static Pons.Tmdb.TmdbContentRatings.operator ==(Pons.Tmdb.TmdbContentRatings? left, Pons.Tmdb.TmdbContentRatings? right) -> bool
+static Pons.Tmdb.TmdbCountryReleaseDates.operator !=(Pons.Tmdb.TmdbCountryReleaseDates? left, Pons.Tmdb.TmdbCountryReleaseDates? right) -> bool
+static Pons.Tmdb.TmdbCountryReleaseDates.operator ==(Pons.Tmdb.TmdbCountryReleaseDates? left, Pons.Tmdb.TmdbCountryReleaseDates? right) -> bool
+static Pons.Tmdb.TmdbCredits.operator !=(Pons.Tmdb.TmdbCredits? left, Pons.Tmdb.TmdbCredits? right) -> bool
+static Pons.Tmdb.TmdbCredits.operator ==(Pons.Tmdb.TmdbCredits? left, Pons.Tmdb.TmdbCredits? right) -> bool
+static Pons.Tmdb.TmdbCrewMember.operator !=(Pons.Tmdb.TmdbCrewMember? left, Pons.Tmdb.TmdbCrewMember? right) -> bool
+static Pons.Tmdb.TmdbCrewMember.operator ==(Pons.Tmdb.TmdbCrewMember? left, Pons.Tmdb.TmdbCrewMember? right) -> bool
+static Pons.Tmdb.TmdbEpisode.operator !=(Pons.Tmdb.TmdbEpisode? left, Pons.Tmdb.TmdbEpisode? right) -> bool
+static Pons.Tmdb.TmdbEpisode.operator ==(Pons.Tmdb.TmdbEpisode? left, Pons.Tmdb.TmdbEpisode? right) -> bool
+static Pons.Tmdb.TmdbExternalIds.operator !=(Pons.Tmdb.TmdbExternalIds? left, Pons.Tmdb.TmdbExternalIds? right) -> bool
+static Pons.Tmdb.TmdbExternalIds.operator ==(Pons.Tmdb.TmdbExternalIds? left, Pons.Tmdb.TmdbExternalIds? right) -> bool
+static Pons.Tmdb.TmdbFindResult.operator !=(Pons.Tmdb.TmdbFindResult? left, Pons.Tmdb.TmdbFindResult? right) -> bool
+static Pons.Tmdb.TmdbFindResult.operator ==(Pons.Tmdb.TmdbFindResult? left, Pons.Tmdb.TmdbFindResult? right) -> bool
+static Pons.Tmdb.TmdbGenre.operator !=(Pons.Tmdb.TmdbGenre? left, Pons.Tmdb.TmdbGenre? right) -> bool
+static Pons.Tmdb.TmdbGenre.operator ==(Pons.Tmdb.TmdbGenre? left, Pons.Tmdb.TmdbGenre? right) -> bool
+static Pons.Tmdb.TmdbGenreList.operator !=(Pons.Tmdb.TmdbGenreList? left, Pons.Tmdb.TmdbGenreList? right) -> bool
+static Pons.Tmdb.TmdbGenreList.operator ==(Pons.Tmdb.TmdbGenreList? left, Pons.Tmdb.TmdbGenreList? right) -> bool
+static Pons.Tmdb.TmdbImage.operator !=(Pons.Tmdb.TmdbImage? left, Pons.Tmdb.TmdbImage? right) -> bool
+static Pons.Tmdb.TmdbImage.operator ==(Pons.Tmdb.TmdbImage? left, Pons.Tmdb.TmdbImage? right) -> bool
+static Pons.Tmdb.TmdbImageConfiguration.operator !=(Pons.Tmdb.TmdbImageConfiguration? left, Pons.Tmdb.TmdbImageConfiguration? right) -> bool
+static Pons.Tmdb.TmdbImageConfiguration.operator ==(Pons.Tmdb.TmdbImageConfiguration? left, Pons.Tmdb.TmdbImageConfiguration? right) -> bool
+static Pons.Tmdb.TmdbImages.operator !=(Pons.Tmdb.TmdbImages? left, Pons.Tmdb.TmdbImages? right) -> bool
+static Pons.Tmdb.TmdbImages.operator ==(Pons.Tmdb.TmdbImages? left, Pons.Tmdb.TmdbImages? right) -> bool
+static Pons.Tmdb.TmdbMovie.operator !=(Pons.Tmdb.TmdbMovie? left, Pons.Tmdb.TmdbMovie? right) -> bool
+static Pons.Tmdb.TmdbMovie.operator ==(Pons.Tmdb.TmdbMovie? left, Pons.Tmdb.TmdbMovie? right) -> bool
+static Pons.Tmdb.TmdbMovieResult.operator !=(Pons.Tmdb.TmdbMovieResult? left, Pons.Tmdb.TmdbMovieResult? right) -> bool
+static Pons.Tmdb.TmdbMovieResult.operator ==(Pons.Tmdb.TmdbMovieResult? left, Pons.Tmdb.TmdbMovieResult? right) -> bool
+static Pons.Tmdb.TmdbPage<T>.operator !=(Pons.Tmdb.TmdbPage<T>? left, Pons.Tmdb.TmdbPage<T>? right) -> bool
+static Pons.Tmdb.TmdbPage<T>.operator ==(Pons.Tmdb.TmdbPage<T>? left, Pons.Tmdb.TmdbPage<T>? right) -> bool
+static Pons.Tmdb.TmdbReleaseDate.operator !=(Pons.Tmdb.TmdbReleaseDate? left, Pons.Tmdb.TmdbReleaseDate? right) -> bool
+static Pons.Tmdb.TmdbReleaseDate.operator ==(Pons.Tmdb.TmdbReleaseDate? left, Pons.Tmdb.TmdbReleaseDate? right) -> bool
+static Pons.Tmdb.TmdbReleaseDates.operator !=(Pons.Tmdb.TmdbReleaseDates? left, Pons.Tmdb.TmdbReleaseDates? right) -> bool
+static Pons.Tmdb.TmdbReleaseDates.operator ==(Pons.Tmdb.TmdbReleaseDates? left, Pons.Tmdb.TmdbReleaseDates? right) -> bool
+static Pons.Tmdb.TmdbSeason.operator !=(Pons.Tmdb.TmdbSeason? left, Pons.Tmdb.TmdbSeason? right) -> bool
+static Pons.Tmdb.TmdbSeason.operator ==(Pons.Tmdb.TmdbSeason? left, Pons.Tmdb.TmdbSeason? right) -> bool
+static Pons.Tmdb.TmdbSeasonSummary.operator !=(Pons.Tmdb.TmdbSeasonSummary? left, Pons.Tmdb.TmdbSeasonSummary? right) -> bool
+static Pons.Tmdb.TmdbSeasonSummary.operator ==(Pons.Tmdb.TmdbSeasonSummary? left, Pons.Tmdb.TmdbSeasonSummary? right) -> bool
+static Pons.Tmdb.TmdbServiceCollectionExtensions.AddTmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Tmdb.TmdbServiceCollectionExtensions.AddTmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Tmdb.TmdbOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Tmdb.TmdbTranslation.operator !=(Pons.Tmdb.TmdbTranslation? left, Pons.Tmdb.TmdbTranslation? right) -> bool
+static Pons.Tmdb.TmdbTranslation.operator ==(Pons.Tmdb.TmdbTranslation? left, Pons.Tmdb.TmdbTranslation? right) -> bool
+static Pons.Tmdb.TmdbTranslationData.operator !=(Pons.Tmdb.TmdbTranslationData? left, Pons.Tmdb.TmdbTranslationData? right) -> bool
+static Pons.Tmdb.TmdbTranslationData.operator ==(Pons.Tmdb.TmdbTranslationData? left, Pons.Tmdb.TmdbTranslationData? right) -> bool
+static Pons.Tmdb.TmdbTranslations.operator !=(Pons.Tmdb.TmdbTranslations? left, Pons.Tmdb.TmdbTranslations? right) -> bool
+static Pons.Tmdb.TmdbTranslations.operator ==(Pons.Tmdb.TmdbTranslations? left, Pons.Tmdb.TmdbTranslations? right) -> bool
+static Pons.Tmdb.TmdbTv.operator !=(Pons.Tmdb.TmdbTv? left, Pons.Tmdb.TmdbTv? right) -> bool
+static Pons.Tmdb.TmdbTv.operator ==(Pons.Tmdb.TmdbTv? left, Pons.Tmdb.TmdbTv? right) -> bool
+static Pons.Tmdb.TmdbTvResult.operator !=(Pons.Tmdb.TmdbTvResult? left, Pons.Tmdb.TmdbTvResult? right) -> bool
+static Pons.Tmdb.TmdbTvResult.operator ==(Pons.Tmdb.TmdbTvResult? left, Pons.Tmdb.TmdbTvResult? right) -> bool
+const Pons.Tmdb.TmdbClient.HttpClientName = "Pons.Tmdb" -> string!

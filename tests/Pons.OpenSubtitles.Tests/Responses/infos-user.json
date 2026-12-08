@@ -1,0 +1,15 @@
+{
+  "data": {
+    "allowed_translations": 10,
+    "allowed_downloads": 1000,
+    "level": "VIP Member",
+    "user_id": 77,
+    "ext_installed": false,
+    "vip": true,
+    "reset_time_utc": "2026-12-08T23:59:59.000Z",
+    "reset_time": "20 hours and 35 minutes",
+    "downloads_count": 4,
+    "remaining_downloads": 996,
+    "username": "pons-tests"
+  }
+}

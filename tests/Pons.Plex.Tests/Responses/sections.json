@@ -1,0 +1,165 @@
+{
+  "MediaContainer": {
+    "size": 6,
+    "allowSync": false,
+    "title1": "Plex Library",
+    "Directory": [
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "6",
+        "type": "movie",
+        "title": "Anime Movies",
+        "agent": "tv.plex.agents.movie",
+        "scanner": "Plex Movie",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 1,
+        "uuid": "00000000-0000-4000-8000-000000000001",
+        "updatedAt": 1785162589,
+        "createdAt": 1771663783,
+        "scannedAt": 1796622502,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1775532654,
+        "hidden": 0,
+        "Location": [
+          {
+            "id": 6,
+            "path": "/data/library/anime/movies"
+          }
+        ]
+      },
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "8",
+        "type": "movie",
+        "title": "Disc Collection (Movies)",
+        "agent": "tv.plex.agents.movie",
+        "scanner": "Plex Movie",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 1,
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "updatedAt": 1794985311,
+        "createdAt": 1780722816,
+        "scannedAt": 1796622503,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1775539834,
+        "hidden": 0,
+        "Location": [
+          {
+            "id": 8,
+            "path": "/data/discs/Movies"
+          }
+        ]
+      },
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "7",
+        "type": "movie",
+        "title": "Documentaries (Movies)",
+        "agent": "tv.plex.agents.movie",
+        "scanner": "Plex Movie",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 1,
+        "uuid": "00000000-0000-4000-8000-000000000003",
+        "updatedAt": 1794963557,
+        "createdAt": 1771663934,
+        "scannedAt": 1796622503,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1775532133,
+        "hidden": 0,
+        "Location": [
+          {
+            "id": 10,
+            "path": "/data/library/documentaries/movies"
+          }
+        ]
+      },
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "1",
+        "type": "movie",
+        "title": "Movies",
+        "agent": "tv.plex.agents.movie",
+        "scanner": "Plex Movie",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 1,
+        "uuid": "00000000-0000-4000-8000-000000000004",
+        "updatedAt": 1785162589,
+        "createdAt": 1771661516,
+        "scannedAt": 1796623103,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1775532619,
+        "hidden": 0,
+        "Location": [
+          {
+            "id": 1,
+            "path": "/data/library/movies"
+          }
+        ]
+      },
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "4",
+        "type": "show",
+        "title": "Anime Shows",
+        "agent": "tv.plex.agents.series",
+        "scanner": "Plex TV Series",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 2,
+        "uuid": "00000000-0000-4000-8000-000000000006",
+        "updatedAt": 1785162589,
+        "createdAt": 1771662813,
+        "scannedAt": 1796622502,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1775532735,
+        "hidden": 0,
+        "Location": [
+          {
+            "id": 4,
+            "path": "/data/library/anime/shows"
+          }
+        ]
+      },
+      {
+        "allowSync": true,
+        "filters": true,
+        "refreshing": false,
+        "key": "9",
+        "type": "show",
+        "title": "Disc Collection (Shows)",
+        "agent": "tv.plex.agents.series",
+        "scanner": "Plex TV Series",
+        "language": "en-US",
+        "metadataAgentProviderGroupId": 2,
+        "uuid": "00000000-0000-4000-8000-000000000007",
+        "updatedAt": 1785162589,
+        "createdAt": 1780723676,
+        "scannedAt": 1796622503,
+        "content": true,
+        "directory": true,
+        "contentChangedAt": 1775539648,
+        "hidden": 0,
+        "Location": [
+          {
+            "id": 9,
+            "path": "/data/discs/Shows"
+          }
+        ]
+      }
+    ]
+  }
+}

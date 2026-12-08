@@ -1,0 +1,870 @@
+{
+  "data": [
+    {
+      "id": "8882",
+      "type": "tvshow",
+      "attributes": {
+        "title": "breaking bad",
+        "original_title": "Breaking Bad",
+        "year": "2008",
+        "imdb_id": 903747,
+        "tmdb_id": 1396,
+        "title_aka": [
+          "На ўсе застаўкі",
+          "В обувките на Сатаната",
+          "ব্রেকিং ব্যাড",
+          "Breaking Bad",
+          "Perníkový táta",
+          "Halvale teele",
+          "بریکینگ بد",
+          "Breaking Bad : Le chimiste",
+          "שובר שורות",
+          "Na putu prema dolje",
+          "Totál szívás",
+          "Ամբողջ ծանրությամբ",
+          "ブレイキング・バッド",
+          "მძიმე დანაშაული",
+          "Бұзықтыққа салыну",
+          "ಬ್ರೇಕಿಂಗ್ ಬ್ಯಾಡ್",
+          "브레이킹 배드",
+          "گۆڕانی خراپ",
+          "Бардык жамандыкка барып",
+          "Bręstantis blogis",
+          "Pārkāpt robežu",
+          "Да станеш лош",
+          "ബ്രേക്കിങ് ബാഡ്",
+          "ब्रेकिंग ब्याड",
+          "ਬਰੇਕਿੰਗ ਬੈਡ",
+          "Во все тяжкие",
+          "බ්‍රේකිං බෑඩ්",
+          "Perníkový tatko",
+          "Kriva pota",
+          "Чиста хемија",
+          "பிரேக்கிங் பேட்",
+          "ดับเครื่องชน คนดีแตก",
+          "Кыек юлдан",
+          "ئەشەددى ئەبلەق",
+          "Пуститися берега",
+          "بریکنگ بیڈ",
+          "Tập làm người xấu",
+          "绝命毒师"
+        ],
+        "feature_id": "8882",
+        "url": "https://www.opensubtitles.com/en/tvshows/2008-breaking-bad",
+        "img_url": "https://s2.opensubtitles.com/features/2/8/8/8882.jpg",
+        "subtitles_count": 394,
+        "subtitles_counts": {
+          "ar": 562,
+          "be": 13,
+          "bg": 189,
+          "bn": 79,
+          "bs": 117,
+          "ca": 21,
+          "cs": 325,
+          "da": 180,
+          "de": 286,
+          "el": 524,
+          "en": 943,
+          "es": 789,
+          "et": 205,
+          "fa": 392,
+          "fi": 244,
+          "fr": 453,
+          "he": 393,
+          "hr": 649,
+          "hu": 330,
+          "id": 291,
+          "is": 62,
+          "it": 436,
+          "ja": 84,
+          "kk": 2,
+          "ko": 205,
+          "mk": 153,
+          "ml": 40,
+          "ms": 23,
+          "nl": 531,
+          "no": 71,
+          "pl": 862,
+          "pt-BR": 866,
+          "pt-PT": 501,
+          "ro": 619,
+          "ru": 217,
+          "si": 4,
+          "sk": 15,
+          "sl": 267,
+          "so": 1,
+          "sq": 9,
+          "sr": 413,
+          "sv": 139,
+          "ta": 2,
+          "th": 180,
+          "tr": 471,
+          "uk": 33,
+          "vi": 253,
+          "ze": 128,
+          "zh-CA": 3,
+          "zh-CN": 86,
+          "zh-TW": 28
+        },
+        "ai_subtitles_counts": {
+          "ar": 3,
+          "ca": 7,
+          "de": 1,
+          "en": 2,
+          "es": 3,
+          "et": 7,
+          "ms": 2,
+          "sv": 2,
+          "uk": 1
+        },
+        "seasons": [
+          {
+            "season_number": 0,
+            "episodes": []
+          },
+          {
+            "season_number": 1,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "Pilot",
+                "feature_id": 178961,
+                "feature_imdb_id": 959621,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/1-pilot-92565"
+              },
+              {
+                "episode_number": 2,
+                "title": "Cat's in the Bag...",
+                "feature_id": 178938,
+                "feature_imdb_id": 1054724,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/2-cat-s-in-the-bag"
+              },
+              {
+                "episode_number": 3,
+                "title": "...And the Bag's in the River",
+                "feature_id": 178937,
+                "feature_imdb_id": 1054725,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/3-and-the-bag-s-in-the-river"
+              },
+              {
+                "episode_number": 4,
+                "title": "Cancer Man",
+                "feature_id": 656244,
+                "feature_imdb_id": 1054726,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/4-cancer-man"
+              },
+              {
+                "episode_number": 5,
+                "title": "Gray Matter",
+                "feature_id": 178946,
+                "feature_imdb_id": 1054727,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/5-gray-matter"
+              },
+              {
+                "episode_number": 6,
+                "title": "Crazy Handful of Nothin'",
+                "feature_id": 178943,
+                "feature_imdb_id": 1054728,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/6-crazy-handful-of-nothin"
+              },
+              {
+                "episode_number": 7,
+                "title": "A No Rough Stuff Type Deal",
+                "feature_id": 178952,
+                "feature_imdb_id": 1054729,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/1/episodes/7-a-no-rough-stuff-type-deal"
+              }
+            ]
+          },
+          {
+            "season_number": 2,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "Seven Thirty-Seven",
+                "feature_id": 178936,
+                "feature_imdb_id": 1232244,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/1-seven-thirty-seven"
+              },
+              {
+                "episode_number": 2,
+                "title": "Grilled",
+                "feature_id": 178935,
+                "feature_imdb_id": 1232249,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/2-grilled"
+              },
+              {
+                "episode_number": 3,
+                "title": "Bit by a Dead Bee",
+                "feature_id": 178950,
+                "feature_imdb_id": 1232250,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/3-bit-by-a-dead-bee"
+              },
+              {
+                "episode_number": 4,
+                "title": "Down",
+                "feature_id": 178949,
+                "feature_imdb_id": 1232251,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/4-down"
+              },
+              {
+                "episode_number": 5,
+                "title": "Breakage",
+                "feature_id": 178953,
+                "feature_imdb_id": 1232252,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/5-breakage"
+              },
+              {
+                "episode_number": 6,
+                "title": "Peekaboo",
+                "feature_id": 656240,
+                "feature_imdb_id": 1232253,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/6-peekaboo"
+              },
+              {
+                "episode_number": 7,
+                "title": "Negro y Azul",
+                "feature_id": 178933,
+                "feature_imdb_id": 1232254,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/7-negro-y-azul"
+              },
+              {
+                "episode_number": 8,
+                "title": "Better Call Saul",
+                "feature_id": 656242,
+                "feature_imdb_id": 1232255,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/8-better-call-saul"
+              },
+              {
+                "episode_number": 9,
+                "title": "4 Days Out",
+                "feature_id": 178945,
+                "feature_imdb_id": 1232256,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/9-4-days-out"
+              },
+              {
+                "episode_number": 10,
+                "title": "Over",
+                "feature_id": 178939,
+                "feature_imdb_id": 1232245,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/10-over"
+              },
+              {
+                "episode_number": 11,
+                "title": "Mandala",
+                "feature_id": 178941,
+                "feature_imdb_id": 1232246,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/11-mandala"
+              },
+              {
+                "episode_number": 12,
+                "title": "Phoenix",
+                "feature_id": 178942,
+                "feature_imdb_id": 1232247,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/12-phoenix"
+              },
+              {
+                "episode_number": 13,
+                "title": "ABQ",
+                "feature_id": 656236,
+                "feature_imdb_id": 1232248,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/2/episodes/13-abq"
+              }
+            ]
+          },
+          {
+            "season_number": 3,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "No Más",
+                "feature_id": 178934,
+                "feature_imdb_id": 1528116,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/1-no-mas"
+              },
+              {
+                "episode_number": 2,
+                "title": "Caballo sin Nombre",
+                "feature_id": 178962,
+                "feature_imdb_id": 1615186,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/2-caballo-sin-nombre"
+              },
+              {
+                "episode_number": 3,
+                "title": "I.F.T.",
+                "feature_id": 656231,
+                "feature_imdb_id": 1615187,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/3-i-f-t"
+              },
+              {
+                "episode_number": 4,
+                "title": "Green Light",
+                "feature_id": 656238,
+                "feature_imdb_id": 1615554,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/4-green-light"
+              },
+              {
+                "episode_number": 5,
+                "title": "Más",
+                "feature_id": 178963,
+                "feature_imdb_id": 1615555,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/5-mas"
+              },
+              {
+                "episode_number": 6,
+                "title": "Sunset",
+                "feature_id": 656230,
+                "feature_imdb_id": 1615556,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/6-sunset"
+              },
+              {
+                "episode_number": 7,
+                "title": "One Minute",
+                "feature_id": 656246,
+                "feature_imdb_id": 1615944,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/7-one-minute"
+              },
+              {
+                "episode_number": 8,
+                "title": "I See You",
+                "feature_id": 178964,
+                "feature_imdb_id": 1615557,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/8-i-see-you"
+              },
+              {
+                "episode_number": 9,
+                "title": "Kafkaesque",
+                "feature_id": 178944,
+                "feature_imdb_id": 1615558,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/9-kafkaesque"
+              },
+              {
+                "episode_number": 10,
+                "title": "Fly",
+                "feature_id": 178965,
+                "feature_imdb_id": 1615550,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/10-fly"
+              },
+              {
+                "episode_number": 11,
+                "title": "Abiquiu",
+                "feature_id": 178966,
+                "feature_imdb_id": 1615551,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/11-abiquiu"
+              },
+              {
+                "episode_number": 12,
+                "title": "Half Measures",
+                "feature_id": 178968,
+                "feature_imdb_id": 1615552,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/12-half-measures"
+              },
+              {
+                "episode_number": 13,
+                "title": "Full Measure",
+                "feature_id": 656245,
+                "feature_imdb_id": 1615553,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/3/episodes/13-full-measure"
+              }
+            ]
+          },
+          {
+            "season_number": 4,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "Box Cutter",
+                "feature_id": 178947,
+                "feature_imdb_id": 1683084,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/1-box-cutter"
+              },
+              {
+                "episode_number": 2,
+                "title": "Thirty-Eight Snub",
+                "feature_id": 656243,
+                "feature_imdb_id": 1683089,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/2-thirty-eight-snub"
+              },
+              {
+                "episode_number": 3,
+                "title": "Open House",
+                "feature_id": 656239,
+                "feature_imdb_id": 1683090,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/3-open-house-69895"
+              },
+              {
+                "episode_number": 4,
+                "title": "Bullet Points",
+                "feature_id": 178948,
+                "feature_imdb_id": 1683091,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/4-bullet-points"
+              },
+              {
+                "episode_number": 5,
+                "title": "Shotgun",
+                "feature_id": 178954,
+                "feature_imdb_id": 1683092,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/5-shotgun"
+              },
+              {
+                "episode_number": 6,
+                "title": "Cornered",
+                "feature_id": 178951,
+                "feature_imdb_id": 1683093,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/6-cornered"
+              },
+              {
+                "episode_number": 7,
+                "title": "Problem Dog",
+                "feature_id": 178955,
+                "feature_imdb_id": 1683094,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/7-problem-dog"
+              },
+              {
+                "episode_number": 8,
+                "title": "Hermanos",
+                "feature_id": 178956,
+                "feature_imdb_id": 1683095,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/8-hermanos"
+              },
+              {
+                "episode_number": 9,
+                "title": "Bug",
+                "feature_id": 178958,
+                "feature_imdb_id": 1683096,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/9-bug"
+              },
+              {
+                "episode_number": 10,
+                "title": "Salud",
+                "feature_id": 178957,
+                "feature_imdb_id": 1683085,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/10-salud"
+              },
+              {
+                "episode_number": 11,
+                "title": "Crawl Space",
+                "feature_id": 178959,
+                "feature_imdb_id": 1683086,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/11-crawl-space"
+              },
+              {
+                "episode_number": 12,
+                "title": "End Times",
+                "feature_id": 178960,
+                "feature_imdb_id": 1683087,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/12-end-times"
+              },
+              {
+                "episode_number": 13,
+                "title": "Face Off",
+                "feature_id": 656247,
+                "feature_imdb_id": 1683088,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/4/episodes/13-face-off"
+              }
+            ]
+          },
+          {
+            "season_number": 5,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "Live Free or Die",
+                "feature_id": 178967,
+                "feature_imdb_id": 2081647,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/1-live-free-or-die"
+              },
+              {
+                "episode_number": 2,
+                "title": "Madrigal",
+                "feature_id": 656237,
+                "feature_imdb_id": 2301457,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/2-madrigal"
+              },
+              {
+                "episode_number": 3,
+                "title": "Hazard Pay",
+                "feature_id": 178969,
+                "feature_imdb_id": 2301459,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/3-hazard-pay"
+              },
+              {
+                "episode_number": 4,
+                "title": "Fifty-One",
+                "feature_id": 178971,
+                "feature_imdb_id": 2301461,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/4-fifty-one"
+              },
+              {
+                "episode_number": 5,
+                "title": "Dead Freight",
+                "feature_id": 178970,
+                "feature_imdb_id": 2301463,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/5-dead-freight"
+              },
+              {
+                "episode_number": 6,
+                "title": "Buyout",
+                "feature_id": 178972,
+                "feature_imdb_id": 2301465,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/6-buyout"
+              },
+              {
+                "episode_number": 7,
+                "title": "Say My Name",
+                "feature_id": 178977,
+                "feature_imdb_id": 2301467,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/7-say-my-name"
+              },
+              {
+                "episode_number": 8,
+                "title": "Gliding Over All",
+                "feature_id": 178974,
+                "feature_imdb_id": 2301469,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/8-gliding-over-all"
+              },
+              {
+                "episode_number": 9,
+                "title": "Blood Money",
+                "feature_id": 178978,
+                "feature_imdb_id": 2301471,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/9-blood-money"
+              },
+              {
+                "episode_number": 10,
+                "title": "Buried",
+                "feature_id": 178976,
+                "feature_imdb_id": 2301443,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/10-buried"
+              },
+              {
+                "episode_number": 11,
+                "title": "Confessions",
+                "feature_id": 178973,
+                "feature_imdb_id": 2301445,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/11-confessions"
+              },
+              {
+                "episode_number": 12,
+                "title": "Rabid Dog",
+                "feature_id": 178975,
+                "feature_imdb_id": 2301447,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/12-rabid-dog"
+              },
+              {
+                "episode_number": 13,
+                "title": "To'hajiilee",
+                "feature_id": 656234,
+                "feature_imdb_id": 2301449,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/13-to-hajiilee"
+              },
+              {
+                "episode_number": 14,
+                "title": "Ozymandias",
+                "feature_id": 178979,
+                "feature_imdb_id": 2301451,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/14-ozymandias"
+              },
+              {
+                "episode_number": 15,
+                "title": "Granite State",
+                "feature_id": 656241,
+                "feature_imdb_id": 2301453,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/15-granite-state"
+              },
+              {
+                "episode_number": 16,
+                "title": "Felina",
+                "feature_id": 178983,
+                "feature_imdb_id": 2301455,
+                "slug": "/current_locale/tvshows/2008-breaking-bad/seasons/5/episodes/16-felina"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "12332",
+      "type": "tvshow",
+      "attributes": {
+        "title": "breaking bad: original minisodes",
+        "original_title": null,
+        "year": "2009",
+        "imdb_id": 2387761,
+        "tmdb_id": null,
+        "title_aka": [
+          "Breaking Bad: Original Minisodes"
+        ],
+        "feature_id": "12332",
+        "url": "https://www.opensubtitles.com/en/tvshows/2009-breaking-bad-original-minisodes",
+        "img_url": "https://s4.opensubtitles.com/features/2/3/3/12332.jpg",
+        "subtitles_count": 12,
+        "subtitles_counts": {
+          "en": 5,
+          "fa": 8,
+          "fr": 6,
+          "id": 4,
+          "pt-BR": 1,
+          "ro": 5,
+          "tr": 2
+        },
+        "ai_subtitles_counts": {},
+        "seasons": [
+          {
+            "season_number": 1,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "\"Breaking Bad: Original Minisodes\" Good Cop, Bad Cop",
+                "feature_id": 143016,
+                "feature_imdb_id": 2392713,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/1/episodes/1-breaking-bad-original-minisodes-good-cop-bad-cop"
+              },
+              {
+                "episode_number": 2,
+                "title": "\"Breaking Bad: Original Minisodes\" Wedding Day",
+                "feature_id": 1675305,
+                "feature_imdb_id": 2392721,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/1/episodes/2-breaking-bad-original-minisodes-wedding-day"
+              },
+              {
+                "episode_number": 3,
+                "title": "\"Breaking Bad: Original Minisodes\" TwaÃ¼ghtHammÃ«r",
+                "feature_id": 1675308,
+                "feature_imdb_id": 2392719,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/1/episodes/3-breaking-bad-original-minisodes-twaa-ghthamma-r"
+              },
+              {
+                "episode_number": 4,
+                "title": "\"Breaking Bad: Original Minisodes\" Marie's Confession",
+                "feature_id": 1675317,
+                "feature_imdb_id": 2392715,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/1/episodes/4-breaking-bad-original-minisodes-marie-s-confession"
+              },
+              {
+                "episode_number": 5,
+                "title": "\"Breaking Bad: Original Minisodes\" The Break In",
+                "feature_id": 1675322,
+                "feature_imdb_id": 2392717,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/1/episodes/5-breaking-bad-original-minisodes-the-break-in"
+              }
+            ]
+          },
+          {
+            "season_number": 2,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "\"Breaking Bad: Original Minisodes\" Live Saul Cam",
+                "feature_id": 143018,
+                "feature_imdb_id": 2433184,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/2/episodes/1-breaking-bad-original-minisodes-live-saul-cam"
+              },
+              {
+                "episode_number": 4,
+                "title": "\"Breaking Bad: Original Minisodes\" Wendy",
+                "feature_id": 143025,
+                "feature_imdb_id": 2433208,
+                "slug": "/current_locale/tvshows/2009-breaking-bad-original-minisodes/seasons/2/episodes/4-breaking-bad-original-minisodes-wendy"
+              }
+            ]
+          },
+          {
+            "season_number": 3,
+            "episodes": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "2805045",
+      "type": "tvshow",
+      "attributes": {
+        "title": "the bad guys: breaking in",
+        "original_title": null,
+        "year": "2025",
+        "imdb_id": 31392119,
+        "tmdb_id": null,
+        "title_aka": [
+          "The Bad Guys: Breaking In"
+        ],
+        "feature_id": "2805045",
+        "url": "https://www.opensubtitles.com/en/tvshows/2025-the-bad-guys-breaking-in",
+        "img_url": "https://s9.opensubtitles.com/features/5/4/0/2805045.jpg",
+        "subtitles_count": 59,
+        "subtitles_counts": {
+          "ar": 19,
+          "de": 19,
+          "ea": 9,
+          "el": 1,
+          "en": 18,
+          "es": 9,
+          "fi": 19,
+          "fr": 9,
+          "he": 1,
+          "hr": 19,
+          "id": 38,
+          "ja": 29,
+          "ms": 9,
+          "nl": 19,
+          "pl": 19,
+          "pt-BR": 28,
+          "pt-PT": 19,
+          "ro": 9,
+          "ru": 9,
+          "sv": 9,
+          "tr": 19,
+          "vi": 19,
+          "zh-CN": 1
+        },
+        "ai_subtitles_counts": {},
+        "seasons": [
+          {
+            "season_number": 1,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "\"The Bad Guys: Breaking In\" Episode #1.1",
+                "feature_id": 2805056,
+                "feature_imdb_id": 38636741,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/1-the-bad-guys-breaking-in-episode-1-1"
+              },
+              {
+                "episode_number": 2,
+                "title": "\"The Bad Guys: Breaking In\" Episode #1.2",
+                "feature_id": 2805516,
+                "feature_imdb_id": 38867974,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/2-the-bad-guys-breaking-in-episode-1-2"
+              },
+              {
+                "episode_number": 3,
+                "title": "\"The Bad Guys: Breaking In\" Down With The New, In with the Old",
+                "feature_id": 2805057,
+                "feature_imdb_id": 31433886,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/3-the-bad-guys-breaking-in-down-with-the-new-in-with-the-old"
+              },
+              {
+                "episode_number": 4,
+                "title": "\"The Bad Guys: Breaking In\" The Bad Homewreckers",
+                "feature_id": 2805061,
+                "feature_imdb_id": 31416161,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/4-the-bad-guys-breaking-in-the-bad-homewreckers"
+              },
+              {
+                "episode_number": 5,
+                "title": "\"The Bad Guys: Breaking In\" Donut Mess With Me",
+                "feature_id": 2805058,
+                "feature_imdb_id": 31645670,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/5-the-bad-guys-breaking-in-donut-mess-with-me"
+              },
+              {
+                "episode_number": 6,
+                "title": "\"The Bad Guys: Breaking In\" Episode #1.6",
+                "feature_id": 2805514,
+                "feature_imdb_id": 38875671,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/6-the-bad-guys-breaking-in-episode-1-6"
+              },
+              {
+                "episode_number": 7,
+                "title": "\"The Bad Guys: Breaking In\" Episode #1.7",
+                "feature_id": 2805515,
+                "feature_imdb_id": 38875672,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/7-the-bad-guys-breaking-in-episode-1-7"
+              },
+              {
+                "episode_number": 8,
+                "title": "\"The Bad Guys: Breaking In\" Episode #1.8",
+                "feature_id": 2805513,
+                "feature_imdb_id": 38875674,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/8-the-bad-guys-breaking-in-episode-1-8"
+              },
+              {
+                "episode_number": 9,
+                "title": "\"The Bad Guys: Breaking In\" Episode #1.9",
+                "feature_id": 2805517,
+                "feature_imdb_id": 38875675,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/1/episodes/9-the-bad-guys-breaking-in-episode-1-9"
+              }
+            ]
+          },
+          {
+            "season_number": 2,
+            "episodes": [
+              {
+                "episode_number": 1,
+                "title": "\"The Bad Guys: Breaking In\" The Heist-Over",
+                "feature_id": 2949048,
+                "feature_imdb_id": 40421043,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/1-the-bad-guys-breaking-in-the-heist-over"
+              },
+              {
+                "episode_number": 2,
+                "title": "\"The Bad Guys: Breaking In\" The Con Test",
+                "feature_id": 2949117,
+                "feature_imdb_id": 41360519,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/2-the-bad-guys-breaking-in-the-con-test"
+              },
+              {
+                "episode_number": 3,
+                "title": "\"The Bad Guys: Breaking In\" Natural Heistory",
+                "feature_id": 2949124,
+                "feature_imdb_id": 41360587,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/3-the-bad-guys-breaking-in-natural-heistory"
+              },
+              {
+                "episode_number": 4,
+                "title": "\"The Bad Guys: Breaking In\" A Nice Day for a Bad Wedding",
+                "feature_id": 2949116,
+                "feature_imdb_id": 41360683,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/4-the-bad-guys-breaking-in-a-nice-day-for-a-bad-wedding"
+              },
+              {
+                "episode_number": 5,
+                "title": "\"The Bad Guys: Breaking In\" Me Mentor Mori",
+                "feature_id": 2949122,
+                "feature_imdb_id": 41360733,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/5-the-bad-guys-breaking-in-me-mentor-mori"
+              },
+              {
+                "episode_number": 6,
+                "title": "\"The Bad Guys: Breaking In\" Double Jeopardy",
+                "feature_id": 2949118,
+                "feature_imdb_id": 41360770,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/6-the-bad-guys-breaking-in-double-jeopardy"
+              },
+              {
+                "episode_number": 7,
+                "title": "\"The Bad Guys: Breaking In\" I, Webs",
+                "feature_id": 2949119,
+                "feature_imdb_id": 41360786,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/7-the-bad-guys-breaking-in-i-webs"
+              },
+              {
+                "episode_number": 8,
+                "title": "\"The Bad Guys: Breaking In\" Bad Actors",
+                "feature_id": 2949120,
+                "feature_imdb_id": 41360833,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/8-the-bad-guys-breaking-in-bad-actors"
+              },
+              {
+                "episode_number": 9,
+                "title": "\"The Bad Guys: Breaking In\" Fear the Ripper",
+                "feature_id": 2949121,
+                "feature_imdb_id": 41360870,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/9-the-bad-guys-breaking-in-fear-the-ripper"
+              },
+              {
+                "episode_number": 10,
+                "title": "\"The Bad Guys: Breaking In\" Fear the Ripper Pt. 2",
+                "feature_id": 2949123,
+                "feature_imdb_id": 41360933,
+                "slug": "/current_locale/tvshows/2025-the-bad-guys-breaking-in/seasons/2/episodes/10-the-bad-guys-breaking-in-fear-the-ripper-pt-2"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
