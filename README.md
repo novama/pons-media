@@ -34,10 +34,16 @@ attribution).
 dotnet build -c Release
 dotnet test -c Release
 dotnet pack -c Release -o artifacts
+bash .github/scripts/test-packages.sh artifacts
 ```
 
 Requires the .NET SDK pinned in `global.json`. The tests use recorded responses and make no network
 calls.
+
+The package smoke test installs the newly packed libraries into an isolated consumer and NuGet cache. It checks
+dependency injection, startup validation, public APIs and JSON handling with fake HTTP responses. The script needs
+Bash (Git Bash on Windows); dependency restore may access nuget.org, but no service API is called. Use an artifacts
+directory with exactly one `.nupkg` per package. CI runs this check after packing on its primary operating system.
 
 ## Releasing
 
@@ -50,6 +56,9 @@ workflow builds, tests and publishes only that package to nuget.org.
 3. Push at most three tags at a time, ideally one per push: GitHub creates no events, and so
    starts no release, for a push of more than three tags. A tag pushed that way can be deleted
    from GitHub and pushed again while it has no release yet.
+4. After a successful publication, update that package's `PackageValidationBaselineVersion` to the published
+   version in a follow-up pull request. Keep the previous published baseline while preparing a release, so packing
+   never depends on a version that has not reached nuget.org yet.
 
 ## Support and contributions
 
