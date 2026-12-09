@@ -1,3 +1,1 @@
 #nullable enable
-Pons.Tmdb.TmdbOptions.ResponseBodyTimeout.get -> System.TimeSpan
-Pons.Tmdb.TmdbOptions.ResponseBodyTimeout.set -> void

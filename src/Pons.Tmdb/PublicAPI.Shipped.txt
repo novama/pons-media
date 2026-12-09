@@ -697,3 +697,5 @@ static Pons.Tmdb.TmdbTv.operator !=(Pons.Tmdb.TmdbTv? left, Pons.Tmdb.TmdbTv? ri
 static Pons.Tmdb.TmdbTv.operator ==(Pons.Tmdb.TmdbTv? left, Pons.Tmdb.TmdbTv? right) -> bool
 static Pons.Tmdb.TmdbTvResult.operator !=(Pons.Tmdb.TmdbTvResult? left, Pons.Tmdb.TmdbTvResult? right) -> bool
 static Pons.Tmdb.TmdbTvResult.operator ==(Pons.Tmdb.TmdbTvResult? left, Pons.Tmdb.TmdbTvResult? right) -> bool
+Pons.Tmdb.TmdbOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.Tmdb.TmdbOptions.ResponseBodyTimeout.set -> void

@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-08
+
 ### Added
 
 - `PlexOptions.ResponseBodyTimeout`, a separate deadline for reading response bodies (30 seconds by default).

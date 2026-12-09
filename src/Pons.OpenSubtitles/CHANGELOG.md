@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-08
+
+### Breaking changes
+
+- Incomplete account credentials now fail startup validation instead of silently using anonymous access. Supply
+  both `Username` and `Password`, or remove both for anonymous access. Existing configurations with both credentials
+  or neither need no credential changes.
+
 ### Added
 
 - `OpenSubtitlesOptions.ResponseBodyTimeout`, a separate deadline for reading response bodies and subtitle files
@@ -14,8 +22,8 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
-- Startup validation now requires both account credentials or neither, and rejects malformed user agents, relative
-  or non-HTTP(S) base addresses, queries or fragments, and invalid request intervals or body deadlines.
+- Startup validation rejects malformed user agents, relative or non-HTTP(S) base addresses, queries or fragments,
+  and invalid request intervals or body deadlines.
 
 ### Fixed
 

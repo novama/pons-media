@@ -342,3 +342,6 @@ static Pons.Plex.PlexServiceCollectionExtensions.AddPlex(this Microsoft.Extensio
 static Pons.Plex.PlexServiceCollectionExtensions.AddPlex(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Plex.PlexOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Pons.Plex.PlexTag.operator !=(Pons.Plex.PlexTag? left, Pons.Plex.PlexTag? right) -> bool
 static Pons.Plex.PlexTag.operator ==(Pons.Plex.PlexTag? left, Pons.Plex.PlexTag? right) -> bool
+Pons.Plex.PlexOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.Plex.PlexOptions.ResponseBodyTimeout.set -> void
+Pons.Plex.PlexLibrarySection.Contains(string! path, bool caseSensitive) -> bool
