@@ -422,3 +422,5 @@ static Pons.OpenSubtitles.SubtitlePage.operator !=(Pons.OpenSubtitles.SubtitlePa
 static Pons.OpenSubtitles.SubtitlePage.operator ==(Pons.OpenSubtitles.SubtitlePage? left, Pons.OpenSubtitles.SubtitlePage? right) -> bool
 static Pons.OpenSubtitles.SubtitleSearch.operator !=(Pons.OpenSubtitles.SubtitleSearch? left, Pons.OpenSubtitles.SubtitleSearch? right) -> bool
 static Pons.OpenSubtitles.SubtitleSearch.operator ==(Pons.OpenSubtitles.SubtitleSearch? left, Pons.OpenSubtitles.SubtitleSearch? right) -> bool
+Pons.OpenSubtitles.OpenSubtitlesOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.OpenSubtitles.OpenSubtitlesOptions.ResponseBodyTimeout.set -> void
