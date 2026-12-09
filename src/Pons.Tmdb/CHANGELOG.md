@@ -6,6 +6,17 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `TmdbOptions.ResponseBodyTimeout`, a separate deadline for reading response bodies (30 seconds by default).
+- Package compatibility validation against version 1.0.1.
+
+### Fixed
+
+- Successful and error response bodies now observe the body deadline and caller cancellation.
+- Custom base addresses without a trailing slash preserve the API path when resolving endpoints.
+- Startup validation rejects relative or non-HTTP(S) base addresses, queries or fragments, and invalid body deadlines.
+
 ## [1.0.1] - 2026-12-07
 
 ### Changed

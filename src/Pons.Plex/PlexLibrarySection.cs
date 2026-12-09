@@ -73,18 +73,29 @@ public sealed record PlexLibrarySection
     ///     Slashes and backslashes are the same and letter case is ignored, so a Windows path matches whatever the
     ///     separator.
     /// </remarks>
-    public bool Contains(string path)
+    public bool Contains(string path) => Contains(path, caseSensitive: false);
+
+    /// <summary>Gets whether a path is in this section, using the server's path case rules.</summary>
+    /// <param name="path">The path, as the server sees it.</param>
+    /// <param name="caseSensitive">Whether the server distinguishes letter case in paths.</param>
+    /// <returns>Whether the path is a section folder or is inside one.</returns>
+    public bool Contains(string path, bool caseSensitive)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        var comparison = caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
         var candidate = Normalize(path);
         return Locations.Any(location =>
         {
             var folder = Normalize(location.Path);
             return folder.Length > 0 &&
-                   (candidate.Equals(folder, StringComparison.OrdinalIgnoreCase) ||
-                    candidate.StartsWith(folder + "/", StringComparison.OrdinalIgnoreCase));
+                   (candidate.Equals(folder, comparison) ||
+                    candidate.StartsWith(folder.EndsWith('/') ? folder : folder + "/", comparison));
         });
     }
 
-    private static string Normalize(string path) => path.Replace('\\', '/').TrimEnd('/');
+    private static string Normalize(string path)
+    {
+        var normalized = path.Replace('\\', '/');
+        return normalized.Length > 0 && normalized.All(c => c == '/') ? "/" : normalized.TrimEnd('/');
+    }
 }

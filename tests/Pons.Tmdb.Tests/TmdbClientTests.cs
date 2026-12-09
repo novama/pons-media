@@ -39,6 +39,19 @@ public sealed class TmdbClientTests
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
+    [Fact]
+    public async Task BaseAddress_WithoutTrailingSlash_PreservesTheApiPath()
+    {
+        var client = new TmdbClient(new HttpClient(_handler), Options.Create(new TmdbOptions
+        {
+            AccessToken = "token",
+            BaseAddress = new Uri("https://api.themoviedb.org/3"),
+        }));
+
+        (await client.GetMovieAsync(138, Token)).ShouldNotBeNull();
+        _handler.Requests.ShouldHaveSingleItem().RequestUri!.AbsolutePath.ShouldBe("/3/movie/138");
+    }
+
     private TmdbClient Client(string? language = null) =>
         new(new HttpClient(_handler), Options.Create(new TmdbOptions { AccessToken = "test-token", Language = language }));
 

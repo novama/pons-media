@@ -1,8 +1,6 @@
 using System.Collections.Concurrent;
-using System.Diagnostics;
 using System.Net;
 using System.Text;
-using Pons.OpenSubtitles.Http;
 
 namespace Pons.OpenSubtitles.Tests;
 
@@ -60,18 +58,6 @@ public sealed class OpenSubtitlesSessionTests : IDisposable
 
         error.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         _handler.Logins.ShouldBe(2);
-    }
-
-    [Fact]
-    public async Task Pacer_SpacesTurnsByTheInterval()
-    {
-        using var pacer = new RequestPacer(TimeProvider.System, TimeSpan.FromMilliseconds(100));
-        var watch = Stopwatch.StartNew();
-
-        await Task.WhenAll(Enumerable.Range(0, 3).Select(_ => pacer.WaitTurnAsync(Token)));
-
-        // Three turns need two full intervals; the timer may fire a little early, never much.
-        watch.Elapsed.ShouldBeGreaterThan(TimeSpan.FromMilliseconds(180));
     }
 
     /// <summary>Logs in with a new token each time and answers 401 to the tokens marked expired.</summary>

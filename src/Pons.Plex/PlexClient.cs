@@ -18,6 +18,9 @@ namespace Pons.Plex;
 ///     Every request carries the token and the client identification headers and asks for JSON. An item that does not
 ///     exist is <see langword="null" />; any other error throws <see cref="PlexException" />, never with the token.
 ///     Retries belong to the <see cref="HttpClient" /> pipeline, as <c>AddPlex</c> sets them up.
+///     Response bodies have a separate deadline set by <see cref="PlexOptions.ResponseBodyTimeout" />.
+///     A body deadline or caller cancellation throws <see cref="OperationCanceledException" />; partially read
+///     bodies are not retried.
 /// </remarks>
 /// <param name="httpClient">The HTTP client; its base address is not used.</param>
 /// <param name="options">The settings.</param>
@@ -217,7 +220,9 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
 
             try
             {
-                return await answer.Content.ReadFromJsonAsync(typeInfo, cancellationToken).ConfigureAwait(false);
+                using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
+                return await answer.Content.ReadFromJsonAsync(typeInfo, bodyTimeout.Token).ConfigureAwait(false);
             }
             catch (JsonException e)
             {

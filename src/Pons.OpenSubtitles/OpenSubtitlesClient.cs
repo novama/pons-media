@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Serialization.Metadata;
@@ -12,6 +13,11 @@ namespace Pons.OpenSubtitles;
 ///     quota, languages, file-name parsing, title and subtitle search, download links and files.
 /// </summary>
 /// <remarks>
+///     <para>
+///         Response bodies have a separate deadline set by <see cref="OpenSubtitlesOptions.ResponseBodyTimeout" />.
+///         A body deadline or caller cancellation throws <see cref="OperationCanceledException" />; partially read
+///         bodies are not retried.
+///     </para>
 ///     <para>
 ///         One instance keeps the session: with an account it logs in before the first request, sends the token
 ///         with every request to the address the login returned, and logs in again once when the token is refused.
@@ -122,6 +128,7 @@ public sealed class OpenSubtitlesClient : IDisposable
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A page of results.</returns>
     /// <exception cref="ArgumentException">The search has no language or nothing to search by.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The search page is below one.</exception>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
     public Task<SubtitlePage> SearchAsync(SubtitleSearch search, CancellationToken cancellationToken = default)
     {
@@ -150,7 +157,7 @@ public sealed class OpenSubtitlesClient : IDisposable
     /// <param name="download">The answer of <see cref="GetDownloadAsync" />.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The bytes of the file.</returns>
-    /// <exception cref="OpenSubtitlesException">The link did not give a file.</exception>
+    /// <exception cref="OpenSubtitlesException">The link did not give a file, or the file exceeds 10 MiB.</exception>
     public async Task<byte[]> DownloadFileAsync(SubtitleDownload download, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(download);
@@ -165,10 +172,38 @@ public sealed class OpenSubtitlesClient : IDisposable
 
         if (response.Content.Headers.ContentLength > MaxFileLength)
         {
-            throw new OpenSubtitlesException($"The subtitle file '{download.FileName}' is larger than 10 MB.");
+            throw new OpenSubtitlesException($"The subtitle file '{download.FileName}' is larger than 10 MiB.");
         }
 
-        return await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
+        using var input = await response.Content.ReadAsStreamAsync(bodyTimeout.Token).ConfigureAwait(false);
+        using var output = new MemoryStream();
+        var buffer = ArrayPool<byte>.Shared.Rent(81920);
+        try
+        {
+            while (true)
+            {
+                // Read at most one byte past the limit, even when the server omits or understates its length.
+                var capacity = (int)Math.Min(buffer.Length, MaxFileLength - output.Length + 1);
+                var read = await input.ReadAsync(buffer.AsMemory(0, capacity), bodyTimeout.Token).ConfigureAwait(false);
+                if (read == 0)
+                {
+                    return output.ToArray();
+                }
+
+                if (output.Length + read > MaxFileLength)
+                {
+                    throw new OpenSubtitlesException($"The subtitle file '{download.FileName}' is larger than 10 MiB.");
+                }
+
+                output.Write(buffer, 0, read);
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
+        }
     }
 
     /// <inheritdoc />
@@ -197,13 +232,15 @@ public sealed class OpenSubtitlesClient : IDisposable
                 continue;
             }
 
+            using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
             if (!response.IsSuccessStatusCode)
             {
-                throw await OpenSubtitlesTransport.ErrorAsync(response, endpoint, countsDownload, cancellationToken)
+                throw await OpenSubtitlesTransport.ErrorAsync(response, endpoint, countsDownload, bodyTimeout.Token)
                     .ConfigureAwait(false);
             }
 
-            return await OpenSubtitlesTransport.ReadAsync(response, typeInfo, endpoint, cancellationToken)
+            return await OpenSubtitlesTransport.ReadAsync(response, typeInfo, endpoint, bodyTimeout.Token)
                 .ConfigureAwait(false);
         }
     }

@@ -64,6 +64,10 @@ options are validated when the host starts.
 `RefreshSectionAsync` uses `POST`, as the published API document says (Plex Media Server 1.43 accepts it); a server
 that answers 405 to it is asked again with `GET`, as older servers expect.
 
+`PlexLibrarySection.Contains(path)` treats both separators alike and ignores letter case. For a case-sensitive
+server, use `Contains(path, caseSensitive: true)`. The comparison follows the server's paths, independently of the
+operating system running your application. Root library folders such as `/` and `C:\` are supported.
+
 Search results group items by kind. Besides movies, shows and episodes they can hold tags, such as actors and
 collections: such an item has `Type` `tag`, its name in `Title`, and in `Key` the path that lists the items that
 carry it.
@@ -74,6 +78,12 @@ carry it.
 `Microsoft.Extensions.Http.Resilience`, with its defaults: a total timeout of 30 s, up to 3 retries with exponential
 backoff and jitter for 408, 429, 5xx and network errors (honoring `Retry-After`), a circuit breaker and a timeout of
 10 s per attempt.
+
+These pipeline timeouts cover receiving the response headers. Reading each body has its own
+`PlexOptions.ResponseBodyTimeout` (30 s by default). A body deadline or caller cancellation throws
+`OperationCanceledException`; partially read responses are not retried. Base addresses must be absolute HTTP(S)
+URLs without a query or fragment. Invalid addresses and nonpositive or unsupported body deadlines fail options
+validation at startup.
 
 Change it through the named options `<HttpClientName>-standard`:
 

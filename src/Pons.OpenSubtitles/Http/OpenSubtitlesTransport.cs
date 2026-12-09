@@ -50,6 +50,7 @@ internal sealed class OpenSubtitlesTransport : IDisposable
     /// <returns>The answer, with its headers read.</returns>
     public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        // Keep standalone clients paced too; the factory's inner handler also covers retry attempts.
         await _pacer.WaitTurnAsync(cancellationToken).ConfigureAwait(false);
         return await _http().SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);

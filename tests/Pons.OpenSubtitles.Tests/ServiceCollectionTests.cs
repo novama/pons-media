@@ -14,6 +14,7 @@ public sealed class ServiceCollectionTests
             ["OpenSubtitles:ApiKey"] = "key",
             ["OpenSubtitles:UserAgent"] = "MyApp v1.0",
             ["OpenSubtitles:Username"] = "someone",
+            ["OpenSubtitles:Password"] = "test-password",
         }).Build();
         using var provider = new ServiceCollection().AddOpenSubtitles(configuration, "OpenSubtitles").BuildServiceProvider();
 

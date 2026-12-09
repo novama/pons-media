@@ -11,13 +11,25 @@ internal sealed class MillisecondsConverter : JsonConverter<TimeSpan?>
         reader.TokenType switch
         {
             JsonTokenType.Null => null,
-            JsonTokenType.Number => TimeSpan.FromMilliseconds(reader.GetInt64()),
+            JsonTokenType.Number => FromMilliseconds(reader.GetInt64()),
             JsonTokenType.String => long.TryParse(reader.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture,
                 out var value)
-                ? TimeSpan.FromMilliseconds(value)
+                ? FromMilliseconds(value)
                 : null,
             _ => throw new JsonException($"Expected a number of milliseconds, found {reader.TokenType}."),
         };
+
+    private static TimeSpan FromMilliseconds(long value)
+    {
+        try
+        {
+            return TimeSpan.FromMilliseconds(value);
+        }
+        catch (ArgumentOutOfRangeException e)
+        {
+            throw new JsonException("The duration is outside the supported time span range.", e);
+        }
+    }
 
     public override void Write(Utf8JsonWriter writer, TimeSpan? value, JsonSerializerOptions options)
     {

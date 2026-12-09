@@ -6,7 +6,7 @@ internal sealed class RequestPacer : IDisposable
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly TimeProvider _time;
     private readonly TimeSpan _interval;
-    private DateTimeOffset _next;
+    private long? _previous;
 
     /// <summary>Initializes a new instance of the <see cref="RequestPacer" /> class.</summary>
     /// <param name="time">The clock.</param>
@@ -14,6 +14,7 @@ internal sealed class RequestPacer : IDisposable
     public RequestPacer(TimeProvider time, TimeSpan interval)
     {
         _time = time;
+        ArgumentOutOfRangeException.ThrowIfLessThan(interval, TimeSpan.Zero);
         _interval = interval;
     }
 
@@ -25,13 +26,15 @@ internal sealed class RequestPacer : IDisposable
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            var wait = _next - _time.GetUtcNow();
+            var wait = _previous is { } previous
+                ? _interval - _time.GetElapsedTime(previous)
+                : TimeSpan.Zero;
             if (wait > TimeSpan.Zero)
             {
                 await Task.Delay(wait, _time, cancellationToken).ConfigureAwait(false);
             }
 
-            _next = _time.GetUtcNow() + _interval;
+            _previous = _time.GetTimestamp();
         }
         finally
         {

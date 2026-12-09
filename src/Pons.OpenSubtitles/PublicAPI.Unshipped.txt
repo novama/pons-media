@@ -1,1 +1,3 @@
 #nullable enable
+Pons.OpenSubtitles.OpenSubtitlesOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.OpenSubtitles.OpenSubtitlesOptions.ResponseBodyTimeout.set -> void
