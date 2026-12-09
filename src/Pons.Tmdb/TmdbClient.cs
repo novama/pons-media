@@ -18,6 +18,9 @@ namespace Pons.Tmdb;
 ///     A resource that does not exist (HTTP 404) is <see langword="null" />; any other error throws
 ///     <see cref="TmdbException" />. Retries belong to the <see cref="HttpClient" /> pipeline, as
 ///     <c>AddTmdb</c> sets them up.
+///     Response bodies have a separate deadline set by <see cref="TmdbOptions.ResponseBodyTimeout" />.
+///     A body deadline or caller cancellation throws <see cref="OperationCanceledException" />; partially read
+///     bodies are not retried.
 /// </remarks>
 /// <param name="httpClient">The HTTP client; its base address is not used.</param>
 /// <param name="options">The settings.</param>
@@ -294,7 +297,10 @@ public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> opti
     private async Task<T?> GetAsync<T>(string path, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken)
         where T : class
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_options.BaseAddress, path));
+        var baseAddress = _options.BaseAddress.AbsoluteUri.EndsWith('/')
+            ? _options.BaseAddress
+            : new Uri(_options.BaseAddress.AbsoluteUri + "/");
+        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(baseAddress, path));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.AccessToken);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
@@ -306,16 +312,18 @@ public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> opti
             return null;
         }
 
+        using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
         if (!response.IsSuccessStatusCode)
         {
             throw new TmdbException(response.StatusCode,
                 $"TMDB answered {(int)response.StatusCode} for '{path.Split('?')[0]}': " +
-                await ErrorMessageAsync(response, cancellationToken).ConfigureAwait(false));
+                await ErrorMessageAsync(response, bodyTimeout.Token).ConfigureAwait(false));
         }
 
         try
         {
-            return await response.Content.ReadFromJsonAsync(typeInfo, cancellationToken).ConfigureAwait(false)
+            return await response.Content.ReadFromJsonAsync(typeInfo, bodyTimeout.Token).ConfigureAwait(false)
                    ?? throw new TmdbException($"TMDB answered an empty body for '{path.Split('?')[0]}'.");
         }
         catch (JsonException e)

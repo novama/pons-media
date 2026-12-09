@@ -13,6 +13,10 @@ public sealed class PlexOptions
     [Required]
     public Uri? BaseAddress { get; set; }
 
+    /// <summary>Gets or sets the deadline for reading a response body, separately from the HTTP pipeline timeout.</summary>
+    /// <remarks>Defaults to 30 seconds. Must be positive and at most 4294967294 milliseconds.</remarks>
+    public TimeSpan ResponseBodyTimeout { get; set; } = TimeSpan.FromSeconds(30);
+
     /// <summary>
     ///     Gets or sets the Plex token (<c>X-Plex-Token</c>) of an account with access to the server, or of the server
     ///     owner for calls that change the server, such as a library refresh.

@@ -61,7 +61,20 @@ environment variables (`OpenSubtitles__ApiKey`) or a secret store. The options a
 pipeline of `Microsoft.Extensions.Http.Resilience`, with its defaults: a total timeout of 30 s, up to 3 retries with
 exponential backoff and jitter for 408, 429, 5xx and network errors (honoring `Retry-After`), a circuit breaker and a
 timeout of 10 s per attempt. Retries are off for POST (login and download), so a download is never counted twice;
-the pacing of `MinRequestInterval` is not part of the pipeline.
+every HTTP attempt, including a retry, observes the shared `MinRequestInterval` through an inner pacing handler.
+Pacing uses elapsed time, so changing the system clock does not change the interval. The pacing handler stays
+inside the retry handler when the resilience pipeline is replaced after registration.
+
+These pipeline timeouts cover receiving the response headers. Reading each body, including a subtitle file, has
+its own `OpenSubtitlesOptions.ResponseBodyTimeout` (30 s by default). A body deadline or caller cancellation
+throws `OperationCanceledException`; partially read bodies are not retried. Subtitle files are limited to 10 MiB,
+including responses with missing or inaccurate `Content-Length` headers.
+
+Options validation rejects relative or non-HTTP(S) base addresses, queries or fragments on the base address,
+malformed user agents, negative request intervals, and nonpositive or unsupported body deadlines. Request intervals
+and body deadlines must fit the timer range (at most 4294967294 milliseconds). Supply both `Username` and `Password`,
+or leave both empty for anonymous access. Subtitle page numbers must be at least one.
+If an existing configuration supplies only one credential, add the other or remove both before upgrading.
 
 Change it through the named options `<HttpClientName>-standard`:
 

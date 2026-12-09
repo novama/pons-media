@@ -73,8 +73,11 @@ public sealed record SubtitleSearch
     ///     avoid a redirect.
     /// </summary>
     /// <exception cref="ArgumentException">No language, or nothing to search by.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The page is below one.</exception>
     internal string ToQueryString()
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(Page);
+        ArgumentNullException.ThrowIfNull(Languages);
         if (Languages.Count == 0 || Languages.Any(string.IsNullOrWhiteSpace))
         {
             throw new ArgumentException("At least one language is needed, and none can be empty.", nameof(Languages));

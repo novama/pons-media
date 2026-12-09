@@ -1,1 +1,4 @@
 #nullable enable
+Pons.Plex.PlexOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.Plex.PlexOptions.ResponseBodyTimeout.set -> void
+Pons.Plex.PlexLibrarySection.Contains(string! path, bool caseSensitive) -> bool

@@ -2,7 +2,7 @@
 # Workflow Lint
 #
 # Purpose:  Check the workflows for mistakes (actionlint, with shellcheck) and
-#           security findings (zizmor).
+#           security findings (zizmor), and lint the shell scripts.
 # Triggers: every pull request (it is a required check of the main-branch
 #           ruleset, and a required check that never runs blocks the pull
 #           request), pushes to main that touch .github/, manual
@@ -55,3 +55,6 @@ jobs:
           advanced-security: false # private repositories on the Free plan have no code scanning
           annotations: true
           version: 1.33.1
+
+      - name: Check shell scripts
+        run: shellcheck .github/scripts/*.sh

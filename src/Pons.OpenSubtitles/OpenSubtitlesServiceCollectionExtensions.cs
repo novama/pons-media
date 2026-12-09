@@ -1,8 +1,11 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Http;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
+using Pons.OpenSubtitles.Configuration;
+using Pons.OpenSubtitles.Http;
 
 namespace Pons.OpenSubtitles;
 
@@ -46,10 +49,27 @@ public static class OpenSubtitlesServiceCollectionExtensions
             ArgumentNullException.ThrowIfNull(services);
             ArgumentNullException.ThrowIfNull(configure);
             services.AddOptions<OpenSubtitlesOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
-            // Each request would otherwise log four lines at Information; failures and retries still log.
-            services.AddHttpClient(OpenSubtitlesClient.HttpClientName).RemoveAllLoggers()
-                .AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
+            services.TryAddEnumerable(
+                ServiceDescriptor.Singleton<IValidateOptions<OpenSubtitlesOptions>, OpenSubtitlesOptionsValidator>());
             services.TryAddSingleton(TimeProvider.System);
+            services.TryAddSingleton(provider => new RequestPacer(provider.GetRequiredService<TimeProvider>(),
+                provider.GetRequiredService<IOptions<OpenSubtitlesOptions>>().Value.MinRequestInterval));
+            services.TryAddTransient<RequestPacingHandler>();
+            // Each request would otherwise log four lines at Information; failures and retries still log.
+            var client = services.AddHttpClient(OpenSubtitlesClient.HttpClientName).RemoveAllLoggers();
+            client.AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
+            // Inner handlers run once per attempt; an outer pacer would miss retries.
+            client.AddHttpMessageHandler<RequestPacingHandler>();
+            services.PostConfigure<HttpClientFactoryOptions>(OpenSubtitlesClient.HttpClientName, options =>
+                options.HttpMessageHandlerBuilderActions.Add(builder =>
+                {
+                    // Consumers may append a replacement retry pipeline after registration.
+                    foreach (var pacing in builder.AdditionalHandlers.OfType<RequestPacingHandler>().ToArray())
+                    {
+                        builder.AdditionalHandlers.Remove(pacing);
+                        builder.AdditionalHandlers.Add(pacing);
+                    }
+                }));
             services.TryAddSingleton<OpenSubtitlesClient>();
             return services;
         }

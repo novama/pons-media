@@ -6,6 +6,20 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `PlexOptions.ResponseBodyTimeout`, a separate deadline for reading response bodies (30 seconds by default).
+- `PlexLibrarySection.Contains(path, caseSensitive)` for servers with case-sensitive paths; the existing overload
+  continues to ignore case.
+- Package compatibility validation against version 1.0.1.
+
+### Fixed
+
+- Response bodies now observe the body deadline and caller cancellation.
+- Root library folders are recognized by `PlexLibrarySection.Contains`.
+- Out-of-range server dates and durations now throw `PlexException`, with the JSON conversion error as its cause.
+- Startup validation rejects relative or non-HTTP(S) base addresses, queries or fragments, and invalid body deadlines.
+
 ## [1.0.1] - 2026-12-07
 
 ### Changed

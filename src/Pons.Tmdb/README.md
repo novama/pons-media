@@ -60,6 +60,12 @@ pipeline of `Microsoft.Extensions.Http.Resilience`, with its defaults: a total t
 exponential backoff and jitter for 408, 429, 5xx and network errors (honoring `Retry-After`), a circuit breaker and a
 timeout of 10 s per attempt.
 
+These pipeline timeouts cover receiving the response headers. Reading each body has its own
+`TmdbOptions.ResponseBodyTimeout` (30 s by default). A body deadline or caller cancellation throws
+`OperationCanceledException`; partially read responses are not retried. Base addresses must be absolute HTTP(S)
+URLs without a query or fragment; a missing trailing slash is added when building requests. Invalid addresses and
+nonpositive or unsupported body deadlines fail options validation at startup.
+
 Change it through the named options `<HttpClientName>-standard`:
 
 ```csharp

@@ -2,7 +2,8 @@
 # CI
 #
 # Purpose:  Build and test every package on the enabled operating systems, and
-#           pack them once (pack runs package validation).
+#           pack them once and verify an isolated consumer of the packages
+#           (pack also runs package validation).
 # Triggers: pull requests, pushes to main, manual runs.
 # Requires: nothing beyond the read-only token. Optional repository variables
 #           choose when each operating system runs:
@@ -88,3 +89,7 @@ jobs:
         with:
           test-timeout: 10m # a hung test fails here, not at the job timeout
           pack: ${{ matrix.os == needs.plan.outputs.primary }}
+
+      - name: Verify packaged consumer
+        if: matrix.os == needs.plan.outputs.primary
+        run: bash .github/scripts/test-packages.sh artifacts

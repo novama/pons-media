@@ -276,4 +276,36 @@ public sealed class PlexClientTests
 
         await Should.ThrowAsync<PlexException>(() => Client().GetIdentityAsync(Token));
     }
+
+    [Theory]
+    [InlineData("addedAt", "253402300800")]
+    [InlineData("addedAt", "9223372036854775807")]
+    [InlineData("addedAt", "\"253402300800\"")]
+    [InlineData("duration", "9223372036854775807")]
+    [InlineData("duration", "\"9223372036854775807\"")]
+    [InlineData("duration", "-9223372036854775808")]
+    public async Task GetMetadata_ConversionOverflow_ThrowsPlexException(string field, string value)
+    {
+        _handler.Answer(HttpMethod.Get, "/library/metadata/1", HttpStatusCode.OK,
+            $$$"""{"MediaContainer":{"Metadata":[{"{{{field}}}":{{{value}}}}]}}""");
+
+        var error = await Should.ThrowAsync<PlexException>(() => Client().GetMetadataAsync("1", Token));
+
+        error.InnerException.ShouldBeOfType<System.Text.Json.JsonException>();
+    }
+
+    [Theory]
+    [InlineData("253402300799", "922337203685477", false)]
+    [InlineData("0", "0", true)]
+    public async Task GetMetadata_ConversionBoundary_IsRead(string timestamp, string duration, bool missingTime)
+    {
+        _handler.Answer(HttpMethod.Get, "/library/metadata/1", HttpStatusCode.OK,
+            $$$"""{"MediaContainer":{"Metadata":[{"addedAt":{{{timestamp}}},"duration":{{{duration}}}}]}}""");
+
+        var item = await Client().GetMetadataAsync("1", Token);
+
+        item.ShouldNotBeNull();
+        (item.AddedAt is null).ShouldBe(missingTime);
+        item.Duration.ShouldNotBeNull();
+    }
 }

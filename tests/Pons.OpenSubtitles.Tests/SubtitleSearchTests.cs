@@ -2,6 +2,16 @@ namespace Pons.OpenSubtitles.Tests;
 
 public sealed class SubtitleSearchTests
 {
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Page_BelowOne_IsRefused(int page)
+    {
+        var search = new SubtitleSearch { Languages = ["en"], TmdbId = 1, Page = page };
+
+        Should.Throw<ArgumentOutOfRangeException>(() => search.ToQueryString()).ParamName.ShouldBe("Page");
+    }
+
     [Fact]
     public void Episode_ParametersSortedAndDefaultsLeftOut()
     {

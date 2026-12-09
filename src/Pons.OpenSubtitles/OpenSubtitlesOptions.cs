@@ -16,12 +16,16 @@ public sealed class OpenSubtitlesOptions
     /// </summary>
     public string? Username { get; set; }
 
-    /// <summary>Gets or sets the password of the account.</summary>
+    /// <summary>Gets or sets the password of the account; supply both account credentials or leave both empty.</summary>
     public string? Password { get; set; }
 
-    /// <summary>Gets or sets the base address of the API, ending in a slash; the login may move it (VIP accounts).</summary>
+    /// <summary>Gets or sets the absolute HTTP(S) API base address; the login may move it (VIP accounts).</summary>
     [Required]
     public Uri BaseAddress { get; set; } = new("https://api.opensubtitles.com/api/v1/");
+
+    /// <summary>Gets or sets the deadline for reading a response body, including a subtitle file.</summary>
+    /// <remarks>Defaults to 30 seconds. Must be positive and at most 4294967294 milliseconds.</remarks>
+    public TimeSpan ResponseBodyTimeout { get; set; } = TimeSpan.FromSeconds(30);
 
     /// <summary>
     ///     Gets or sets the <c>User-Agent</c> of the application using this client, which the API asks to be

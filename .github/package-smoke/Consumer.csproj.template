@@ -1,0 +1,18 @@
+<!-- Copied outside the checkout so repository build settings cannot affect the consumer. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsNotAsErrors>NU1901;NU1902</WarningsNotAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Pons.Tmdb" Version="$(TmdbVersion)" />
+    <PackageReference Include="Pons.Plex" Version="$(PlexVersion)" />
+    <PackageReference Include="Pons.OpenSubtitles" Version="$(OpenSubtitlesVersion)" />
+  </ItemGroup>
+</Project>

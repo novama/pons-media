@@ -1,6 +1,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Pons.Plex.Configuration;
 
 namespace Pons.Plex;
 
@@ -37,6 +39,7 @@ public static class PlexServiceCollectionExtensions
             ArgumentNullException.ThrowIfNull(services);
             ArgumentNullException.ThrowIfNull(configure);
             services.AddOptions<PlexOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
+            services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<PlexOptions>, PlexOptionsValidator>());
             // Each request would otherwise log four lines at Information; failures and retries still log.
             services.AddHttpClient<PlexClient>(PlexClient.HttpClientName).RemoveAllLoggers().AddStandardResilienceHandler();
             return services;

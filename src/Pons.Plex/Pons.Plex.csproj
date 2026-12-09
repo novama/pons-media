@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <PackageValidationBaselineVersion>1.0.1</PackageValidationBaselineVersion>
     <Description>Small, resilient client for the Plex Media Server API: server identity, library sections and their folders, section scans (whole or one folder), items with paging, metadata refresh and search. Built on IHttpClientFactory with the standard resilience pipeline and System.Text.Json source generation.</Description>
     <PackageTags>plex;plex-media-server;pms;media;library;api;client;httpclient;resilience</PackageTags>
   </PropertyGroup>

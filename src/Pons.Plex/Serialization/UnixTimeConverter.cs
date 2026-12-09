@@ -27,7 +27,14 @@ internal sealed class UnixTimeConverter : JsonConverter<DateTimeOffset?>
                 throw new JsonException($"Expected a number of seconds, found {reader.TokenType}.");
         }
 
-        return seconds <= 0 ? null : DateTimeOffset.FromUnixTimeSeconds(seconds);
+        try
+        {
+            return seconds <= 0 ? null : DateTimeOffset.FromUnixTimeSeconds(seconds);
+        }
+        catch (ArgumentOutOfRangeException e)
+        {
+            throw new JsonException("The Unix time is outside the supported date range.", e);
+        }
     }
 
     public override void Write(Utf8JsonWriter writer, DateTimeOffset? value, JsonSerializerOptions options)

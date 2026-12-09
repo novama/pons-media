@@ -6,6 +6,25 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `OpenSubtitlesOptions.ResponseBodyTimeout`, a separate deadline for reading response bodies and subtitle files
+  (30 seconds by default).
+- Package compatibility validation against version 1.0.1.
+
+### Changed
+
+- Startup validation now requires both account credentials or neither, and rejects malformed user agents, relative
+  or non-HTTP(S) base addresses, queries or fragments, and invalid request intervals or body deadlines.
+
+### Fixed
+
+- Subtitle downloads enforce the 10 MiB limit while reading, even with missing or inaccurate length headers.
+- JSON, login, logout-error and file response bodies observe the body deadline and caller cancellation.
+- Every attempt, including retries, observes the shared request interval, also after replacing the resilience pipeline.
+- Request pacing uses monotonic elapsed time and has deterministic clock, cancellation and concurrency tests.
+- Subtitle searches reject page numbers below one instead of silently requesting the first page.
+
 ## [1.0.1] - 2026-12-07
 
 ### Changed
