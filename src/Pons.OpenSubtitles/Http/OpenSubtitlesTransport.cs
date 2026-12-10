@@ -1,7 +1,7 @@
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Pons.Http;
 using Pons.OpenSubtitles.Serialization;
 
 namespace Pons.OpenSubtitles.Http;
@@ -61,15 +61,17 @@ internal sealed class OpenSubtitlesTransport : IDisposable
     /// <param name="response">The answer.</param>
     /// <param name="typeInfo">How to read the content.</param>
     /// <param name="endpoint">The endpoint, for messages.</param>
+    /// <param name="timeout">The response-body deadline.</param>
     /// <param name="cancellationToken">Cancels the read.</param>
     /// <returns>The content.</returns>
     public static async Task<T> ReadAsync<T>(HttpResponseMessage response, JsonTypeInfo<T> typeInfo, string endpoint,
-        CancellationToken cancellationToken)
+        TimeSpan timeout, CancellationToken cancellationToken)
         where T : class
     {
         try
         {
-            return await response.Content.ReadFromJsonAsync(typeInfo, cancellationToken).ConfigureAwait(false)
+            return await HttpResponseReader.ReadJsonAsync(response, typeInfo, timeout, cancellationToken)
+                       .ConfigureAwait(false)
                    ?? throw new OpenSubtitlesException($"OpenSubtitles answered an empty body for '{endpoint}'.");
         }
         catch (JsonException e)
@@ -82,16 +84,17 @@ internal sealed class OpenSubtitlesTransport : IDisposable
     /// <param name="response">The answer.</param>
     /// <param name="endpoint">The endpoint, for messages.</param>
     /// <param name="countsDownload">Whether the request spends a download, so a refusal may be the quota.</param>
+    /// <param name="timeout">The response-body deadline.</param>
     /// <param name="cancellationToken">Cancels the read.</param>
     /// <returns>The exception to throw.</returns>
     public static async Task<OpenSubtitlesException> ErrorAsync(HttpResponseMessage response, string endpoint,
-        bool countsDownload, CancellationToken cancellationToken)
+        bool countsDownload, TimeSpan timeout, CancellationToken cancellationToken)
     {
         OpenSubtitlesError? error = null;
         try
         {
-            error = await response.Content.ReadFromJsonAsync(OpenSubtitlesJsonContext.Default.OpenSubtitlesError,
-                cancellationToken).ConfigureAwait(false);
+            error = await HttpResponseReader.ReadJsonAsync(response, OpenSubtitlesJsonContext.Default.OpenSubtitlesError,
+                timeout, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException)
         {

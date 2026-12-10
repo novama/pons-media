@@ -424,13 +424,17 @@
           "xunit.v3.runner.common": "[4.0.3]"
         }
       },
+      "pons.http": {
+        "type": "Project"
+      },
       "pons.opensubtitles": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.Configuration.Binder": "[10.0.15, )",
           "Microsoft.Extensions.Http": "[10.0.15, )",
           "Microsoft.Extensions.Http.Resilience": "[10.11.1, )",
-          "Microsoft.Extensions.Options.DataAnnotations": "[10.0.15, )"
+          "Microsoft.Extensions.Options.DataAnnotations": "[10.0.15, )",
+          "Pons.Http": "[1.0.0, )"
         }
       },
       "Microsoft.Extensions.Configuration": {

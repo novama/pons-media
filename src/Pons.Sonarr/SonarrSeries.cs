@@ -1,0 +1,63 @@
+namespace Pons.Sonarr;
+
+/// <summary>A Series response from Sonarr. Unknown fields are ignored.</summary>
+/// <remarks>Treat responses as snapshots; their collections are not deeply immutable.</remarks>
+public sealed record SonarrSeries
+{
+    /// <summary>Gets the Id value reported by Sonarr.</summary>
+    public int Id { get; init; }
+
+    /// <summary>Gets the Title value reported by Sonarr.</summary>
+    public string? Title { get; init; }
+
+    /// <summary>Gets the SortTitle value reported by Sonarr.</summary>
+    public string? SortTitle { get; init; }
+
+    /// <summary>Gets the Overview value reported by Sonarr.</summary>
+    public string? Overview { get; init; }
+
+    /// <summary>Gets the Year value reported by Sonarr.</summary>
+    public int Year { get; init; }
+
+    /// <summary>Gets the Path value reported by Sonarr.</summary>
+    public string? Path { get; init; }
+
+    /// <summary>Gets the QualityProfileId value reported by Sonarr.</summary>
+    public int QualityProfileId { get; init; }
+
+    /// <summary>Gets the Monitored value reported by Sonarr.</summary>
+    public bool Monitored { get; init; }
+
+    /// <summary>Gets the Ended value reported by Sonarr.</summary>
+    public bool Ended { get; init; }
+
+    /// <summary>Gets the SeasonFolder value reported by Sonarr.</summary>
+    public bool SeasonFolder { get; init; }
+
+    /// <summary>Gets the Status value reported by Sonarr.</summary>
+    public string? Status { get; init; }
+
+    /// <summary>Gets the SeriesType value reported by Sonarr.</summary>
+    public string? SeriesType { get; init; }
+
+    /// <summary>Gets the ImdbId value reported by Sonarr.</summary>
+    public string? ImdbId { get; init; }
+
+    /// <summary>Gets the TvdbId value reported by Sonarr.</summary>
+    public int TvdbId { get; init; }
+
+    /// <summary>Gets the TmdbId value reported by Sonarr.</summary>
+    public int TmdbId { get; init; }
+
+    /// <summary>Gets the Runtime value reported by Sonarr.</summary>
+    public int Runtime { get; init; }
+
+    /// <summary>Gets the Added value reported by Sonarr.</summary>
+    public DateTimeOffset? Added { get; init; }
+
+    /// <summary>Gets the Genres value reported by Sonarr.</summary>
+    public IReadOnlyList<string> Genres { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the Tags value reported by Sonarr.</summary>
+    public IReadOnlyList<int> Tags { get => field ?? []; init; } = [];
+}

@@ -5,6 +5,10 @@ using Microsoft.Extensions.Options;
 using Pons.OpenSubtitles;
 using Pons.Plex;
 using Pons.Tmdb;
+using Pons.Radarr;
+using Pons.Sonarr;
+using Pons.Bazarr;
+using Pons.Tautulli;
 
 var services = new ServiceCollection();
 services.AddTmdb(o =>
@@ -33,6 +37,18 @@ services.AddHttpClient(PlexClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"MediaContainer":{}}"""));
 services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"data":[]}"""));
+services.AddRadarr(o => { o.BaseAddress = new Uri("https://radarr.test/proxy"); o.ApiKey = "test"; });
+services.AddSonarr(o => { o.BaseAddress = new Uri("https://sonarr.test/proxy"); o.ApiKey = "test"; });
+services.AddBazarr(o => { o.BaseAddress = new Uri("https://bazarr.test/proxy"); o.ApiKey = "test"; });
+services.AddHttpClient(RadarrClient.HttpClientName)
+    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("{}"));
+services.AddHttpClient(SonarrClient.HttpClientName)
+    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("{}"));
+services.AddHttpClient(BazarrClient.HttpClientName)
+    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"data":{}}"""));
+services.AddTautulli(o => { o.BaseAddress = new Uri("https://tautulli.test/proxy"); o.ApiKey = "test"; });
+services.AddHttpClient(TautulliClient.HttpClientName)
+    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"response":{"result":"success","data":{}}}"""));
 using var provider = services.BuildServiceProvider(new ServiceProviderOptions
 {
     ValidateOnBuild = true,
@@ -40,17 +56,29 @@ using var provider = services.BuildServiceProvider(new ServiceProviderOptions
 });
 provider.GetRequiredService<IStartupValidator>().Validate();
 using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15));
-if (await provider.GetRequiredService<TmdbClient>().GetMovieAsync(1, deadline.Token) is null)
+if (await provider.GetRequiredService<ITmdbClient>().GetMovieAsync(1, deadline.Token) is null)
 {
     throw new InvalidOperationException("The packed TMDB client returned no movie.");
 }
 
-await provider.GetRequiredService<PlexClient>().GetIdentityAsync(deadline.Token);
-if ((await provider.GetRequiredService<OpenSubtitlesClient>().GetLanguagesAsync(deadline.Token)).Count != 0)
+await provider.GetRequiredService<IPlexClient>().GetIdentityAsync(deadline.Token);
+if ((await provider.GetRequiredService<IOpenSubtitlesClient>().GetLanguagesAsync(deadline.Token)).Count != 0)
 {
     throw new InvalidOperationException("The packed OpenSubtitles client returned unexpected languages.");
 }
 
+await provider.GetRequiredService<IRadarrClient>().GetSystemStatusAsync(deadline.Token);
+await provider.GetRequiredService<ISonarrClient>().GetSystemStatusAsync(deadline.Token);
+await provider.GetRequiredService<IBazarrClient>().GetSystemStatusAsync(deadline.Token);
+if (!ReferenceEquals(provider.GetRequiredService<IOpenSubtitlesClient>(), provider.GetRequiredService<OpenSubtitlesClient>()))
+{
+    throw new InvalidOperationException("The OpenSubtitles interface must share the concrete singleton.");
+}
+if (!Pons.Http.HttpApiValidation.IsValidBaseAddress(new Uri("https://example.test/")))
+{
+    throw new InvalidOperationException("The packed foundation rejected a valid base address.");
+}
+await provider.GetRequiredService<ITautulliClient>().GetActivityAsync(deadline.Token);
 var section = new PlexLibrarySection { Locations = [new PlexLocation { Path = "/Movies" }] };
 if (section.Contains("/movies/a.mkv", caseSensitive: true) || !section.Contains("/movies/a.mkv"))
 {
@@ -70,7 +98,7 @@ catch (OptionsValidationException)
     Console.WriteLine("Startup rejected incomplete credentials as expected.");
 }
 
-Console.WriteLine("Package smoke test passed: all three clients, public APIs and startup validation.");
+Console.WriteLine("Package smoke test passed: all seven clients and foundation, public APIs and startup validation.");
 
 sealed class JsonHandler(string json) : HttpMessageHandler
 {

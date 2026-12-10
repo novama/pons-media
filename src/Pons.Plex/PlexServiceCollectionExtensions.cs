@@ -42,6 +42,7 @@ public static class PlexServiceCollectionExtensions
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<PlexOptions>, PlexOptionsValidator>());
             // Each request would otherwise log four lines at Information; failures and retries still log.
             services.AddHttpClient<PlexClient>(PlexClient.HttpClientName).RemoveAllLoggers().AddStandardResilienceHandler();
+            services.TryAddTransient<IPlexClient>(provider => provider.GetRequiredService<PlexClient>());
             return services;
         }
     }

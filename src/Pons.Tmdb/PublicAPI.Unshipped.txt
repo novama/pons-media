@@ -1,1 +1,26 @@
 #nullable enable
+Pons.Tmdb.ITmdbClient
+Pons.Tmdb.ITmdbClient.FindAsync(string! externalId, string! externalSource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbFindResult!>!
+Pons.Tmdb.ITmdbClient.GetConfigurationAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbConfiguration!>!
+Pons.Tmdb.ITmdbClient.GetEpisodeAsync(int seriesId, int season, int episode, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbEpisode?>!
+Pons.Tmdb.ITmdbClient.GetMovieAlternativeTitlesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbAlternativeTitles?>!
+Pons.Tmdb.ITmdbClient.GetMovieAsync(int id, Pons.Tmdb.TmdbMovieExtras extras = Pons.Tmdb.TmdbMovieExtras.None, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbMovie?>!
+Pons.Tmdb.ITmdbClient.GetMovieAsync(int id, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbMovie?>!
+Pons.Tmdb.ITmdbClient.GetMovieCreditsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbCredits?>!
+Pons.Tmdb.ITmdbClient.GetMovieExternalIdsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbExternalIds?>!
+Pons.Tmdb.ITmdbClient.GetMovieGenresAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!>!
+Pons.Tmdb.ITmdbClient.GetMovieImagesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbImages?>!
+Pons.Tmdb.ITmdbClient.GetMovieReleaseDatesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbReleaseDates?>!
+Pons.Tmdb.ITmdbClient.GetMovieTranslationsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTranslations?>!
+Pons.Tmdb.ITmdbClient.GetSeasonAsync(int seriesId, int season, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbSeason?>!
+Pons.Tmdb.ITmdbClient.GetTvAlternativeTitlesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbAlternativeTitles?>!
+Pons.Tmdb.ITmdbClient.GetTvAsync(int id, Pons.Tmdb.TmdbTvExtras extras = Pons.Tmdb.TmdbTvExtras.None, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTv?>!
+Pons.Tmdb.ITmdbClient.GetTvAsync(int id, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTv?>!
+Pons.Tmdb.ITmdbClient.GetTvContentRatingsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbContentRatings?>!
+Pons.Tmdb.ITmdbClient.GetTvCreditsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbCredits?>!
+Pons.Tmdb.ITmdbClient.GetTvExternalIdsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbExternalIds?>!
+Pons.Tmdb.ITmdbClient.GetTvGenresAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbGenre!>!>!
+Pons.Tmdb.ITmdbClient.GetTvImagesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbImages?>!
+Pons.Tmdb.ITmdbClient.GetTvTranslationsAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbTranslations?>!
+Pons.Tmdb.ITmdbClient.SearchMoviesAsync(string! query, int? year = null, int page = 1, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbPage<Pons.Tmdb.TmdbMovieResult!>!>!
+Pons.Tmdb.ITmdbClient.SearchTvAsync(string! query, int? firstAirYear = null, int page = 1, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tmdb.TmdbPage<Pons.Tmdb.TmdbTvResult!>!>!

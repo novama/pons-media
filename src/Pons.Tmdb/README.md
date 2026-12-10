@@ -89,3 +89,10 @@ builder.Services.AddHttpClient(TmdbClient.HttpClientName)
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Applications that use this package must
 follow the [TMDB API terms of use](https://www.themoviedb.org/api-terms-of-use), including this attribution.
+
+
+## Architecture
+
+This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
+ITmdbClient for consumer mocks or TmdbClient for the concrete implementation. Both expose
+the existing provider operations. The interface uses the same lifetime as the concrete client.

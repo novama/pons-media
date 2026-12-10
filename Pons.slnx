@@ -1,10 +1,20 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Pons.Tautulli/Pons.Tautulli.csproj" />
+    <Project Path="src/Pons.Bazarr/Pons.Bazarr.csproj" />
+    <Project Path="src/Pons.Sonarr/Pons.Sonarr.csproj" />
+    <Project Path="src/Pons.Radarr/Pons.Radarr.csproj" />
+    <Project Path="src/Pons.Http/Pons.Http.csproj" />
     <Project Path="src/Pons.OpenSubtitles/Pons.OpenSubtitles.csproj" />
     <Project Path="src/Pons.Plex/Pons.Plex.csproj" />
     <Project Path="src/Pons.Tmdb/Pons.Tmdb.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Pons.Tautulli.Tests/Pons.Tautulli.Tests.csproj" />
+    <Project Path="tests/Pons.Bazarr.Tests/Pons.Bazarr.Tests.csproj" />
+    <Project Path="tests/Pons.Sonarr.Tests/Pons.Sonarr.Tests.csproj" />
+    <Project Path="tests/Pons.Radarr.Tests/Pons.Radarr.Tests.csproj" />
+    <Project Path="tests/Pons.Http.Tests/Pons.Http.Tests.csproj" />
     <Project Path="tests/Pons.OpenSubtitles.Tests/Pons.OpenSubtitles.Tests.csproj" />
     <Project Path="tests/Pons.Plex.Tests/Pons.Plex.Tests.csproj" />
     <Project Path="tests/Pons.Tmdb.Tests/Pons.Tmdb.Tests.csproj" />

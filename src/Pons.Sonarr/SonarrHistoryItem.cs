@@ -1,0 +1,37 @@
+namespace Pons.Sonarr;
+
+/// <summary>A HistoryItem response from Sonarr. Unknown fields are ignored.</summary>
+/// <remarks>Treat responses as snapshots; their collections are not deeply immutable.</remarks>
+public sealed record SonarrHistoryItem
+{
+    /// <summary>Gets the Id value reported by Sonarr.</summary>
+    public int Id { get; init; }
+
+    /// <summary>Gets the SeriesId value reported by Sonarr.</summary>
+    public int? SeriesId { get; init; }
+
+    /// <summary>Gets the EpisodeId value reported by Sonarr.</summary>
+    public int? EpisodeId { get; init; }
+
+    /// <summary>Gets the SourceTitle value reported by Sonarr.</summary>
+    public string? SourceTitle { get; init; }
+
+    /// <summary>Gets the Date value reported by Sonarr.</summary>
+    public DateTimeOffset? Date { get; init; }
+
+    /// <summary>Gets the EventType value reported by Sonarr.</summary>
+    public string? EventType { get; init; }
+
+    /// <summary>Gets the DownloadId value reported by Sonarr.</summary>
+    public string? DownloadId { get; init; }
+
+    /// <summary>Gets the Quality value reported by Sonarr.</summary>
+    public SonarrQualityInfo? Quality { get; init; }
+
+    /// <summary>Gets the Data value reported by Sonarr.</summary>
+    public IReadOnlyDictionary<string, string?> Data
+    {
+        get => field ?? new Dictionary<string, string?>();
+        init;
+    } = new Dictionary<string, string?>();
+}

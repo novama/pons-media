@@ -1,1 +1,12 @@
 #nullable enable
+Pons.OpenSubtitles.IOpenSubtitlesClient
+Pons.OpenSubtitles.IOpenSubtitlesClient.DownloadFileAsync(Pons.OpenSubtitles.SubtitleDownload! download, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.GetDownloadAsync(int fileId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.SubtitleDownload!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.GetLanguagesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.SubtitleLanguage!>!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.GetUserInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.OpenSubtitlesUserInfo!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.GuessFileNameAsync(string! fileName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.FileNameGuess!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.LoginAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.OpenSubtitlesUser?>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.LogoutAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.OpenSubtitles.IOpenSubtitlesClient.SearchAsync(Pons.OpenSubtitles.SubtitleSearch! search, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.OpenSubtitles.SubtitlePage!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.SearchFeaturesAsync(Pons.OpenSubtitles.FeatureSearch! search, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.OpenSubtitles.Feature!>!>!
+Pons.OpenSubtitles.IOpenSubtitlesClient.User.get -> Pons.OpenSubtitles.OpenSubtitlesUser?

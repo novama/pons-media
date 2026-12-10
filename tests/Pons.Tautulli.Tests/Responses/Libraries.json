@@ -1,0 +1,16 @@
+{
+  "response": {
+    "result": "success",
+    "message": null,
+    "data": [
+      {
+        "section_id": "2",
+        "section_name": "TV",
+        "section_type": "show",
+        "is_active": 1,
+        "count": "30",
+        "child_count": "500"
+      }
+    ]
+  }
+}

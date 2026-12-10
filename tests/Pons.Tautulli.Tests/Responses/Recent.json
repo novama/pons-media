@@ -1,0 +1,17 @@
+{
+  "response": {
+    "result": "success",
+    "message": null,
+    "data": {
+      "recently_added": [
+        {
+          "rating_key": "123",
+          "title": "Example Movie",
+          "year": "",
+          "added_at": "1796774400",
+          "genres": null
+        }
+      ]
+    }
+  }
+}

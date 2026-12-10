@@ -1,0 +1,63 @@
+namespace Pons.Radarr;
+
+/// <summary>A Movie response from Radarr. Unknown fields are ignored.</summary>
+/// <remarks>Treat responses as snapshots; their collections are not deeply immutable.</remarks>
+public sealed record RadarrMovie
+{
+    /// <summary>Gets the Id value reported by Radarr.</summary>
+    public int Id { get; init; }
+
+    /// <summary>Gets the Title value reported by Radarr.</summary>
+    public string? Title { get; init; }
+
+    /// <summary>Gets the OriginalTitle value reported by Radarr.</summary>
+    public string? OriginalTitle { get; init; }
+
+    /// <summary>Gets the SortTitle value reported by Radarr.</summary>
+    public string? SortTitle { get; init; }
+
+    /// <summary>Gets the Overview value reported by Radarr.</summary>
+    public string? Overview { get; init; }
+
+    /// <summary>Gets the Year value reported by Radarr.</summary>
+    public int Year { get; init; }
+
+    /// <summary>Gets the Path value reported by Radarr.</summary>
+    public string? Path { get; init; }
+
+    /// <summary>Gets the QualityProfileId value reported by Radarr.</summary>
+    public int QualityProfileId { get; init; }
+
+    /// <summary>Gets the HasFile value reported by Radarr.</summary>
+    public bool HasFile { get; init; }
+
+    /// <summary>Gets the Monitored value reported by Radarr.</summary>
+    public bool Monitored { get; init; }
+
+    /// <summary>Gets the Status value reported by Radarr.</summary>
+    public string? Status { get; init; }
+
+    /// <summary>Gets the MinimumAvailability value reported by Radarr.</summary>
+    public string? MinimumAvailability { get; init; }
+
+    /// <summary>Gets the ImdbId value reported by Radarr.</summary>
+    public string? ImdbId { get; init; }
+
+    /// <summary>Gets the TmdbId value reported by Radarr.</summary>
+    public int TmdbId { get; init; }
+
+    /// <summary>Gets the Runtime value reported by Radarr.</summary>
+    public int Runtime { get; init; }
+
+    /// <summary>Gets the SizeOnDisk value reported by Radarr.</summary>
+    public long SizeOnDisk { get; init; }
+
+    /// <summary>Gets the Added value reported by Radarr.</summary>
+    public DateTimeOffset? Added { get; init; }
+
+    /// <summary>Gets the Genres value reported by Radarr.</summary>
+    public IReadOnlyList<string> Genres { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the Tags value reported by Radarr.</summary>
+    public IReadOnlyList<int> Tags { get => field ?? []; init; } = [];
+}

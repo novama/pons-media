@@ -96,3 +96,10 @@ builder.Services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
 ```
 
 This package is not affiliated with or endorsed by OpenSubtitles.
+
+
+## Architecture
+
+This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
+IOpenSubtitlesClient for consumer mocks or OpenSubtitlesClient for the concrete implementation. Both expose
+the existing provider operations. The interface uses the same lifetime as the concrete client.

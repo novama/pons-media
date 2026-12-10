@@ -1,0 +1,71 @@
+# Pons.Tautulli
+
+![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue)
+
+Read-only Tautulli API v2 client for .NET 10, composed with the BCL-only Pons.Http foundation.
+Contract target: **Tautulli v2.19.2**. Header authentication requires **v2.18.0 or later**.
+Offline contract fixtures verify the supported response subset; live-server compatibility has not been tested.
+
+Register through `AddTautulli(configuration, TautulliOptions.SectionName)`, or the `Action<TautulliOptions>`
+overload. Resolve `ITautulliClient` (for application abstractions/mocks) or `TautulliClient`.
+Required options are BaseAddress and ApiKey. BaseAddress is the Tautulli root, including any reverse-proxy
+prefix, without /api/v2. Supply ApiKey through user secrets or environment configuration.
+ResponseBodyTimeout defaults to 30 seconds. Settings are validated at host startup and during direct construction.
+
+```csharp
+using Pons.Tautulli;
+
+services.AddTautulli(configuration, TautulliOptions.SectionName);
+var client = serviceProvider.GetRequiredService<ITautulliClient>();
+var activity = await client.GetActivityAsync(cancellationToken);
+var history = await client.GetHistoryAsync(
+    new TautulliHistoryQuery { Start = 0, Length = 25, UserId = "42" }, cancellationToken);
+```
+
+Supported operations:
+
+| Method | Tautulli command | Purpose |
+| --- | --- | --- |
+| GetServerInfoAsync | get_tautulli_info | Version and environment |
+| GetActivityAsync | get_activity | Current sessions and stream counts |
+| GetHistoryAsync | get_history | Filtered playback history and totals |
+| GetLibrariesAsync | get_libraries | Plex libraries |
+| GetUsersAsync | get_users | Plex users and shared library identifiers |
+| GetRecentlyAddedAsync | get_recently_added | A bounded page of recently added media |
+| GetMetadataAsync | get_metadata | Metadata for a Plex rating key |
+| GetLibraryWatchTimeStatsAsync | get_library_watch_time_stats | Library watch time and play counts |
+| GetUserWatchTimeStatsAsync | get_user_watch_time_stats | User watch time and play counts |
+
+History uses an immutable TautulliHistoryQuery: Start is zero-based, Length defaults to 50 and must be
+positive. UserId, SectionId, RatingKey, Search and MediaType filter the page. IncludeActivity defaults
+to false; Grouping can override the server setting. Results are ordered by date descending.
+Fetch subsequent pages explicitly using RecordsFiltered and the number of returned Data entries.
+Recently added paging uses start/count with the same bounded default of 50. Watch-time days may be
+null (server default periods), zero (all time) or positive (lookback). TotalTimeSeconds is in seconds;
+media duration and playback offset properties explicitly use milliseconds.
+
+Only named read commands are exposed. Tautulli also has mutating commands that accept GET, so this client
+has no generic command endpoint, restart, refresh, deletion, backup, export or notification operations.
+Read operations may populate server caches; they do not request management changes.
+
+Authentication uses X-Api-Key exclusively; keys never enter query strings. HTTP loggers are removed.
+Exceptions deliberately exclude raw provider messages, response bodies and query values.
+All HTTP failures (including 404), non-success API envelopes and malformed/missing JSON data throw
+TautulliException. StatusCode is available for HTTP/API envelope errors. Network failures retain
+HttpRequestException; body deadlines and caller cancellation retain OperationCanceledException.
+A missing metadata item is an API error, not a null result.
+
+IHttpClientFactory supplies the standard resilience pipeline. Only read commands are sent, and partial body
+reads are never retried. Clients support concurrent reads and capture options at construction.
+Callers retain ownership of supplied HttpClient instances. No other provider package is referenced.
+
+JSON uses source generation. Models expose selected fields and ignore unknown fields. List properties are
+empty when omitted or null. Identifiers are strings even when the server emits integer IDs; JSON integers
+in string fields are converted using invariant formatting. Numeric fields accept JSON numbers or quoted
+numbers; empty optional integer values become null. WatchedStatus preserves fractional progress between zero and one.
+Nullable flags accept true/false or 0/1 and their string forms; unknown flag values are rejected.
+Status/media-type strings preserve future values.
+
+[Official API documentation](https://docs.tautulli.com/api-reference) ·
+[Pinned command implementation](https://github.com/Tautulli/Tautulli/blob/v2.19.2/plexpy/webserve.py)

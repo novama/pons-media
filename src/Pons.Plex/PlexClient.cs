@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Net;
 using System.Text.Json.Serialization.Metadata;
 using System.Text.Json;
 using System.Text;
 using Microsoft.Extensions.Options;
+using Pons.Http;
 using Pons.Plex.Serialization;
 
 namespace Pons.Plex;
@@ -24,7 +24,7 @@ namespace Pons.Plex;
 /// </remarks>
 /// <param name="httpClient">The HTTP client; its base address is not used.</param>
 /// <param name="options">The settings.</param>
-public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> options)
+public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> options) : IPlexClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses, to configure its resilience pipeline.</summary>
     public const string HttpClientName = "Pons.Plex";
@@ -220,9 +220,8 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
 
             try
             {
-                using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
-                return await answer.Content.ReadFromJsonAsync(typeInfo, bodyTimeout.Token).ConfigureAwait(false);
+                return await HttpResponseReader.ReadJsonAsync(answer, typeInfo, _options.ResponseBodyTimeout,
+                    cancellationToken).ConfigureAwait(false);
             }
             catch (JsonException e)
             {
@@ -239,10 +238,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
         CancellationToken cancellationToken)
     {
         var baseAddress = _options.BaseAddress ?? throw new InvalidOperationException("PlexOptions.BaseAddress is not set.");
-        if (!baseAddress.AbsoluteUri.EndsWith('/'))
-        {
-            baseAddress = new Uri(baseAddress.AbsoluteUri + "/");
-        }
+        baseAddress = HttpApiUri.WithTrailingSlash(baseAddress);
 
         using var request = new HttpRequestMessage(method, new Uri(baseAddress, path));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

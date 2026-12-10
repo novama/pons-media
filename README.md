@@ -18,8 +18,13 @@ package is versioned and released on its own; install only what you need.
 | [`Pons.Tmdb`](src/Pons.Tmdb/README.md) | The Movie Database (TMDB) API v3: search, find by IMDb or TVDB id, movie, series, season and episode details, credits, translations, certifications, images | [![Pons.Tmdb](https://img.shields.io/nuget/v/Pons.Tmdb?label=)](https://www.nuget.org/packages/Pons.Tmdb) |
 | [`Pons.OpenSubtitles`](src/Pons.OpenSubtitles/README.md) | OpenSubtitles.com REST API: login, subtitle and title search, download with the daily quota, languages, file-name parsing | [![Pons.OpenSubtitles](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |
 | [`Pons.Plex`](src/Pons.Plex/README.md) | Plex Media Server API: server identity, library sections and their folders, section scans (whole or one folder), items, metadata refresh, search | [![Pons.Plex](https://img.shields.io/nuget/v/Pons.Plex?label=)](https://www.nuget.org/packages/Pons.Plex) |
+| [`Pons.Radarr`](src/Pons.Radarr/README.md) | Read-only movies/catalog, status, health, quality profiles, folders, tags, queue and history | In development |
+| [`Pons.Sonarr`](src/Pons.Sonarr/README.md) | Read-only series/catalog, episodes, status, health, profiles, folders, tags, queue and history | In development |
+| [`Pons.Bazarr`](src/Pons.Bazarr/README.md) | Read-only movie/episode subtitles, series, status, health, language profiles, jobs, wanted subtitles and history | In development |
+| [`Pons.Tautulli`](src/Pons.Tautulli/README.md) | Read-only Plex activity, viewing history, library/user data and watch-time statistics | In development |
+| [`Pons.Http`](src/Pons.Http/README.md) | Shared HTTP composition, URI validation, JSON deadlines and bounded downloads | In development |
 
-Each package depends on no other Pons package.
+The seven provider packages depend on the small, BCL-only `Pons.Http` foundation and never on one another. Each exposes a provider-specific interface for dependency injection and consumer tests. See the [architecture decision](docs/adr/0001-shared-http-and-service-clients.md).
 
 What each API documents, and what it did when called, is in `docs/`:
 [TMDB](docs/tmdb-api.md), [OpenSubtitles](docs/opensubtitles-api.md) and [Plex Media Server](docs/plex-api.md).
@@ -37,7 +42,7 @@ dotnet pack -c Release -o artifacts
 bash .github/scripts/test-packages.sh artifacts
 ```
 
-Requires the .NET SDK pinned in `global.json`. The tests use recorded responses and make no network
+Requires the .NET SDK pinned in `global.json`. The tests use recorded or contract-derived responses and make no network
 calls.
 
 The package smoke test installs the newly packed libraries into an isolated consumer and NuGet cache. It checks
@@ -46,6 +51,8 @@ Bash (Git Bash on Windows); dependency restore may access nuget.org, but no serv
 directory with exactly one `.nupkg` per package. CI runs this check after packing on its primary operating system.
 
 ## Releasing
+
+Publish Pons.Http before dependent clients, and inspect packed dependency versions before tagging. MinVer advances project-reference versions on repository commits; see the architecture decision for the release constraint.
 
 Each package has its own version and is released on its own by pushing its tag; the release
 workflow builds, tests and publishes only that package to nuget.org.

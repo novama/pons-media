@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using Pons.Http;
 
 namespace Pons.OpenSubtitles.Configuration;
 
@@ -8,19 +9,17 @@ internal sealed class OpenSubtitlesOptionsValidator : IValidateOptions<OpenSubti
     public ValidateOptionsResult Validate(string? name, OpenSubtitlesOptions options)
     {
         var errors = new List<string>();
-        if (options.BaseAddress is { } address && (!address.IsAbsoluteUri ||
-            address.Scheme is not ("http" or "https") || address.Query.Length > 0 || address.Fragment.Length > 0))
+        if (options.BaseAddress is { } address && !HttpApiValidation.IsValidBaseAddress(address))
         {
             errors.Add("BaseAddress must be an absolute HTTP(S) URI without a query or fragment.");
         }
 
-        var maximumDelay = TimeSpan.FromMilliseconds(uint.MaxValue - 1);
-        if (options.ResponseBodyTimeout <= TimeSpan.Zero || options.ResponseBodyTimeout > maximumDelay)
+        if (!HttpApiValidation.IsValidTimeout(options.ResponseBodyTimeout))
         {
             errors.Add("ResponseBodyTimeout must be positive and no greater than 4294967294 milliseconds.");
         }
 
-        if (options.MinRequestInterval < TimeSpan.Zero || options.MinRequestInterval > maximumDelay)
+        if (!HttpApiValidation.IsValidRequestInterval(options.MinRequestInterval))
         {
             errors.Add("MinRequestInterval must be between zero and 4294967294 milliseconds.");
         }

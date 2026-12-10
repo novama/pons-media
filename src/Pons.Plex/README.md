@@ -105,3 +105,10 @@ builder.Services.AddHttpClient(PlexClient.HttpClientName)
 ```
 
 This package is not affiliated with or endorsed by Plex.
+
+
+## Architecture
+
+This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
+IPlexClient for consumer mocks or PlexClient for the concrete implementation. Both expose
+the existing provider operations. The interface uses the same lifetime as the concrete client.

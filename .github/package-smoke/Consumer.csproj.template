@@ -14,5 +14,10 @@
     <PackageReference Include="Pons.Tmdb" Version="$(TmdbVersion)" />
     <PackageReference Include="Pons.Plex" Version="$(PlexVersion)" />
     <PackageReference Include="Pons.OpenSubtitles" Version="$(OpenSubtitlesVersion)" />
+    <PackageReference Include="Pons.Http" Version="$(HttpVersion)" />
+    <PackageReference Include="Pons.Radarr" Version="$(RadarrVersion)" />
+    <PackageReference Include="Pons.Sonarr" Version="$(SonarrVersion)" />
+    <PackageReference Include="Pons.Bazarr" Version="$(BazarrVersion)" />
+    <PackageReference Include="Pons.Tautulli" Version="$(TautulliVersion)" />
   </ItemGroup>
 </Project>

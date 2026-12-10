@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add the ITmdbClient interface and its dependency-injection registration.
+
+### Dependencies
+
+- Use Pons.Http for shared URI validation and response-body reading.
+
 ### Changed
 
 - Package compatibility validation now uses the published 1.0.2 package as its baseline.

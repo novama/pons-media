@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Net;
 using System.Text.Json.Serialization.Metadata;
 using System.Text.Json;
 using System.Text;
 using Microsoft.Extensions.Options;
+using Pons.Http;
 using Pons.Tmdb.Serialization;
 
 namespace Pons.Tmdb;
@@ -24,7 +24,7 @@ namespace Pons.Tmdb;
 /// </remarks>
 /// <param name="httpClient">The HTTP client; its base address is not used.</param>
 /// <param name="options">The settings.</param>
-public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options)
+public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options) : ITmdbClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses, to configure its resilience pipeline.</summary>
     public const string HttpClientName = "Pons.Tmdb";
@@ -297,9 +297,7 @@ public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> opti
     private async Task<T?> GetAsync<T>(string path, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken)
         where T : class
     {
-        var baseAddress = _options.BaseAddress.AbsoluteUri.EndsWith('/')
-            ? _options.BaseAddress
-            : new Uri(_options.BaseAddress.AbsoluteUri + "/");
+        var baseAddress = HttpApiUri.WithTrailingSlash(_options.BaseAddress);
         using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(baseAddress, path));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.AccessToken);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -312,18 +310,17 @@ public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> opti
             return null;
         }
 
-        using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
         if (!response.IsSuccessStatusCode)
         {
             throw new TmdbException(response.StatusCode,
                 $"TMDB answered {(int)response.StatusCode} for '{path.Split('?')[0]}': " +
-                await ErrorMessageAsync(response, bodyTimeout.Token).ConfigureAwait(false));
+                await ErrorMessageAsync(response, cancellationToken).ConfigureAwait(false));
         }
 
         try
         {
-            return await response.Content.ReadFromJsonAsync(typeInfo, bodyTimeout.Token).ConfigureAwait(false)
+            return await HttpResponseReader.ReadJsonAsync(response, typeInfo, _options.ResponseBodyTimeout,
+                       cancellationToken).ConfigureAwait(false)
                    ?? throw new TmdbException($"TMDB answered an empty body for '{path.Split('?')[0]}'.");
         }
         catch (JsonException e)
@@ -332,13 +329,13 @@ public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> opti
         }
     }
 
-    private static async Task<string> ErrorMessageAsync(HttpResponseMessage response,
+    private async Task<string> ErrorMessageAsync(HttpResponseMessage response,
         CancellationToken cancellationToken)
     {
         try
         {
-            var error = await response.Content.ReadFromJsonAsync(TmdbJsonContext.Default.TmdbError, cancellationToken)
-                .ConfigureAwait(false);
+            var error = await HttpResponseReader.ReadJsonAsync(response, TmdbJsonContext.Default.TmdbError,
+                _options.ResponseBodyTimeout, cancellationToken).ConfigureAwait(false);
             return error?.StatusMessage ?? response.ReasonPhrase ?? "no message";
         }
         catch (JsonException)

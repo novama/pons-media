@@ -41,6 +41,7 @@ public static class TmdbServiceCollectionExtensions
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<TmdbOptions>, TmdbOptionsValidator>());
             // Each request would otherwise log four lines at Information; failures and retries still log.
             services.AddHttpClient<TmdbClient>(TmdbClient.HttpClientName).RemoveAllLoggers().AddStandardResilienceHandler();
+            services.TryAddTransient<ITmdbClient>(provider => provider.GetRequiredService<TmdbClient>());
             return services;
         }
     }

@@ -1,0 +1,18 @@
+using System.Text.Json.Serialization;
+
+namespace Pons.Sonarr.Serialization;
+
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    NumberHandling = JsonNumberHandling.AllowReadingFromString)]
+[JsonSerializable(typeof(IReadOnlyList<SonarrEpisode>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrHealthIssue>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrQualityProfile>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrRootFolder>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrSeries>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrTag>))]
+[JsonSerializable(typeof(SonarrEpisode))]
+[JsonSerializable(typeof(SonarrPage<SonarrHistoryItem>))]
+[JsonSerializable(typeof(SonarrPage<SonarrQueueItem>))]
+[JsonSerializable(typeof(SonarrSeries))]
+[JsonSerializable(typeof(SonarrSystemStatus))]
+internal sealed partial class SonarrJsonContext : JsonSerializerContext;

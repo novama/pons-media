@@ -1,0 +1,24 @@
+{
+  "response": {
+    "result": "success",
+    "message": null,
+    "data": {
+      "stream_count": "1",
+      "stream_count_direct_play": 1,
+      "stream_count_transcode": "0",
+      "total_bandwidth": 5000,
+      "sessions": [
+        {
+          "session_key": "7",
+          "rating_key": "123",
+          "full_title": "Example Episode",
+          "state": "playing",
+          "user_id": 42,
+          "duration": "120000",
+          "view_offset": "40000",
+          "transcode_decision": "direct play"
+        }
+      ]
+    }
+  }
+}

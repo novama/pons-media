@@ -1,0 +1,13 @@
+{
+  "response": {
+    "result": "success",
+    "message": null,
+    "data": [
+      {
+        "query_days": 0,
+        "total_plays": "12",
+        "total_time": "12000"
+      }
+    ]
+  }
+}

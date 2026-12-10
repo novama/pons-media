@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Pons.Sonarr\Pons.Sonarr.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Responses\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -71,6 +71,7 @@ public static class OpenSubtitlesServiceCollectionExtensions
                     }
                 }));
             services.TryAddSingleton<OpenSubtitlesClient>();
+            services.TryAddSingleton<IOpenSubtitlesClient>(provider => provider.GetRequiredService<OpenSubtitlesClient>());
             return services;
         }
     }

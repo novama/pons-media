@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Pons.Tautulli\Pons.Tautulli.csproj" />
+    <None Include="Responses\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
