@@ -1,15 +1,33 @@
 #nullable enable
 const Pons.Sonarr.SonarrClient.HttpClientName = "Pons.Sonarr" -> string!
 const Pons.Sonarr.SonarrOptions.SectionName = "Sonarr" -> string!
+override Pons.Sonarr.SonarrCustomFormatSummary.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrCustomFormatSummary.GetHashCode() -> int
+override Pons.Sonarr.SonarrCustomFormatSummary.ToString() -> string!
+override Pons.Sonarr.SonarrDownloadStatusMessage.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrDownloadStatusMessage.GetHashCode() -> int
+override Pons.Sonarr.SonarrDownloadStatusMessage.ToString() -> string!
 override Pons.Sonarr.SonarrEpisode.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrEpisode.GetHashCode() -> int
 override Pons.Sonarr.SonarrEpisode.ToString() -> string!
+override Pons.Sonarr.SonarrEpisodeFile.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrEpisodeFile.GetHashCode() -> int
+override Pons.Sonarr.SonarrEpisodeFile.ToString() -> string!
 override Pons.Sonarr.SonarrHealthIssue.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrHealthIssue.GetHashCode() -> int
 override Pons.Sonarr.SonarrHealthIssue.ToString() -> string!
 override Pons.Sonarr.SonarrHistoryItem.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrHistoryItem.GetHashCode() -> int
 override Pons.Sonarr.SonarrHistoryItem.ToString() -> string!
+override Pons.Sonarr.SonarrHistoryQuery.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrHistoryQuery.GetHashCode() -> int
+override Pons.Sonarr.SonarrHistoryQuery.ToString() -> string!
+override Pons.Sonarr.SonarrLanguage.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrLanguage.GetHashCode() -> int
+override Pons.Sonarr.SonarrLanguage.ToString() -> string!
+override Pons.Sonarr.SonarrMediaInfo.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrMediaInfo.GetHashCode() -> int
+override Pons.Sonarr.SonarrMediaInfo.ToString() -> string!
 override Pons.Sonarr.SonarrPage<T>.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrPage<T>.GetHashCode() -> int
 override Pons.Sonarr.SonarrPage<T>.ToString() -> string!
@@ -31,6 +49,9 @@ override Pons.Sonarr.SonarrQualityRevision.ToString() -> string!
 override Pons.Sonarr.SonarrQueueItem.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrQueueItem.GetHashCode() -> int
 override Pons.Sonarr.SonarrQueueItem.ToString() -> string!
+override Pons.Sonarr.SonarrQueueQuery.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrQueueQuery.GetHashCode() -> int
+override Pons.Sonarr.SonarrQueueQuery.ToString() -> string!
 override Pons.Sonarr.SonarrRootFolder.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrRootFolder.GetHashCode() -> int
 override Pons.Sonarr.SonarrRootFolder.ToString() -> string!
@@ -43,33 +64,76 @@ override Pons.Sonarr.SonarrSystemStatus.ToString() -> string!
 override Pons.Sonarr.SonarrTag.Equals(object? obj) -> bool
 override Pons.Sonarr.SonarrTag.GetHashCode() -> int
 override Pons.Sonarr.SonarrTag.ToString() -> string!
+override Pons.Sonarr.SonarrWantedQuery.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrWantedQuery.GetHashCode() -> int
+override Pons.Sonarr.SonarrWantedQuery.ToString() -> string!
 Pons.Sonarr.ISonarrClient
+Pons.Sonarr.ISonarrClient.EnumerateHistoryAsync(Pons.Sonarr.SonarrHistoryQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrHistoryItem!>!
+Pons.Sonarr.ISonarrClient.EnumerateMissingEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrEpisode!>!
+Pons.Sonarr.ISonarrClient.EnumerateQueueAsync(Pons.Sonarr.SonarrQueueQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrQueueItem!>!
+Pons.Sonarr.ISonarrClient.EnumerateUpgradeNeededEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrEpisode!>!
 Pons.Sonarr.ISonarrClient.GetAllSeriesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrSeries!>!>!
 Pons.Sonarr.ISonarrClient.GetEpisodeAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrEpisode?>!
+Pons.Sonarr.ISonarrClient.GetEpisodeFileAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrEpisodeFile?>!
+Pons.Sonarr.ISonarrClient.GetEpisodeFilesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisodeFile!>!>!
+Pons.Sonarr.ISonarrClient.GetEpisodeFilesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisodeFile!>!>!
 Pons.Sonarr.ISonarrClient.GetEpisodesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisode!>!>!
 Pons.Sonarr.ISonarrClient.GetHealthAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrHealthIssue!>!>!
 Pons.Sonarr.ISonarrClient.GetHistoryAsync(int page = 1, int pageSize = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrHistoryItem!>!>!
+Pons.Sonarr.ISonarrClient.GetHistoryPageAsync(Pons.Sonarr.SonarrHistoryQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrHistoryItem!>!>!
+Pons.Sonarr.ISonarrClient.GetMissingEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrEpisode!>!>!
 Pons.Sonarr.ISonarrClient.GetQualityProfilesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrQualityProfile!>!>!
 Pons.Sonarr.ISonarrClient.GetQueueAsync(int page = 1, int pageSize = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrQueueItem!>!>!
+Pons.Sonarr.ISonarrClient.GetQueuePageAsync(Pons.Sonarr.SonarrQueueQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrQueueItem!>!>!
 Pons.Sonarr.ISonarrClient.GetRootFoldersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrRootFolder!>!>!
 Pons.Sonarr.ISonarrClient.GetSeriesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrSeries?>!
 Pons.Sonarr.ISonarrClient.GetSystemStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrSystemStatus!>!
 Pons.Sonarr.ISonarrClient.GetTagsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrTag!>!>!
+Pons.Sonarr.ISonarrClient.GetUpgradeNeededEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrEpisode!>!>!
 Pons.Sonarr.ISonarrClient.LookupSeriesAsync(string! term, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrSeries!>!>!
 Pons.Sonarr.SonarrClient
+Pons.Sonarr.SonarrClient.EnumerateHistoryAsync(Pons.Sonarr.SonarrHistoryQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrHistoryItem!>!
+Pons.Sonarr.SonarrClient.EnumerateMissingEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrEpisode!>!
+Pons.Sonarr.SonarrClient.EnumerateQueueAsync(Pons.Sonarr.SonarrQueueQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrQueueItem!>!
+Pons.Sonarr.SonarrClient.EnumerateUpgradeNeededEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Sonarr.SonarrEpisode!>!
 Pons.Sonarr.SonarrClient.GetAllSeriesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrSeries!>!>!
 Pons.Sonarr.SonarrClient.GetEpisodeAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrEpisode?>!
+Pons.Sonarr.SonarrClient.GetEpisodeFileAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrEpisodeFile?>!
+Pons.Sonarr.SonarrClient.GetEpisodeFilesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisodeFile!>!>!
+Pons.Sonarr.SonarrClient.GetEpisodeFilesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisodeFile!>!>!
 Pons.Sonarr.SonarrClient.GetEpisodesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisode!>!>!
 Pons.Sonarr.SonarrClient.GetHealthAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrHealthIssue!>!>!
 Pons.Sonarr.SonarrClient.GetHistoryAsync(int page = 1, int pageSize = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrHistoryItem!>!>!
+Pons.Sonarr.SonarrClient.GetHistoryPageAsync(Pons.Sonarr.SonarrHistoryQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrHistoryItem!>!>!
+Pons.Sonarr.SonarrClient.GetMissingEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrEpisode!>!>!
 Pons.Sonarr.SonarrClient.GetQualityProfilesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrQualityProfile!>!>!
 Pons.Sonarr.SonarrClient.GetQueueAsync(int page = 1, int pageSize = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrQueueItem!>!>!
+Pons.Sonarr.SonarrClient.GetQueuePageAsync(Pons.Sonarr.SonarrQueueQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrQueueItem!>!>!
 Pons.Sonarr.SonarrClient.GetRootFoldersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrRootFolder!>!>!
 Pons.Sonarr.SonarrClient.GetSeriesAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrSeries?>!
 Pons.Sonarr.SonarrClient.GetSystemStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrSystemStatus!>!
 Pons.Sonarr.SonarrClient.GetTagsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrTag!>!>!
+Pons.Sonarr.SonarrClient.GetUpgradeNeededEpisodesAsync(Pons.Sonarr.SonarrWantedQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrPage<Pons.Sonarr.SonarrEpisode!>!>!
 Pons.Sonarr.SonarrClient.LookupSeriesAsync(string! term, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrSeries!>!>!
 Pons.Sonarr.SonarrClient.SonarrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Sonarr.SonarrOptions!>! options) -> void
+Pons.Sonarr.SonarrCustomFormatSummary
+Pons.Sonarr.SonarrCustomFormatSummary.<Clone>$() -> Pons.Sonarr.SonarrCustomFormatSummary!
+Pons.Sonarr.SonarrCustomFormatSummary.Equals(Pons.Sonarr.SonarrCustomFormatSummary? other) -> bool
+Pons.Sonarr.SonarrCustomFormatSummary.Id.get -> int
+Pons.Sonarr.SonarrCustomFormatSummary.Id.init -> void
+Pons.Sonarr.SonarrCustomFormatSummary.IncludeCustomFormatWhenRenaming.get -> bool
+Pons.Sonarr.SonarrCustomFormatSummary.IncludeCustomFormatWhenRenaming.init -> void
+Pons.Sonarr.SonarrCustomFormatSummary.Name.get -> string?
+Pons.Sonarr.SonarrCustomFormatSummary.Name.init -> void
+Pons.Sonarr.SonarrCustomFormatSummary.SonarrCustomFormatSummary() -> void
+Pons.Sonarr.SonarrDownloadStatusMessage
+Pons.Sonarr.SonarrDownloadStatusMessage.<Clone>$() -> Pons.Sonarr.SonarrDownloadStatusMessage!
+Pons.Sonarr.SonarrDownloadStatusMessage.Equals(Pons.Sonarr.SonarrDownloadStatusMessage? other) -> bool
+Pons.Sonarr.SonarrDownloadStatusMessage.Messages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Sonarr.SonarrDownloadStatusMessage.Messages.init -> void
+Pons.Sonarr.SonarrDownloadStatusMessage.SonarrDownloadStatusMessage() -> void
+Pons.Sonarr.SonarrDownloadStatusMessage.Title.get -> string?
+Pons.Sonarr.SonarrDownloadStatusMessage.Title.init -> void
 Pons.Sonarr.SonarrEpisode
 Pons.Sonarr.SonarrEpisode.<Clone>$() -> Pons.Sonarr.SonarrEpisode!
 Pons.Sonarr.SonarrEpisode.AbsoluteEpisodeNumber.get -> int?
@@ -78,6 +142,8 @@ Pons.Sonarr.SonarrEpisode.AirDate.get -> string?
 Pons.Sonarr.SonarrEpisode.AirDate.init -> void
 Pons.Sonarr.SonarrEpisode.AirDateUtc.get -> System.DateTimeOffset?
 Pons.Sonarr.SonarrEpisode.AirDateUtc.init -> void
+Pons.Sonarr.SonarrEpisode.EpisodeFile.get -> Pons.Sonarr.SonarrEpisodeFile?
+Pons.Sonarr.SonarrEpisode.EpisodeFile.init -> void
 Pons.Sonarr.SonarrEpisode.EpisodeFileId.get -> int
 Pons.Sonarr.SonarrEpisode.EpisodeFileId.init -> void
 Pons.Sonarr.SonarrEpisode.EpisodeNumber.get -> int
@@ -100,6 +166,42 @@ Pons.Sonarr.SonarrEpisode.Title.get -> string?
 Pons.Sonarr.SonarrEpisode.Title.init -> void
 Pons.Sonarr.SonarrEpisode.TvdbId.get -> int
 Pons.Sonarr.SonarrEpisode.TvdbId.init -> void
+Pons.Sonarr.SonarrEpisodeFile
+Pons.Sonarr.SonarrEpisodeFile.<Clone>$() -> Pons.Sonarr.SonarrEpisodeFile!
+Pons.Sonarr.SonarrEpisodeFile.CustomFormats.get -> System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrCustomFormatSummary!>!
+Pons.Sonarr.SonarrEpisodeFile.CustomFormats.init -> void
+Pons.Sonarr.SonarrEpisodeFile.CustomFormatScore.get -> int
+Pons.Sonarr.SonarrEpisodeFile.CustomFormatScore.init -> void
+Pons.Sonarr.SonarrEpisodeFile.DateAdded.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrEpisodeFile.DateAdded.init -> void
+Pons.Sonarr.SonarrEpisodeFile.Equals(Pons.Sonarr.SonarrEpisodeFile? other) -> bool
+Pons.Sonarr.SonarrEpisodeFile.Id.get -> int
+Pons.Sonarr.SonarrEpisodeFile.Id.init -> void
+Pons.Sonarr.SonarrEpisodeFile.Languages.get -> System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrLanguage!>!
+Pons.Sonarr.SonarrEpisodeFile.Languages.init -> void
+Pons.Sonarr.SonarrEpisodeFile.MediaInfo.get -> Pons.Sonarr.SonarrMediaInfo?
+Pons.Sonarr.SonarrEpisodeFile.MediaInfo.init -> void
+Pons.Sonarr.SonarrEpisodeFile.Path.get -> string?
+Pons.Sonarr.SonarrEpisodeFile.Path.init -> void
+Pons.Sonarr.SonarrEpisodeFile.Quality.get -> Pons.Sonarr.SonarrQualityInfo?
+Pons.Sonarr.SonarrEpisodeFile.Quality.init -> void
+Pons.Sonarr.SonarrEpisodeFile.QualityCutoffNotMet.get -> bool
+Pons.Sonarr.SonarrEpisodeFile.QualityCutoffNotMet.init -> void
+Pons.Sonarr.SonarrEpisodeFile.RelativePath.get -> string?
+Pons.Sonarr.SonarrEpisodeFile.RelativePath.init -> void
+Pons.Sonarr.SonarrEpisodeFile.ReleaseGroup.get -> string?
+Pons.Sonarr.SonarrEpisodeFile.ReleaseGroup.init -> void
+Pons.Sonarr.SonarrEpisodeFile.ReleaseType.get -> string?
+Pons.Sonarr.SonarrEpisodeFile.ReleaseType.init -> void
+Pons.Sonarr.SonarrEpisodeFile.SceneName.get -> string?
+Pons.Sonarr.SonarrEpisodeFile.SceneName.init -> void
+Pons.Sonarr.SonarrEpisodeFile.SeasonNumber.get -> int
+Pons.Sonarr.SonarrEpisodeFile.SeasonNumber.init -> void
+Pons.Sonarr.SonarrEpisodeFile.SeriesId.get -> int
+Pons.Sonarr.SonarrEpisodeFile.SeriesId.init -> void
+Pons.Sonarr.SonarrEpisodeFile.Size.get -> long
+Pons.Sonarr.SonarrEpisodeFile.Size.init -> void
+Pons.Sonarr.SonarrEpisodeFile.SonarrEpisodeFile() -> void
 Pons.Sonarr.SonarrException
 Pons.Sonarr.SonarrException.SonarrException() -> void
 Pons.Sonarr.SonarrException.SonarrException(string! message, System.Exception! innerException) -> void
@@ -128,6 +230,8 @@ Pons.Sonarr.SonarrHistoryItem.Date.get -> System.DateTimeOffset?
 Pons.Sonarr.SonarrHistoryItem.Date.init -> void
 Pons.Sonarr.SonarrHistoryItem.DownloadId.get -> string?
 Pons.Sonarr.SonarrHistoryItem.DownloadId.init -> void
+Pons.Sonarr.SonarrHistoryItem.Episode.get -> Pons.Sonarr.SonarrEpisode?
+Pons.Sonarr.SonarrHistoryItem.Episode.init -> void
 Pons.Sonarr.SonarrHistoryItem.EpisodeId.get -> int?
 Pons.Sonarr.SonarrHistoryItem.EpisodeId.init -> void
 Pons.Sonarr.SonarrHistoryItem.Equals(Pons.Sonarr.SonarrHistoryItem? other) -> bool
@@ -137,11 +241,81 @@ Pons.Sonarr.SonarrHistoryItem.Id.get -> int
 Pons.Sonarr.SonarrHistoryItem.Id.init -> void
 Pons.Sonarr.SonarrHistoryItem.Quality.get -> Pons.Sonarr.SonarrQualityInfo?
 Pons.Sonarr.SonarrHistoryItem.Quality.init -> void
+Pons.Sonarr.SonarrHistoryItem.Series.get -> Pons.Sonarr.SonarrSeries?
+Pons.Sonarr.SonarrHistoryItem.Series.init -> void
 Pons.Sonarr.SonarrHistoryItem.SeriesId.get -> int?
 Pons.Sonarr.SonarrHistoryItem.SeriesId.init -> void
 Pons.Sonarr.SonarrHistoryItem.SonarrHistoryItem() -> void
 Pons.Sonarr.SonarrHistoryItem.SourceTitle.get -> string?
 Pons.Sonarr.SonarrHistoryItem.SourceTitle.init -> void
+Pons.Sonarr.SonarrHistoryQuery
+Pons.Sonarr.SonarrHistoryQuery.<Clone>$() -> Pons.Sonarr.SonarrHistoryQuery!
+Pons.Sonarr.SonarrHistoryQuery.DownloadId.get -> string?
+Pons.Sonarr.SonarrHistoryQuery.DownloadId.init -> void
+Pons.Sonarr.SonarrHistoryQuery.EpisodeId.get -> int?
+Pons.Sonarr.SonarrHistoryQuery.EpisodeId.init -> void
+Pons.Sonarr.SonarrHistoryQuery.Equals(Pons.Sonarr.SonarrHistoryQuery? other) -> bool
+Pons.Sonarr.SonarrHistoryQuery.EventTypes.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Sonarr.SonarrHistoryQuery.EventTypes.init -> void
+Pons.Sonarr.SonarrHistoryQuery.IncludeEpisode.get -> bool?
+Pons.Sonarr.SonarrHistoryQuery.IncludeEpisode.init -> void
+Pons.Sonarr.SonarrHistoryQuery.IncludeSeries.get -> bool?
+Pons.Sonarr.SonarrHistoryQuery.IncludeSeries.init -> void
+Pons.Sonarr.SonarrHistoryQuery.Page.get -> int
+Pons.Sonarr.SonarrHistoryQuery.Page.init -> void
+Pons.Sonarr.SonarrHistoryQuery.PageSize.get -> int
+Pons.Sonarr.SonarrHistoryQuery.PageSize.init -> void
+Pons.Sonarr.SonarrHistoryQuery.SeriesIds.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Sonarr.SonarrHistoryQuery.SeriesIds.init -> void
+Pons.Sonarr.SonarrHistoryQuery.SonarrHistoryQuery() -> void
+Pons.Sonarr.SonarrHistoryQuery.SortDescending.get -> bool
+Pons.Sonarr.SonarrHistoryQuery.SortDescending.init -> void
+Pons.Sonarr.SonarrHistoryQuery.SortKey.get -> string!
+Pons.Sonarr.SonarrHistoryQuery.SortKey.init -> void
+Pons.Sonarr.SonarrLanguage
+Pons.Sonarr.SonarrLanguage.<Clone>$() -> Pons.Sonarr.SonarrLanguage!
+Pons.Sonarr.SonarrLanguage.Equals(Pons.Sonarr.SonarrLanguage? other) -> bool
+Pons.Sonarr.SonarrLanguage.Id.get -> int
+Pons.Sonarr.SonarrLanguage.Id.init -> void
+Pons.Sonarr.SonarrLanguage.Name.get -> string?
+Pons.Sonarr.SonarrLanguage.Name.init -> void
+Pons.Sonarr.SonarrLanguage.SonarrLanguage() -> void
+Pons.Sonarr.SonarrMediaInfo
+Pons.Sonarr.SonarrMediaInfo.<Clone>$() -> Pons.Sonarr.SonarrMediaInfo!
+Pons.Sonarr.SonarrMediaInfo.AudioBitrate.get -> long
+Pons.Sonarr.SonarrMediaInfo.AudioBitrate.init -> void
+Pons.Sonarr.SonarrMediaInfo.AudioChannels.get -> double
+Pons.Sonarr.SonarrMediaInfo.AudioChannels.init -> void
+Pons.Sonarr.SonarrMediaInfo.AudioCodec.get -> string?
+Pons.Sonarr.SonarrMediaInfo.AudioCodec.init -> void
+Pons.Sonarr.SonarrMediaInfo.AudioLanguages.get -> string?
+Pons.Sonarr.SonarrMediaInfo.AudioLanguages.init -> void
+Pons.Sonarr.SonarrMediaInfo.AudioStreamCount.get -> int
+Pons.Sonarr.SonarrMediaInfo.AudioStreamCount.init -> void
+Pons.Sonarr.SonarrMediaInfo.Equals(Pons.Sonarr.SonarrMediaInfo? other) -> bool
+Pons.Sonarr.SonarrMediaInfo.Id.get -> int
+Pons.Sonarr.SonarrMediaInfo.Id.init -> void
+Pons.Sonarr.SonarrMediaInfo.Resolution.get -> string?
+Pons.Sonarr.SonarrMediaInfo.Resolution.init -> void
+Pons.Sonarr.SonarrMediaInfo.RunTime.get -> string?
+Pons.Sonarr.SonarrMediaInfo.RunTime.init -> void
+Pons.Sonarr.SonarrMediaInfo.ScanType.get -> string?
+Pons.Sonarr.SonarrMediaInfo.ScanType.init -> void
+Pons.Sonarr.SonarrMediaInfo.SonarrMediaInfo() -> void
+Pons.Sonarr.SonarrMediaInfo.Subtitles.get -> string?
+Pons.Sonarr.SonarrMediaInfo.Subtitles.init -> void
+Pons.Sonarr.SonarrMediaInfo.VideoBitDepth.get -> int
+Pons.Sonarr.SonarrMediaInfo.VideoBitDepth.init -> void
+Pons.Sonarr.SonarrMediaInfo.VideoBitrate.get -> long
+Pons.Sonarr.SonarrMediaInfo.VideoBitrate.init -> void
+Pons.Sonarr.SonarrMediaInfo.VideoCodec.get -> string?
+Pons.Sonarr.SonarrMediaInfo.VideoCodec.init -> void
+Pons.Sonarr.SonarrMediaInfo.VideoDynamicRange.get -> string?
+Pons.Sonarr.SonarrMediaInfo.VideoDynamicRange.init -> void
+Pons.Sonarr.SonarrMediaInfo.VideoDynamicRangeType.get -> string?
+Pons.Sonarr.SonarrMediaInfo.VideoDynamicRangeType.init -> void
+Pons.Sonarr.SonarrMediaInfo.VideoFps.get -> double
+Pons.Sonarr.SonarrMediaInfo.VideoFps.init -> void
 Pons.Sonarr.SonarrOptions
 Pons.Sonarr.SonarrOptions.ApiKey.get -> string!
 Pons.Sonarr.SonarrOptions.ApiKey.set -> void
@@ -234,6 +408,8 @@ Pons.Sonarr.SonarrQueueItem.DownloadClient.get -> string?
 Pons.Sonarr.SonarrQueueItem.DownloadClient.init -> void
 Pons.Sonarr.SonarrQueueItem.DownloadId.get -> string?
 Pons.Sonarr.SonarrQueueItem.DownloadId.init -> void
+Pons.Sonarr.SonarrQueueItem.Episode.get -> Pons.Sonarr.SonarrEpisode?
+Pons.Sonarr.SonarrQueueItem.Episode.init -> void
 Pons.Sonarr.SonarrQueueItem.EpisodeId.get -> int?
 Pons.Sonarr.SonarrQueueItem.EpisodeId.init -> void
 Pons.Sonarr.SonarrQueueItem.Equals(Pons.Sonarr.SonarrQueueItem? other) -> bool
@@ -249,6 +425,8 @@ Pons.Sonarr.SonarrQueueItem.OutputPath.get -> string?
 Pons.Sonarr.SonarrQueueItem.OutputPath.init -> void
 Pons.Sonarr.SonarrQueueItem.Quality.get -> Pons.Sonarr.SonarrQualityInfo?
 Pons.Sonarr.SonarrQueueItem.Quality.init -> void
+Pons.Sonarr.SonarrQueueItem.Series.get -> Pons.Sonarr.SonarrSeries?
+Pons.Sonarr.SonarrQueueItem.Series.init -> void
 Pons.Sonarr.SonarrQueueItem.SeriesId.get -> int?
 Pons.Sonarr.SonarrQueueItem.SeriesId.init -> void
 Pons.Sonarr.SonarrQueueItem.Size.get -> double
@@ -258,6 +436,8 @@ Pons.Sonarr.SonarrQueueItem.SizeLeft.init -> void
 Pons.Sonarr.SonarrQueueItem.SonarrQueueItem() -> void
 Pons.Sonarr.SonarrQueueItem.Status.get -> string?
 Pons.Sonarr.SonarrQueueItem.Status.init -> void
+Pons.Sonarr.SonarrQueueItem.StatusMessages.get -> System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrDownloadStatusMessage!>!
+Pons.Sonarr.SonarrQueueItem.StatusMessages.init -> void
 Pons.Sonarr.SonarrQueueItem.TimeLeft.get -> string?
 Pons.Sonarr.SonarrQueueItem.TimeLeft.init -> void
 Pons.Sonarr.SonarrQueueItem.Title.get -> string?
@@ -266,6 +446,28 @@ Pons.Sonarr.SonarrQueueItem.TrackedDownloadState.get -> string?
 Pons.Sonarr.SonarrQueueItem.TrackedDownloadState.init -> void
 Pons.Sonarr.SonarrQueueItem.TrackedDownloadStatus.get -> string?
 Pons.Sonarr.SonarrQueueItem.TrackedDownloadStatus.init -> void
+Pons.Sonarr.SonarrQueueQuery
+Pons.Sonarr.SonarrQueueQuery.<Clone>$() -> Pons.Sonarr.SonarrQueueQuery!
+Pons.Sonarr.SonarrQueueQuery.Equals(Pons.Sonarr.SonarrQueueQuery? other) -> bool
+Pons.Sonarr.SonarrQueueQuery.IncludeEpisode.get -> bool?
+Pons.Sonarr.SonarrQueueQuery.IncludeEpisode.init -> void
+Pons.Sonarr.SonarrQueueQuery.IncludeSeries.get -> bool?
+Pons.Sonarr.SonarrQueueQuery.IncludeSeries.init -> void
+Pons.Sonarr.SonarrQueueQuery.Page.get -> int
+Pons.Sonarr.SonarrQueueQuery.Page.init -> void
+Pons.Sonarr.SonarrQueueQuery.PageSize.get -> int
+Pons.Sonarr.SonarrQueueQuery.PageSize.init -> void
+Pons.Sonarr.SonarrQueueQuery.Protocol.get -> string?
+Pons.Sonarr.SonarrQueueQuery.Protocol.init -> void
+Pons.Sonarr.SonarrQueueQuery.SeriesIds.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Sonarr.SonarrQueueQuery.SeriesIds.init -> void
+Pons.Sonarr.SonarrQueueQuery.SonarrQueueQuery() -> void
+Pons.Sonarr.SonarrQueueQuery.SortDescending.get -> bool
+Pons.Sonarr.SonarrQueueQuery.SortDescending.init -> void
+Pons.Sonarr.SonarrQueueQuery.SortKey.get -> string!
+Pons.Sonarr.SonarrQueueQuery.SortKey.init -> void
+Pons.Sonarr.SonarrQueueQuery.Statuses.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Sonarr.SonarrQueueQuery.Statuses.init -> void
 Pons.Sonarr.SonarrRootFolder
 Pons.Sonarr.SonarrRootFolder.<Clone>$() -> Pons.Sonarr.SonarrRootFolder!
 Pons.Sonarr.SonarrRootFolder.Accessible.get -> bool
@@ -360,12 +562,38 @@ Pons.Sonarr.SonarrTag.Id.init -> void
 Pons.Sonarr.SonarrTag.Label.get -> string?
 Pons.Sonarr.SonarrTag.Label.init -> void
 Pons.Sonarr.SonarrTag.SonarrTag() -> void
+Pons.Sonarr.SonarrWantedQuery
+Pons.Sonarr.SonarrWantedQuery.<Clone>$() -> Pons.Sonarr.SonarrWantedQuery!
+Pons.Sonarr.SonarrWantedQuery.Equals(Pons.Sonarr.SonarrWantedQuery? other) -> bool
+Pons.Sonarr.SonarrWantedQuery.Monitored.get -> bool?
+Pons.Sonarr.SonarrWantedQuery.Monitored.init -> void
+Pons.Sonarr.SonarrWantedQuery.Page.get -> int
+Pons.Sonarr.SonarrWantedQuery.Page.init -> void
+Pons.Sonarr.SonarrWantedQuery.PageSize.get -> int
+Pons.Sonarr.SonarrWantedQuery.PageSize.init -> void
+Pons.Sonarr.SonarrWantedQuery.SonarrWantedQuery() -> void
+Pons.Sonarr.SonarrWantedQuery.SortDescending.get -> bool
+Pons.Sonarr.SonarrWantedQuery.SortDescending.init -> void
+Pons.Sonarr.SonarrWantedQuery.SortKey.get -> string!
+Pons.Sonarr.SonarrWantedQuery.SortKey.init -> void
+static Pons.Sonarr.SonarrCustomFormatSummary.operator !=(Pons.Sonarr.SonarrCustomFormatSummary? left, Pons.Sonarr.SonarrCustomFormatSummary? right) -> bool
+static Pons.Sonarr.SonarrCustomFormatSummary.operator ==(Pons.Sonarr.SonarrCustomFormatSummary? left, Pons.Sonarr.SonarrCustomFormatSummary? right) -> bool
+static Pons.Sonarr.SonarrDownloadStatusMessage.operator !=(Pons.Sonarr.SonarrDownloadStatusMessage? left, Pons.Sonarr.SonarrDownloadStatusMessage? right) -> bool
+static Pons.Sonarr.SonarrDownloadStatusMessage.operator ==(Pons.Sonarr.SonarrDownloadStatusMessage? left, Pons.Sonarr.SonarrDownloadStatusMessage? right) -> bool
 static Pons.Sonarr.SonarrEpisode.operator !=(Pons.Sonarr.SonarrEpisode? left, Pons.Sonarr.SonarrEpisode? right) -> bool
 static Pons.Sonarr.SonarrEpisode.operator ==(Pons.Sonarr.SonarrEpisode? left, Pons.Sonarr.SonarrEpisode? right) -> bool
+static Pons.Sonarr.SonarrEpisodeFile.operator !=(Pons.Sonarr.SonarrEpisodeFile? left, Pons.Sonarr.SonarrEpisodeFile? right) -> bool
+static Pons.Sonarr.SonarrEpisodeFile.operator ==(Pons.Sonarr.SonarrEpisodeFile? left, Pons.Sonarr.SonarrEpisodeFile? right) -> bool
 static Pons.Sonarr.SonarrHealthIssue.operator !=(Pons.Sonarr.SonarrHealthIssue? left, Pons.Sonarr.SonarrHealthIssue? right) -> bool
 static Pons.Sonarr.SonarrHealthIssue.operator ==(Pons.Sonarr.SonarrHealthIssue? left, Pons.Sonarr.SonarrHealthIssue? right) -> bool
 static Pons.Sonarr.SonarrHistoryItem.operator !=(Pons.Sonarr.SonarrHistoryItem? left, Pons.Sonarr.SonarrHistoryItem? right) -> bool
 static Pons.Sonarr.SonarrHistoryItem.operator ==(Pons.Sonarr.SonarrHistoryItem? left, Pons.Sonarr.SonarrHistoryItem? right) -> bool
+static Pons.Sonarr.SonarrHistoryQuery.operator !=(Pons.Sonarr.SonarrHistoryQuery? left, Pons.Sonarr.SonarrHistoryQuery? right) -> bool
+static Pons.Sonarr.SonarrHistoryQuery.operator ==(Pons.Sonarr.SonarrHistoryQuery? left, Pons.Sonarr.SonarrHistoryQuery? right) -> bool
+static Pons.Sonarr.SonarrLanguage.operator !=(Pons.Sonarr.SonarrLanguage? left, Pons.Sonarr.SonarrLanguage? right) -> bool
+static Pons.Sonarr.SonarrLanguage.operator ==(Pons.Sonarr.SonarrLanguage? left, Pons.Sonarr.SonarrLanguage? right) -> bool
+static Pons.Sonarr.SonarrMediaInfo.operator !=(Pons.Sonarr.SonarrMediaInfo? left, Pons.Sonarr.SonarrMediaInfo? right) -> bool
+static Pons.Sonarr.SonarrMediaInfo.operator ==(Pons.Sonarr.SonarrMediaInfo? left, Pons.Sonarr.SonarrMediaInfo? right) -> bool
 static Pons.Sonarr.SonarrPage<T>.operator !=(Pons.Sonarr.SonarrPage<T>? left, Pons.Sonarr.SonarrPage<T>? right) -> bool
 static Pons.Sonarr.SonarrPage<T>.operator ==(Pons.Sonarr.SonarrPage<T>? left, Pons.Sonarr.SonarrPage<T>? right) -> bool
 static Pons.Sonarr.SonarrQuality.operator !=(Pons.Sonarr.SonarrQuality? left, Pons.Sonarr.SonarrQuality? right) -> bool
@@ -380,6 +608,8 @@ static Pons.Sonarr.SonarrQualityRevision.operator !=(Pons.Sonarr.SonarrQualityRe
 static Pons.Sonarr.SonarrQualityRevision.operator ==(Pons.Sonarr.SonarrQualityRevision? left, Pons.Sonarr.SonarrQualityRevision? right) -> bool
 static Pons.Sonarr.SonarrQueueItem.operator !=(Pons.Sonarr.SonarrQueueItem? left, Pons.Sonarr.SonarrQueueItem? right) -> bool
 static Pons.Sonarr.SonarrQueueItem.operator ==(Pons.Sonarr.SonarrQueueItem? left, Pons.Sonarr.SonarrQueueItem? right) -> bool
+static Pons.Sonarr.SonarrQueueQuery.operator !=(Pons.Sonarr.SonarrQueueQuery? left, Pons.Sonarr.SonarrQueueQuery? right) -> bool
+static Pons.Sonarr.SonarrQueueQuery.operator ==(Pons.Sonarr.SonarrQueueQuery? left, Pons.Sonarr.SonarrQueueQuery? right) -> bool
 static Pons.Sonarr.SonarrRootFolder.operator !=(Pons.Sonarr.SonarrRootFolder? left, Pons.Sonarr.SonarrRootFolder? right) -> bool
 static Pons.Sonarr.SonarrRootFolder.operator ==(Pons.Sonarr.SonarrRootFolder? left, Pons.Sonarr.SonarrRootFolder? right) -> bool
 static Pons.Sonarr.SonarrSeries.operator !=(Pons.Sonarr.SonarrSeries? left, Pons.Sonarr.SonarrSeries? right) -> bool
@@ -390,3 +620,5 @@ static Pons.Sonarr.SonarrSystemStatus.operator !=(Pons.Sonarr.SonarrSystemStatus
 static Pons.Sonarr.SonarrSystemStatus.operator ==(Pons.Sonarr.SonarrSystemStatus? left, Pons.Sonarr.SonarrSystemStatus? right) -> bool
 static Pons.Sonarr.SonarrTag.operator !=(Pons.Sonarr.SonarrTag? left, Pons.Sonarr.SonarrTag? right) -> bool
 static Pons.Sonarr.SonarrTag.operator ==(Pons.Sonarr.SonarrTag? left, Pons.Sonarr.SonarrTag? right) -> bool
+static Pons.Sonarr.SonarrWantedQuery.operator !=(Pons.Sonarr.SonarrWantedQuery? left, Pons.Sonarr.SonarrWantedQuery? right) -> bool
+static Pons.Sonarr.SonarrWantedQuery.operator ==(Pons.Sonarr.SonarrWantedQuery? left, Pons.Sonarr.SonarrWantedQuery? right) -> bool

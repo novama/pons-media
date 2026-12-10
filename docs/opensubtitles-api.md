@@ -1,5 +1,12 @@
 # OpenSubtitles REST API notes
 
+> [!NOTE]
+> **Official reference baseline:** OpenSubtitles REST API **v1**. The linked
+> [official OpenAPI document](https://opensubtitles.stoplight.io/api/v1/projects/opensubtitles/opensubtitles-api/nodes/open_api.json)
+> reports **`info.version: 1.0.1`**, checked on **2026-12-10**. The original specification review was on
+> **2026-12-07**; its exact revision was not archived. The current metadata does not establish that every
+> historical observation below was made against that same documentation revision.
+
 What `Pons.OpenSubtitles` relies on, and what the API did when it was called. Each fact says where it
 comes from:
 

@@ -72,4 +72,85 @@ public interface ISonarrClient
     /// <returns>The server response. Request subsequent pages explicitly.</returns>
     Task<SonarrPage<SonarrHistoryItem>> GetHistoryAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Reads a filtered, sorted page of queue without changing existing paging methods.</summary>
+    /// <param name="query">The validated paging and service-specific filters.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<SonarrPage<SonarrQueueItem>> GetQueuePageAsync(SonarrQueueQuery query,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Reads a filtered, sorted page of history without changing existing paging methods.</summary>
+    /// <param name="query">The validated paging and service-specific filters.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<SonarrPage<SonarrHistoryItem>> GetHistoryPageAsync(SonarrHistoryQuery query,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Reads missing media.</summary>
+    /// <param name="query">Paging and monitoring filters; null uses a bounded first page.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<SonarrPage<SonarrEpisode>> GetMissingEpisodesAsync(SonarrWantedQuery? query = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Reads media below the configured quality or custom-format cutoff.</summary>
+    /// <param name="query">Paging and monitoring filters; null uses a bounded first page.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<SonarrPage<SonarrEpisode>> GetUpgradeNeededEpisodesAsync(SonarrWantedQuery? query = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Reads file details for a series, including quality and audio/video metadata.</summary>
+    /// <param name="seriesId">The positive series identifier.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<IReadOnlyList<SonarrEpisodeFile>> GetEpisodeFilesAsync(int seriesId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Reads one file; HTTP 404 returns null.</summary>
+    /// <param name="id">The positive file identifier.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<SonarrEpisodeFile?> GetEpisodeFileAsync(int id, CancellationToken cancellationToken = default);
+
+    /// <summary>Reads an explicit nonempty selection of file identifiers in one request.</summary>
+    /// <param name="ids">Positive file identifiers; empty selections are rejected.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    Task<IReadOnlyList<SonarrEpisodeFile>> GetEpisodeFilesByIdsAsync(IReadOnlyList<int> ids,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Lazily reads pages with cancellation and an explicit safety limit; results are not a transactional snapshot.</summary>
+    /// <param name="query">The initial page and filters; collections must not be mutated during enumeration.</param>
+    /// <param name="maxPages">The positive page limit; exceeding it throws rather than silently truncating.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    IAsyncEnumerable<SonarrQueueItem> EnumerateQueueAsync(SonarrQueueQuery? query = null, int maxPages = 1000,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Lazily reads pages with cancellation and an explicit safety limit; results are not a transactional snapshot.</summary>
+    /// <param name="query">The initial page and filters; collections must not be mutated during enumeration.</param>
+    /// <param name="maxPages">The positive page limit; exceeding it throws rather than silently truncating.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    IAsyncEnumerable<SonarrHistoryItem> EnumerateHistoryAsync(SonarrHistoryQuery? query = null, int maxPages = 1000,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Lazily reads pages with cancellation and an explicit safety limit; results are not a transactional snapshot.</summary>
+    /// <param name="query">The initial page and filters; collections must not be mutated during enumeration.</param>
+    /// <param name="maxPages">The positive page limit; exceeding it throws rather than silently truncating.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    IAsyncEnumerable<SonarrEpisode> EnumerateMissingEpisodesAsync(SonarrWantedQuery? query = null, int maxPages = 1000,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Lazily reads pages with cancellation and an explicit safety limit; results are not a transactional snapshot.</summary>
+    /// <param name="query">The initial page and filters; collections must not be mutated during enumeration.</param>
+    /// <param name="maxPages">The positive page limit; exceeding it throws rather than silently truncating.</param>
+    /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
+    /// <returns>The requested result.</returns>
+    IAsyncEnumerable<SonarrEpisode> EnumerateUpgradeNeededEpisodesAsync(SonarrWantedQuery? query = null,
+        int maxPages = 1000,
+        CancellationToken cancellationToken = default);
 }

@@ -14,7 +14,7 @@ namespace Pons.Bazarr;
 /// The caller owns the supplied HttpClient. HTTP 404 returns null only for single-resource methods.
 /// API errors and malformed JSON throw BazarrException. Network failures remain HttpRequestException;
 /// caller cancellation and body deadlines remain OperationCanceledException.</remarks>
-public sealed class BazarrClient : IBazarrClient
+public sealed partial class BazarrClient : IBazarrClient
 {
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Bazarr";

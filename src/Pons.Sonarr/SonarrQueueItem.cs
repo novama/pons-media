@@ -58,4 +58,13 @@ public sealed record SonarrQueueItem
 
     /// <summary>Gets the Quality value reported by Sonarr.</summary>
     public SonarrQualityInfo? Quality { get; init; }
+
+    /// <summary>Gets detailed download/import diagnostics.</summary>
+    public IReadOnlyList<SonarrDownloadStatusMessage> StatusMessages { get => field ?? []; init; } = [];
+
+    /// <summary>Gets related series data when included by the server.</summary>
+    public SonarrSeries? Series { get; init; }
+
+    /// <summary>Gets related episode data when included by the server.</summary>
+    public SonarrEpisode? Episode { get; init; }
 }

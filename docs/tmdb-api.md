@@ -1,5 +1,11 @@
 # TMDB API v3 notes
 
+> [!NOTE]
+> **Official reference baseline:** [TMDB API v3](https://developer.themoviedb.org/reference/intro/getting-started).
+> This is a rolling reference; no immutable documentation revision was recorded for the original review.
+> API-version identification checked on **2026-12-10**. Live observations below remain dated
+> **2026-12-07/08** and are not new compatibility checks.
+
 What `Pons.Tmdb` relies on, and what the API did when it was called. Each fact says where it comes
 from:
 

@@ -14,4 +14,5 @@ namespace Pons.Bazarr.Serialization;
 [JsonSerializable(typeof(BazarrPage<BazarrWantedEpisode>))]
 [JsonSerializable(typeof(BazarrPage<BazarrWantedMovie>))]
 [JsonSerializable(typeof(IReadOnlyList<BazarrLanguageProfile>))]
+[JsonSerializable(typeof(BazarrEnvelope<IReadOnlyList<BazarrProviderStatus>>))]
 internal sealed partial class BazarrJsonContext : JsonSerializerContext;

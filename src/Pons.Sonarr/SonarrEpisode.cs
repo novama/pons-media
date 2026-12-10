@@ -42,4 +42,7 @@ public sealed record SonarrEpisode
 
     /// <summary>Gets the AbsoluteEpisodeNumber value reported by Sonarr.</summary>
     public int? AbsoluteEpisodeNumber { get; init; }
+
+    /// <summary>Gets the embedded file details when included by the server.</summary>
+    public SonarrEpisodeFile? EpisodeFile { get; init; }
 }

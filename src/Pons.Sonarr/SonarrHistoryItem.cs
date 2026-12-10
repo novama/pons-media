@@ -34,4 +34,10 @@ public sealed record SonarrHistoryItem
         get => field ?? new Dictionary<string, string?>();
         init;
     } = new Dictionary<string, string?>();
+
+    /// <summary>Gets related series data when included by the server.</summary>
+    public SonarrSeries? Series { get; init; }
+
+    /// <summary>Gets related episode data when included by the server.</summary>
+    public SonarrEpisode? Episode { get; init; }
 }

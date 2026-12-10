@@ -55,4 +55,10 @@ public sealed record RadarrQueueItem
 
     /// <summary>Gets the Quality value reported by Radarr.</summary>
     public RadarrQualityInfo? Quality { get; init; }
+
+    /// <summary>Gets detailed download/import diagnostics.</summary>
+    public IReadOnlyList<RadarrDownloadStatusMessage> StatusMessages { get => field ?? []; init; } = [];
+
+    /// <summary>Gets related movie data when included by the server.</summary>
+    public RadarrMovie? Movie { get; init; }
 }

@@ -26,8 +26,11 @@ package is versioned and released on its own; install only what you need.
 
 The seven provider packages depend on the small, BCL-only `Pons.Http` foundation and never on one another. Each exposes a provider-specific interface for dependency injection and consumer tests. See the [architecture decision](docs/adr/0001-shared-http-and-service-clients.md).
 
-What each API documents, and what it did when called, is in `docs/`:
-[TMDB](docs/tmdb-api.md), [OpenSubtitles](docs/opensubtitles-api.md) and [Plex Media Server](docs/plex-api.md).
+API contracts, client decisions and dated observations are documented in `docs/`:
+[TMDB](docs/tmdb-api.md), [OpenSubtitles](docs/opensubtitles-api.md), [Plex Media Server](docs/plex-api.md),
+[Radarr](docs/radarr-api.md), [Sonarr](docs/sonarr-api.md), [Bazarr](docs/bazarr-api.md) and
+[Tautulli](docs/tautulli-api.md). Each page starts with its upstream API/documentation reference baseline;
+rolling references and release-pinned contracts are identified separately.
 
 Pons is not affiliated with or endorsed by the services it calls. Applications that use a package
 must follow that service's terms of use; each package README says what they require (for TMDB, an

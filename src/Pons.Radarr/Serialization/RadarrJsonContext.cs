@@ -13,4 +13,7 @@ namespace Pons.Radarr.Serialization;
 [JsonSerializable(typeof(RadarrPage<RadarrHistoryItem>))]
 [JsonSerializable(typeof(RadarrPage<RadarrQueueItem>))]
 [JsonSerializable(typeof(RadarrSystemStatus))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrMovieFile>))]
+[JsonSerializable(typeof(RadarrMovieFile))]
+[JsonSerializable(typeof(RadarrPage<RadarrMovie>))]
 internal sealed partial class RadarrJsonContext : JsonSerializerContext;

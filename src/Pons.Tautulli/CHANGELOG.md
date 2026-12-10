@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Document sampled read-only live checks against Tautulli v2.19.1 and their coverage limits.
+
 ### Added
 
 - Read-only Tautulli API v2 client: server information, current activity, libraries, users,

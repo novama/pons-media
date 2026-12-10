@@ -1,5 +1,11 @@
 # Plex Media Server API notes
 
+> [!NOTE]
+> **Official reference baseline:** [Plex Media Server API specification **1.2.5**](https://developer.plex.tv/pms/),
+> originally consulted on **2026-12-08**; the published version label was checked again on **2026-12-10**.
+> This specification version is separate from the **Plex Media Server 1.43.6** application version used
+> for the live observations below. The documentation link is rolling, not an archived snapshot.
+
 What `Pons.Plex` relies on, and what a server did when it was called. Each fact says where it comes
 from:
 

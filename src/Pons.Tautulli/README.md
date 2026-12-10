@@ -5,7 +5,8 @@
 
 Read-only Tautulli API v2 client for .NET 10, composed with the BCL-only Pons.Http foundation.
 Contract target: **Tautulli v2.19.2**. Header authentication requires **v2.18.0 or later**.
-Offline contract fixtures verify the supported response subset; live-server compatibility has not been tested.
+All nine supported read commands passed sampled live checks on Tautulli v2.19.1 on 2026-12-10.
+The v2.19.2 reference baseline itself has not been live-tested; scope and limits are recorded in docs/tautulli-api.md.
 
 Register through `AddTautulli(configuration, TautulliOptions.SectionName)`, or the `Action<TautulliOptions>`
 overload. Resolve `ITautulliClient` (for application abstractions/mocks) or `TautulliClient`.

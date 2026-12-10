@@ -31,4 +31,7 @@ public sealed record RadarrHistoryItem
         get => field ?? new Dictionary<string, string?>();
         init;
     } = new Dictionary<string, string?>();
+
+    /// <summary>Gets related movie data when included by the server.</summary>
+    public RadarrMovie? Movie { get; init; }
 }

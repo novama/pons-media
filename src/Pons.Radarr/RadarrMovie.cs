@@ -60,4 +60,7 @@ public sealed record RadarrMovie
 
     /// <summary>Gets the Tags value reported by Radarr.</summary>
     public IReadOnlyList<int> Tags { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the embedded file details when included by the server.</summary>
+    public RadarrMovieFile? MovieFile { get; init; }
 }

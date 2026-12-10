@@ -56,3 +56,11 @@ clients. Inspect each packed nuspec to ensure its foundation dependency is alrea
 MinVer advances prerelease versions with repository commits, including commits outside a package; do not
 assume an unchanged project reference still packs against the last stable version. Release preparation must
 resolve that version explicitly before tagging a dependent package. No release is part of this change.
+
+## Incremental read-only coverage
+
+Query-based methods use distinct names alongside existing signatures, avoiding optional-overload ambiguity.
+Typed query records retain provider-specific parameter names and semantics. Pagination implementation stays inside
+each provider: Radarr/Sonarr use page numbers and reported page sizes; Bazarr uses record offsets.
+Public async iterators have cancellation and configurable page limits, do not prefetch and do not claim snapshot
+consistency. Server errors, invalid paging metadata and limit exhaustion propagate to the consumer.

@@ -5,7 +5,8 @@
 
 Read-only Radarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
 Contract target: **7.0.3.10918 (API v3)**.
-Later versions may work but have not been verified. No live-server compatibility test is claimed.
+Sampled read-only checks passed on Radarr 7.0.3.10918 on 2026-12-10.
+Coverage limits are recorded in docs/radarr-api.md; this does not establish compatibility with later versions.
 
 ```csharp
 using Pons.Radarr;
@@ -44,3 +45,43 @@ cancellation and body deadlines throw OperationCanceledException. Partial reads 
 No writes, commands, automatic subtitle searches or downloads are exposed.
 
 Contract source: [tagged OpenAPI](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/openapi.json).
+
+## Extended read-only access
+
+- GetMovieFilesAsync(movieId), GetMovieFileAsync(id) and GetMovieFilesByIdsAsync(ids) expose
+  server-local paths, byte sizes, quality/revision, languages, custom-format scores, codecs, resolution,
+  dynamic range, audio channels and server-formatted runtime. Single-file HTTP 404 returns null.
+  Empty file-ID selections are rejected. No file contents are downloaded.
+- GetMissingMoviesAsync and GetUpgradeNeededMoviesAsync accept RadarrWantedQuery with Page, PageSize,
+  SortKey, SortDescending and optional Monitored. Cutoff-unmet means the server's quality/custom-format rules;
+  it is not a client-calculated quality judgment.
+- GetQueuePageAsync(RadarrQueueQuery) and GetHistoryPageAsync(RadarrHistoryQuery) add identifier filters,
+  sort order, related-resource includes and queue/history-specific filters. Repeated IDs/event codes use
+  repeated query keys. Event code zero is valid; resource IDs must be positive.
+  StatusMessages expose queue/import diagnostics. Existing GetQueueAsync/GetHistoryAsync signatures and defaults remain.
+
+```csharp
+var query = new RadarrWantedQuery { Monitored = true, PageSize = 100 };
+await foreach (var item in client.EnumerateMissingMoviesAsync(
+    query, maxPages: 100, cancellationToken: cancellationToken))
+{
+    Console.WriteLine(item.Id);
+}
+```
+
+EnumerateQueueAsync, EnumerateHistoryAsync, EnumerateMissingMoviesAsync and
+EnumerateUpgradeNeededMoviesAsync fetch pages only as requested by the consumer.
+Queries start at Page 1 and PageSize 50. Queue sorting defaults to timeleft ascending; history defaults
+to date descending; wanted lists default to movieMetadata.sortTitle ascending. Sort keys use the server field names;
+unsupported keys follow the server's fallback behavior rather than guaranteeing a requested order.
+For wanted lists, omitted Monitored uses the server default (monitored only); false selects unmonitored entries.
+A server-clamped page size is used for subsequent requests. Invalid/non-advancing paging metadata
+throws RadarrException. Empty pages stop enumeration. Page arithmetic uses 64-bit intermediates.
+maxPages defaults to 1000 and must be positive; reaching it while more results are reported throws,
+rather than silently returning an incomplete collection.
+
+Cancellation may be supplied to the method or via WithCancellation; it is checked between yielded items
+and before subsequent requests. Early disposal does not prefetch another page.
+An enumeration is not a transactional snapshot: concurrent library changes may cause missing or duplicate items,
+and a failure can occur after some items have already been yielded. Do not mutate supplied query collections
+while a request/enumeration is running. No caching, background polling, searches or mutations are triggered.

@@ -14,7 +14,7 @@ namespace Pons.Radarr;
 /// The caller owns the supplied HttpClient. HTTP 404 returns null only for single-resource methods.
 /// API errors and malformed JSON throw RadarrException. Network failures remain HttpRequestException;
 /// caller cancellation and body deadlines remain OperationCanceledException.</remarks>
-public sealed class RadarrClient : IRadarrClient
+public sealed partial class RadarrClient : IRadarrClient
 {
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Radarr";

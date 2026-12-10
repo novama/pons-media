@@ -79,6 +79,19 @@ if (!Pons.Http.HttpApiValidation.IsValidBaseAddress(new Uri("https://example.tes
     throw new InvalidOperationException("The packed foundation rejected a valid base address.");
 }
 await provider.GetRequiredService<ITautulliClient>().GetActivityAsync(deadline.Token);
+await provider.GetRequiredService<IRadarrClient>().GetMovieFilesAsync(7, deadline.Token);
+await provider.GetRequiredService<ISonarrClient>().GetEpisodeFilesAsync(7, deadline.Token);
+await provider.GetRequiredService<IBazarrClient>().GetProviderStatusAsync(deadline.Token);
+await foreach (var item in provider.GetRequiredService<IRadarrClient>().EnumerateMissingMoviesAsync(
+    new RadarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
+{
+    throw new InvalidOperationException("The smoke fixture should contain no missing movies.");
+}
+await foreach (var item in provider.GetRequiredService<ISonarrClient>().EnumerateUpgradeNeededEpisodesAsync(
+    new SonarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
+{
+    throw new InvalidOperationException("The smoke fixture should contain no cutoff-unmet episodes.");
+}
 var section = new PlexLibrarySection { Locations = [new PlexLocation { Path = "/Movies" }] };
 if (section.Contains("/movies/a.mkv", caseSensitive: true) || !section.Contains("/movies/a.mkv"))
 {
@@ -103,8 +116,20 @@ Console.WriteLine("Package smoke test passed: all seven clients and foundation, 
 sealed class JsonHandler(string json) : HttpMessageHandler
 {
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
-        CancellationToken cancellationToken) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        CancellationToken cancellationToken)
     {
-        Content = new StringContent(json, Encoding.UTF8, "application/json"),
-    });
+        if (request.Method != HttpMethod.Get)
+        {
+            throw new InvalidOperationException("Package smoke reads must not send a write request.");
+        }
+        var path = request.RequestUri!.AbsolutePath;
+        var body = path.EndsWith("/moviefile", StringComparison.Ordinal) ||
+                   path.EndsWith("/episodefile", StringComparison.Ordinal)
+            ? "[]"
+            : path.EndsWith("/providers", StringComparison.Ordinal) ? """{"data":[]}""" : json;
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(body, Encoding.UTF8, "application/json"),
+        });
+    }
 }
