@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETED",
+  "correlation_id": "job-123",
+  "future_job_field": true,
+  "data": {
+    "id": 42,
+    "file_name": "example.srt",
+    "url": "https://api.opensubtitles.com/api/v1/ai/files/42/example.srt",
+    "characters_count": 100,
+    "seconds_count": 12.5,
+    "unit_price": 0.0009,
+    "total_price": 2,
+    "credits_left": 100,
+    "quality": {
+      "valid": true
+    },
+    "readability": {
+      "captions": 5
+    },
+    "quality_refund": 0,
+    "task": {
+      "api": "example"
+    },
+    "language": {
+      "W3C": "en",
+      "ISO_639_1": "en",
+      "ISO_639_2b": "eng"
+    },
+    "future_field": "retained"
+  }
+}

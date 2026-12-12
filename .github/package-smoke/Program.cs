@@ -30,13 +30,15 @@ services.AddOpenSubtitles(o =>
     o.UserAgent = "PackageSmoke v1";
     o.MinRequestInterval = TimeSpan.Zero;
     o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
+    o.Username = "example-user";
+    o.Password = "example-password";
 });
 services.AddHttpClient(TmdbClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("{}"));
 services.AddHttpClient(PlexClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"MediaContainer":{}}"""));
 services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"data":[]}"""));
+    .ConfigurePrimaryHttpMessageHandler(() => new OpenSubtitlesHandler());
 services.AddRadarr(o => { o.BaseAddress = new Uri("https://radarr.test/proxy"); o.ApiKey = "test"; });
 services.AddSonarr(o => { o.BaseAddress = new Uri("https://sonarr.test/proxy"); o.ApiKey = "test"; });
 services.AddBazarr(o => { o.BaseAddress = new Uri("https://bazarr.test/proxy"); o.ApiKey = "test"; });
@@ -66,6 +68,38 @@ if ((await provider.GetRequiredService<IOpenSubtitlesClient>().GetLanguagesAsync
 {
     throw new InvalidOperationException("The packed OpenSubtitles client returned unexpected languages.");
 }
+
+var subtitles = provider.GetRequiredService<IOpenSubtitlesClient>();
+if (!(await subtitles.GetFormatsAsync(deadline.Token)).Contains("webvtt"))
+{
+    throw new InvalidOperationException("The packed OpenSubtitles client returned no output formats.");
+}
+await subtitles.GetPopularFeaturesAsync(cancellationToken: deadline.Token);
+await subtitles.GetLatestSubtitlesAsync(cancellationToken: deadline.Token);
+await subtitles.GetMostDownloadedSubtitlesAsync(cancellationToken: deadline.Token);
+await subtitles.GetTranslationServicesAsync(deadline.Token);
+await subtitles.GetTranscriptionServicesAsync(deadline.Token);
+await subtitles.GetDownloadWithOptionsAsync(42, new SubtitleDownloadOptions { SubFormat = "webvtt" }, deadline.Token);
+await foreach (var subtitle in subtitles.EnumerateSubtitlesAsync(new SubtitleSearch
+{
+    Languages = [], FeatureId = 42,
+}, maxPages: 1, cancellationToken: deadline.Token))
+{
+    throw new InvalidOperationException("The smoke fixture should contain no subtitles.");
+}
+var translation = await subtitles.TranslateAsync(new AiTranslationRequest
+{
+    Api = "example-provider", TranslateTo = "de",
+    File = new AiFile { FileName = "example.srt", Content = Encoding.UTF8.GetBytes("example subtitle") },
+}, deadline.Token);
+var translated = await subtitles.GetTranslationStatusAsync(translation.CorrelationId!, usePost: true,
+    cancellationToken: deadline.Token);
+if (translated.Data?.AdditionalData["future_field"].GetBoolean() != true ||
+    translated.Data.Quality?.GetProperty("valid").GetBoolean() != true)
+{
+    throw new InvalidOperationException("The packed AI models lost result or extension data.");
+}
+await subtitles.DownloadAiFileAsync(42, "example.srt", deadline.Token);
 
 await provider.GetRequiredService<IRadarrClient>().GetSystemStatusAsync(deadline.Token);
 await provider.GetRequiredService<ISonarrClient>().GetSystemStatusAsync(deadline.Token);
@@ -130,6 +164,41 @@ sealed class JsonHandler(string json) : HttpMessageHandler
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = new StringContent(body, Encoding.UTF8, "application/json"),
+        });
+    }
+}
+
+sealed class OpenSubtitlesHandler : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
+        CancellationToken cancellationToken)
+    {
+        var path = request.RequestUri!.AbsolutePath;
+        var post = path is "/api/v1/login" or "/api/v1/download" or "/api/v1/ai/translate" or
+            "/api/v1/ai/translation/example-job";
+        if (request.Method != (post ? HttpMethod.Post : HttpMethod.Get))
+        {
+            throw new InvalidOperationException("Unexpected OpenSubtitles smoke-test HTTP method.");
+        }
+        if (path.StartsWith("/api/v1/ai/", StringComparison.Ordinal) && request.Headers.Authorization?.Parameter != "example-token")
+        {
+            throw new InvalidOperationException("The packed AI client sent no session token.");
+        }
+
+        var json = path switch
+        {
+            "/api/v1/login" => """{"token":"example-token"}""",
+            "/api/v1/infos/formats" => """{"data":{"output_formats":["webvtt"]}}""",
+            "/api/v1/download" => """{"link":"https://example.test/subtitle.vtt"}""",
+            "/api/v1/subtitles" => """{"page":1,"total_pages":1,"data":[]}""",
+            "/api/v1/ai/translate" => """{"status":"CREATED","correlation_id":"example-job"}""",
+            "/api/v1/ai/translation/example-job" => """{"status":"COMPLETED","data":{"quality":{"valid":true},"future_field":true}}""",
+            "/api/v1/ai/files/42/example.srt" => "example subtitle",
+            _ => """{"data":[]}""",
+        };
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(json, Encoding.UTF8, "application/json"),
         });
     }
 }

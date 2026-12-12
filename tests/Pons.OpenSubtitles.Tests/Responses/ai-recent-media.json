@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "id": 42,
+      "time": 1788184725,
+      "time_str": "Example timestamp",
+      "files": [
+        "example.srt"
+      ]
+    }
+  ]
+}

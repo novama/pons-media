@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Pons.OpenSubtitles.Serialization;
 
@@ -6,6 +7,11 @@ namespace Pons.OpenSubtitles;
 /// <summary>What the name of a video file tells, from <c>GET /utilities/guessit</c>.</summary>
 public sealed record FileNameGuess
 {
+    /// <summary>Gets additional guessit fields, whose set varies with the parsed file name.</summary>
+    // A setter is required for extension data with source-generated deserialization of init-only models.
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
+
     private readonly IReadOnlyList<string>? _other;
 
     /// <summary>Gets the title, as written in the name.</summary>

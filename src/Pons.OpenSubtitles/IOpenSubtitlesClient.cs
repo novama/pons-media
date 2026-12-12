@@ -1,7 +1,7 @@
 namespace Pons.OpenSubtitles;
 
 /// <summary>Describes the operations supported by the OpenSubtitles client.</summary>
-public interface IOpenSubtitlesClient : IDisposable
+public partial interface IOpenSubtitlesClient : IDisposable
 {
     /// <summary>Gets the account that logged in, once logged in.</summary>
     OpenSubtitlesUser? User { get; }
@@ -50,7 +50,7 @@ public interface IOpenSubtitlesClient : IDisposable
     /// <param name="search">What to search.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A page of results.</returns>
-    /// <exception cref="ArgumentException">The search has no language or nothing to search by.</exception>
+    /// <exception cref="ArgumentException">A search parameter or parameter combination is invalid.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The search page is below one.</exception>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
     Task<SubtitlePage> SearchAsync(SubtitleSearch search, CancellationToken cancellationToken = default);

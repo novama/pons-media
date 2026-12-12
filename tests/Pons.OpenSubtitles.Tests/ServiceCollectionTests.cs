@@ -7,6 +7,21 @@ namespace Pons.OpenSubtitles.Tests;
 public sealed class ServiceCollectionTests
 {
     [Fact]
+    public void DefaultPipeline_DoesNotFollowRedirectsWithTheApiKey()
+    {
+        using var provider = new ServiceCollection()
+            .AddOpenSubtitles(o => { o.ApiKey = "key"; o.UserAgent = "Tests v1"; }).BuildServiceProvider();
+        var handler = provider.GetRequiredService<IHttpMessageHandlerFactory>()
+            .CreateHandler(OpenSubtitlesClient.HttpClientName);
+        while (handler is DelegatingHandler delegating)
+        {
+            handler = delegating.InnerHandler!;
+        }
+
+        handler.ShouldBeOfType<HttpClientHandler>().AllowAutoRedirect.ShouldBeFalse();
+    }
+
+    [Fact]
     public void AddOpenSubtitles_FromConfiguration_BindsTheSectionAndRegistersOneClient()
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>

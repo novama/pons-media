@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using Pons.OpenSubtitles.Serialization;
 
 namespace Pons.OpenSubtitles;
 
@@ -24,6 +25,12 @@ public sealed class FeatureSearch
     /// <summary>Gets the OpenSubtitles feature id.</summary>
     public int? FeatureId { get; init; }
 
+    /// <summary>Gets query matching: <c>start</c> (default), <c>word</c> or <c>exact</c>.</summary>
+    public string? QueryMatch { get; init; }
+
+    /// <summary>Gets whether to search original and alternative translated titles.</summary>
+    public bool FullSearch { get; init; }
+
     /// <summary>Builds the query string, with the parameters in alphabetical order as the API asks.</summary>
     /// <exception cref="ArgumentException">There is nothing to search by.</exception>
     internal string ToQueryString()
@@ -34,6 +41,20 @@ public sealed class FeatureSearch
         }
 
         var parameters = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        QueryValidation.Positive(FeatureId, nameof(FeatureId));
+        QueryValidation.Positive(ImdbId, nameof(ImdbId));
+        QueryValidation.Positive(TmdbId, nameof(TmdbId));
+        QueryValidation.Positive(Year, nameof(Year));
+        if (QueryValidation.Choice(QueryMatch, nameof(QueryMatch), "start", "word", "exact") is { } match &&
+            match != "start")
+        {
+            parameters["query_match"] = match;
+        }
+
+        if (FullSearch)
+        {
+            parameters["full_search"] = "true";
+        }
         Add(parameters, "feature_id", FeatureId);
         Add(parameters, "imdb_id", ImdbId);
         Add(parameters, "tmdb_id", TmdbId);
@@ -43,9 +64,10 @@ public sealed class FeatureSearch
             parameters["query"] = Query.Trim().ToLowerInvariant();
         }
 
-        if (!string.IsNullOrWhiteSpace(Type))
+        if (QueryValidation.Choice(string.IsNullOrWhiteSpace(Type) ? null : Type, nameof(Type),
+            "movie", "tvshow", "episode") is { } type)
         {
-            parameters["type"] = Type.Trim().ToLowerInvariant();
+            parameters["type"] = type;
         }
 
         var builder = new StringBuilder();

@@ -7,6 +7,28 @@ public sealed class DownloadFileTests
 {
     private const int Limit = 10 * 1024 * 1024;
 
+    [Fact]
+    public async Task DownloadAiFile_OversizedDeclaredLength_IsRejectedWithoutReadingTheBody()
+    {
+        using var stream = new FileStreamStub(0);
+        using var handler = new FileHandler(stream, 100_000_001);
+        using var http = new HttpClient(handler);
+        using var client = new OpenSubtitlesClient(new Factory(http), Options.Create(new OpenSubtitlesOptions
+        {
+            ApiKey = "key",
+            UserAgent = "Tests v1",
+            Username = "user",
+            Password = "password",
+            MinRequestInterval = TimeSpan.Zero,
+        }), TimeProvider.System);
+
+        await Should.ThrowAsync<OpenSubtitlesException>(() => client.DownloadAiFileAsync(42, "file.srt",
+            TestContext.Current.CancellationToken));
+
+        stream.BytesRead.ShouldBe(0);
+        stream.Disposed.ShouldBeTrue();
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData(1)]
@@ -60,6 +82,14 @@ public sealed class DownloadFileTests
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
             CancellationToken cancellationToken)
         {
+            if (request.RequestUri!.AbsolutePath.EndsWith("/login", StringComparison.Ordinal))
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("""{"token":"test-token"}"""),
+                });
+            }
+
             var content = new StreamContent(stream);
             content.Headers.ContentLength = declaredLength;
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = content });

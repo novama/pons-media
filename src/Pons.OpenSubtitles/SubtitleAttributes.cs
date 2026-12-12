@@ -1,8 +1,49 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Pons.OpenSubtitles.Serialization;
+
 namespace Pons.OpenSubtitles;
 
 /// <summary>The attributes of a subtitle.</summary>
 public sealed record SubtitleAttributes
 {
+    /// <summary>Gets the number of discs in this subtitle release.</summary>
+    public int? NbCd { get; init; }
+
+    /// <summary>Gets the URL slug.</summary>
+    public string? Slug { get; init; }
+
+    /// <summary>Gets the number of thanks.</summary>
+    public int? Thanks { get; init; }
+
+    /// <summary>Gets the uploader id on the legacy service.</summary>
+    public int? LegacyUploaderId { get; init; }
+
+    /// <summary>Gets the subtitle identifier duplicated in the attributes.</summary>
+    public string? SubtitleId { get; init; }
+
+    /// <summary>Gets the count of downloads through the current service.</summary>
+    public int NewDownloadCount { get; init; }
+
+    /// <summary>Gets the subtitle's points.</summary>
+    public double Points { get; init; }
+
+    /// <summary>Gets the subtitle format; the official schemas disagree on its representation.</summary>
+    public JsonElement? Format { get; init; }
+
+    /// <summary>Gets uploader comments.</summary>
+    public string? Comments { get; init; }
+
+    /// <summary>Gets the identifier on the legacy service.</summary>
+    public int? LegacySubtitleId { get; init; }
+
+    /// <summary>Gets the uploader details.</summary>
+    public SubtitleUploader? Uploader { get; init; }
+
+    /// <summary>Gets related page and image links.</summary>
+    [JsonConverter(typeof(RelatedLinksConverter))]
+    public IReadOnlyList<SubtitleRelatedLink> RelatedLinks { get => field ?? []; init; }
+
     private readonly string? _language;
     private readonly IReadOnlyList<SubtitleFile>? _files;
 

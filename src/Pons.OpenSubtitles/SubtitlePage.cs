@@ -3,6 +3,9 @@ namespace Pons.OpenSubtitles;
 /// <summary>A page of subtitles from <c>GET /subtitles</c>.</summary>
 public sealed record SubtitlePage
 {
+    /// <summary>Gets the server-reported page size, when supplied.</summary>
+    public int? PerPage { get; init; }
+
     private readonly IReadOnlyList<Subtitle>? _data;
 
     /// <summary>Gets the number of pages.</summary>

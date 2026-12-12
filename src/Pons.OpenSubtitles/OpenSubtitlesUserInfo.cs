@@ -3,6 +3,9 @@ namespace Pons.OpenSubtitles;
 /// <summary>The account and its download quota today, from <c>GET /infos/user</c>.</summary>
 public sealed record OpenSubtitlesUserInfo
 {
+    /// <summary>Gets whether the account has the browser extension installed.</summary>
+    public bool ExtInstalled { get; init; }
+
     /// <summary>Gets the user id.</summary>
     public int UserId { get; init; }
 

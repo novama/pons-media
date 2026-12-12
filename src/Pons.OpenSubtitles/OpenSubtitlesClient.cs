@@ -9,8 +9,8 @@ using Pons.OpenSubtitles.Serialization;
 namespace Pons.OpenSubtitles;
 
 /// <summary>
-///     Client for the OpenSubtitles REST API endpoints that find and fetch subtitles: log in and out, the account's
-///     quota, languages, file-name parsing, title and subtitle search, download links and files.
+///     Client for the OpenSubtitles REST API: subtitle and feature search, discovery, conversion, account data,
+///     download links and files, and explicit AI translation, transcription and language-detection jobs.
 /// </summary>
 /// <remarks>
 ///     <para>
@@ -29,7 +29,7 @@ namespace Pons.OpenSubtitles;
 ///         <c>AddOpenSubtitles</c> sets them up (never for POST, so a download is not counted twice).
 ///     </para>
 /// </remarks>
-public sealed class OpenSubtitlesClient : IOpenSubtitlesClient
+public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses.</summary>
     public const string HttpClientName = "Pons.OpenSubtitles";
@@ -127,7 +127,7 @@ public sealed class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <param name="search">What to search.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A page of results.</returns>
-    /// <exception cref="ArgumentException">The search has no language or nothing to search by.</exception>
+    /// <exception cref="ArgumentException">A search parameter or parameter combination is invalid.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The search page is below one.</exception>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
     public Task<SubtitlePage> SearchAsync(SubtitleSearch search, CancellationToken cancellationToken = default)

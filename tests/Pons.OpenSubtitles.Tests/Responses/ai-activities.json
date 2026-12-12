@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "id": 42,
+      "type": 1,
+      "credits": 2,
+      "time": 1788184736,
+      "type_name": "translation",
+      "time_str": "Example timestamp"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "name": "example",
+      "display_name": "Example provider",
+      "description": "Authored test provider",
+      "pricing": "Pay-per-character",
+      "reliability": "high",
+      "price": 0.0054,
+      "languages_supported": [
+        {
+          "language_code": "en",
+          "language_name": "english"
+        }
+      ]
+    }
+  ]
+}

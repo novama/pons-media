@@ -3,6 +3,9 @@ namespace Pons.OpenSubtitles;
 /// <summary>The answer of <c>POST /download</c>: a temporary link and the quota left.</summary>
 public sealed record SubtitleDownload
 {
+    /// <summary>Gets the provider-formatted quota reset time.</summary>
+    public string? ResetTime { get; init; }
+
     /// <summary>Gets the address of the file; valid for at most 3 hours, not to be cached.</summary>
     public required Uri Link { get; init; }
 
