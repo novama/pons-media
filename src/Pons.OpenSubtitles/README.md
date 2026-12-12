@@ -11,6 +11,7 @@ See the [API notes](../../docs/opensubtitles-api.md) for reference versions, end
 contract limitations and the scope of offline versus live verification.
 
 - Logs in when an account is set, and follows the server the login returns (VIP accounts get their own server).
+  AI operations stay on the configured server, which is the only one that serves them.
   Logs in again once when the session expires.
 - Download quota as data: every download link tells how many are left, and `OpenSubtitlesException` says when the
   quota is used up (`QuotaExceeded`) and when it resets (`QuotaResetsAt`), or that the login was refused
@@ -149,8 +150,9 @@ including responses with missing or inaccurate `Content-Length` headers.
 
 Automatic redirects are disabled by default so the API key cannot follow a redirect to another host.
 Redirect responses throw `OpenSubtitlesException`. A replacement primary handler should also disable redirects.
-Login-selected VIP hosts are still supported. `DownloadAiFileAsync` sends authentication only to the selected
-API host, constructed from its id and file name; it does not fetch arbitrary job-result URLs with credentials.
+Login-selected VIP hosts are still supported. AI operations stay on the configured API host, because the VIP host
+does not serve them. `DownloadAiFileAsync` sends authentication only to that host, with a path constructed from its
+id and file name; it does not fetch arbitrary job-result URLs with credentials.
 One 401-triggered reauthentication is still supported, including recreation of multipart bodies. A transient
 POST failure is surfaced to the caller; resolve an uncertain job outcome before submitting a paid job again.
 

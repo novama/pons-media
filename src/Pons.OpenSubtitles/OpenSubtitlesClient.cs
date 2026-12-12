@@ -196,8 +196,8 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
         for (var attempt = 1; ; attempt++)
         {
             var session = await _session.EnsureAsync(cancellationToken).ConfigureAwait(false);
-            using var request = _transport.CreateRequest(method, new Uri(session.BaseAddress, path), content?.Invoke(),
-                session.Token);
+            using var request = _transport.CreateRequest(method, new Uri(BaseAddressFor(session, path), path),
+                content?.Invoke(), session.Token);
             using var response = await _transport.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
             if (response.StatusCode == HttpStatusCode.Unauthorized && session.Token is { } token && attempt == 1)
@@ -217,4 +217,11 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
                 .ConfigureAwait(false);
         }
     }
+
+    // The login's base_url can select vip-api.opensubtitles.com, which does not serve the AI routes (it answers
+    // 404): AI requests keep the configured address and still carry the session token.
+    private Uri BaseAddressFor(SessionState session, string path) =>
+        path.StartsWith("ai/", StringComparison.Ordinal)
+            ? OpenSubtitlesSession.WithSlash(_options.BaseAddress)
+            : session.BaseAddress;
 }

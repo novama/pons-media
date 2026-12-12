@@ -323,7 +323,7 @@ public sealed partial class OpenSubtitlesClient
     }
 
     /// <summary>Fetches a processed AI file with authentication, limited to 100 MB.</summary>
-    /// <remarks>Uses the configured or login-selected API host and an escaped relative path, not arbitrary result URLs.</remarks>
+    /// <remarks>Uses the configured API host and an escaped relative path, not arbitrary result URLs.</remarks>
     /// <param name="mediaFileId">The processed media id.</param>
     /// <param name="fileName">The file name returned by the job or recent-media list.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -338,8 +338,8 @@ public sealed partial class OpenSubtitlesClient
         for (var attempt = 0; ; attempt++)
         {
             var session = await _session.EnsureAsync(cancellationToken).ConfigureAwait(false);
-            using var request = _transport.CreateRequest(HttpMethod.Get, new Uri(session.BaseAddress, path), null,
-                session.Token);
+            using var request = _transport.CreateRequest(HttpMethod.Get, new Uri(BaseAddressFor(session, path), path),
+                null, session.Token);
             using var response = await _transport.SendAsync(request, cancellationToken).ConfigureAwait(false);
             if (response.StatusCode == HttpStatusCode.Unauthorized && session.Token is { } token && attempt == 0)
             {

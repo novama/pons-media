@@ -12,7 +12,8 @@ All notable changes to this package are documented here. The format follows
 - Cover discovery, subtitle formats, all documented subtitle/feature search controls, download conversion,
   and lazy bounded subtitle enumeration with cancellation.
 - Add explicit AI catalog, account, credit-package, translation, transcription, language detection,
-  job-status, recent-media/activity, payment-history and authenticated file operations. Expose the
+  job-status, recent-media/activity, payment-history and authenticated file operations. They use the
+  configured API host even after a VIP login, because the VIP host does not serve the AI routes. Expose the
   underspecified AI download endpoint as a documented multipart form adapter.
 - Preserve rich subtitle/uploader/feature fields, login translation allowances, page sizes, download reset
   text and unspecified guessit/AI result data using source-generated JSON models.

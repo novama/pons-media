@@ -315,17 +315,34 @@ public sealed class ExtendedApiTests : IDisposable
     }
 
     [Fact]
-    public async Task AiFile_FetchesAuthenticatedBytesFromTheLoginSelectedHost()
+    public async Task AiFile_FetchesAuthenticatedBytesFromTheConfiguredHostAfterAVipLogin()
     {
+        // vip-api.opensubtitles.com does not serve the AI routes (observed live on 2026-12-12: HTTP 404).
         _handler.Route(HttpMethod.Post, Api + "login", "login-vip.json")
-            .Answer(HttpMethod.Get,
-                "https://vip-api.opensubtitles.com/api/v1/ai/files/42/example%20%3F%23.srt", HttpStatusCode.OK, "subtitle");
+            .Answer(HttpMethod.Get, Api + "ai/files/42/example%20%3F%23.srt", HttpStatusCode.OK, "subtitle");
 
         var bytes = await Client(account: true).DownloadAiFileAsync(42, "example ?#.srt", Token);
 
         Encoding.UTF8.GetString(bytes).ShouldBe("subtitle");
         _handler.Requests.Last().Headers["Api-Key"].ShouldBe("test-key");
         _handler.Requests.Last().Headers["Authorization"].ShouldBe("Bearer vip-jwt");
+    }
+
+    [Fact]
+    public async Task AiRequests_AfterAVipLogin_KeepTheConfiguredHostAndTheSessionToken()
+    {
+        _handler.Route(HttpMethod.Post, Api + "login", "login-vip.json")
+            .Route(HttpMethod.Get, Api + "ai/credits", "ai-credits.json")
+            .Route(HttpMethod.Get, "https://vip-api.opensubtitles.com/api/v1/subtitles?languages=en,es&tmdb_id=138",
+                "subtitles-dracula.json");
+        var client = Client(account: true);
+
+        await client.GetAiCreditsAsync(Token);
+        await client.SearchAsync(new SubtitleSearch { Languages = ["en", "es"], TmdbId = 138 }, Token);
+
+        _handler.Requests[1].Uri.Host.ShouldBe("api.opensubtitles.com");
+        _handler.Requests[1].Headers["Authorization"].ShouldBe("Bearer vip-jwt");
+        _handler.Requests[2].Uri.Host.ShouldBe("vip-api.opensubtitles.com");
     }
 
     [Fact]

@@ -71,14 +71,15 @@ either REST reference, so this client does not invent one.
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
 | `POST /login` with `{ "username", "password" }` returns `token`, `base_url`, `status` and `user` (`allowed_downloads`, `allowed_translations`, `level`, `user_id`, `vip`, `ext_installed`) | Official                                               |
 | Later requests go to the returned `base_url`, which can select `vip-api.opensubtitles.com` and can be a hostname without a scheme or path                                                  | Official; Observed                                     |
+| `vip-api.opensubtitles.com` does not serve `/ai/*` (HTML 404); the client keeps AI requests on the configured host with the VIP token                                                      | Observed                                               |
 | Login limit: 1 request per second, 10 per minute, 30 per hour. After a 401, stop sending the same credentials                                                                              | Official                                               |
 | `DELETE /logout` destroys the token; a later request with it gets 401                                                                                                                      | Official; Observed                                     |
 | `GET /infos/user` returns `allowed_downloads`, `downloads_count`, `remaining_downloads`, `level`, `vip` and `reset_time_utc` without spending a download                                   | Official; Observed                                     |
 | Token lifetime                                                                                                                                                                             | Unconfirmed: the client logs in again once after a 401 |
 
 - **Authentication and billing:** AI account and job operations require configured username/password,
-  then send the API key and bearer token to the login-selected API host. Provider catalog lists can be
-  read anonymously. Job submission and language detection require account credits. Listing checkout
+  then send the API key and bearer token to the configured API host, also after a VIP login selects
+  `vip-api.opensubtitles.com` for other requests. Provider catalog lists can be read anonymously. Job submission and language detection require account credits. Listing checkout
   links does not execute a purchase. There is no automatic submission, polling or payment.
 
 ## Operations
@@ -153,8 +154,8 @@ Each result is `{ "id", "type": "subtitle", "attributes": { ... } }` with `langu
 
 - **Files:** AI uploads and AI file responses have a 100,000,000-byte limit. Upload buffers belong to
   the caller and must remain unchanged until completion. Ordinary subtitle-link downloads retain the
-  existing 10 MiB cap. `DownloadAiFileAsync` takes an id and file name and uses the API host; it does
-  not attach credentials to arbitrary job result URLs. The official file route may return content or
+  existing 10 MiB cap. `DownloadAiFileAsync` takes an id and file name and uses the configured API host;
+  it does not attach credentials to arbitrary job result URLs. The official file route may return content or
   JSON, so the method returns the actual response bytes without assuming text or rewriting the payload.
 
 - **Enumeration:** subtitle pages are fetched lazily from the requested starting page. Cancellation is
@@ -181,9 +182,9 @@ Each result is `{ "id", "type": "subtitle", "attributes": { ... } }` with `langu
 ## Compatibility and limitations
 
 - **Discovery:** the popular route is described as features but references a standalone `Subtitle`
-  schema in Stoplight. The client uses a feature envelope, consistent with the operation's description;
-  this conflicting response schema still needs live confirmation. Latest and most-downloaded results
-  use subtitle pages. Discovery does not document a page parameter; the client does not fabricate one.
+  schema in Stoplight. The client uses a feature envelope, consistent with the operation's description
+  and with the live response (Observed). Latest and most-downloaded results use subtitle pages. Discovery
+  does not document a page parameter; the client does not fabricate one.
 
 - **Incomplete upstream schemas:** `/ai/download` does not describe its submission fields, so
   `AiDownloadRequest.Fields` forwards explicit caller-supplied multipart fields without claiming a
@@ -191,9 +192,9 @@ Each result is `{ "id", "type": "subtitle", "attributes": { ... } }` with `langu
   is an empty list. AI job error payloads, quality/readability reports and task parameters remain JSON;
   common output/billing/language fields are typed, and extension data preserves additional fields.
 
-AI operations and the conflicting popular-discovery response shape have not been live-verified. Authored
-contract fixtures verify client handling; they do not establish server acceptance of every route variant or
-unspecified field.
+AI job, upload, account-history and file operations have not been live-verified; the AI credit,
+credit-package and service-catalog reads have. Authored contract fixtures verify client handling; they do
+not establish server acceptance of every route variant or unspecified field.
 
 ## References
 
