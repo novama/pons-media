@@ -1,0 +1,302 @@
+{
+  "status": {
+    "version": "3.5.2",
+    "commitTag": "example",
+    "restartRequired": false
+  },
+  "catalog": {
+    "page": 1,
+    "totalPages": 1,
+    "totalResults": 3,
+    "results": [
+      {
+        "id": 550,
+        "mediaType": "movie",
+        "title": "Example movie",
+        "voteAverage": 8.5,
+        "mediaInfo": {
+          "id": 10,
+          "tmdbId": 550,
+          "tvdbId": null,
+          "mediaType": "movie",
+          "status": 5,
+          "status4k": 1,
+          "createdAt": "2026-12-01T00:00:00Z",
+          "requests": [],
+          "futureMedia": true
+        }
+      },
+      {
+        "id": 1396,
+        "mediaType": "tv",
+        "name": "Example series"
+      },
+      {
+        "id": 9,
+        "mediaType": "person",
+        "name": "Example person",
+        "knownFor": null
+      }
+    ],
+    "futurePage": true
+  },
+  "movie": {
+    "id": 550,
+    "title": "Example movie",
+    "runtime": 95,
+    "mediaInfo": {
+      "id": 10,
+      "tmdbId": 550,
+      "tvdbId": null,
+      "mediaType": "movie",
+      "status": 5,
+      "status4k": 1,
+      "createdAt": "2026-12-01T00:00:00Z",
+      "requests": [],
+      "futureMedia": true
+    },
+    "futureMovie": 1
+  },
+  "tv": {
+    "id": 1396,
+    "name": "Example series",
+    "numberOfSeasons": 2,
+    "seasons": [
+      {
+        "id": 1,
+        "seasonNumber": 0,
+        "name": "Specials"
+      }
+    ],
+    "mediaInfo": {
+      "id": 10,
+      "tmdbId": 550,
+      "tvdbId": null,
+      "mediaType": "tv",
+      "status": 4,
+      "status4k": 3,
+      "createdAt": "2026-12-01T00:00:00Z",
+      "requests": [],
+      "futureMedia": true,
+      "seasons": [
+        {
+          "id": 7,
+          "seasonNumber": 0,
+          "status": 5,
+          "status4k": 1
+        }
+      ]
+    }
+  },
+  "season": {
+    "id": 1,
+    "seasonNumber": 0,
+    "episodes": [
+      {
+        "id": 11,
+        "episodeNumber": 1,
+        "seasonNumber": 0,
+        "name": "Special"
+      }
+    ]
+  },
+  "requests": {
+    "pageInfo": {
+      "page": 1,
+      "pages": 1,
+      "results": 1
+    },
+    "results": [
+      {
+        "id": 12,
+        "status": 1,
+        "type": "tv",
+        "media": {
+          "id": 10,
+          "tmdbId": 550,
+          "tvdbId": null,
+          "mediaType": "movie",
+          "status": 5,
+          "status4k": 1,
+          "createdAt": "2026-12-01T00:00:00Z",
+          "requests": [],
+          "futureMedia": true
+        },
+        "requestedBy": {
+          "id": 2,
+          "email": "example@example.test",
+          "username": "example",
+          "displayName": "Example",
+          "permissions": 8589934592,
+          "createdAt": "2026-12-01T00:00:00Z"
+        },
+        "modifiedBy": "unmodeled modifier",
+        "is4k": false,
+        "serverId": 0,
+        "profileId": 3,
+        "seasons": [
+          {
+            "id": 1,
+            "seasonNumber": 0,
+            "status": 1
+          }
+        ],
+        "futureRequest": "preserved"
+      }
+    ]
+  },
+  "request": {
+    "id": 12,
+    "status": 1,
+    "type": "tv",
+    "media": {
+      "id": 10,
+      "tmdbId": 550,
+      "tvdbId": null,
+      "mediaType": "movie",
+      "status": 5,
+      "status4k": 1,
+      "createdAt": "2026-12-01T00:00:00Z",
+      "requests": [],
+      "futureMedia": true
+    },
+    "requestedBy": {
+      "id": 2,
+      "email": "example@example.test",
+      "username": "example",
+      "displayName": "Example",
+      "permissions": 8589934592,
+      "createdAt": "2026-12-01T00:00:00Z"
+    },
+    "modifiedBy": "unmodeled modifier",
+    "is4k": false,
+    "serverId": 0,
+    "profileId": 3,
+    "seasons": [
+      {
+        "id": 1,
+        "seasonNumber": 0,
+        "status": 1
+      }
+    ],
+    "futureRequest": "preserved"
+  },
+  "counts": {
+    "total": 1,
+    "movie": 0,
+    "tv": 1,
+    "pending": 1,
+    "completed": 0
+  },
+  "media": {
+    "pageInfo": {
+      "page": 1,
+      "pages": 1,
+      "results": 1
+    },
+    "results": [
+      {
+        "id": 10,
+        "tmdbId": 550,
+        "tvdbId": null,
+        "mediaType": "movie",
+        "status": 5,
+        "status4k": 1,
+        "createdAt": "2026-12-01T00:00:00Z",
+        "requests": [],
+        "futureMedia": true
+      }
+    ]
+  },
+  "users": {
+    "pageInfo": {
+      "page": 1,
+      "pages": 1,
+      "results": 1
+    },
+    "results": [
+      {
+        "id": 2,
+        "email": "example@example.test",
+        "username": "example",
+        "displayName": "Example",
+        "permissions": 8589934592,
+        "createdAt": "2026-12-01T00:00:00Z"
+      }
+    ]
+  },
+  "user": {
+    "id": 2,
+    "email": "example@example.test",
+    "username": "example",
+    "displayName": "Example",
+    "permissions": 8589934592,
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  "quota": {
+    "movie": {
+      "days": 7,
+      "limit": 10,
+      "used": 2,
+      "remaining": 8,
+      "restricted": false
+    },
+    "tv": {
+      "days": 7,
+      "limit": 5,
+      "used": 5,
+      "remaining": 0,
+      "restricted": true
+    }
+  },
+  "servers": [
+    {
+      "id": 0,
+      "name": "Example",
+      "is4k": false,
+      "isDefault": true,
+      "activeProfileId": 3,
+      "activeTags": [
+        4
+      ]
+    }
+  ],
+  "service": {
+    "server": {
+      "id": 0,
+      "name": "Example",
+      "is4k": false,
+      "isDefault": true,
+      "activeProfileId": 3,
+      "activeTags": [
+        4
+      ]
+    },
+    "profiles": [
+      {
+        "id": 3,
+        "name": "HD"
+      }
+    ],
+    "rootFolders": [
+      {
+        "id": 1,
+        "path": "/media",
+        "freeSpace": 9000000000,
+        "totalSpace": 12000000000
+      }
+    ],
+    "languageProfiles": [
+      {
+        "id": 1,
+        "name": "English"
+      }
+    ],
+    "tags": [
+      {
+        "id": 4,
+        "label": "Example"
+      }
+    ]
+  }
+}

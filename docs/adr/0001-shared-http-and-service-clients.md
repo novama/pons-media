@@ -4,7 +4,7 @@ Status: Accepted for implementation
 
 ## Context
 
-Pons contains independently released API clients. Seven providers now need consistent URI validation,
+Pons contains independently released API clients. Eight providers now need consistent URI validation,
 response deadlines, cancellation, JSON reading and dependency-injection entry points. Their authentication,
 session state, resource identities, pagination and error contracts differ.
 
@@ -25,7 +25,9 @@ Status strings remain strings to preserve unknown future server values. Response
 typed subset of the wire contract. Missing/null collections become empty collections.
 
 Radarr and Sonarr use API v3 with server-specific models. Bazarr keeps its data envelopes, offset pagination,
-language profiles, jobs and wanted-subtitle lists. The new clients expose GET operations only. Tautulli additionally uses a fixed allowlist of named read
+language profiles, jobs and wanted-subtitle lists. Radarr, Sonarr, Bazarr and Tautulli expose reads only.
+Seerr additionally exposes explicit request mutations; its factory pipeline disables retries for unsafe
+HTTP methods and disables redirects. Tautulli additionally uses a fixed allowlist of named read
 commands because its API also accepts mutating commands over GET. Its credentials use headers only
 (requiring Tautulli 2.18.0 or newer), and result envelopes are checked before typed payload deserialization.
 HTTP 404 is null only for a single-resource lookup. Other unsuccessful responses preserve the status in the
@@ -47,7 +49,7 @@ live-server compatibility; fixtures for the new clients are authored from pinned
 
 ## Consequences
 
-Foundation changes require regression checks across all seven clients. Keep it focused: add a shared abstraction
+Foundation changes require regression checks across all eight clients. Keep it focused: add a shared abstraction
 only after multiple real clients need the same behavior. Do not centralize authentication or service models
 merely to reduce line counts. Avoid speculative caching and generic repository patterns in HTTP clients.
 

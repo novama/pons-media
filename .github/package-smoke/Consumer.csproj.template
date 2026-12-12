@@ -20,5 +20,6 @@
     <PackageReference Include="Pons.Sonarr" Version="$(SonarrVersion)" />
     <PackageReference Include="Pons.Bazarr" Version="$(BazarrVersion)" />
     <PackageReference Include="Pons.Tautulli" Version="$(TautulliVersion)" />
+    <PackageReference Include="Pons.Seerr" Version="$(SeerrVersion)" />
   </ItemGroup>
 </Project>

@@ -22,14 +22,15 @@ package is versioned and released on its own; install only what you need.
 | [`Pons.Sonarr`](src/Pons.Sonarr/README.md) | Read-only series/catalog, episodes, calendars, capacity, quality rules, profiles, tags, queue and history | In development |
 | [`Pons.Bazarr`](src/Pons.Bazarr/README.md) | Read-only subtitles, series, language/tag catalogs, profiles, provider status, jobs, wanted subtitles and history statistics | In development |
 | [`Pons.Tautulli`](src/Pons.Tautulli/README.md) | Read-only Plex activity, viewing history, library/user data and watch-time statistics | In development |
+| [`Pons.Seerr`](src/Pons.Seerr/README.md) | Seerr discovery, media/request status, users/quotas, service selections and explicit request management | In development |
 | [`Pons.Http`](src/Pons.Http/README.md) | Shared HTTP composition, URI validation, JSON deadlines and bounded downloads | In development |
 
-The seven provider packages depend on the small, BCL-only `Pons.Http` foundation and never on one another. Each exposes a provider-specific interface for dependency injection and consumer tests. See the [architecture decision](docs/adr/0001-shared-http-and-service-clients.md).
+The eight provider packages depend on the small, BCL-only `Pons.Http` foundation and never on one another. Each exposes a provider-specific interface for dependency injection and consumer tests. See the [architecture decision](docs/adr/0001-shared-http-and-service-clients.md).
 
 API contracts and client behavior are documented in `docs/`:
 [TMDB](docs/tmdb-api.md), [OpenSubtitles](docs/opensubtitles-api.md), [Plex Media Server](docs/plex-api.md),
 [Radarr](docs/radarr-api.md), [Sonarr](docs/sonarr-api.md), [Bazarr](docs/bazarr-api.md) and
-[Tautulli](docs/tautulli-api.md). All seven pages follow the shared
+[Tautulli](docs/tautulli-api.md) and [Seerr](docs/seerr-api.md). All eight pages follow the shared
 [API documentation conventions](docs/api-documentation-conventions.md) for titles, contract metadata,
 grouped references and section order. Metadata contains one latest reference-check date. Fixture provenance stays
 with the test fixtures; individual run results stay in CI logs or local artifacts.

@@ -9,6 +9,7 @@ using Pons.Radarr;
 using Pons.Sonarr;
 using Pons.Bazarr;
 using Pons.Tautulli;
+using Pons.Seerr;
 
 var services = new ServiceCollection();
 services.AddTmdb(o =>
@@ -51,6 +52,8 @@ services.AddHttpClient(BazarrClient.HttpClientName)
 services.AddTautulli(o => { o.BaseAddress = new Uri("https://tautulli.test/proxy"); o.ApiKey = "test"; });
 services.AddHttpClient(TautulliClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"response":{"result":"success","data":{}}}"""));
+services.AddSeerr(o => { o.BaseAddress = new Uri("https://seerr.test/proxy"); o.ApiKey = "test"; });
+services.AddHttpClient(SeerrClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => new SeerrHandler());
 using var provider = services.BuildServiceProvider(new ServiceProviderOptions
 {
     ValidateOnBuild = true,
@@ -196,6 +199,25 @@ await foreach (var item in provider.GetRequiredService<ISonarrClient>().Enumerat
 {
     throw new InvalidOperationException("The smoke fixture should contain no cutoff-unmet episodes.");
 }
+var seerr = provider.GetRequiredService<ISeerrClient>();
+if ((await seerr.SearchAsync("Example", cancellationToken: deadline.Token)).Results.Single().MediaType != "tv" ||
+    (await seerr.GetSonarrServerAsync(0, deadline.Token))?.Profiles.Single().Id != 3)
+{
+    throw new InvalidOperationException("Packed Seerr reads lost media types or service profiles.");
+}
+var seerrRequest = await seerr.CreateRequestAsync(new SeerrCreateRequest
+{
+    MediaType = "tv", MediaId = 1396, Seasons = SeerrSeasonSelection.All,
+}, deadline.Token);
+if (seerrRequest.Id != 12)
+{
+    throw new InvalidOperationException("Packed Seerr request creation returned an unexpected identifier.");
+}
+await seerr.UpdateRequestAsync(12, new SeerrUpdateRequest { MediaType = "tv", Seasons = [0, 1] }, deadline.Token);
+await seerr.ApproveRequestAsync(12, deadline.Token);
+await seerr.DeclineRequestAsync(12, deadline.Token);
+await seerr.RetryRequestAsync(12, deadline.Token);
+await seerr.DeleteRequestAsync(12, deadline.Token);
 var section = new PlexLibrarySection { Locations = [new PlexLocation { Path = "/Movies" }] };
 if (section.Contains("/movies/a.mkv", caseSensitive: true) || !section.Contains("/movies/a.mkv"))
 {
@@ -215,7 +237,7 @@ catch (OptionsValidationException)
     Console.WriteLine("Startup rejected incomplete credentials as expected.");
 }
 
-Console.WriteLine("Package smoke test passed: all seven clients and foundation, public APIs and startup validation.");
+Console.WriteLine("Package smoke test passed: all eight clients and foundation, public APIs and startup validation.");
 
 sealed class TmdbHandler : HttpMessageHandler
 {
@@ -349,5 +371,32 @@ sealed class OpenSubtitlesHandler : HttpMessageHandler
         {
             Content = new StringContent(json, Encoding.UTF8, "application/json"),
         });
+    }
+}
+
+sealed class SeerrHandler : HttpMessageHandler
+{
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        var path = request.RequestUri!.AbsolutePath;
+        var body = path switch
+        {
+            "/proxy/api/v1/search" when request.Method == HttpMethod.Get => """{"page":1,"results":[{"id":1396,"mediaType":"tv","name":"Example"}]}""",
+            "/proxy/api/v1/service/sonarr/0" when request.Method == HttpMethod.Get => """{"server":{"id":0},"profiles":[{"id":3,"name":"HD"}]}""",
+            _ when path.StartsWith("/proxy/api/v1/request", StringComparison.Ordinal) && request.Method != HttpMethod.Get => """{"id":12,"status":1}""",
+            _ => throw new InvalidOperationException("Unexpected Seerr package-smoke route."),
+        };
+        if (path == "/proxy/api/v1/request" && request.Method == HttpMethod.Post)
+        {
+            using var json = System.Text.Json.JsonDocument.Parse(await request.Content!.ReadAsStringAsync(cancellationToken));
+            if (json.RootElement.GetProperty("seasons").GetString() != "all")
+            {
+                throw new InvalidOperationException("Packed Seerr season selection did not serialize as all.");
+            }
+        }
+        return new HttpResponseMessage(request.Method == HttpMethod.Delete ? HttpStatusCode.NoContent : HttpStatusCode.OK)
+        {
+            Content = request.Method == HttpMethod.Delete ? null : new StringContent(body),
+        };
     }
 }

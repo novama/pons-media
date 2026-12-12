@@ -1,0 +1,101 @@
+# Pons.Seerr
+
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue)
+
+Seerr catalog, availability and request-management client using source-generated JSON and factory-managed HTTP resilience.
+
+See the [API notes](https://github.com/novama/pons-media/blob/main/docs/seerr-api.md) for the reference baseline,
+supported operations, identifiers, request side effects and compatibility limits.
+
+## Installation and registration
+
+```shell
+dotnet add package Pons.Seerr
+```
+
+The package is in development. Install a published version once available, or use a project reference
+while developing in this repository. It depends on Pons.Http and never on other provider packages.
+
+```csharp
+services.AddSeerr(configuration, "Seerr");
+// Or configure directly using a key supplied by your application's secret store:
+services.AddSeerr(options =>
+{
+    options.BaseAddress = new Uri("http://localhost:5055");
+    options.ApiKey = seerrApiKey;
+});
+```
+
+Choose one registration form. Resolve `ISeerrClient` or `SeerrClient` from dependency injection. Options
+are validated at startup; clients support concurrent calls and capture settings at construction.
+BaseAddress is your server root, including a reverse-proxy prefix if needed, without `/api/v1`.
+Environment configuration can supply `Seerr__BaseAddress` and `Seerr__ApiKey`. The API key grants
+administrator access: keep it in your application's secret store, not client-side code or source control.
+No server address, key or caller identity is provided by default.
+
+## Discovery and status
+
+```csharp
+var status = await client.GetSystemStatusAsync(checkUpdateAvailable: false, cancellationToken);
+var results = await client.SearchAsync("Example", cancellationToken: cancellationToken);
+var movie = await client.GetMovieAsync(550, cancellationToken: cancellationToken);
+var requests = await client.GetRequestsAsync(new SeerrRequestQuery
+{
+    Filter = "pending", Take = 20, Skip = 0,
+}, cancellationToken);
+var quotas = await client.GetUserQuotaAsync(userId, cancellationToken);
+var servers = await client.GetRadarrServersAsync(cancellationToken);
+```
+
+Other reads include movie/TV discovery, trending, TV/season details, request counts, media availability,
+users and Sonarr service selections. Service-detail reads expose profiles, root folders and tags without
+calling full application-settings endpoints. Service IDs may be zero; media/request/user IDs must be positive.
+Catalog identifiers refer to TMDb, while media availability and request records have separate Seerr IDs.
+
+Catalog results use Page/TotalPages/TotalResults. Request/media/user reads use Take/Skip and PageInfo.
+Default pages are 1 for catalogs and Take 20 / Skip 0 for offset lists. Each call fetches one page;
+there is no background polling or automatic enumeration. Discovery currently exposes page and language,
+not every upstream discovery filter. Missing/null lists are empty; additional fields are retained.
+
+## Explicit request creation and management
+
+```csharp
+var request = await client.CreateRequestAsync(new SeerrCreateRequest
+{
+    MediaType = "tv",
+    MediaId = 1396, // TMDb TV identifier
+    Seasons = SeerrSeasonSelection.FromSeasons([1, 2]),
+    // Or Seasons = SeerrSeasonSelection.All
+}, cancellationToken);
+```
+
+Creation follows server approval rules and may immediately dispatch a download. Movie creation uses
+MediaType `movie` and omits Seasons. TV creation requires explicit season numbers or All; season zero
+selects specials. ServerId, ProfileId, RootFolder, LanguageProfileId, UserId and Is4k are optional and
+retain server defaults when omitted. Creation also supports TvdbId and the permission-controlled IgnoreQuota.
+
+`UpdateRequestAsync` edits a pending request. TV updates require explicit season numbers rather than
+All. `ApproveRequestAsync`, `DeclineRequestAsync`, `RetryRequestAsync` and `DeleteRequestAsync` are
+separate explicit operations. Approval and retry can trigger downloads/notifications. Delete removes a
+request; it does not directly delete media files. The server enforces quotas, permissions and transitions.
+No live mutation is performed by tests or by registration.
+
+## Errors and resilience
+
+Single-resource GET reads return null for HTTP 404. Other reads and all mutations throw SeerrException
+with StatusCode on HTTP failures; raw bodies and credentials are excluded from messages. Malformed or
+missing JSON throws SeerrException. Delete accepts a successful empty response. Network and cancellation
+exceptions retain their .NET types.
+
+The default factory pipeline retries transient GET failures, with retries disabled for POST, PUT and
+DELETE. It disables redirects and HTTP request logging. A replacement pipeline or handler must preserve
+these policies if required by your application. JSON response bodies have a separate configurable
+ResponseBodyTimeout (default 30 seconds). Partial bodies are not retried.
+
+Cancellation or an HTTP failure after sending a mutation does not establish that the server rolled it
+back. Inspect request state before deciding to repeat an uncertain action. Returned user data and
+AdditionalData may be private; do not log responses indiscriminately.
+
+The initial subset targets Seerr's pinned API contract. No live Seerr compatibility check has been made;
+the API notes describe the authored fixtures and remaining scope. This package is not affiliated with Seerr.
