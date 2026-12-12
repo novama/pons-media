@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace Pons.Sonarr;
 
-/// <summary>Episode artwork returned when calendar images are requested.</summary>
+/// <summary>Episode artwork returned when requested by episode or calendar reads.</summary>
 /// <remarks>Treat responses as snapshots; their collections are not deeply immutable.</remarks>
 public sealed record SonarrImage
 {

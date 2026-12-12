@@ -14,3 +14,6 @@ populated payload compatibility. Tests make no network calls and send GET reques
 - `DiagnosticReads.json`: synthetic queue summary/detail and history-since responses derived from the
   release-pinned Sonarr OpenAPI and queue/history implementation linked in the API notes. Includes
   two distinct events sharing a timestamp, signed scores and future fields; contains no live library data.
+
+- `FilteredEpisodes.json`: authored from the pinned episode schema/controller, including specials, two episodes sharing one file and optional series/file/artwork data.
+  Synthetic data only; no live library details or credentials. See the corresponding API notes for pinned sources.

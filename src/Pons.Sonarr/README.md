@@ -140,3 +140,33 @@ event ID; the client does not store checkpoints or poll. Activity history is not
 for every library edit, so synchronization also needs periodic library reconciliation.
 
 `GetHistorySinceAsync` is intended for a recent explicit checkpoint, not an unbounded initial library dump.
+
+## Episode filters and related data
+
+`QueryEpisodesAsync(SonarrEpisodeQuery)` accepts exactly one selection: SeriesId with an optional
+SeasonNumber, nonempty EpisodeIds, or EpisodeFileId. IDs must be positive; season zero selects specials.
+Conflicting selectors are rejected because the server would otherwise ignore lower-priority filters.
+EpisodeFileId can match multiple episodes sharing one file. Results are an unpaginated array.
+
+Optional IncludeSeries, IncludeEpisodeFile and IncludeImages flags request embedded metadata. Omitted
+flags use server defaults; false is sent explicitly. No files or artwork are downloaded automatically.
+The existing GetEpisodesAsync(seriesId) and GetEpisodeAsync(id) methods remain available unchanged.
+
+An unmatched selector can return an empty array, but the sampled server returns HTTP 500 for nonexistent
+episode IDs. The client preserves that API error. Populated selections remain contract-fixture tested;
+see the API notes for compatibility limits.
+
+```csharp
+var specials = await client.QueryEpisodesAsync(new SonarrEpisodeQuery
+{
+    SeriesId = 7,
+    SeasonNumber = 0,
+    IncludeSeries = true,
+    IncludeEpisodeFile = true,
+    IncludeImages = true,
+}, cancellationToken);
+var selected = await client.QueryEpisodesAsync(new SonarrEpisodeQuery
+{
+    EpisodeIds = [11, 13],
+}, cancellationToken);
+```

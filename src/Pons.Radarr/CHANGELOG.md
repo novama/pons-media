@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add read-only collection listing, TMDb collection selection and single-collection reads with member/artwork models.
+
 - Add read-only queue status, queue details and history-since operations with typed filters.
 - Expose queue/history languages, custom formats and signed scores, plus queue protocol/added time and history cutoff state.
 

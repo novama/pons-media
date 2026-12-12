@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add typed episode selection by series/season, episode IDs or file ID, with optional related data and conflicting-selector validation.
+- Document the sampled upstream HTTP 500 for nonexistent episode-ID selections.
+
 - Add read-only queue status, queue details and history-since operations with typed filters.
 - Expose queue/history languages, custom formats and signed scores, plus queue protocol/added time and history cutoff state.
 

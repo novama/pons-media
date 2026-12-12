@@ -4,6 +4,12 @@ const Pons.Radarr.RadarrOptions.SectionName = "Radarr" -> string!
 override Pons.Radarr.RadarrCalendarQuery.Equals(object? obj) -> bool
 override Pons.Radarr.RadarrCalendarQuery.GetHashCode() -> int
 override Pons.Radarr.RadarrCalendarQuery.ToString() -> string!
+override Pons.Radarr.RadarrCollectionDetails.Equals(object? obj) -> bool
+override Pons.Radarr.RadarrCollectionDetails.GetHashCode() -> int
+override Pons.Radarr.RadarrCollectionDetails.ToString() -> string!
+override Pons.Radarr.RadarrCollectionMovie.Equals(object? obj) -> bool
+override Pons.Radarr.RadarrCollectionMovie.GetHashCode() -> int
+override Pons.Radarr.RadarrCollectionMovie.ToString() -> string!
 override Pons.Radarr.RadarrCustomFormat.Equals(object? obj) -> bool
 override Pons.Radarr.RadarrCustomFormat.GetHashCode() -> int
 override Pons.Radarr.RadarrCustomFormat.ToString() -> string!
@@ -34,6 +40,9 @@ override Pons.Radarr.RadarrHistoryQuery.ToString() -> string!
 override Pons.Radarr.RadarrHistorySinceQuery.Equals(object? obj) -> bool
 override Pons.Radarr.RadarrHistorySinceQuery.GetHashCode() -> int
 override Pons.Radarr.RadarrHistorySinceQuery.ToString() -> string!
+override Pons.Radarr.RadarrImage.Equals(object? obj) -> bool
+override Pons.Radarr.RadarrImage.GetHashCode() -> int
+override Pons.Radarr.RadarrImage.ToString() -> string!
 override Pons.Radarr.RadarrLanguage.Equals(object? obj) -> bool
 override Pons.Radarr.RadarrLanguage.GetHashCode() -> int
 override Pons.Radarr.RadarrLanguage.ToString() -> string!
@@ -100,6 +109,8 @@ Pons.Radarr.IRadarrClient.EnumerateMissingMoviesAsync(Pons.Radarr.RadarrWantedQu
 Pons.Radarr.IRadarrClient.EnumerateQueueAsync(Pons.Radarr.RadarrQueueQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Radarr.RadarrQueueItem!>!
 Pons.Radarr.IRadarrClient.EnumerateUpgradeNeededMoviesAsync(Pons.Radarr.RadarrWantedQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Radarr.RadarrMovie!>!
 Pons.Radarr.IRadarrClient.GetCalendarAsync(Pons.Radarr.RadarrCalendarQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.IRadarrClient.GetCollectionAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCollectionDetails?>!
+Pons.Radarr.IRadarrClient.GetCollectionsAsync(int? tmdbId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCollectionDetails!>!>!
 Pons.Radarr.IRadarrClient.GetCustomFormatsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCustomFormat!>!>!
 Pons.Radarr.IRadarrClient.GetDiskSpaceAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrDiskSpace!>!>!
 Pons.Radarr.IRadarrClient.GetHealthAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrHealthIssue!>!>!
@@ -141,6 +152,8 @@ Pons.Radarr.RadarrClient.EnumerateMissingMoviesAsync(Pons.Radarr.RadarrWantedQue
 Pons.Radarr.RadarrClient.EnumerateQueueAsync(Pons.Radarr.RadarrQueueQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Radarr.RadarrQueueItem!>!
 Pons.Radarr.RadarrClient.EnumerateUpgradeNeededMoviesAsync(Pons.Radarr.RadarrWantedQuery? query = null, int maxPages = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Pons.Radarr.RadarrMovie!>!
 Pons.Radarr.RadarrClient.GetCalendarAsync(Pons.Radarr.RadarrCalendarQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.RadarrClient.GetCollectionAsync(int id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCollectionDetails?>!
+Pons.Radarr.RadarrClient.GetCollectionsAsync(int? tmdbId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCollectionDetails!>!>!
 Pons.Radarr.RadarrClient.GetCustomFormatsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCustomFormat!>!>!
 Pons.Radarr.RadarrClient.GetDiskSpaceAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrDiskSpace!>!>!
 Pons.Radarr.RadarrClient.GetHealthAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrHealthIssue!>!>!
@@ -165,6 +178,76 @@ Pons.Radarr.RadarrClient.GetTagsAsync(System.Threading.CancellationToken cancell
 Pons.Radarr.RadarrClient.GetUpgradeNeededMoviesAsync(Pons.Radarr.RadarrWantedQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrPage<Pons.Radarr.RadarrMovie!>!>!
 Pons.Radarr.RadarrClient.LookupMoviesAsync(string! term, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
 Pons.Radarr.RadarrClient.RadarrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Radarr.RadarrOptions!>! options) -> void
+Pons.Radarr.RadarrCollectionDetails
+Pons.Radarr.RadarrCollectionDetails.<Clone>$() -> Pons.Radarr.RadarrCollectionDetails!
+Pons.Radarr.RadarrCollectionDetails.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Radarr.RadarrCollectionDetails.AdditionalData.set -> void
+Pons.Radarr.RadarrCollectionDetails.Equals(Pons.Radarr.RadarrCollectionDetails? other) -> bool
+Pons.Radarr.RadarrCollectionDetails.Id.get -> int
+Pons.Radarr.RadarrCollectionDetails.Id.init -> void
+Pons.Radarr.RadarrCollectionDetails.Images.get -> System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrImage!>!
+Pons.Radarr.RadarrCollectionDetails.Images.init -> void
+Pons.Radarr.RadarrCollectionDetails.MinimumAvailability.get -> string?
+Pons.Radarr.RadarrCollectionDetails.MinimumAvailability.init -> void
+Pons.Radarr.RadarrCollectionDetails.MissingMovies.get -> int
+Pons.Radarr.RadarrCollectionDetails.MissingMovies.init -> void
+Pons.Radarr.RadarrCollectionDetails.Monitored.get -> bool
+Pons.Radarr.RadarrCollectionDetails.Monitored.init -> void
+Pons.Radarr.RadarrCollectionDetails.Movies.get -> System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCollectionMovie!>!
+Pons.Radarr.RadarrCollectionDetails.Movies.init -> void
+Pons.Radarr.RadarrCollectionDetails.Overview.get -> string?
+Pons.Radarr.RadarrCollectionDetails.Overview.init -> void
+Pons.Radarr.RadarrCollectionDetails.QualityProfileId.get -> int
+Pons.Radarr.RadarrCollectionDetails.QualityProfileId.init -> void
+Pons.Radarr.RadarrCollectionDetails.RadarrCollectionDetails() -> void
+Pons.Radarr.RadarrCollectionDetails.RootFolderPath.get -> string?
+Pons.Radarr.RadarrCollectionDetails.RootFolderPath.init -> void
+Pons.Radarr.RadarrCollectionDetails.SearchOnAdd.get -> bool
+Pons.Radarr.RadarrCollectionDetails.SearchOnAdd.init -> void
+Pons.Radarr.RadarrCollectionDetails.SortTitle.get -> string?
+Pons.Radarr.RadarrCollectionDetails.SortTitle.init -> void
+Pons.Radarr.RadarrCollectionDetails.Tags.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Radarr.RadarrCollectionDetails.Tags.init -> void
+Pons.Radarr.RadarrCollectionDetails.Title.get -> string?
+Pons.Radarr.RadarrCollectionDetails.Title.init -> void
+Pons.Radarr.RadarrCollectionDetails.TmdbId.get -> int
+Pons.Radarr.RadarrCollectionDetails.TmdbId.init -> void
+Pons.Radarr.RadarrCollectionMovie
+Pons.Radarr.RadarrCollectionMovie.<Clone>$() -> Pons.Radarr.RadarrCollectionMovie!
+Pons.Radarr.RadarrCollectionMovie.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Radarr.RadarrCollectionMovie.AdditionalData.set -> void
+Pons.Radarr.RadarrCollectionMovie.CleanTitle.get -> string?
+Pons.Radarr.RadarrCollectionMovie.CleanTitle.init -> void
+Pons.Radarr.RadarrCollectionMovie.Equals(Pons.Radarr.RadarrCollectionMovie? other) -> bool
+Pons.Radarr.RadarrCollectionMovie.Folder.get -> string?
+Pons.Radarr.RadarrCollectionMovie.Folder.init -> void
+Pons.Radarr.RadarrCollectionMovie.Genres.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Radarr.RadarrCollectionMovie.Genres.init -> void
+Pons.Radarr.RadarrCollectionMovie.Images.get -> System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrImage!>!
+Pons.Radarr.RadarrCollectionMovie.Images.init -> void
+Pons.Radarr.RadarrCollectionMovie.ImdbId.get -> string?
+Pons.Radarr.RadarrCollectionMovie.ImdbId.init -> void
+Pons.Radarr.RadarrCollectionMovie.IsExcluded.get -> bool
+Pons.Radarr.RadarrCollectionMovie.IsExcluded.init -> void
+Pons.Radarr.RadarrCollectionMovie.IsExisting.get -> bool
+Pons.Radarr.RadarrCollectionMovie.IsExisting.init -> void
+Pons.Radarr.RadarrCollectionMovie.Overview.get -> string?
+Pons.Radarr.RadarrCollectionMovie.Overview.init -> void
+Pons.Radarr.RadarrCollectionMovie.RadarrCollectionMovie() -> void
+Pons.Radarr.RadarrCollectionMovie.Ratings.get -> System.Text.Json.JsonElement?
+Pons.Radarr.RadarrCollectionMovie.Ratings.init -> void
+Pons.Radarr.RadarrCollectionMovie.Runtime.get -> int
+Pons.Radarr.RadarrCollectionMovie.Runtime.init -> void
+Pons.Radarr.RadarrCollectionMovie.SortTitle.get -> string?
+Pons.Radarr.RadarrCollectionMovie.SortTitle.init -> void
+Pons.Radarr.RadarrCollectionMovie.Status.get -> string?
+Pons.Radarr.RadarrCollectionMovie.Status.init -> void
+Pons.Radarr.RadarrCollectionMovie.Title.get -> string?
+Pons.Radarr.RadarrCollectionMovie.Title.init -> void
+Pons.Radarr.RadarrCollectionMovie.TmdbId.get -> int
+Pons.Radarr.RadarrCollectionMovie.TmdbId.init -> void
+Pons.Radarr.RadarrCollectionMovie.Year.get -> int
+Pons.Radarr.RadarrCollectionMovie.Year.init -> void
 Pons.Radarr.RadarrCustomFormat
 Pons.Radarr.RadarrCustomFormat.<Clone>$() -> Pons.Radarr.RadarrCustomFormat!
 Pons.Radarr.RadarrCustomFormat.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
@@ -335,6 +418,18 @@ Pons.Radarr.RadarrHistorySinceQuery.EventType.init -> void
 Pons.Radarr.RadarrHistorySinceQuery.IncludeMovie.get -> bool?
 Pons.Radarr.RadarrHistorySinceQuery.IncludeMovie.init -> void
 Pons.Radarr.RadarrHistorySinceQuery.RadarrHistorySinceQuery() -> void
+Pons.Radarr.RadarrImage
+Pons.Radarr.RadarrImage.<Clone>$() -> Pons.Radarr.RadarrImage!
+Pons.Radarr.RadarrImage.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Radarr.RadarrImage.AdditionalData.set -> void
+Pons.Radarr.RadarrImage.CoverType.get -> string?
+Pons.Radarr.RadarrImage.CoverType.init -> void
+Pons.Radarr.RadarrImage.Equals(Pons.Radarr.RadarrImage? other) -> bool
+Pons.Radarr.RadarrImage.RadarrImage() -> void
+Pons.Radarr.RadarrImage.RemoteUrl.get -> string?
+Pons.Radarr.RadarrImage.RemoteUrl.init -> void
+Pons.Radarr.RadarrImage.Url.get -> string?
+Pons.Radarr.RadarrImage.Url.init -> void
 Pons.Radarr.RadarrLanguage
 Pons.Radarr.RadarrLanguage.<Clone>$() -> Pons.Radarr.RadarrLanguage!
 Pons.Radarr.RadarrLanguage.Equals(Pons.Radarr.RadarrLanguage? other) -> bool
@@ -759,6 +854,10 @@ Pons.Radarr.RadarrWantedQuery.SortKey.get -> string!
 Pons.Radarr.RadarrWantedQuery.SortKey.init -> void
 static Pons.Radarr.RadarrCalendarQuery.operator !=(Pons.Radarr.RadarrCalendarQuery? left, Pons.Radarr.RadarrCalendarQuery? right) -> bool
 static Pons.Radarr.RadarrCalendarQuery.operator ==(Pons.Radarr.RadarrCalendarQuery? left, Pons.Radarr.RadarrCalendarQuery? right) -> bool
+static Pons.Radarr.RadarrCollectionDetails.operator !=(Pons.Radarr.RadarrCollectionDetails? left, Pons.Radarr.RadarrCollectionDetails? right) -> bool
+static Pons.Radarr.RadarrCollectionDetails.operator ==(Pons.Radarr.RadarrCollectionDetails? left, Pons.Radarr.RadarrCollectionDetails? right) -> bool
+static Pons.Radarr.RadarrCollectionMovie.operator !=(Pons.Radarr.RadarrCollectionMovie? left, Pons.Radarr.RadarrCollectionMovie? right) -> bool
+static Pons.Radarr.RadarrCollectionMovie.operator ==(Pons.Radarr.RadarrCollectionMovie? left, Pons.Radarr.RadarrCollectionMovie? right) -> bool
 static Pons.Radarr.RadarrCustomFormat.operator !=(Pons.Radarr.RadarrCustomFormat? left, Pons.Radarr.RadarrCustomFormat? right) -> bool
 static Pons.Radarr.RadarrCustomFormat.operator ==(Pons.Radarr.RadarrCustomFormat? left, Pons.Radarr.RadarrCustomFormat? right) -> bool
 static Pons.Radarr.RadarrCustomFormatField.operator !=(Pons.Radarr.RadarrCustomFormatField? left, Pons.Radarr.RadarrCustomFormatField? right) -> bool
@@ -779,6 +878,8 @@ static Pons.Radarr.RadarrHistoryQuery.operator !=(Pons.Radarr.RadarrHistoryQuery
 static Pons.Radarr.RadarrHistoryQuery.operator ==(Pons.Radarr.RadarrHistoryQuery? left, Pons.Radarr.RadarrHistoryQuery? right) -> bool
 static Pons.Radarr.RadarrHistorySinceQuery.operator !=(Pons.Radarr.RadarrHistorySinceQuery? left, Pons.Radarr.RadarrHistorySinceQuery? right) -> bool
 static Pons.Radarr.RadarrHistorySinceQuery.operator ==(Pons.Radarr.RadarrHistorySinceQuery? left, Pons.Radarr.RadarrHistorySinceQuery? right) -> bool
+static Pons.Radarr.RadarrImage.operator !=(Pons.Radarr.RadarrImage? left, Pons.Radarr.RadarrImage? right) -> bool
+static Pons.Radarr.RadarrImage.operator ==(Pons.Radarr.RadarrImage? left, Pons.Radarr.RadarrImage? right) -> bool
 static Pons.Radarr.RadarrLanguage.operator !=(Pons.Radarr.RadarrLanguage? left, Pons.Radarr.RadarrLanguage? right) -> bool
 static Pons.Radarr.RadarrLanguage.operator ==(Pons.Radarr.RadarrLanguage? left, Pons.Radarr.RadarrLanguage? right) -> bool
 static Pons.Radarr.RadarrMediaInfo.operator !=(Pons.Radarr.RadarrMediaInfo? left, Pons.Radarr.RadarrMediaInfo? right) -> bool

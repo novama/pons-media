@@ -12,7 +12,7 @@
 ## Scope and coverage
 
 The client exposes GET reads for movies, catalog lookup, files, server status/health, profiles, folders, tags,
-queue/history, missing/cutoff lists, calendars, disk capacity, custom formats and quality definitions. Catalog lookup does not add or monitor media. See the [package
+queue/history, missing/cutoff lists, calendars, disk capacity, custom formats, quality definitions and collections. Catalog lookup does not add or monitor media. See the [package
 README](../src/Pons.Radarr/README.md) for method names and examples.
 
 ## Authentication
@@ -40,6 +40,7 @@ All paths below are relative to `/api/v3`.
 | `GET /diskspace` | Filesystem paths, labels and free/total bytes |
 | `GET /customformat` | Custom-format definitions and matching specifications |
 | `GET /qualitydefinition` | Quality identities, ordering and file-size limits |
+| `GET /collection`, `/collection?tmdbId=...`, `/collection/{id}` | Known collections, TMDb selection and a single Radarr collection |
 | `GET /queue/status` | Queue counters and diagnostic flags |
 | `GET /queue/details` | Active and pending queue entries with optional media filters |
 | `GET /history/since` | Activity events at or after an explicit timestamp |
@@ -102,6 +103,25 @@ These are unpaginated GET reads. They do not start searches, scans, downloads, r
 The reference check includes these new reads and the quality-profile schema, rather than a claim of full
 upstream API coverage.
 
+### Movie collections
+
+`GetCollectionsAsync` reads the server's known collections, optionally filtered by a positive TMDb
+collection ID. A selection without a match returns an empty array. `GetCollectionAsync` instead takes
+a positive **Radarr collection ID**; HTTP 404 returns null. These are unpaginated reads, not a general
+TMDb collection search or an instruction to add, monitor or search for movies.
+
+`RadarrCollectionDetails` contains artwork, tags, server settings and collection members. Each
+`RadarrCollectionMovie` uses a TMDb movie ID and may be absent from the Radarr library.
+`IsExisting` and `IsExcluded` describe membership/exclusion state; the server's `MissingMovies`
+count excludes members already in the library or excluded by its rules. This is distinct from a
+library movie that exists but has no downloaded file. `SearchOnAdd` reports a setting without executing it.
+`Folder` is the server-computed movie folder name, not a downloaded file or guaranteed absolute path.
+
+Status and availability values remain strings. Collection, member and artwork models preserve additional
+fields; missing/null list properties become empty lists. Member `Ratings` preserves the source-keyed
+JSON object rather than assuming every rating source uses the same scale. These facts follow the
+Official schemas and pinned collection implementation; normalization and validation are Client behavior.
+
 ### Queue diagnostics and incremental history
 
 `GetQueueStatusAsync` returns the server-reported counters and error/warning flags in a
@@ -140,6 +160,10 @@ The following are **Client** behaviors:
 
 ## Compatibility and limitations
 
+Collection listing, TMDb collection selection and single-collection reads succeeded with populated
+responses against the pinned server. Unknown future fields, null lists and excluded-member combinations
+remain contract-fixture tested.
+
 Queue status, queue details and recent history-since reads succeeded against the pinned server with
 empty queues/history. Populated diagnostic records and filter combinations remain contract-fixture tested.
 
@@ -167,3 +191,6 @@ responses or deliberate failures. Successful empty results do not establish popu
 - [Queue details controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Queue/QueueDetailsController.cs)
 - [History controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/History/HistoryController.cs)
 - [Inclusive history selection](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/History/HistoryRepository.cs)
+
+- [Collection controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Collections/CollectionController.cs)
+- [Collection resource and mapper](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Collections/CollectionResource.cs)

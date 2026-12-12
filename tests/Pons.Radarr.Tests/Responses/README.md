@@ -14,3 +14,6 @@ populated payload compatibility. Tests make no network calls and send GET reques
 - `DiagnosticReads.json`: synthetic queue summary/detail and history-since responses derived from the
   release-pinned Radarr OpenAPI and queue/history implementation linked in the API notes. Includes
   two distinct events sharing a timestamp, signed scores and future fields; contains no live library data.
+
+- `Collection.json`: authored from the pinned collection schema/controller, including existing, missing and excluded TMDb members, artwork, source-specific ratings and future fields.
+  Synthetic data only; no live library details or credentials. See the corresponding API notes for pinned sources.

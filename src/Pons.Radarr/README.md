@@ -135,3 +135,27 @@ event ID; the client does not store checkpoints or poll. Activity history is not
 for every library edit, so synchronization also needs periodic library reconciliation.
 
 `GetHistorySinceAsync` is intended for a recent explicit checkpoint, not an unbounded initial library dump.
+
+## Movie collections
+
+`GetCollectionsAsync` reads collections known to Radarr, optionally filtered by a TMDb collection ID.
+`GetCollectionAsync` reads one collection using its Radarr ID and returns null for HTTP 404.
+The list is unpaginated; a TMDb selection with no match is empty. This does not query the full TMDb catalog.
+
+`RadarrCollectionDetails.Movies` contains `RadarrCollectionMovie` entries identified by TMDb movie IDs.
+Members can be absent from the library. `IsExisting`, `IsExcluded` and the server's `MissingMovies`
+count help identify collection gaps; that count excludes existing and excluded members. It does not mean
+the same thing as the library's missing-file list. Ratings retain source-keyed JSON; status/availability
+strings and additional fields are preserved. Missing/null lists become empty.
+
+`SearchOnAdd` and monitoring values report server settings. Reading them does not change settings or
+start searches. The server-computed member Folder is a folder name, not a downloaded file.
+
+```csharp
+var collections = await client.GetCollectionsAsync(cancellationToken: cancellationToken);
+var selected = await client.GetCollectionsAsync(tmdbId: 900, cancellationToken: cancellationToken);
+if (collections.Count > 0)
+{
+    var details = await client.GetCollectionAsync(collections[0].Id, cancellationToken);
+}
+```

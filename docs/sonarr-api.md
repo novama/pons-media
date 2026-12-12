@@ -32,7 +32,7 @@ Paths are relative to `/api/v3`.
 | `GET /system/status`, `/health` | Server information and health issues |
 | `GET /qualityprofile`, `/rootfolder`, `/tag` | Quality profiles, media roots and tags |
 | `GET /series`, `/series/{id}`, `/series/lookup?term=...` | Series inventory, one series and catalog lookup |
-| `GET /episode?seriesId=...`, `/episode/{id}` | Episodes in a series and one episode |
+| `GET /episode`, `/episode/{id}` | Series/season, episode-ID or file-ID selection and one episode |
 | `GET /episodefile?seriesId=...`, `/episodefile/{id}` | File details by series or file identifier |
 | `GET /episodefile?episodeFileIds=...` | Batch selection with repeated file-ID keys |
 | `GET /wanted/missing`, `/wanted/cutoff` | Missing episodes and episodes below cutoff rules |
@@ -102,6 +102,26 @@ These are unpaginated GET reads. They do not start searches, scans, downloads, r
 The reference check includes these new reads and the quality-profile schema, rather than a claim of full
 upstream API coverage.
 
+### Episode selection and related data
+
+`QueryEpisodesAsync(SonarrEpisodeQuery)` exposes the Official episode-list filters and include flags.
+The pinned controller prioritizes series selection, then episode IDs, then file ID. To avoid silently
+ignoring filters, the Client requires exactly one of:
+
+- `SeriesId`, optionally with `SeasonNumber`. Season zero selects specials; negative seasons are rejected.
+- Nonempty `EpisodeIds`, sent as repeated `episodeIds` keys.
+- `EpisodeFileId`, which may return multiple episodes for a multi-episode file.
+
+All resource IDs must be positive. `SeasonNumber` requires `SeriesId`; conflicting selectors and a
+selection without a selector are rejected before HTTP. `IncludeSeries`, `IncludeEpisodeFile` and
+`IncludeImages` request related data; explicit false values are retained and omitted flags use server
+defaults. The response is an unpaginated array of `SonarrEpisode` records, with an empty array accepted
+when no episodes match. HTTP 404 remains an API error for this list read.
+
+The existing `GetEpisodesAsync(seriesId)` and `GetEpisodeAsync(id)` methods retain their signatures and
+behavior. This query does not edit monitoring, refresh metadata or download files/artwork. Returned URLs
+and file paths describe server resources; the client does not fetch their contents automatically.
+
 ### Queue diagnostics and incremental history
 
 `GetQueueStatusAsync` returns the server-reported counters and error/warning flags in a
@@ -142,6 +162,12 @@ The following are **Client** behaviors:
 
 ## Compatibility and limitations
 
+The sampled server has no series, so populated episode selection, season filtering and related-resource
+includes remain contract-fixture tested. An unmatched file-ID selection returned an empty array.
+A nonexistent episode-ID selection returned HTTP 500, reproduced with a direct authenticated GET outside
+the client. Empty results are therefore not guaranteed for every unmatched selector; server failures
+remain `SonarrException`, rather than being converted into empty arrays. No server-log diagnosis was made.
+
 Queue status, queue details and recent history-since reads succeeded against the pinned server with
 empty queues/history. Populated diagnostic records and filter combinations remain contract-fixture tested.
 
@@ -170,3 +196,6 @@ also outside the sampled server coverage.
 - [Queue details controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Queue/QueueDetailsController.cs)
 - [History controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/History/HistoryController.cs)
 - [Inclusive history selection](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/History/HistoryRepository.cs)
+
+- [Episode selection controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Episodes/EpisodeController.cs)
+- [Episode response resource](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Episodes/EpisodeResource.cs)

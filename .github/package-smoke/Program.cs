@@ -168,6 +168,13 @@ if ((await bazarr.GetHistoryStatisticsAsync(new BazarrHistoryStatisticsQuery { T
 {
     throw new InvalidOperationException("Packed Bazarr catalog models lost statistics, languages or tags.");
 }
+if ((await radarr.GetCollectionsAsync(cancellationToken: deadline.Token)).Single().Movies.Single().TmdbId != 901 ||
+    (await radarr.GetCollectionsAsync(900, deadline.Token)).Single().TmdbId != 900 ||
+    (await radarr.GetCollectionAsync(4, deadline.Token))?.Id != 4 ||
+    (await sonarr.QueryEpisodesAsync(new SonarrEpisodeQuery { SeriesId = 7, SeasonNumber = 0, IncludeImages = true }, deadline.Token)).Single().Images.Single().CoverType != "screenshot")
+{
+    throw new InvalidOperationException("Packed collection or filtered-episode responses lost membership or artwork.");
+}
 if ((await radarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
     (await sonarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
     (await radarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
@@ -245,6 +252,9 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
         var path = request.RequestUri!.AbsolutePath;
         var body = path switch
         {
+            "/proxy/api/v3/collection" => """[{"id":4,"tmdbId":900,"movies":[{"tmdbId":901,"isExisting":false}]}]""",
+            "/proxy/api/v3/collection/4" => """{"id":4,"tmdbId":900,"movies":[]}""",
+            "/proxy/api/v3/episode" => """[{"id":11,"seriesId":7,"seasonNumber":0,"images":[{"coverType":"screenshot"}]}]""",
             "/proxy/api/v3/queue/status" => """{"totalCount":2}""",
             "/proxy/api/v3/queue/details" => """[{"id":1,"customFormatScore":-10}]""",
             "/proxy/api/v3/history/since" => """[{"id":1,"date":"2026-12-01T00:00:00Z"},{"id":2,"date":"2026-12-01T00:00:00Z"}]""",
