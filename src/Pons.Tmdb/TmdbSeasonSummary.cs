@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>A season in the details of a series.</summary>
@@ -23,4 +25,16 @@ public sealed record TmdbSeasonSummary
 
     /// <summary>Gets the path of the poster, for <see cref="TmdbImageConfiguration.ImageUrl" />.</summary>
     public string? PosterPath { get; init; }
+
+    /// <summary>Gets the show id value.</summary>
+    [JsonPropertyName("show_id")]
+    public int? ShowId { get; init; }
+
+    /// <summary>Gets the vote average value.</summary>
+    [JsonPropertyName("vote_average")]
+    public double? VoteAverage { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

@@ -3,6 +3,9 @@ namespace Pons.OpenSubtitles;
 /// <summary>A subtitle in search results.</summary>
 public sealed record Subtitle
 {
+    /// <summary>Gets the resource type, normally <c>subtitle</c>.</summary>
+    public string? Type { get; init; }
+
     private readonly string? _id;
     private readonly SubtitleAttributes? _attributes;
 

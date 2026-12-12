@@ -1,1 +1,11 @@
 #nullable enable
+Pons.Plex.IPlexClient
+Pons.Plex.IPlexClient.CancelSectionRefreshAsync(int sectionId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Plex.IPlexClient.GetIdentityAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexIdentity!>!
+Pons.Plex.IPlexClient.GetLibrarySectionsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexLibrarySection!>!>!
+Pons.Plex.IPlexClient.GetMetadataAsync(string! ratingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexMetadata?>!
+Pons.Plex.IPlexClient.GetSectionItemsAsync(int sectionId, int start = 0, int size = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexPage<Pons.Plex.PlexMetadata!>!>!
+Pons.Plex.IPlexClient.GetServerInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Plex.PlexServerInfo!>!
+Pons.Plex.IPlexClient.RefreshMetadataAsync(string! ratingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Plex.IPlexClient.RefreshSectionAsync(int sectionId, string? path = null, bool force = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Plex.IPlexClient.SearchAsync(string! query, int? sectionId = null, int? limit = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Plex.PlexHub!>!>!

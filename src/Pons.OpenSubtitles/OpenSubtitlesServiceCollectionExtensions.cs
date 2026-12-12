@@ -56,7 +56,8 @@ public static class OpenSubtitlesServiceCollectionExtensions
                 provider.GetRequiredService<IOptions<OpenSubtitlesOptions>>().Value.MinRequestInterval));
             services.TryAddTransient<RequestPacingHandler>();
             // Each request would otherwise log four lines at Information; failures and retries still log.
-            var client = services.AddHttpClient(OpenSubtitlesClient.HttpClientName).RemoveAllLoggers();
+            var client = services.AddHttpClient(OpenSubtitlesClient.HttpClientName).RemoveAllLoggers()
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
             client.AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
             // Inner handlers run once per attempt; an outer pacer would miss retries.
             client.AddHttpMessageHandler<RequestPacingHandler>();
@@ -71,6 +72,7 @@ public static class OpenSubtitlesServiceCollectionExtensions
                     }
                 }));
             services.TryAddSingleton<OpenSubtitlesClient>();
+            services.TryAddSingleton<IOpenSubtitlesClient>(provider => provider.GetRequiredService<OpenSubtitlesClient>());
             return services;
         }
     }

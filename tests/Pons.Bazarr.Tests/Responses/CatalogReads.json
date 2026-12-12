@@ -1,0 +1,48 @@
+{
+  "statistics": {
+    "series": [
+      {
+        "date": "2026-12-01",
+        "count": 2
+      }
+    ],
+    "movies": [
+      {
+        "date": "2026-12-01",
+        "count": 3
+      }
+    ],
+    "future": "kept"
+  },
+  "languages": [
+    {
+      "name": "English",
+      "code2": "en",
+      "code3": "eng",
+      "enabled": true
+    },
+    {
+      "name": "French",
+      "code2": "fr",
+      "code3": "fra",
+      "enabled": false
+    }
+  ],
+  "movieTags": {
+    "data": [
+      {
+        "tag": "4K & HDR"
+      },
+      {
+        "tag": "日本語"
+      }
+    ]
+  },
+  "seriesTags": {
+    "data": [
+      {
+        "tag": "4K & HDR"
+      }
+    ]
+  }
+}

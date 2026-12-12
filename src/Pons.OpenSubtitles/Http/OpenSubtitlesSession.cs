@@ -118,9 +118,8 @@ internal sealed class OpenSubtitlesSession : IDisposable
             // A refused token is already gone.
             if (!response.IsSuccessStatusCode && response.StatusCode != HttpStatusCode.Unauthorized)
             {
-                using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
-                throw await OpenSubtitlesTransport.ErrorAsync(response, "logout", false, bodyTimeout.Token)
+
+                throw await OpenSubtitlesTransport.ErrorAsync(response, "logout", false, _options.ResponseBodyTimeout, cancellationToken)
                     .ConfigureAwait(false);
             }
 
@@ -171,8 +170,7 @@ internal sealed class OpenSubtitlesSession : IDisposable
         using var request = _transport.CreateRequest(HttpMethod.Post, new Uri(WithSlash(_options.BaseAddress), "login"),
             JsonContent.Create(body, OpenSubtitlesJsonContext.Default.LoginRequest), null);
         using var response = await _transport.SendAsync(request, cancellationToken).ConfigureAwait(false);
-        using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
+
         if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {
             _loginRefused = true;
@@ -181,12 +179,12 @@ internal sealed class OpenSubtitlesSession : IDisposable
 
         if (!response.IsSuccessStatusCode)
         {
-            throw await OpenSubtitlesTransport.ErrorAsync(response, "login", false, bodyTimeout.Token)
+            throw await OpenSubtitlesTransport.ErrorAsync(response, "login", false, _options.ResponseBodyTimeout, cancellationToken)
                 .ConfigureAwait(false);
         }
 
         var login = await OpenSubtitlesTransport.ReadAsync(response, OpenSubtitlesJsonContext.Default.OpenSubtitlesLogin,
-            "login", bodyTimeout.Token).ConfigureAwait(false);
+            "login", _options.ResponseBodyTimeout, cancellationToken).ConfigureAwait(false);
         if (string.IsNullOrWhiteSpace(login.Token))
         {
             throw new OpenSubtitlesException("OpenSubtitles answered the login without a token.");

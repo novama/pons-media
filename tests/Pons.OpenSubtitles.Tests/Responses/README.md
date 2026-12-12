@@ -20,3 +20,11 @@ headers and are not in the files; in `infos-user.json` the user id and name were
 | `logout.json` | `DELETE /logout`, live |
 | `guessit-breaking-bad-s05e14.json` | `GET /utilities/guessit?filename=Breaking.Bad.S05E14.720p.HDTV.x264-EVOLVE.mkv`, live |
 | `guessit-the-matrix-1999.json` | `GET /utilities/guessit?filename=the.matrix.1999.1080p.bluray.x264-group.mkv`, live |
+
+The `ai-*.json` fixtures were authored on 2026-12-11 from the shapes in the
+[official expanded v1.0.1 reference](https://ai.opensubtitles.com/api-docs). They are not live responses.
+All names, identifiers, URLs and provider values in these fixtures are synthetic. The payment fixture's
+`provider_defined` field deliberately tests lossless handling of an unspecified record schema, rather than
+claiming an official payment field. The completed-job fixture adds synthetic future fields to test extension
+data. Discovery tests reuse existing feature/subtitle recordings only to verify model decoding, not to claim
+those bodies were recorded from discovery endpoints. See the [API coverage notes](../../../docs/opensubtitles-api.md).

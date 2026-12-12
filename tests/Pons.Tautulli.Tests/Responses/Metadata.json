@@ -1,0 +1,17 @@
+{
+  "response": {
+    "result": "success",
+    "message": null,
+    "data": {
+      "rating_key": "123",
+      "title": "Example Movie",
+      "duration": "120000",
+      "genres": [
+        "Drama"
+      ],
+      "guids": [
+        "tmdb://123"
+      ]
+    }
+  }
+}

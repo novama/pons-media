@@ -1,0 +1,110 @@
+{
+  "status": {
+    "totalCount": 7,
+    "count": 5,
+    "unknownCount": 2,
+    "errors": true,
+    "warnings": false,
+    "unknownErrors": false,
+    "unknownWarnings": true,
+    "future": 9
+  },
+  "details": [
+    {
+      "id": 11,
+      "seriesId": 3,
+      "episodeId": 7,
+      "seasonNumber": 1,
+      "episodeHasFile": true,
+      "series": {
+        "id": 3,
+        "title": "Example series"
+      },
+      "episode": {
+        "id": 7,
+        "title": "Example episode"
+      },
+      "title": "Example download",
+      "downloadId": "example-download",
+      "status": "downloading",
+      "protocol": "futureProtocol",
+      "trackedDownloadStatus": "warning",
+      "trackedDownloadState": "importPending",
+      "statusMessages": [
+        {
+          "title": "Import",
+          "messages": [
+            "Path mapping needs attention"
+          ]
+        }
+      ],
+      "added": "2026-12-01T00:00:00Z",
+      "languages": [
+        {
+          "id": 1,
+          "name": "English"
+        }
+      ],
+      "customFormats": [
+        {
+          "id": 8,
+          "name": "Unwanted"
+        }
+      ],
+      "customFormatScore": -100
+    }
+  ],
+  "history": [
+    {
+      "id": 11,
+      "seriesId": 3,
+      "episodeId": 7,
+      "seasonNumber": 1,
+      "episodeHasFile": true,
+      "series": {
+        "id": 3,
+        "title": "Example series"
+      },
+      "episode": {
+        "id": 7,
+        "title": "Example episode"
+      },
+      "date": "2026-12-01T00:00:00Z",
+      "eventType": "grabbed",
+      "data": {
+        "reason": "Example diagnostic"
+      },
+      "languages": [
+        {
+          "id": 1,
+          "name": "English"
+        }
+      ],
+      "customFormats": [
+        {
+          "id": 8,
+          "name": "Unwanted"
+        }
+      ],
+      "customFormatScore": -100,
+      "qualityCutoffNotMet": true
+    },
+    {
+      "id": 12,
+      "seriesId": 3,
+      "episodeId": 7,
+      "seasonNumber": 1,
+      "episodeHasFile": true,
+      "series": {
+        "id": 3,
+        "title": "Example series"
+      },
+      "episode": {
+        "id": 7,
+        "title": "Example episode"
+      },
+      "date": "2026-12-01T00:00:00Z",
+      "eventType": "downloadFolderImported"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "response": {
+    "result": "success",
+    "message": null,
+    "data": [
+      {
+        "user_id": "42",
+        "username": "Example User",
+        "is_admin": "0",
+        "is_active": true,
+        "is_home_user": 1,
+        "shared_libraries": [
+          "2",
+          3
+        ]
+      }
+    ]
+  }
+}

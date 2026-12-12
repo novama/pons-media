@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>Where the images are and in what sizes.</summary>
@@ -60,4 +62,12 @@ public sealed record TmdbImageConfiguration
         var root = baseUrl.AbsoluteUri.EndsWith('/') ? baseUrl : new Uri(baseUrl.AbsoluteUri + "/");
         return new Uri(root, size.Trim('/') + "/" + filePath.TrimStart('/'));
     }
+
+    /// <summary>Gets the base url value.</summary>
+    [JsonPropertyName("base_url")]
+    public string? BaseUrl { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

@@ -3,6 +3,18 @@ namespace Pons.OpenSubtitles;
 /// <summary>The movie or episode a subtitle is for.</summary>
 public sealed record SubtitleFeature
 {
+    /// <summary>Gets the OpenSubtitles feature id.</summary>
+    public int? FeatureId { get; init; }
+
+    /// <summary>Gets the formatted movie or episode name.</summary>
+    public string? MovieName { get; init; }
+
+    /// <summary>Gets the series title for an episode.</summary>
+    public string? ParentTitle { get; init; }
+
+    /// <summary>Gets the OpenSubtitles series id.</summary>
+    public int? ParentFeatureId { get; init; }
+
     /// <summary>Gets the kind: <c>Movie</c>, <c>Episode</c> or <c>Tvshow</c>.</summary>
     public string? FeatureType { get; init; }
 

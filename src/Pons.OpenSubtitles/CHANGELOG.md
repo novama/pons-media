@@ -6,9 +6,32 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add the IOpenSubtitlesClient interface and its dependency-injection registration.
+- Cover discovery, subtitle formats, all documented subtitle/feature search controls, download conversion,
+  and lazy bounded subtitle enumeration with cancellation.
+- Add explicit AI catalog, account, credit-package, translation, transcription, language detection,
+  job-status, recent-media/activity, payment-history and authenticated file operations. They use the
+  configured API host even after a VIP login, because the VIP host does not serve the AI routes. Expose the
+  underspecified AI download endpoint as a documented multipart form adapter.
+- Preserve rich subtitle/uploader/feature fields, login translation allowances, page sizes, download reset
+  text and unspecified guessit/AI result data using source-generated JSON models.
+- Document all 35 operations across the official v1.0.1 REST references and their contract limitations;
+  add offline contract fixtures and request, serialization, validation and pagination tests.
+
+### Dependencies
+
+- Use Pons.Http for shared URI validation and response-body reading.
+
 ### Changed
 
 - Package compatibility validation now uses the published 1.0.2 package as its baseline.
+- Allow empty subtitle language selections (all languages) and searches without an identifier, matching
+  the upstream optional query parameters. Validate identifiers, hashes, filter values and conversion
+  settings before sending requests.
+- Disable automatic redirects in the default HTTP handler to keep API credentials on the selected host.
+  Redirect responses now surface as OpenSubtitlesException; custom primary handlers must preserve this policy.
 
 ## [1.0.2] - 2026-12-08
 

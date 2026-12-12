@@ -1,3 +1,5 @@
+using Pons.OpenSubtitles.Serialization;
+
 namespace Pons.OpenSubtitles;
 
 /// <summary>Whether search results include subtitles of a kind, leave them out, or have only them.</summary>
@@ -20,8 +22,29 @@ public enum SubtitleFilter
 /// </summary>
 public sealed record SubtitleSearch
 {
-    /// <summary>Gets the language codes, such as <c>en</c>, <c>es</c> or <c>pt-br</c>.</summary>
+    /// <summary>Gets language codes, such as <c>en</c> or <c>pt-br</c>; an empty list searches all languages.</summary>
     public required IReadOnlyList<string> Languages { get; init; }
+
+    /// <summary>Gets the OpenSubtitles feature id of a movie or episode (<c>id</c>).</summary>
+    public int? FeatureId { get; init; }
+
+    /// <summary>Gets the OpenSubtitles feature id of a series.</summary>
+    public int? ParentFeatureId { get; init; }
+
+    /// <summary>Gets an uploader id for listing that user's uploads; use without other search filters.</summary>
+    public int? UploaderId { get; init; }
+
+    /// <summary>Gets <c>movie</c>, <c>episode</c> or <c>all</c>.</summary>
+    public string? Type { get; init; }
+
+    /// <summary>Gets the provider field to sort by, such as <c>download_count</c> or <c>upload_date</c>.</summary>
+    public string? OrderBy { get; init; }
+
+    /// <summary>Gets <c>asc</c> or <c>desc</c>.</summary>
+    public string? OrderDirection { get; init; }
+
+    /// <summary>Gets whether only exact movie-hash matches are returned; requires <see cref="MovieHash" />.</summary>
+    public bool MovieHashMatchesOnly { get; init; }
 
     /// <summary>Gets the TMDB id of the movie or episode.</summary>
     public int? TmdbId { get; init; }
@@ -72,21 +95,62 @@ public sealed record SubtitleSearch
     ///     The query string: parameters sorted by name, values in lowercase, defaults left out, as the API asks to
     ///     avoid a redirect.
     /// </summary>
-    /// <exception cref="ArgumentException">No language, or nothing to search by.</exception>
+    /// <exception cref="ArgumentException">A search parameter or combination is invalid.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The page is below one.</exception>
     internal string ToQueryString()
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(Page);
         ArgumentNullException.ThrowIfNull(Languages);
-        if (Languages.Count == 0 || Languages.Any(string.IsNullOrWhiteSpace))
+        if (Languages.Any(string.IsNullOrWhiteSpace))
         {
-            throw new ArgumentException("At least one language is needed, and none can be empty.", nameof(Languages));
+            throw new ArgumentException("Language codes cannot be empty.", nameof(Languages));
         }
 
-        if (TmdbId is null && ImdbId is null && ParentTmdbId is null && ParentImdbId is null && MovieHash is null &&
-            string.IsNullOrWhiteSpace(Query))
+        QueryValidation.Positive(FeatureId, nameof(FeatureId));
+        QueryValidation.Positive(ParentFeatureId, nameof(ParentFeatureId));
+        QueryValidation.Positive(UploaderId, nameof(UploaderId));
+        QueryValidation.Positive(TmdbId, nameof(TmdbId));
+        QueryValidation.Positive(ImdbId, nameof(ImdbId));
+        QueryValidation.Positive(ParentTmdbId, nameof(ParentTmdbId));
+        QueryValidation.Positive(ParentImdbId, nameof(ParentImdbId));
+        QueryValidation.Positive(Year, nameof(Year));
+        if (SeasonNumber is { } season)
         {
-            throw new ArgumentException("Search by an id, a movie hash or a text.");
+            ArgumentOutOfRangeException.ThrowIfNegative(season, nameof(SeasonNumber));
+        }
+
+        if (EpisodeNumber is { } episode)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(episode, nameof(EpisodeNumber));
+        }
+
+        if (!Enum.IsDefined(HearingImpaired))
+        {
+            throw new ArgumentOutOfRangeException(nameof(HearingImpaired), "Supply a defined subtitle filter.");
+        }
+
+        if (!Enum.IsDefined(ForeignPartsOnly))
+        {
+            throw new ArgumentOutOfRangeException(nameof(ForeignPartsOnly), "Supply a defined subtitle filter.");
+        }
+
+        if (MovieHash is not null && (MovieHash.Length != 16 || MovieHash.Any(c => !char.IsAsciiHexDigit(c))))
+        {
+            throw new ArgumentException("A movie hash must contain 16 hexadecimal characters.", nameof(MovieHash));
+        }
+
+        if (MovieHashMatchesOnly && MovieHash is null)
+        {
+            throw new ArgumentException("Hash-only matching needs a movie hash.", nameof(MovieHashMatchesOnly));
+        }
+
+        if (UploaderId is not null && (Languages.Count > 0 || FeatureId is not null || ParentFeatureId is not null ||
+            TmdbId is not null || ImdbId is not null || ParentTmdbId is not null || ParentImdbId is not null ||
+            MovieHash is not null || !string.IsNullOrWhiteSpace(Query) || Year is not null || Type is not null ||
+            SeasonNumber is not null || EpisodeNumber is not null || HearingImpaired != SubtitleFilter.Include ||
+            ForeignPartsOnly != SubtitleFilter.Include || MachineTranslated || !AiTranslated || TrustedSourcesOnly))
+        {
+            throw new ArgumentException("Uploader listing must be used without other search filters.", nameof(UploaderId));
         }
 
         // Values are escaped as they are added.
@@ -96,6 +160,34 @@ public sealed record SubtitleSearch
             ["languages"] = string.Join(',', Languages.Select(l => Uri.EscapeDataString(l.Trim().ToLowerInvariant()))
                 .Distinct().Order(StringComparer.Ordinal)),
         };
+        if (Languages.Count == 0)
+        {
+            parameters.Remove("languages");
+        }
+
+        Add(parameters, "id", FeatureId);
+        Add(parameters, "parent_feature_id", ParentFeatureId);
+        Add(parameters, "uploader_id", UploaderId);
+        if (QueryValidation.Choice(Type, nameof(Type), "movie", "episode", "all") is { } type && type != "all")
+        {
+            parameters["type"] = type;
+        }
+
+        if (OrderBy is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(OrderBy);
+            parameters["order_by"] = Uri.EscapeDataString(OrderBy.Trim().ToLowerInvariant());
+        }
+
+        if (QueryValidation.Choice(OrderDirection, nameof(OrderDirection), "asc", "desc") is { } direction)
+        {
+            parameters["order_direction"] = direction;
+        }
+
+        if (MovieHashMatchesOnly)
+        {
+            parameters["moviehash_match"] = "only";
+        }
         Add(parameters, "tmdb_id", TmdbId);
         Add(parameters, "imdb_id", ImdbId);
         Add(parameters, "parent_tmdb_id", ParentTmdbId);

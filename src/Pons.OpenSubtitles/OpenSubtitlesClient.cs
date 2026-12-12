@@ -1,16 +1,16 @@
-using System.Buffers;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Serialization.Metadata;
 using Microsoft.Extensions.Options;
+using Pons.Http;
 using Pons.OpenSubtitles.Http;
 using Pons.OpenSubtitles.Serialization;
 
 namespace Pons.OpenSubtitles;
 
 /// <summary>
-///     Client for the OpenSubtitles REST API endpoints that find and fetch subtitles: log in and out, the account's
-///     quota, languages, file-name parsing, title and subtitle search, download links and files.
+///     Client for the OpenSubtitles REST API: subtitle and feature search, discovery, conversion, account data,
+///     download links and files, and explicit AI translation, transcription and language-detection jobs.
 /// </summary>
 /// <remarks>
 ///     <para>
@@ -29,12 +29,12 @@ namespace Pons.OpenSubtitles;
 ///         <c>AddOpenSubtitles</c> sets them up (never for POST, so a download is not counted twice).
 ///     </para>
 /// </remarks>
-public sealed class OpenSubtitlesClient : IDisposable
+public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses.</summary>
     public const string HttpClientName = "Pons.OpenSubtitles";
 
-    private const long MaxFileLength = 10 * 1024 * 1024;
+    private const int MaxFileLength = 10 * 1024 * 1024;
 
     private readonly OpenSubtitlesOptions _options;
     private readonly OpenSubtitlesTransport _transport;
@@ -127,7 +127,7 @@ public sealed class OpenSubtitlesClient : IDisposable
     /// <param name="search">What to search.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A page of results.</returns>
-    /// <exception cref="ArgumentException">The search has no language or nothing to search by.</exception>
+    /// <exception cref="ArgumentException">A search parameter or parameter combination is invalid.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The search page is below one.</exception>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
     public Task<SubtitlePage> SearchAsync(SubtitleSearch search, CancellationToken cancellationToken = default)
@@ -170,39 +170,14 @@ public sealed class OpenSubtitlesClient : IDisposable
                 $"The subtitle file '{download.FileName}' could not be fetched: HTTP {(int)response.StatusCode}.");
         }
 
-        if (response.Content.Headers.ContentLength > MaxFileLength)
-        {
-            throw new OpenSubtitlesException($"The subtitle file '{download.FileName}' is larger than 10 MiB.");
-        }
-
-        using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
-        using var input = await response.Content.ReadAsStreamAsync(bodyTimeout.Token).ConfigureAwait(false);
-        using var output = new MemoryStream();
-        var buffer = ArrayPool<byte>.Shared.Rent(81920);
         try
         {
-            while (true)
-            {
-                // Read at most one byte past the limit, even when the server omits or understates its length.
-                var capacity = (int)Math.Min(buffer.Length, MaxFileLength - output.Length + 1);
-                var read = await input.ReadAsync(buffer.AsMemory(0, capacity), bodyTimeout.Token).ConfigureAwait(false);
-                if (read == 0)
-                {
-                    return output.ToArray();
-                }
-
-                if (output.Length + read > MaxFileLength)
-                {
-                    throw new OpenSubtitlesException($"The subtitle file '{download.FileName}' is larger than 10 MiB.");
-                }
-
-                output.Write(buffer, 0, read);
-            }
+            return await HttpResponseReader.ReadBytesAsync(response, MaxFileLength, _options.ResponseBodyTimeout,
+                cancellationToken).ConfigureAwait(false);
         }
-        finally
+        catch (HttpRequestException e) when (e.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded)
         {
-            ArrayPool<byte>.Shared.Return(buffer);
+            throw new OpenSubtitlesException($"The subtitle file '{download.FileName}' is larger than 10 MiB.", e);
         }
     }
 
@@ -221,8 +196,8 @@ public sealed class OpenSubtitlesClient : IDisposable
         for (var attempt = 1; ; attempt++)
         {
             var session = await _session.EnsureAsync(cancellationToken).ConfigureAwait(false);
-            using var request = _transport.CreateRequest(method, new Uri(session.BaseAddress, path), content?.Invoke(),
-                session.Token);
+            using var request = _transport.CreateRequest(method, new Uri(BaseAddressFor(session, path), path),
+                content?.Invoke(), session.Token);
             using var response = await _transport.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
             if (response.StatusCode == HttpStatusCode.Unauthorized && session.Token is { } token && attempt == 1)
@@ -232,16 +207,21 @@ public sealed class OpenSubtitlesClient : IDisposable
                 continue;
             }
 
-            using var bodyTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            bodyTimeout.CancelAfter(_options.ResponseBodyTimeout);
             if (!response.IsSuccessStatusCode)
             {
-                throw await OpenSubtitlesTransport.ErrorAsync(response, endpoint, countsDownload, bodyTimeout.Token)
+                throw await OpenSubtitlesTransport.ErrorAsync(response, endpoint, countsDownload, _options.ResponseBodyTimeout, cancellationToken)
                     .ConfigureAwait(false);
             }
 
-            return await OpenSubtitlesTransport.ReadAsync(response, typeInfo, endpoint, bodyTimeout.Token)
+            return await OpenSubtitlesTransport.ReadAsync(response, typeInfo, endpoint, _options.ResponseBodyTimeout, cancellationToken)
                 .ConfigureAwait(false);
         }
     }
+
+    // The login's base_url can select vip-api.opensubtitles.com, which does not serve the AI routes (it answers
+    // 404): AI requests keep the configured address and still carry the session token.
+    private Uri BaseAddressFor(SessionState session, string path) =>
+        path.StartsWith("ai/", StringComparison.Ordinal)
+            ? OpenSubtitlesSession.WithSlash(_options.BaseAddress)
+            : session.BaseAddress;
 }

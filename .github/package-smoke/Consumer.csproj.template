@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
@@ -14,5 +15,10 @@
     <PackageReference Include="Pons.Tmdb" Version="$(TmdbVersion)" />
     <PackageReference Include="Pons.Plex" Version="$(PlexVersion)" />
     <PackageReference Include="Pons.OpenSubtitles" Version="$(OpenSubtitlesVersion)" />
+    <PackageReference Include="Pons.Http" Version="$(HttpVersion)" />
+    <PackageReference Include="Pons.Radarr" Version="$(RadarrVersion)" />
+    <PackageReference Include="Pons.Sonarr" Version="$(SonarrVersion)" />
+    <PackageReference Include="Pons.Bazarr" Version="$(BazarrVersion)" />
+    <PackageReference Include="Pons.Tautulli" Version="$(TautulliVersion)" />
   </ItemGroup>
 </Project>

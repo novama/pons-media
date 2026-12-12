@@ -11,6 +11,7 @@ public sealed class ResponseBodyTests
     [InlineData("login")]
     [InlineData("logout")]
     [InlineData("download")]
+    [InlineData("ai-file")]
     public async Task SessionOrFileBody_Stalls_IsTimedOut(string stage)
     {
         using var stream = new BlockingStream();
@@ -36,6 +37,7 @@ public sealed class ResponseBodyTests
         {
             "login" => () => client.LoginAsync(deadline.Token),
             "logout" => () => client.LogoutAsync(deadline.Token),
+            "ai-file" => () => client.DownloadAiFileAsync(42, "example.srt", deadline.Token),
             _ => () => client.DownloadFileAsync(new SubtitleDownload { Link = new Uri("https://file.test/subtitle") },
                 deadline.Token),
         };
@@ -110,7 +112,7 @@ public sealed class ResponseBodyTests
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
             CancellationToken cancellationToken)
         {
-            if (stage == "logout" && request.RequestUri!.AbsolutePath.EndsWith("/login", StringComparison.Ordinal))
+            if (stage != "login" && request.RequestUri!.AbsolutePath.EndsWith("/login", StringComparison.Ordinal))
             {
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
                 {

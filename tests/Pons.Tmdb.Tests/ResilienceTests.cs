@@ -11,6 +11,23 @@ public sealed class ResilienceTests
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Fact]
+    public async Task StandardPipeline_RetriesNewCatalogOperations()
+    {
+        var handler = new FailingHandler();
+        var services = Services(handler);
+        services.Configure<HttpStandardResilienceOptions>(TmdbClient.HttpClientName + "-standard", options =>
+        {
+            options.Retry.Delay = TimeSpan.FromMilliseconds(1);
+            options.Retry.UseJitter = false;
+        });
+        using var provider = services.BuildServiceProvider();
+
+        await Should.ThrowAsync<TmdbException>(() => provider.GetRequiredService<ITmdbClient>().DiscoverMoviesAsync(cancellationToken: Token));
+
+        handler.Calls.ShouldBe(4);
+    }
+
+    [Fact]
     public async Task StandardPipeline_RetriesServerErrors()
     {
         var handler = new FailingHandler();

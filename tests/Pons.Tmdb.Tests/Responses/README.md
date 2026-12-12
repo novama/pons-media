@@ -1,4 +1,22 @@
-# Recorded TMDB responses
+# TMDB response fixtures
+
+`v3-contract.json` contains synthetic responses for the 116 supported read-only catalog operations. They were authored
+from the [official OpenAPI document](https://developer.themoviedb.org/openapi/tmdb-api.json), `info.version: 3`,
+checked on 2026-12-12. The reviewed document's SHA-256 is
+`1c709375fe994e58c5a35aba7c9abfa7f28aa7103ed6c2052ea5ab0b62af081b`.
+Fixtures contain synthetic catalog values, not real people or movie descriptions. Contract tests verify GET
+requests without bodies, routes, query parameters and response-field preservation using source-generated
+metadata. They make no network calls and contain no account or session fixtures.
+
+The empty movie-recommendations schema is represented by an authored movie page. Country maps use synthetic
+availability data; catalog vote fields include decimals to cover overly narrow upstream integer schemas.
+The public-list fixtures follow observed responses where the document differs: list details use a numeric `id`
+and mixed movie and TV items, and item status uses a string `id`.
+Additional behavior tests cover polymorphic change values, query validation, safe error messages, failed
+responses, body deadlines, cancellation and retries. These are offline compatibility checks; they do not
+establish live compatibility for every supported endpoint.
+
+## Recorded catalog responses
 
 Bodies of real TMDB API v3 responses, recorded on 2026-12-07 and 2026-12-08 with the owner's Read Access Token
 (the token is not in the files: it travels in the request header). They are replayed by

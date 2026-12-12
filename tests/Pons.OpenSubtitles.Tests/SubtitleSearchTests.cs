@@ -50,10 +50,10 @@ public sealed class SubtitleSearchTests
     }
 
     [Fact]
-    public void NoLanguage_IsRefused() =>
-        Should.Throw<ArgumentException>(() => new SubtitleSearch { Languages = [], TmdbId = 1 }.ToQueryString());
+    public void EmptyLanguages_SearchesAllLanguages() =>
+        new SubtitleSearch { Languages = [], TmdbId = 1 }.ToQueryString().ShouldBe("tmdb_id=1");
 
     [Fact]
-    public void NothingToSearchBy_IsRefused() =>
-        Should.Throw<ArgumentException>(() => new SubtitleSearch { Languages = ["en"] }.ToQueryString());
+    public void LanguageOnly_SearchIsSupported() =>
+        new SubtitleSearch { Languages = ["en"] }.ToQueryString().ShouldBe("languages=en");
 }

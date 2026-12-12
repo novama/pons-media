@@ -1,0 +1,10 @@
+{
+  "data": [
+    {
+      "name": "Example credits",
+      "value": "Example price",
+      "discount_percent": 10,
+      "checkout_url": "https://ai.opensubtitles.com/checkout/example"
+    }
+  ]
+}

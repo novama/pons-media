@@ -3,6 +3,9 @@ namespace Pons.OpenSubtitles;
 /// <summary>A movie, series or episode from <c>GET /features</c>.</summary>
 public sealed record Feature
 {
+    /// <summary>Gets the resource type returned by the provider.</summary>
+    public string? Type { get; init; }
+
     private readonly string? _id;
     private readonly FeatureAttributes? _attributes;
 

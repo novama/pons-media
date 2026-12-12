@@ -2,7 +2,7 @@
 
 ## Repository facts
 
-- Product: Pons, independent NuGet packages (`Pons.*`), each a client for one public web API. Each
+- Product: Pons, independent NuGet packages (`Pons.*`), seven clients for public web APIs and a BCL-only Pons.Http foundation. Provider packages reference the foundation, never one another. Each
   package lives in `src/<PackageId>/` with its own README, CHANGELOG and public API files; its
   tests live in `tests/<PackageId>.Tests/`.
 - Target framework: `net10.0` only. Language for everything in the repository: English.
@@ -11,13 +11,14 @@
   updated `packages.lock.json` files.
 - Package versions come from tags `<PackageId>/v<semver>` (MinVer); release steps are in the
   README's "Releasing" section.
+- Each client exposes its provider-specific interface in the same package; prefer composition over a universal client base class. See docs/adr/0001-shared-http-and-service-clients.md.
 - Every client: `IHttpClientFactory` with the standard resilience handler, options validated at
   startup (`ValidateDataAnnotations`, `ValidateOnStart`), registration through one
   `IServiceCollection` extension with `(IConfiguration, sectionName)` and `Action<TOptions>`
   overloads, `System.Text.Json` source generation, one exception type per package for API errors.
 - No application-specific defaults: values that identify the caller (user agents, keys, tokens)
   are required options without defaults.
-- No secrets in the repository. Tests use recorded responses and make no network calls.
+- No secrets in the repository. Tests use recorded or contract-derived responses and make no network calls.
 
 ## Commits and pull requests
 

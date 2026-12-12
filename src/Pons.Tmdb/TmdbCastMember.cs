@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>A member of the cast.</summary>
@@ -32,4 +34,24 @@ public sealed record TmdbCastMember
 
     /// <summary>Gets the billing order, from 0.</summary>
     public int Order { get; init; }
+
+    /// <summary>Gets the adult value.</summary>
+    [JsonPropertyName("adult")]
+    public bool? Adult { get; init; }
+
+    /// <summary>Gets the gender value.</summary>
+    [JsonPropertyName("gender")]
+    public int? Gender { get; init; }
+
+    /// <summary>Gets the popularity value.</summary>
+    [JsonPropertyName("popularity")]
+    public double? Popularity { get; init; }
+
+    /// <summary>Gets the cast id value.</summary>
+    [JsonPropertyName("cast_id")]
+    public int? CastId { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

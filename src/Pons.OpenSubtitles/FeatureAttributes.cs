@@ -6,6 +6,12 @@ namespace Pons.OpenSubtitles;
 /// <summary>The attributes of a movie, series or episode.</summary>
 public sealed record FeatureAttributes
 {
+    /// <summary>Gets the feature id duplicated in the attributes.</summary>
+    public int? FeatureId { get; init; }
+
+    /// <summary>Gets the season count when supplied by the API.</summary>
+    public int? SeasonsCount { get; init; }
+
     private readonly IReadOnlyList<string>? _titleAka;
     private readonly IReadOnlyList<FeatureSeason>? _seasons;
     private readonly IReadOnlyDictionary<string, int>? _subtitlesCounts;

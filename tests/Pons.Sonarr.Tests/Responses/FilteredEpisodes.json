@@ -1,0 +1,37 @@
+[
+  {
+    "id": 11,
+    "seriesId": 7,
+    "seasonNumber": 0,
+    "episodeNumber": 1,
+    "title": "Example special",
+    "episodeFileId": 12,
+    "hasFile": true,
+    "episodeFile": {
+      "id": 12,
+      "size": 9000000000
+    },
+    "series": {
+      "id": 7,
+      "title": "Example series"
+    },
+    "images": [
+      {
+        "coverType": "screenshot",
+        "url": "/MediaCover/11/image.jpg"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "seriesId": 7,
+    "seasonNumber": 0,
+    "episodeNumber": 2,
+    "episodeFileId": 12,
+    "hasFile": true,
+    "episodeFile": {
+      "id": 12
+    },
+    "images": null
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "id": 4,
+  "tmdbId": 900,
+  "title": "Example collection",
+  "sortTitle": "example collection",
+  "overview": "Synthetic contract fixture",
+  "monitored": true,
+  "rootFolderPath": "/media/movies",
+  "qualityProfileId": 2,
+  "searchOnAdd": true,
+  "minimumAvailability": "futureAvailability",
+  "missingMovies": 1,
+  "tags": [
+    3
+  ],
+  "images": [
+    {
+      "coverType": "poster",
+      "url": "/MediaCover/4/poster.jpg",
+      "remoteUrl": "https://example.test/poster.jpg",
+      "futureImage": true
+    }
+  ],
+  "movies": [
+    {
+      "tmdbId": 901,
+      "imdbId": "tt0000001",
+      "title": "Example existing member",
+      "cleanTitle": "exampleexistingmember",
+      "sortTitle": "example existing member",
+      "status": "released",
+      "runtime": 95,
+      "year": 2020,
+      "overview": "Example",
+      "images": [],
+      "genres": [
+        "Drama"
+      ],
+      "ratings": {
+        "tmdb": {
+          "votes": 10,
+          "value": 7.5,
+          "type": "user"
+        }
+      },
+      "folder": "Example (2020)",
+      "isExisting": true,
+      "isExcluded": false,
+      "futureMember": 7
+    },
+    {
+      "tmdbId": 902,
+      "title": "Example missing member",
+      "images": null,
+      "genres": null,
+      "isExisting": false,
+      "isExcluded": false
+    },
+    {
+      "tmdbId": 903,
+      "title": "Example excluded member",
+      "isExisting": false,
+      "isExcluded": true
+    }
+  ],
+  "futureCollection": "preserved"
+}
