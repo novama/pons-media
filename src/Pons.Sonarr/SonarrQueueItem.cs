@@ -67,4 +67,25 @@ public sealed record SonarrQueueItem
 
     /// <summary>Gets related episode data when included by the server.</summary>
     public SonarrEpisode? Episode { get; init; }
+
+    /// <summary>Gets reported language identities.</summary>
+    public IReadOnlyList<SonarrLanguage> Languages { get => field ?? []; init; }
+
+    /// <summary>Gets matched custom formats when supplied.</summary>
+    public IReadOnlyList<SonarrCustomFormat> CustomFormats { get => field ?? []; init; }
+
+    /// <summary>Gets the reported custom-format score, including negative values.</summary>
+    public int CustomFormatScore { get; init; }
+
+    /// <summary>Gets the reported download protocol without restricting future values.</summary>
+    public string? Protocol { get; init; }
+
+    /// <summary>Gets when the queue entry was added.</summary>
+    public DateTimeOffset? Added { get; init; }
+
+    /// <summary>Gets the related season number when supplied.</summary>
+    public int? SeasonNumber { get; init; }
+
+    /// <summary>Gets whether the related episode already has a file.</summary>
+    public bool EpisodeHasFile { get; init; }
 }

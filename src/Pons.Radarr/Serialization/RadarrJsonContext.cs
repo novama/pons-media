@@ -19,4 +19,7 @@ namespace Pons.Radarr.Serialization;
 [JsonSerializable(typeof(IReadOnlyList<RadarrDiskSpace>))]
 [JsonSerializable(typeof(IReadOnlyList<RadarrCustomFormat>))]
 [JsonSerializable(typeof(IReadOnlyList<RadarrQualityDefinition>))]
+[JsonSerializable(typeof(RadarrQueueStatus))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrQueueItem>))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrHistoryItem>))]
 internal sealed partial class RadarrJsonContext : JsonSerializerContext;

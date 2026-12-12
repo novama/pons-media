@@ -9,3 +9,7 @@ CatalogReads.json contains synthetic bare history-statistic and language payload
 authored from Bazarr v1.6.2 history/stats.py, system/languages.py, movies/tags.py and series/tags.py, checked
 on 2026-12-12. Daily dates are server-local. These are not live recordings; populated tag objects remain
 fixture-tested where sampled live tag catalogs were empty. Tests make no network calls and send body-free GETs.
+
+- `DiagnosticReads.json`: synthetic movie/episode blacklist envelopes derived from the pinned
+  blacklist implementations linked in the API notes. Covers wire aliases, language objects, display
+  timestamps and future fields, without a fabricated total count or live library data.

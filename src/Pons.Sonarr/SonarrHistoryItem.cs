@@ -40,4 +40,16 @@ public sealed record SonarrHistoryItem
 
     /// <summary>Gets related episode data when included by the server.</summary>
     public SonarrEpisode? Episode { get; init; }
+
+    /// <summary>Gets reported language identities.</summary>
+    public IReadOnlyList<SonarrLanguage> Languages { get => field ?? []; init; }
+
+    /// <summary>Gets matched custom formats when supplied.</summary>
+    public IReadOnlyList<SonarrCustomFormat> CustomFormats { get => field ?? []; init; }
+
+    /// <summary>Gets the reported custom-format score, including negative values.</summary>
+    public int CustomFormatScore { get; init; }
+
+    /// <summary>Gets the server-reported cutoff status when supplied.</summary>
+    public bool QualityCutoffNotMet { get; init; }
 }

@@ -18,4 +18,6 @@ namespace Pons.Bazarr.Serialization;
 [JsonSerializable(typeof(BazarrHistoryStatistics))]
 [JsonSerializable(typeof(IReadOnlyList<BazarrLanguage>))]
 [JsonSerializable(typeof(BazarrEnvelope<IReadOnlyList<BazarrTag>>))]
+[JsonSerializable(typeof(BazarrEnvelope<IReadOnlyList<BazarrMovieBlacklistItem>>))]
+[JsonSerializable(typeof(BazarrEnvelope<IReadOnlyList<BazarrEpisodeBlacklistItem>>))]
 internal sealed partial class BazarrJsonContext : JsonSerializerContext;

@@ -13,7 +13,7 @@ Radarr and Sonarr.
 
 The client exposes read operations for movie/series libraries, episode subtitles, wanted subtitles, history,
 status, health, language profiles, jobs, provider status, history statistics, the language catalog and tag
-catalogs. Subtitle searches/downloads, profile changes,
+catalogs and subtitle blacklists. Subtitle searches/downloads, profile changes,
 provider resets and job-management commands are outside its scope.
 
 ## Authentication
@@ -39,6 +39,7 @@ from the release-pinned **Source**:
 | `GET /episodes`                            | `{ "data": [ ... ] }`: episodes selected by series or episode IDs |
 | `GET /movies/wanted`, `/episodes/wanted`   | Data and total: missing subtitle work                             |
 | `GET /movies/history`, `/episodes/history` | Data and total: subtitle history                                  |
+| `GET /movies/blacklist`, `/episodes/blacklist` | Data array: blacklisted subtitle entries without a total |
 | `GET /providers`                           | Data array: provider names, status and retry text                 |
 
 Endpoint definitions are in the tagged [API
@@ -73,6 +74,21 @@ tag reads require a non-null `data` value. All four operations are unpaginated r
 subtitle-provider searches, downloads, synchronization or profile/tag modifications.
 
 ## Models and pagination
+
+### Subtitle blacklists
+
+`GetMovieBlacklistAsync` and `GetEpisodeBlacklistAsync` accept `BazarrPageQuery` with zero-based
+Start and positive Length (default 50). Each returns an array extracted from the `data` envelope;
+the server supplies no total count. Results are newest first. Offset selections are not transactional
+and concurrent changes can cause duplicate or missing entries.
+
+Movie records expose RadarrId; episode records expose SonarrSeriesId and the server's formatted
+EpisodeNumber, not a fabricated episode identifier. Both expose provider, subtitle ID and language.
+Timestamp is relative display text; ParsedTimestamp is formatted in the server's locale without a
+reliable timezone. Both remain strings. No standard rejection-reason field is supplied. AdditionalData
+preserves extensions; these reads neither remove blacklist entries nor retry subtitle downloads.
+These contracts come from the pinned blacklist implementations; query validation is Client behavior.
+
 
 ### Identifiers, filters and subtitle data
 
@@ -125,6 +141,12 @@ not retried. Reading jobs/provider status does not invoke their write operations
 
 ## Compatibility and limitations
 
+The episode blacklist read succeeded with an empty collection. The bounded movie blacklist read returned
+HTTP 500, reproduced with a direct authenticated GET outside the client. The pinned movie implementation
+applies `limit`/`offset` to an already executed database result rather than the query, consistent with this
+failure; server logs were not inspected to confirm the exception. The client preserves the HTTP error
+and does not fall back to an unbounded request. Populated blacklist entries remain contract-fixture tested.
+
 Sampled statistics and both language-catalog modes returned populated responses. Movie and series tag reads
 succeeded with empty collections; populated tag objects remain contract-fixture tested. These checks cover
 the added reads rather than full API compatibility.
@@ -147,3 +169,6 @@ live-confirmed. Sampled compatibility does not cover every filter/sort combinati
 - [Language catalog implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/languages.py)
 - [Movie tag implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/tags.py)
 - [Series tag implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/tags.py)
+
+- [Movie blacklist implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/blacklist.py)
+- [Episode blacklist implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/blacklist.py)

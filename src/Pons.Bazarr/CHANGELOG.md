@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add bounded read-only movie and episode subtitle-blacklist operations and typed entries.
+- Document the sampled upstream bounded movie-blacklist HTTP 500 without adding an unbounded fallback.
+
 - Add read-only subtitle-history statistics with validated filters and server-local daily dates.
 - Add language-catalog and movie/series tag reads using the correct bare and enveloped response shapes.
 - Expose nullable language enabled state and preserve extension fields in statistics/tag models.

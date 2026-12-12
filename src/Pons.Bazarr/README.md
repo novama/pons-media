@@ -116,3 +116,17 @@ var tags = await client.GetMovieTagsAsync(cancellationToken);
 These four reads do not trigger provider searches or subtitle modifications. New statistics/tag models
 retain unmodeled fields in `AdditionalData`. See the [API notes](https://github.com/novama/pons-media/blob/main/docs/bazarr-api.md)
 for exact response shapes and sampled compatibility limits.
+
+## Subtitle blacklists
+
+`GetMovieBlacklistAsync` and `GetEpisodeBlacklistAsync` accept `BazarrPageQuery` (Start 0, Length 50
+by default) and return lists without a total count. Length must be positive. Entries expose provider,
+subtitle ID, language and movie/series identifiers. EpisodeNumber is server-formatted text, not a Sonarr
+episode ID. Timestamp and ParsedTimestamp remain server-formatted strings; no timezone is inferred.
+There is no standard rejection-reason field. Unknown fields are retained in AdditionalData.
+
+These are read-only offset selections, not a transactional snapshot or automatic retry/unblacklist operation.
+
+Bounded movie-blacklist reads returned HTTP 500 on the sampled Bazarr v1.6.2 server, including a direct GET
+outside the client. The client preserves this failure rather than retrying with an unbounded selection.
+See the API notes for the pinned implementation issue; populated entries remain contract-fixture tested.

@@ -168,6 +168,17 @@ if ((await bazarr.GetHistoryStatisticsAsync(new BazarrHistoryStatisticsQuery { T
 {
     throw new InvalidOperationException("Packed Bazarr catalog models lost statistics, languages or tags.");
 }
+if ((await radarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
+    (await sonarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
+    (await radarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
+    (await sonarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
+    (await radarr.GetHistorySinceAsync(new RadarrHistorySinceQuery { Date = DateTimeOffset.UnixEpoch }, deadline.Token)).Count != 2 ||
+    (await sonarr.GetHistorySinceAsync(new SonarrHistorySinceQuery { Date = DateTimeOffset.UnixEpoch }, deadline.Token)).Count != 2 ||
+    (await bazarr.GetMovieBlacklistAsync(cancellationToken: deadline.Token)).Single().SubtitleId != "example" ||
+    (await bazarr.GetEpisodeBlacklistAsync(cancellationToken: deadline.Token)).Single().EpisodeNumber != "1x2")
+{
+    throw new InvalidOperationException("Packed diagnostic reads lost counts, scores, events or blacklist aliases.");
+}
 await foreach (var item in provider.GetRequiredService<IRadarrClient>().EnumerateMissingMoviesAsync(
     new RadarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
 {
@@ -234,6 +245,9 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
         var path = request.RequestUri!.AbsolutePath;
         var body = path switch
         {
+            "/proxy/api/v3/queue/status" => """{"totalCount":2}""",
+            "/proxy/api/v3/queue/details" => """[{"id":1,"customFormatScore":-10}]""",
+            "/proxy/api/v3/history/since" => """[{"id":1,"date":"2026-12-01T00:00:00Z"},{"id":2,"date":"2026-12-01T00:00:00Z"}]""",
             "/proxy/api/v3/calendar" => sonarr
                 ? """[{"id":7,"series":{"id":3},"images":[{"coverType":"screenshot"}]}]"""
                 : """[{"id":7,"digitalRelease":"2026-12-01T00:00:00Z"}]""",
@@ -260,6 +274,8 @@ sealed class BazarrCatalogHandler : HttpMessageHandler
         var body = request.RequestUri!.AbsolutePath switch
         {
             "/proxy/api/system/status" => """{"data":{}}""",
+            "/proxy/api/movies/blacklist" => """{"data":[{"radarrId":1,"subs_id":"example"}]}""",
+            "/proxy/api/episodes/blacklist" => """{"data":[{"sonarrSeriesId":1,"episode_number":"1x2"}]}""",
             "/proxy/api/providers" => """{"data":[]}""",
             "/proxy/api/history/stats" => """{"series":[],"movies":[{"date":"2026-12-01","count":3}]}""",
             "/proxy/api/system/languages" => """[{"name":"English","code2":"en","code3":"eng","enabled":true}]""",

@@ -34,4 +34,16 @@ public sealed record RadarrHistoryItem
 
     /// <summary>Gets related movie data when included by the server.</summary>
     public RadarrMovie? Movie { get; init; }
+
+    /// <summary>Gets reported language identities.</summary>
+    public IReadOnlyList<RadarrLanguage> Languages { get => field ?? []; init; }
+
+    /// <summary>Gets matched custom formats when supplied.</summary>
+    public IReadOnlyList<RadarrCustomFormat> CustomFormats { get => field ?? []; init; }
+
+    /// <summary>Gets the reported custom-format score, including negative values.</summary>
+    public int CustomFormatScore { get; init; }
+
+    /// <summary>Gets the server-reported cutoff status when supplied.</summary>
+    public bool QualityCutoffNotMet { get; init; }
 }

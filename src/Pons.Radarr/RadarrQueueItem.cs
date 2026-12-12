@@ -61,4 +61,19 @@ public sealed record RadarrQueueItem
 
     /// <summary>Gets related movie data when included by the server.</summary>
     public RadarrMovie? Movie { get; init; }
+
+    /// <summary>Gets reported language identities.</summary>
+    public IReadOnlyList<RadarrLanguage> Languages { get => field ?? []; init; }
+
+    /// <summary>Gets matched custom formats when supplied.</summary>
+    public IReadOnlyList<RadarrCustomFormat> CustomFormats { get => field ?? []; init; }
+
+    /// <summary>Gets the reported custom-format score, including negative values.</summary>
+    public int CustomFormatScore { get; init; }
+
+    /// <summary>Gets the reported download protocol without restricting future values.</summary>
+    public string? Protocol { get; init; }
+
+    /// <summary>Gets when the queue entry was added.</summary>
+    public DateTimeOffset? Added { get; init; }
 }

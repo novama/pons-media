@@ -41,6 +41,9 @@ Paths are relative to `/api/v3`.
 | `GET /diskspace` | Filesystem paths, labels and free/total bytes |
 | `GET /customformat` | Custom-format definitions and matching specifications |
 | `GET /qualitydefinition` | Quality identities, ordering and file-size limits |
+| `GET /queue/status` | Queue counters and diagnostic flags |
+| `GET /queue/details` | Active and pending queue entries with optional media filters |
+| `GET /history/since` | Activity events at or after an explicit timestamp |
 
 Routes and payload contracts come from **Official**. Package methods and validation are **Client** decisions;
 see the [package README](../src/Pons.Sonarr/README.md).
@@ -99,6 +102,23 @@ These are unpaginated GET reads. They do not start searches, scans, downloads, r
 The reference check includes these new reads and the quality-profile schema, rather than a claim of full
 upstream API coverage.
 
+### Queue diagnostics and incremental history
+
+`GetQueueStatusAsync` returns the server-reported counters and error/warning flags in a
+`SonarrQueueStatus`. `GetQueueDetailsAsync` returns an unpaginated array of active and pending
+queue entries, with optional series/episode inclusion. Queue/history models expose languages, custom formats
+and signed custom-format scores; queue entries also expose protocol and added time.
+
+Select either SeriesId or EpisodeIds in SonarrQueueDetailsQuery. Supplying both is rejected because the
+server would silently ignore episode identifiers when a series is supplied.
+
+`GetHistorySinceAsync` requires a `SonarrHistorySinceQuery.Date`, serialized in UTC, and accepts an
+optional event code (including zero) and related-resource includes. The server returns an unpaginated
+array ordered by date, including events **at** the supplied timestamp (`Date >= date`). Preserve distinct
+event IDs at the same timestamp. For incremental synchronization, overlap the boundary and deduplicate by
+event ID; the client does not store checkpoints or poll. Activity history is not a complete change feed
+for every library edit, so synchronization also needs periodic library reconciliation.
+
 ### Enumeration
 
 The following are **Client** behaviors:
@@ -122,6 +142,9 @@ The following are **Client** behaviors:
 
 ## Compatibility and limitations
 
+Queue status, queue details and recent history-since reads succeeded against the pinned server with
+empty queues/history. Populated diagnostic records and filter combinations remain contract-fixture tested.
+
 Sampled calls to the four new reads and quality-profile reads succeeded against the pinned server
 release. Calendars, custom-format definitions and profile mappings were empty in those samples, so populated
 representations and filter combinations remain contract-fixture tested.
@@ -143,3 +166,7 @@ also outside the sampled server coverage.
 - [Paging mapper](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Http/PagingResource.cs)
 
 - [Calendar controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Calendar/CalendarController.cs)
+
+- [Queue details controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Queue/QueueDetailsController.cs)
+- [History controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/History/HistoryController.cs)
+- [Inclusive history selection](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/History/HistoryRepository.cs)

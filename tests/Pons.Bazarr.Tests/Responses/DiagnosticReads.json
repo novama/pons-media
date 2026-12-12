@@ -1,0 +1,39 @@
+{
+  "movies": {
+    "data": [
+      {
+        "title": "Example movie",
+        "radarrId": 7,
+        "provider": "Example provider",
+        "subs_id": "example-subtitle",
+        "language": {
+          "name": "English",
+          "code2": "en",
+          "hi": true
+        },
+        "timestamp": "2 minutes ago",
+        "parsed_timestamp": "12/12/26 10:11:12",
+        "future": "kept"
+      }
+    ]
+  },
+  "episodes": {
+    "data": [
+      {
+        "seriesTitle": "Example series",
+        "episodeTitle": "Example episode",
+        "sonarrSeriesId": 3,
+        "episode_number": "1x2",
+        "provider": "Example provider",
+        "subs_id": "episode-subtitle",
+        "language": {
+          "name": "French",
+          "code2": "fr",
+          "forced": true
+        },
+        "timestamp": "1 hour ago",
+        "parsed_timestamp": "12/12/26 09:11:12"
+      }
+    ]
+  }
+}

@@ -119,3 +119,19 @@ var upcoming = await client.GetCalendarAsync(new RadarrCalendarQuery
 var formats = await client.GetCustomFormatsAsync(cancellationToken);
 var profiles = await client.GetQualityProfilesAsync(cancellationToken);
 ```
+
+## Queue diagnostics and incremental history
+
+`GetQueueStatusAsync` returns the server-reported counters and error/warning flags in a
+`RadarrQueueStatus`. `GetQueueDetailsAsync` returns an unpaginated array of active and pending
+queue entries, with optional movie inclusion. Queue/history models expose languages, custom formats
+and signed custom-format scores; queue entries also expose protocol and added time.
+
+`GetHistorySinceAsync` requires a `RadarrHistorySinceQuery.Date`, serialized in UTC, and accepts an
+optional event code (including zero) and related-resource includes. The server returns an unpaginated
+array ordered by date, including events **at** the supplied timestamp (`Date >= date`). Preserve distinct
+event IDs at the same timestamp. For incremental synchronization, overlap the boundary and deduplicate by
+event ID; the client does not store checkpoints or poll. Activity history is not a complete change feed
+for every library edit, so synchronization also needs periodic library reconciliation.
+
+`GetHistorySinceAsync` is intended for a recent explicit checkpoint, not an unbounded initial library dump.

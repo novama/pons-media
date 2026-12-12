@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add read-only queue status, queue details and history-since operations with typed filters.
+- Expose queue/history languages, custom formats and signed scores, plus queue protocol/added time and history cutoff state.
+
 - Add read-only calendar, disk-space, custom-format and quality-definition operations with typed calendar filters.
 - Expose quality-profile custom-format scores and minimum upgrade scores, preserving negative scores.
 - Add calendar date/embedded-data fields and source-generated rule/storage models with extension-data preservation.
