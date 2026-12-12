@@ -1,32 +1,29 @@
-# Sonarr API v3 notes
+# Sonarr API notes
 
-> [!NOTE]
-> **Official reference baseline:** API **v3**, OpenAPI **`info.version: 3.0.0`**, from
-> [Sonarr **v4.0.20.3014**](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/openapi.json).
-> Sonarr application version 4 uses API v3; these are different version identifiers.
-> Reference reviewed on **2026-12-10**. Available read-only cases were checked against **Sonarr 4.0.20.3014**
-> on that date; series-dependent live coverage remains incomplete (see below).
+`Pons.Sonarr` provides read-only access to Sonarr series, episodes, file metadata and download activity.
 
-What `Pons.Sonarr` relies on, including the read-only extensions:
-
-- **Spec**: the official OpenAPI document pinned above.
-- **Source**: controller behavior from the same Sonarr release, linked beside the relevant facts.
-- **Client**: package behavior, rather than an upstream guarantee.
-- **Fixtures**: representative offline responses in `tests/Pons.Sonarr.Tests/Responses`, exercised by
-  the contract, model and pagination tests. They are not live-server recordings.
-
-- **Live**: authenticated read-only observations from **2026-12-10**, limited to the cases recorded below.
-
-## Access and scope
-
-| Fact | Source |
+| Item | Value |
 | --- | --- |
-| Calls use the configured server root plus `/api/v3`, preserving an optional reverse-proxy prefix | Spec; client |
-| Authentication uses `X-Api-Key` | Spec; client |
-| Only GET reads are exposed; catalog lookup does not add or monitor a series | Client |
+| API | v3 |
+| Documentation | OpenAPI document (`info.version: 3.0.0`) |
+| Pinned release | Sonarr v4.0.20.3014 |
+| Last checked | 2026-12-10 |
+
+## Scope and coverage
+
+The client exposes GET reads for series, catalog lookup, episodes and files, server status/health, profiles,
+folders, tags, queue/history and missing/cutoff lists. Catalog lookup does not add or monitor media. See the
+[package README](../src/Pons.Sonarr/README.md) for method names and examples.
+
+## Authentication
+
+| Fact | Evidence |
+| --- | --- |
+| Calls use the configured server root plus `/api/v3`, preserving an optional reverse-proxy prefix | Official; Client |
+| Authentication uses `X-Api-Key` | Official; Client |
 | `BaseAddress` and `ApiKey` are required and validated at startup; the address excludes `/api/v3` | Client |
 
-## Supported reads
+## Operations
 
 Paths are relative to `/api/v3`.
 
@@ -41,37 +38,39 @@ Paths are relative to `/api/v3`.
 | `GET /wanted/missing`, `/wanted/cutoff` | Missing episodes and episodes below cutoff rules |
 | `GET /queue`, `/history` | Paged downloads/imports and history |
 
-Routes and payload contracts come from **Spec**. Package methods and validation are **Client** decisions;
+Routes and payload contracts come from **Official**. Package methods and validation are **Client** decisions;
 see the [package README](../src/Pons.Sonarr/README.md).
 
-## Episode files and related resources
+## Models and pagination
 
-| Fact | Source |
+### Episode files and related resources
+
+| Fact | Evidence |
 | --- | --- |
-| File records include series/season identifiers, paths, byte sizes, quality/revision, languages, custom-format scores and media information | Spec |
-| Audio/video information includes codecs, channels, resolution, dynamic range and server-formatted runtime | Spec |
-| Queue/history can include related series and episode resources; queue diagnostics are in `statusMessages` | Spec |
-| The client requests `includeEpisodeFile=true` for cutoff-unmet results so embedded file details can be read | [Cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs); client |
+| File records include series/season identifiers, paths, byte sizes, quality/revision, languages, custom-format scores and media information | Official |
+| Audio/video information includes codecs, channels, resolution, dynamic range and server-formatted runtime | Official |
+| Queue/history can include related series and episode resources; queue diagnostics are in `statusMessages` | Official |
+| The client requests `includeEpisodeFile=true` for cutoff-unmet results so embedded file details can be read | Source: [Cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs); Client |
 | Server-local file paths are metadata; these methods do not fetch media contents | Client |
-| Unknown response properties are ignored; missing/null list properties are empty, and status strings retain unknown server values | Client; fixtures |
+| Unknown response properties are ignored; missing/null list properties are empty, and status strings retain unknown server values | Client |
 
-## Paging, filters and monitoring
+### Paging and filters
 
-| Fact | Source |
+| Fact | Evidence |
 | --- | --- |
-| Page responses contain `page`, `pageSize`, `sortKey`, `sortDirection`, `totalRecords` and `records` | Spec |
-| Wanted-list sort fields include `episodes.airDateUtc`, `episodes.lastSearchTime` and `series.sortTitle`; unsupported keys fall back to the default | [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs); [paging mapper](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Http/PagingResource.cs) |
-| Wanted-list monitoring defaults to true. Monitored results require both the episode and its series to be monitored; false also includes episodes whose series is unmonitored | [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs); [cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs) |
+| Page responses contain `page`, `pageSize`, `sortKey`, `sortDirection`, `totalRecords` and `records` | Official |
+| Wanted-list sort fields include `episodes.airDateUtc`, `episodes.lastSearchTime` and `series.sortTitle`; unsupported keys fall back to the default | Source: [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs); [paging mapper](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Http/PagingResource.cs) |
+| Wanted-list monitoring defaults to true. Monitored results require both the episode and its series to be monitored; false also includes episodes whose series is unmonitored | Source: [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs); [cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs) |
 | New query methods default to page 1 and size 50; queue sorting is `timeleft` ascending, history is `date` descending, wanted lists are `episodes.airDateUtc` ascending | Client, aligned with controller defaults |
-| Typed queue queries expose series IDs, statuses, protocol and related-resource includes; history queries add event codes, episode ID and download ID | Spec; client |
-| Array values use repeated keys. Resource identifiers are positive; history event code zero is allowed | Client; fixtures |
+| Typed queue queries expose series IDs, statuses, protocol and related-resource includes; history queries add event codes, episode ID and download ID | Official; Client |
+| Array values use repeated keys. Resource identifiers are positive; history event code zero is allowed | Client |
 
-The existing `GetQueueAsync` and `GetHistoryAsync` signatures keep their defaults.
-Query-based methods have distinct names. Upgrade eligibility remains the server's decision.
+The existing `GetQueueAsync` and `GetHistoryAsync` signatures keep their defaults. Query-based methods have
+distinct names. Upgrade eligibility remains the server's decision.
 
-## Iteration, cancellation and failures
+### Enumeration
 
-The following are **Client** behaviors verified with offline fixtures:
+The following are **Client** behaviors:
 
 - Queue, history, missing and upgrade-needed async iterators fetch on demand and do not prefetch after
   early disposal. They adopt the returned page size and check page progression.
@@ -80,29 +79,30 @@ The following are **Client** behaviors verified with offline fixtures:
 - Cancellation can come from the method or `WithCancellation`, including between yielded items.
   Arithmetic uses 64-bit intermediates. Enumeration is not a transactional snapshot and may have
   yielded items before a later failure.
+
+## Errors and limits
+
+The following are **Client** behaviors:
+
 - HTTP 404 becomes null only for single-resource reads. Other HTTP failures, invalid JSON or missing
   response values throw `SonarrException`. Transport and cancellation exceptions retain their .NET types.
 - Response bodies have a configurable deadline independent of the HTTP pipeline. Partial body reads
   are not retried. Provider exception messages exclude raw response bodies, credentials and query values.
 
-## Live observations: 2026-12-10
+## Compatibility and limitations
 
-The authenticated server reported **4.0.20.3014**, matching the reference release.
-The real Pons.Sonarr client completed **16 planned checks**: **16 GET requests**, all returning
-**HTTP 200**. One data-dependent check group was skipped because no suitable series sample was available.
+Populated series, episode and file payloads, single-resource/file reads and series-filtered queue/history
+requests remain fixture-tested rather than live-confirmed. Catalog lookup and deliberate failure paths are
+also outside the sampled server coverage.
 
-| Observed behavior | Scope |
-| --- | --- |
-| Header authentication and JSON decoding worked | Status, health, quality profiles, root folders, tags and series inventory |
-| Bounded pages decoded | Existing queue/history reads and missing/cutoff lists |
-| Monitoring selections and default query settings were accepted | Missing/cutoff requests with both monitoring values |
-| Bounded iterators completed without client errors | Queue, history, missing and cutoff iterators; at most two items consumed |
+## References
 
-**Not live-verified:** single-series/episode reads, series episode lists, file lists, single/batch
-episode files, and series-filtered queue/history reads with related-resource includes. These required
-a suitable series sample. Populated series/episode/file payloads remain fixture-tested rather than
-live-confirmed by this run. Successful empty pages do not establish their record shapes.
+### Official documentation
 
-Catalog lookup, deliberate failures/timeouts and mutations were not exercised. Offline tests remain the
-evidence for error, cancellation and malformed-data handling. No private library records or response bodies
-were saved. This run does not establish compatibility with every server configuration or query combination.
+- [Release-pinned OpenAPI document](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/openapi.json)
+
+### Upstream implementation
+
+- [Cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs)
+- [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs)
+- [Paging mapper](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Http/PagingResource.cs)

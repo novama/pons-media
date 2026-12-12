@@ -16,7 +16,7 @@ package is versioned and released on its own; install only what you need.
 | Package | What it gives you | NuGet |
 | --- | --- | --- |
 | [`Pons.Tmdb`](src/Pons.Tmdb/README.md) | The Movie Database (TMDB) API v3: search, find by IMDb or TVDB id, movie, series, season and episode details, credits, translations, certifications, images | [![Pons.Tmdb](https://img.shields.io/nuget/v/Pons.Tmdb?label=)](https://www.nuget.org/packages/Pons.Tmdb) |
-| [`Pons.OpenSubtitles`](src/Pons.OpenSubtitles/README.md) | OpenSubtitles.com REST API: login, subtitle and title search, download with the daily quota, languages, file-name parsing | [![Pons.OpenSubtitles](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |
+| [`Pons.OpenSubtitles`](src/Pons.OpenSubtitles/README.md) | OpenSubtitles.com REST API: search, discovery, download conversion, quotas, languages/formats, filename parsing and AI jobs | [![Pons.OpenSubtitles](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |
 | [`Pons.Plex`](src/Pons.Plex/README.md) | Plex Media Server API: server identity, library sections and their folders, section scans (whole or one folder), items, metadata refresh, search | [![Pons.Plex](https://img.shields.io/nuget/v/Pons.Plex?label=)](https://www.nuget.org/packages/Pons.Plex) |
 | [`Pons.Radarr`](src/Pons.Radarr/README.md) | Read-only movies/catalog, status, health, quality profiles, folders, tags, queue and history | In development |
 | [`Pons.Sonarr`](src/Pons.Sonarr/README.md) | Read-only series/catalog, episodes, status, health, profiles, folders, tags, queue and history | In development |
@@ -26,11 +26,13 @@ package is versioned and released on its own; install only what you need.
 
 The seven provider packages depend on the small, BCL-only `Pons.Http` foundation and never on one another. Each exposes a provider-specific interface for dependency injection and consumer tests. See the [architecture decision](docs/adr/0001-shared-http-and-service-clients.md).
 
-API contracts, client decisions and dated observations are documented in `docs/`:
+API contracts and client behavior are documented in `docs/`:
 [TMDB](docs/tmdb-api.md), [OpenSubtitles](docs/opensubtitles-api.md), [Plex Media Server](docs/plex-api.md),
 [Radarr](docs/radarr-api.md), [Sonarr](docs/sonarr-api.md), [Bazarr](docs/bazarr-api.md) and
-[Tautulli](docs/tautulli-api.md). Each page starts with its upstream API/documentation reference baseline;
-rolling references and release-pinned contracts are identified separately.
+[Tautulli](docs/tautulli-api.md). All seven pages follow the shared
+[API documentation conventions](docs/api-documentation-conventions.md) for titles, contract metadata,
+grouped references and section order. Metadata contains one latest reference-check date. Fixture provenance stays
+with the test fixtures; individual run results stay in CI logs or local artifacts.
 
 Pons is not affiliated with or endorsed by the services it calls. Applications that use a package
 must follow that service's terms of use; each package README says what they require (for TMDB, an
