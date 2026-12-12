@@ -394,14 +394,14 @@
     "total_results": 1
   },
   "list-check-item-status": {
-    "id": 1,
+    "id": "1",
     "item_present": true
   },
   "list-details": {
     "created_by": "Example",
     "description": "Example",
     "favorite_count": 1,
-    "id": "Example",
+    "id": 1,
     "items": [
       {
         "adult": true,
@@ -410,7 +410,7 @@
           1
         ],
         "id": 1,
-        "media_type": "Example",
+        "media_type": "movie",
         "original_language": "Example",
         "original_title": "Example",
         "overview": "Example",
@@ -421,9 +421,26 @@
         "video": true,
         "vote_average": 8.5,
         "vote_count": 1
+      },
+      {
+        "backdrop_path": "Example",
+        "first_air_date": "2026-12-01",
+        "genre_ids": [
+          1
+        ],
+        "id": 2,
+        "media_type": "tv",
+        "name": "Example",
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
       }
     ],
-    "item_count": 1,
+    "item_count": 2,
     "iso_639_1": "en",
     "name": "Example",
     "poster_path": "Example"

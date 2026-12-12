@@ -1469,7 +1469,7 @@ Pons.Tmdb.TmdbListItemStatusResponse.<Clone>$() -> Pons.Tmdb.TmdbListItemStatusR
 Pons.Tmdb.TmdbListItemStatusResponse.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
 Pons.Tmdb.TmdbListItemStatusResponse.AdditionalData.set -> void
 Pons.Tmdb.TmdbListItemStatusResponse.Equals(Pons.Tmdb.TmdbListItemStatusResponse? other) -> bool
-Pons.Tmdb.TmdbListItemStatusResponse.Id.get -> int?
+Pons.Tmdb.TmdbListItemStatusResponse.Id.get -> string?
 Pons.Tmdb.TmdbListItemStatusResponse.Id.init -> void
 Pons.Tmdb.TmdbListItemStatusResponse.ItemPresent.get -> bool?
 Pons.Tmdb.TmdbListItemStatusResponse.ItemPresent.init -> void
@@ -1485,13 +1485,13 @@ Pons.Tmdb.TmdbListResponse.Description.init -> void
 Pons.Tmdb.TmdbListResponse.Equals(Pons.Tmdb.TmdbListResponse? other) -> bool
 Pons.Tmdb.TmdbListResponse.FavoriteCount.get -> int?
 Pons.Tmdb.TmdbListResponse.FavoriteCount.init -> void
-Pons.Tmdb.TmdbListResponse.Id.get -> string?
+Pons.Tmdb.TmdbListResponse.Id.get -> int?
 Pons.Tmdb.TmdbListResponse.Id.init -> void
 Pons.Tmdb.TmdbListResponse.Iso6391.get -> string?
 Pons.Tmdb.TmdbListResponse.Iso6391.init -> void
 Pons.Tmdb.TmdbListResponse.ItemCount.get -> int?
 Pons.Tmdb.TmdbListResponse.ItemCount.init -> void
-Pons.Tmdb.TmdbListResponse.Items.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbMovieResult!>!
+Pons.Tmdb.TmdbListResponse.Items.get -> System.Collections.Generic.IReadOnlyList<Pons.Tmdb.TmdbMediaResult!>!
 Pons.Tmdb.TmdbListResponse.Items.init -> void
 Pons.Tmdb.TmdbListResponse.Name.get -> string?
 Pons.Tmdb.TmdbListResponse.Name.init -> void

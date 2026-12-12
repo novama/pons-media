@@ -15,6 +15,8 @@ All notable changes to this package are documented here. The format follows
 - Add typed catalog queries, extended DTOs, typed appended resources, dynamic country maps and preservation
   of additional response fields. User/session management, account state and writes remain outside scope.
 - Expose TMDB's numeric API status code separately from the HTTP status on new explicit operation failures.
+- Read public lists as the live API returns them: a numeric list `id`, movie and TV items as `TmdbMediaResult`,
+  and a string `id` on item status, where the OpenAPI document describes other types.
 
 ### Dependencies
 

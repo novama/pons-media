@@ -21,11 +21,11 @@ public sealed record TmdbListResponse
 
     /// <summary>Gets the id value.</summary>
     [JsonPropertyName("id")]
-    public string? Id { get; init; }
+    public int? Id { get; init; }
 
-    /// <summary>Gets the items value.</summary>
+    /// <summary>Gets the items value: movies and TV series, told apart by <see cref="TmdbMediaResult.MediaType" />.</summary>
     [JsonPropertyName("items")]
-    public IReadOnlyList<TmdbMovieResult> Items { get => field ?? []; init; }
+    public IReadOnlyList<TmdbMediaResult> Items { get => field ?? []; init; }
 
     /// <summary>Gets the item count value.</summary>
     [JsonPropertyName("item_count")]

@@ -269,6 +269,9 @@ Known reference gaps are handled deliberately:
 - Discovery's `with_release_type` schema says integer while its description permits comma/pipe expressions;
   the query uses a string to preserve those expressions.
 - Keyword-movie lookup is deprecated upstream; discovery is the supported replacement.
+- The reference describes the public-list `id` as a string and list items as movies; the live API returns
+  a numeric `id` and mixes movies and TV series, told apart by `media_type`. It describes the item-status
+  `id` as an integer; the live API returns a string. The models follow the observed responses.
 
 TMDB requires attribution, including its logo and prescribed acknowledgement. Watch-provider attribution
 has additional JustWatch requirements. See the official references and the package's attribution section.

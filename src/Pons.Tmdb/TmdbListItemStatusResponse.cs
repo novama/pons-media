@@ -9,7 +9,7 @@ public sealed record TmdbListItemStatusResponse
 {
     /// <summary>Gets the id value.</summary>
     [JsonPropertyName("id")]
-    public int? Id { get; init; }
+    public string? Id { get; init; }
 
     /// <summary>Gets the item present value.</summary>
     [JsonPropertyName("item_present")]

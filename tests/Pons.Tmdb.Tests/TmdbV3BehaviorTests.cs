@@ -169,6 +169,38 @@ public sealed class TmdbV3BehaviorTests
     }
 
     [Fact]
+    public async Task PublicList_ReadsNumericIdAndMixedMediaItems()
+    {
+        // Observed live on 2026-12-12: the OpenAPI document describes this id as a string.
+        using var handler = new ResponseHandler("""
+            {"id":8706099,"items":[{"id":550,"media_type":"movie","title":"Movie"},
+              {"id":1396,"media_type":"tv","name":"Series"}]}
+            """);
+        using var http = new HttpClient(handler);
+
+        var result = await Client(http).GetListAsync(8706099, cancellationToken: Token);
+
+        result.Id.ShouldBe(8706099);
+        result.Items[0].MediaType.ShouldBe("movie");
+        result.Items[0].Title.ShouldBe("Movie");
+        result.Items[1].MediaType.ShouldBe("tv");
+        result.Items[1].Name.ShouldBe("Series");
+    }
+
+    [Fact]
+    public async Task ListItemStatus_ReadsStringId()
+    {
+        // Observed live on 2026-12-12: the OpenAPI document describes this id as an integer.
+        using var handler = new ResponseHandler("""{"id":"8706099","item_present":true}""");
+        using var http = new HttpClient(handler);
+
+        var result = await Client(http).GetListItemStatusAsync(8706099, new TmdbListItemStatusQuery { MovieId = 550 }, Token);
+
+        result.Id.ShouldBe("8706099");
+        result.ItemPresent.ShouldBe(true);
+    }
+
+    [Fact]
     public async Task Language_CanBeOverriddenOrOmittedWithoutMutatingOptions()
     {
         using var handler = new ResponseHandler("{}");

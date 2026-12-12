@@ -10,6 +10,8 @@ metadata. They make no network calls and contain no account or session fixtures.
 
 The empty movie-recommendations schema is represented by an authored movie page. Country maps use synthetic
 availability data; catalog vote fields include decimals to cover overly narrow upstream integer schemas.
+The public-list fixtures follow observed responses where the document differs: list details use a numeric `id`
+and mixed movie and TV items, and item status uses a string `id`.
 Additional behavior tests cover polymorphic change values, query validation, safe error messages, failed
 responses, body deadlines, cancellation and retries. These are offline compatibility checks; they do not
 establish live compatibility for every supported endpoint.
