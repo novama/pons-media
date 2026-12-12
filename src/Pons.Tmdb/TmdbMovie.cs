@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>The details of a movie.</summary>
@@ -79,4 +81,69 @@ public sealed record TmdbMovie
 
     /// <summary>Gets the releases and certifications, when asked with <see cref="TmdbMovieExtras.ReleaseDates" />.</summary>
     public TmdbReleaseDates? ReleaseDates { get; init; }
+
+    /// <summary>Gets the adult value.</summary>
+    [JsonPropertyName("adult")]
+    public bool? Adult { get; init; }
+
+    /// <summary>Gets the budget value.</summary>
+    [JsonPropertyName("budget")]
+    public long? Budget { get; init; }
+
+    /// <summary>Gets the homepage value.</summary>
+    [JsonPropertyName("homepage")]
+    public string? Homepage { get; init; }
+
+    /// <summary>Gets the origin country value.</summary>
+    [JsonPropertyName("origin_country")]
+    public IReadOnlyList<string> OriginCountry { get => field ?? []; init; }
+
+    /// <summary>Gets the popularity value.</summary>
+    [JsonPropertyName("popularity")]
+    public double? Popularity { get; init; }
+
+    /// <summary>Gets the production companies value.</summary>
+    [JsonPropertyName("production_companies")]
+    public IReadOnlyList<TmdbCompanySummary> ProductionCompanies { get => field ?? []; init; }
+
+    /// <summary>Gets the production countries value.</summary>
+    [JsonPropertyName("production_countries")]
+    public IReadOnlyList<TmdbCountry> ProductionCountries { get => field ?? []; init; }
+
+    /// <summary>Gets the revenue value.</summary>
+    [JsonPropertyName("revenue")]
+    public long? Revenue { get; init; }
+
+    /// <summary>Gets the spoken languages value.</summary>
+    [JsonPropertyName("spoken_languages")]
+    public IReadOnlyList<TmdbLanguage> SpokenLanguages { get => field ?? []; init; }
+
+    /// <summary>Gets the video value.</summary>
+    [JsonPropertyName("video")]
+    public bool? Video { get; init; }
+
+    /// <summary>Gets videos when requested with append_to_response.</summary>
+    public TmdbVideos? Videos { get; init; }
+
+    /// <summary>Gets keywords when requested with append_to_response.</summary>
+    public TmdbKeywords? Keywords { get; init; }
+
+    /// <summary>Gets watch providers when requested with append_to_response.</summary>
+    public TmdbWatchProviders? WatchProviders { get; init; }
+
+    /// <summary>Gets recommendations when requested with append_to_response.</summary>
+    public TmdbPage<TmdbMovieResult>? Recommendations { get; init; }
+
+    /// <summary>Gets similar when requested with append_to_response.</summary>
+    public TmdbPage<TmdbMovieResult>? Similar { get; init; }
+
+    /// <summary>Gets reviews when requested with append_to_response.</summary>
+    public TmdbPage<TmdbReview>? Reviews { get; init; }
+
+    /// <summary>Gets lists when requested with append_to_response.</summary>
+    public TmdbPage<TmdbListSummary>? Lists { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

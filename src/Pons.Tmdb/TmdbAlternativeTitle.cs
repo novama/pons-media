@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Pons.Tmdb;
@@ -25,4 +26,9 @@ public sealed record TmdbAlternativeTitle
 
     /// <summary>Gets the kind of title, such as <c>Working title</c>; often empty.</summary>
     public string? Type { get; init; }
+
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

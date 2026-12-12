@@ -15,7 +15,7 @@ package is versioned and released on its own; install only what you need.
 
 | Package | What it gives you | NuGet |
 | --- | --- | --- |
-| [`Pons.Tmdb`](src/Pons.Tmdb/README.md) | The Movie Database (TMDB) API v3: search, find by IMDb or TVDB id, movie, series, season and episode details, credits, translations, certifications, images | [![Pons.Tmdb](https://img.shields.io/nuget/v/Pons.Tmdb?label=)](https://www.nuget.org/packages/Pons.Tmdb) |
+| [`Pons.Tmdb`](src/Pons.Tmdb/README.md) | The Movie Database (TMDB) API v3: read-only catalog, discovery, people, watch providers, public lists and change feeds | [![Pons.Tmdb](https://img.shields.io/nuget/v/Pons.Tmdb?label=)](https://www.nuget.org/packages/Pons.Tmdb) |
 | [`Pons.OpenSubtitles`](src/Pons.OpenSubtitles/README.md) | OpenSubtitles.com REST API: search, discovery, download conversion, quotas, languages/formats, filename parsing and AI jobs | [![Pons.OpenSubtitles](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |
 | [`Pons.Plex`](src/Pons.Plex/README.md) | Plex Media Server API: server identity, library sections and their folders, section scans (whole or one folder), items, metadata refresh, search | [![Pons.Plex](https://img.shields.io/nuget/v/Pons.Plex?label=)](https://www.nuget.org/packages/Pons.Plex) |
 | [`Pons.Radarr`](src/Pons.Radarr/README.md) | Read-only movies/catalog, status, health, quality profiles, folders, tags, queue and history | In development |

@@ -1,7 +1,7 @@
 namespace Pons.Tmdb;
 
 /// <summary>Describes the operations supported by the Tmdb client.</summary>
-public interface ITmdbClient
+public partial interface ITmdbClient
 {
     /// <summary>Searches movies by title.</summary>
     /// <param name="query">The title.</param>

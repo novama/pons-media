@@ -34,7 +34,7 @@ services.AddOpenSubtitles(o =>
     o.Password = "example-password";
 });
 services.AddHttpClient(TmdbClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("{}"));
+    .ConfigurePrimaryHttpMessageHandler(() => new TmdbHandler());
 services.AddHttpClient(PlexClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"MediaContainer":{}}"""));
 services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
@@ -61,6 +61,26 @@ using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15));
 if (await provider.GetRequiredService<ITmdbClient>().GetMovieAsync(1, deadline.Token) is null)
 {
     throw new InvalidOperationException("The packed TMDB client returned no movie.");
+}
+
+var tmdb = provider.GetRequiredService<ITmdbClient>();
+var discovered = await tmdb.DiscoverMoviesAsync(new TmdbDiscoverMoviesQuery { WithGenres = "18|35" }, deadline.Token);
+if (discovered.Results.Single().Id != 42 || discovered.AdditionalData["future"].GetString() != "preserved")
+{
+    throw new InvalidOperationException("The packed TMDB discovery response lost data.");
+}
+var changed = await tmdb.GetMovieChangeListAsync(new TmdbChangesQuery
+{
+    StartDate = new DateOnly(2026, 12, 1), EndDate = new DateOnly(2026, 12, 2),
+}, deadline.Token);
+if (changed.Results.Single().Id != 42)
+{
+    throw new InvalidOperationException("The packed TMDB change feed lost its item id.");
+}
+var changes = await tmdb.GetMovieChangesAsync(42, cancellationToken: deadline.Token);
+if (changes.Changes.Single().Items.Single().Value?.GetProperty("text").GetString() != "updated")
+{
+    throw new InvalidOperationException("The packed TMDB change response lost its polymorphic value.");
 }
 
 await provider.GetRequiredService<IPlexClient>().GetIdentityAsync(deadline.Token);
@@ -146,6 +166,30 @@ catch (OptionsValidationException)
 }
 
 Console.WriteLine("Package smoke test passed: all seven clients and foundation, public APIs and startup validation.");
+
+sealed class TmdbHandler : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        if (request.Method != HttpMethod.Get || request.Content is not null)
+        {
+            throw new InvalidOperationException("The packed TMDB client must only send catalog GET requests.");
+        }
+
+        var json = request.RequestUri!.AbsolutePath switch
+        {
+            "/3/discover/movie" => """{"page":1,"total_pages":1,"total_results":1,"results":[{"id":42}],"future":"preserved"}""",
+            "/3/movie/changes" => """{"page":1,"total_pages":1,"total_results":1,"results":[{"id":42,"adult":false}]}""",
+            "/3/movie/42/changes" => """{"changes":[{"key":"overview","items":[{"id":"change-id","value":{"text":"updated"}}]}]}""",
+            "/3/movie/1" => "{}",
+            _ => throw new InvalidOperationException("Unexpected packed TMDB catalog request."),
+        };
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(json, Encoding.UTF8, "application/json"),
+        });
+    }
+}
 
 sealed class JsonHandler(string json) : HttpMessageHandler
 {

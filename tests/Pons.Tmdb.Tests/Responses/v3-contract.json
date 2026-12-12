@@ -1,0 +1,2763 @@
+{
+  "certification-movie-list": {
+    "certifications": {
+      "US": [
+        {
+          "certification": "PG",
+          "meaning": "Example",
+          "order": 1
+        }
+      ]
+    }
+  },
+  "certifications-tv-list": {
+    "certifications": {
+      "US": [
+        {
+          "certification": "PG",
+          "meaning": "Example",
+          "order": 1
+        }
+      ]
+    }
+  },
+  "changes-movie-list": {
+    "results": [
+      {
+        "id": 1,
+        "adult": true
+      }
+    ],
+    "page": 1,
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "changes-people-list": {
+    "results": [
+      {
+        "id": 1,
+        "adult": true
+      }
+    ],
+    "page": 1,
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "changes-tv-list": {
+    "results": [
+      {
+        "id": 1,
+        "adult": true
+      }
+    ],
+    "page": 1,
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "collection-details": {
+    "id": 1,
+    "name": "Example",
+    "original_language": "Example",
+    "original_name": "Example",
+    "overview": "Example",
+    "poster_path": "Example",
+    "backdrop_path": "Example",
+    "parts": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "name": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "original_language": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "release_date": "2026-12-01T00:00:00Z",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ]
+  },
+  "collection-images": {
+    "id": 1,
+    "backdrops": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": null,
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ],
+    "posters": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": "en",
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "collection-translations": {
+    "id": 1,
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "name": "Example",
+        "english_name": "Example",
+        "data": {
+          "title": "Example",
+          "overview": "Example",
+          "homepage": "https://example.test/"
+        }
+      }
+    ]
+  },
+  "company-details": {
+    "description": "Example",
+    "headquarters": "Example",
+    "homepage": "https://example.test/",
+    "id": 1,
+    "logo_path": "Example",
+    "name": "Example",
+    "origin_country": "Example",
+    "parent_company": null
+  },
+  "company-alternative-names": {
+    "id": 1,
+    "results": [
+      {
+        "name": "Example",
+        "type": "Example"
+      }
+    ]
+  },
+  "company-images": {
+    "id": 1,
+    "logos": [
+      {
+        "aspect_ratio": 8.5,
+        "file_path": "Example",
+        "height": 1,
+        "id": "Example",
+        "file_type": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "configuration-details": {
+    "images": {
+      "base_url": "https://example.test/",
+      "secure_base_url": "https://example.test/",
+      "backdrop_sizes": [
+        "Example"
+      ],
+      "logo_sizes": [
+        "Example"
+      ],
+      "poster_sizes": [
+        "Example"
+      ],
+      "profile_sizes": [
+        "Example"
+      ],
+      "still_sizes": [
+        "Example"
+      ]
+    },
+    "change_keys": [
+      "Example"
+    ]
+  },
+  "configuration-countries": [
+    {
+      "iso_3166_1": "US",
+      "english_name": "Example",
+      "native_name": "Example"
+    }
+  ],
+  "configuration-jobs": [
+    {
+      "department": "Example",
+      "jobs": [
+        "Example"
+      ]
+    }
+  ],
+  "configuration-languages": [
+    {
+      "iso_639_1": "en",
+      "english_name": "Example",
+      "name": "Example"
+    }
+  ],
+  "configuration-primary-translations": [
+    "Example"
+  ],
+  "configuration-timezones": [
+    {
+      "iso_3166_1": "US",
+      "zones": [
+        "Example"
+      ]
+    }
+  ],
+  "credit-details": {
+    "credit_type": "Example",
+    "department": "Example",
+    "job": "Example",
+    "media": {
+      "adult": true,
+      "backdrop_path": "Example",
+      "id": 1,
+      "name": "Example",
+      "original_language": "Example",
+      "original_name": "Example",
+      "overview": "Example",
+      "poster_path": "Example",
+      "media_type": "Example",
+      "genre_ids": [
+        1
+      ],
+      "popularity": 8.5,
+      "first_air_date": "Example",
+      "vote_average": 8.5,
+      "vote_count": 1,
+      "origin_country": [
+        "Example"
+      ],
+      "character": "Example",
+      "episodes": [],
+      "seasons": [
+        {
+          "air_date": "Example",
+          "episode_count": 1,
+          "id": 1,
+          "name": "Example",
+          "overview": "Example",
+          "poster_path": "Example",
+          "season_number": 1,
+          "show_id": 1
+        }
+      ]
+    },
+    "media_type": "Example",
+    "id": "Example",
+    "person": {
+      "adult": true,
+      "id": 1,
+      "name": "Example",
+      "original_name": "Example",
+      "media_type": "Example",
+      "popularity": 8.5,
+      "gender": 1,
+      "known_for_department": "Example",
+      "profile_path": "Example"
+    }
+  },
+  "discover-movie": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "discover-tv": {
+    "page": 1,
+    "results": [
+      {
+        "backdrop_path": "Example",
+        "first_air_date": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "name": "Example",
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "find-by-id": {
+    "movie_results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "title": "Example",
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "release_date": "2026-12-01T00:00:00Z",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "person_results": [],
+    "tv_results": [],
+    "tv_episode_results": [],
+    "tv_season_results": []
+  },
+  "genre-movie-list": {
+    "genres": [
+      {
+        "id": 1,
+        "name": "Example"
+      }
+    ]
+  },
+  "genre-tv-list": {
+    "genres": [
+      {
+        "id": 1,
+        "name": "Example"
+      }
+    ]
+  },
+  "keyword-details": {
+    "id": 1,
+    "name": "Example"
+  },
+  "keyword-movies": {
+    "id": 1,
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "list-check-item-status": {
+    "id": 1,
+    "item_present": true
+  },
+  "list-details": {
+    "created_by": "Example",
+    "description": "Example",
+    "favorite_count": 1,
+    "id": "Example",
+    "items": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "media_type": "Example",
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "item_count": 1,
+    "iso_639_1": "en",
+    "name": "Example",
+    "poster_path": "Example"
+  },
+  "movie-now-playing-list": {
+    "dates": {
+      "maximum": "Example",
+      "minimum": "Example"
+    },
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-popular-list": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-top-rated-list": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-upcoming-list": {
+    "dates": {
+      "maximum": "Example",
+      "minimum": "Example"
+    },
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-details": {
+    "adult": true,
+    "backdrop_path": "Example",
+    "belongs_to_collection": {
+      "id": 1,
+      "name": "Example",
+      "poster_path": "Example",
+      "backdrop_path": "Example"
+    },
+    "budget": 1,
+    "genres": [
+      {
+        "id": 1,
+        "name": "Example"
+      }
+    ],
+    "homepage": "https://example.test/",
+    "id": 1,
+    "imdb_id": "Example",
+    "origin_country": [
+      "Example"
+    ],
+    "original_language": "Example",
+    "original_title": "Example",
+    "overview": "Example",
+    "popularity": 8.5,
+    "poster_path": "Example",
+    "production_companies": [
+      {
+        "id": 1,
+        "logo_path": "Example",
+        "name": "Example",
+        "origin_country": "Example"
+      }
+    ],
+    "production_countries": [
+      {
+        "iso_3166_1": "US",
+        "name": "Example"
+      }
+    ],
+    "release_date": "2026-12-01T00:00:00Z",
+    "revenue": 1,
+    "runtime": 1,
+    "spoken_languages": [
+      {
+        "english_name": "Example",
+        "iso_639_1": "en",
+        "name": "Example"
+      }
+    ],
+    "status": "Example",
+    "tagline": "Example",
+    "title": "Example",
+    "video": true,
+    "vote_average": 8.5,
+    "vote_count": 1
+  },
+  "movie-alternative-titles": {
+    "id": 1,
+    "titles": [
+      {
+        "iso_3166_1": "US",
+        "title": "Example",
+        "type": "Example"
+      }
+    ]
+  },
+  "movie-changes": {
+    "changes": [
+      {
+        "key": "Example",
+        "items": [
+          {
+            "id": "Example",
+            "action": "Example",
+            "time": "Example",
+            "iso_639_1": "en",
+            "iso_3166_1": "US",
+            "value": {
+              "poster": {
+                "file_path": "Example"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "movie-credits": {
+    "id": 1,
+    "cast": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "cast_id": 1,
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "credit_id": "Example",
+        "department": "Example",
+        "job": "Example"
+      }
+    ]
+  },
+  "movie-external-ids": {
+    "id": 1,
+    "imdb_id": "Example",
+    "wikidata_id": null,
+    "facebook_id": "Example",
+    "instagram_id": null,
+    "twitter_id": null
+  },
+  "movie-images": {
+    "backdrops": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": null,
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ],
+    "id": 1,
+    "logos": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": "en",
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ],
+    "posters": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": "en",
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "movie-keywords": {
+    "id": 1,
+    "keywords": [
+      {
+        "id": 1,
+        "name": "Example"
+      }
+    ]
+  },
+  "movie-latest-id": {
+    "adult": true,
+    "backdrop_path": null,
+    "belongs_to_collection": null,
+    "budget": 1,
+    "genres": [],
+    "homepage": "https://example.test/",
+    "id": 1,
+    "imdb_id": null,
+    "original_language": "Example",
+    "original_title": "Example",
+    "overview": "Example",
+    "popularity": 8.5,
+    "poster_path": null,
+    "production_companies": [],
+    "production_countries": [],
+    "release_date": "2026-12-01T00:00:00Z",
+    "revenue": 1,
+    "runtime": 1,
+    "spoken_languages": [],
+    "status": "Example",
+    "tagline": "Example",
+    "title": "Example",
+    "video": true,
+    "vote_average": 8.5,
+    "vote_count": 1
+  },
+  "movie-lists": {
+    "id": 1,
+    "page": 1,
+    "results": [
+      {
+        "description": "Example",
+        "favorite_count": 1,
+        "id": 1,
+        "item_count": 1,
+        "iso_639_1": "en",
+        "list_type": "Example",
+        "name": "Example",
+        "poster_path": null
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-recommendations": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-release-dates": {
+    "id": 1,
+    "results": [
+      {
+        "iso_3166_1": "US",
+        "release_dates": [
+          {
+            "certification": "Example",
+            "descriptors": [],
+            "iso_639_1": "en",
+            "note": "Example",
+            "release_date": "2026-12-01T00:00:00Z",
+            "type": 1
+          }
+        ]
+      }
+    ]
+  },
+  "movie-reviews": {
+    "id": 1,
+    "page": 1,
+    "results": [
+      {
+        "author": "Example",
+        "author_details": {
+          "name": "Example",
+          "username": "Example",
+          "avatar_path": "Example",
+          "rating": null
+        },
+        "content": "Example",
+        "created_at": "2026-12-01T00:00:00Z",
+        "id": "Example",
+        "updated_at": "2026-12-01T00:00:00Z",
+        "url": "https://example.test/"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-similar": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "movie-translations": {
+    "id": 1,
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "name": "Example",
+        "english_name": "Example",
+        "data": {
+          "homepage": "https://example.test/",
+          "overview": "Example",
+          "runtime": 1,
+          "tagline": "Example",
+          "title": "Example"
+        }
+      }
+    ]
+  },
+  "movie-videos": {
+    "id": 1,
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Example",
+        "key": "Example",
+        "site": "Example",
+        "size": 1,
+        "type": "Example",
+        "official": true,
+        "published_at": "Example",
+        "id": "Example"
+      }
+    ]
+  },
+  "movie-watch-providers": {
+    "id": 42,
+    "results": {
+      "US": {
+        "link": "https://example.test/watch",
+        "flatrate": [
+          {
+            "provider_id": 1,
+            "provider_name": "Example",
+            "logo_path": "/logo.png",
+            "display_priority": 1
+          }
+        ]
+      }
+    }
+  },
+  "network-details": {
+    "headquarters": "Example",
+    "homepage": "https://example.test/",
+    "id": 1,
+    "logo_path": "Example",
+    "name": "Example",
+    "origin_country": "Example"
+  },
+  "details-copy": {
+    "id": 1,
+    "results": [
+      {
+        "name": "Example",
+        "type": "Example"
+      }
+    ]
+  },
+  "alternative-names-copy": {
+    "id": 1,
+    "logos": [
+      {
+        "aspect_ratio": 8.5,
+        "file_path": "Example",
+        "height": 1,
+        "id": "Example",
+        "file_type": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "person-popular-list": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for": [
+          {
+            "adult": true,
+            "backdrop_path": "Example",
+            "genre_ids": [
+              1
+            ],
+            "id": 1,
+            "media_type": "Example",
+            "original_language": "Example",
+            "original_title": "Example",
+            "overview": "Example",
+            "poster_path": "Example",
+            "release_date": "2026-12-01T00:00:00Z",
+            "title": "Example",
+            "video": true,
+            "vote_average": 8.5,
+            "vote_count": 1
+          }
+        ],
+        "known_for_department": "Example",
+        "name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "person-details": {
+    "adult": true,
+    "also_known_as": [
+      "Example"
+    ],
+    "biography": "Example",
+    "birthday": "Example",
+    "deathday": null,
+    "gender": 1,
+    "homepage": null,
+    "id": 1,
+    "imdb_id": "Example",
+    "known_for_department": "Example",
+    "name": "Example",
+    "place_of_birth": "Example",
+    "popularity": 8.5,
+    "profile_path": "Example"
+  },
+  "person-changes": {
+    "changes": [
+      {
+        "key": "Example",
+        "items": [
+          {
+            "id": "Example",
+            "action": "Example",
+            "time": "Example",
+            "iso_639_1": "en",
+            "iso_3166_1": "US",
+            "value": "Example"
+          }
+        ]
+      }
+    ]
+  },
+  "person-combined-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1,
+        "media_type": "Example"
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "credit_id": "Example",
+        "department": "Example",
+        "job": "Example",
+        "media_type": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "person-external-ids": {
+    "id": 1,
+    "freebase_mid": "Example",
+    "freebase_id": "Example",
+    "imdb_id": "Example",
+    "tvrage_id": 1,
+    "wikidata_id": "Example",
+    "facebook_id": "Example",
+    "instagram_id": "Example",
+    "tiktok_id": "Example",
+    "twitter_id": "Example",
+    "youtube_id": null
+  },
+  "person-images": {
+    "id": 1,
+    "profiles": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": null,
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "person-latest-id": {
+    "adult": true,
+    "also_known_as": [],
+    "biography": "Example",
+    "birthday": null,
+    "deathday": null,
+    "gender": 1,
+    "homepage": null,
+    "id": 1,
+    "imdb_id": null,
+    "known_for_department": null,
+    "name": "Example",
+    "place_of_birth": null,
+    "popularity": 8.5,
+    "profile_path": null
+  },
+  "person-movie-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "credit_id": "Example",
+        "department": "Example",
+        "job": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "person-tv-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "first_air_date": "Example",
+        "name": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "character": "Example",
+        "credit_id": "Example",
+        "episode_count": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "first_air_date": "Example",
+        "name": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "credit_id": "Example",
+        "department": "Example",
+        "episode_count": 1,
+        "job": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "person-tagged-images": {
+    "id": 1,
+    "page": 1,
+    "results": [
+      {
+        "aspect_ratio": 8.5,
+        "file_path": "Example",
+        "height": 1,
+        "id": "Example",
+        "iso_639_1": "en",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1,
+        "image_type": "Example",
+        "media": {
+          "adult": true,
+          "backdrop_path": "Example",
+          "id": 1,
+          "title": "Example",
+          "original_language": "Example",
+          "original_title": "Example",
+          "overview": "Example",
+          "poster_path": "Example",
+          "media_type": "Example",
+          "genre_ids": [
+            1
+          ],
+          "popularity": 8.5,
+          "release_date": "2026-12-01T00:00:00Z",
+          "video": true,
+          "vote_average": 8.5,
+          "vote_count": 1
+        },
+        "media_type": "Example"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "translations": {
+    "id": 1,
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "name": "Example",
+        "english_name": "Example",
+        "data": {
+          "biography": "Example",
+          "name": "Example"
+        }
+      }
+    ]
+  },
+  "review-details": {
+    "id": "Example",
+    "author": "Example",
+    "author_details": {
+      "name": "Example",
+      "username": "Example",
+      "avatar_path": "Example",
+      "rating": 8.5
+    },
+    "content": "Example",
+    "created_at": "2026-12-01T00:00:00Z",
+    "iso_639_1": "en",
+    "media_id": 1,
+    "media_title": "Example",
+    "media_type": "Example",
+    "updated_at": "2026-12-01T00:00:00Z",
+    "url": "https://example.test/"
+  },
+  "search-collection": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "name": "Example",
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "poster_path": "Example"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "search-company": {
+    "page": 1,
+    "results": [
+      {
+        "id": 1,
+        "logo_path": "Example",
+        "name": "Example",
+        "origin_country": "Example"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "search-keyword": {
+    "page": 1,
+    "results": [
+      {
+        "id": 1,
+        "name": "Example"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "search-movie": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "release_date": "2026-12-01T00:00:00Z",
+        "title": "Example",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "search-multi": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "title": "Example",
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "release_date": "2026-12-01T00:00:00Z",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "name": "Example",
+        "original_name": "Example"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "search-person": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "known_for": [
+          {
+            "adult": true,
+            "backdrop_path": "Example",
+            "id": 1,
+            "title": "Example",
+            "original_language": "Example",
+            "original_title": "Example",
+            "overview": "Example",
+            "poster_path": "Example",
+            "media_type": "Example",
+            "genre_ids": [
+              1
+            ],
+            "popularity": 8.5,
+            "release_date": "2026-12-01T00:00:00Z",
+            "video": true,
+            "vote_average": 8.5,
+            "vote_count": 1
+          }
+        ]
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "search-tv": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "first_air_date": "Example",
+        "name": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "trending-all": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "title": "Example",
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "release_date": "2026-12-01T00:00:00Z",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "trending-movies": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "title": "Example",
+        "original_language": "Example",
+        "original_title": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "release_date": "2026-12-01T00:00:00Z",
+        "video": true,
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "trending-people": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "id": 1,
+        "name": "Example",
+        "original_name": "Example",
+        "media_type": "Example",
+        "popularity": 8.5,
+        "gender": 1,
+        "known_for_department": "Example",
+        "profile_path": "Example",
+        "known_for": [
+          {
+            "adult": true,
+            "backdrop_path": "Example",
+            "id": 1,
+            "title": "Example",
+            "original_language": "Example",
+            "original_title": "Example",
+            "overview": "Example",
+            "poster_path": "Example",
+            "media_type": "Example",
+            "genre_ids": [
+              1
+            ],
+            "popularity": 8.5,
+            "release_date": "2026-12-01T00:00:00Z",
+            "video": true,
+            "vote_average": 8.5,
+            "vote_count": 1
+          }
+        ]
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "trending-tv": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "name": "Example",
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "first_air_date": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "origin_country": [
+          "Example"
+        ]
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-airing-today-list": {
+    "page": 1,
+    "results": [
+      {
+        "backdrop_path": "Example",
+        "first_air_date": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "name": "Example",
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-on-the-air-list": {
+    "page": 1,
+    "results": [
+      {
+        "backdrop_path": "Example",
+        "first_air_date": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "name": "Example",
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-popular-list": {
+    "page": 1,
+    "results": [
+      {
+        "backdrop_path": "Example",
+        "first_air_date": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "name": "Example",
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-top-rated-list": {
+    "page": 1,
+    "results": [
+      {
+        "backdrop_path": "Example",
+        "first_air_date": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "name": "Example",
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-details": {
+    "adult": true,
+    "backdrop_path": "Example",
+    "created_by": [
+      {
+        "id": 1,
+        "credit_id": "Example",
+        "name": "Example",
+        "gender": 1,
+        "profile_path": "Example"
+      }
+    ],
+    "episode_run_time": [
+      1
+    ],
+    "first_air_date": "Example",
+    "genres": [
+      {
+        "id": 1,
+        "name": "Example"
+      }
+    ],
+    "homepage": "https://example.test/",
+    "id": 1,
+    "in_production": true,
+    "languages": [
+      "Example"
+    ],
+    "last_air_date": "Example",
+    "last_episode_to_air": {
+      "id": 1,
+      "name": "Example",
+      "overview": "Example",
+      "vote_average": 8.5,
+      "vote_count": 1,
+      "air_date": "Example",
+      "episode_number": 1,
+      "production_code": "Example",
+      "runtime": 1,
+      "season_number": 1,
+      "show_id": 1,
+      "still_path": "Example"
+    },
+    "name": "Example",
+    "next_episode_to_air": null,
+    "networks": [
+      {
+        "id": 1,
+        "logo_path": "Example",
+        "name": "Example",
+        "origin_country": "Example"
+      }
+    ],
+    "number_of_episodes": 1,
+    "number_of_seasons": 1,
+    "origin_country": [
+      "Example"
+    ],
+    "original_language": "Example",
+    "original_name": "Example",
+    "overview": "Example",
+    "popularity": 8.5,
+    "poster_path": "Example",
+    "production_companies": [
+      {
+        "id": 1,
+        "logo_path": "Example",
+        "name": "Example",
+        "origin_country": "Example"
+      }
+    ],
+    "production_countries": [
+      {
+        "iso_3166_1": "US",
+        "name": "Example"
+      }
+    ],
+    "seasons": [
+      {
+        "air_date": "Example",
+        "episode_count": 1,
+        "id": 1,
+        "name": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "season_number": 1,
+        "vote_average": 8.5
+      }
+    ],
+    "spoken_languages": [
+      {
+        "english_name": "Example",
+        "iso_639_1": "en",
+        "name": "Example"
+      }
+    ],
+    "status": "Example",
+    "tagline": "Example",
+    "type": "Example",
+    "vote_average": 8.5,
+    "vote_count": 1
+  },
+  "tv-series-aggregate-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "roles": [
+          {
+            "credit_id": "Example",
+            "character": "Example",
+            "episode_count": 1
+          }
+        ],
+        "total_episode_count": 1,
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "jobs": [
+          {
+            "credit_id": "Example",
+            "job": "Example",
+            "episode_count": 1
+          }
+        ],
+        "department": "Example",
+        "total_episode_count": 1
+      }
+    ],
+    "id": 1
+  },
+  "tv-series-alternative-titles": {
+    "id": 1,
+    "results": [
+      {
+        "iso_3166_1": "US",
+        "title": "Example",
+        "type": "Example"
+      }
+    ]
+  },
+  "tv-series-changes": {
+    "changes": [
+      {
+        "key": "Example",
+        "items": [
+          {
+            "id": "Example",
+            "action": "Example",
+            "time": "Example",
+            "iso_639_1": "en",
+            "iso_3166_1": "US",
+            "value": {
+              "poster": {
+                "file_path": "Example",
+                "iso_639_1": "en"
+              }
+            },
+            "original_value": {
+              "poster": {
+                "file_path": "Example",
+                "iso_639_1": "en"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tv-series-content-ratings": {
+    "results": [
+      {
+        "descriptors": [],
+        "iso_3166_1": "US",
+        "rating": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "tv-series-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "credit_id": "Example",
+        "department": "Example",
+        "job": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "tv-series-episode-groups": {
+    "results": [
+      {
+        "description": "Example",
+        "episode_count": 1,
+        "group_count": 1,
+        "id": "Example",
+        "name": "Example",
+        "network": {
+          "id": 1,
+          "logo_path": "Example",
+          "name": "Example",
+          "origin_country": "Example"
+        },
+        "type": 1
+      }
+    ],
+    "id": 1
+  },
+  "tv-series-external-ids": {
+    "id": 1,
+    "imdb_id": "Example",
+    "freebase_mid": "Example",
+    "freebase_id": "Example",
+    "tvdb_id": 1,
+    "tvrage_id": 1,
+    "wikidata_id": "Example",
+    "facebook_id": "Example",
+    "instagram_id": "Example",
+    "twitter_id": "Example"
+  },
+  "tv-series-images": {
+    "backdrops": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": null,
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ],
+    "id": 1,
+    "logos": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": "en",
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ],
+    "posters": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": "en",
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "tv-series-keywords": {
+    "id": 1,
+    "results": [
+      {
+        "name": "Example",
+        "id": 1
+      }
+    ]
+  },
+  "tv-series-latest-id": {
+    "adult": true,
+    "backdrop_path": null,
+    "created_by": [],
+    "episode_run_time": [],
+    "first_air_date": "Example",
+    "genres": [],
+    "homepage": "https://example.test/",
+    "id": 1,
+    "in_production": true,
+    "languages": [],
+    "last_air_date": "Example",
+    "last_episode_to_air": {
+      "id": 1,
+      "name": "Example",
+      "overview": "Example",
+      "vote_average": 8.5,
+      "vote_count": 1,
+      "air_date": "Example",
+      "episode_number": 1,
+      "production_code": "Example",
+      "runtime": null,
+      "season_number": 1,
+      "show_id": 1,
+      "still_path": null
+    },
+    "name": "Example",
+    "next_episode_to_air": null,
+    "networks": [],
+    "number_of_episodes": 1,
+    "number_of_seasons": 1,
+    "origin_country": [
+      "Example"
+    ],
+    "original_language": "Example",
+    "original_name": "Example",
+    "overview": "Example",
+    "popularity": 8.5,
+    "poster_path": null,
+    "production_companies": [],
+    "production_countries": [],
+    "seasons": [
+      {
+        "air_date": null,
+        "episode_count": 1,
+        "id": 1,
+        "name": "Example",
+        "overview": "Example",
+        "poster_path": null,
+        "season_number": 1
+      }
+    ],
+    "spoken_languages": [],
+    "status": "Example",
+    "tagline": "Example",
+    "type": "Example",
+    "vote_average": 8.5,
+    "vote_count": 1
+  },
+  "lists-copy": {
+    "id": 1,
+    "page": 1,
+    "results": [
+      {
+        "description": "Example",
+        "favorite_count": 1,
+        "id": 1,
+        "item_count": 1,
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Example",
+        "poster_path": null
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-recommendations": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "id": 1,
+        "name": "Example",
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "poster_path": "Example",
+        "media_type": "Example",
+        "genre_ids": [
+          1
+        ],
+        "popularity": 8.5,
+        "first_air_date": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "origin_country": [
+          "Example"
+        ]
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-reviews": {
+    "id": 1,
+    "page": 1,
+    "results": [
+      {
+        "author": "Example",
+        "author_details": {
+          "name": "Example",
+          "username": "Example",
+          "avatar_path": "Example",
+          "rating": 8.5
+        },
+        "content": "Example",
+        "created_at": "2026-12-01T00:00:00Z",
+        "id": "Example",
+        "updated_at": "2026-12-01T00:00:00Z",
+        "url": "https://example.test/"
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-screened-theatrically": {
+    "id": 1,
+    "results": [
+      {
+        "id": 1,
+        "episode_number": 1,
+        "season_number": 1
+      }
+    ]
+  },
+  "tv-series-similar": {
+    "page": 1,
+    "results": [
+      {
+        "adult": true,
+        "backdrop_path": "Example",
+        "genre_ids": [
+          1
+        ],
+        "id": 1,
+        "origin_country": [
+          "Example"
+        ],
+        "original_language": "Example",
+        "original_name": "Example",
+        "overview": "Example",
+        "popularity": 8.5,
+        "poster_path": "Example",
+        "first_air_date": "Example",
+        "name": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1
+      }
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "tv-series-translations": {
+    "id": 1,
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "name": "Example",
+        "english_name": "Example",
+        "data": {
+          "name": "Example",
+          "overview": "Example",
+          "homepage": "https://example.test/",
+          "tagline": "Example"
+        }
+      }
+    ]
+  },
+  "tv-series-videos": {
+    "id": 1,
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Example",
+        "key": "Example",
+        "site": "Example",
+        "size": 1,
+        "type": "Example",
+        "official": true,
+        "published_at": "Example",
+        "id": "Example"
+      }
+    ]
+  },
+  "tv-series-watch-providers": {
+    "id": 42,
+    "results": {
+      "US": {
+        "link": "https://example.test/watch",
+        "flatrate": [
+          {
+            "provider_id": 1,
+            "provider_name": "Example",
+            "logo_path": "/logo.png",
+            "display_priority": 1
+          }
+        ]
+      }
+    }
+  },
+  "tv-season-details": {
+    "_id": "Example",
+    "air_date": "Example",
+    "episodes": [
+      {
+        "air_date": "Example",
+        "episode_number": 1,
+        "episode_type": "Example",
+        "id": 1,
+        "name": "Example",
+        "overview": "Example",
+        "production_code": "Example",
+        "runtime": 1,
+        "season_number": 1,
+        "show_id": 1,
+        "still_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "crew": [
+          {
+            "department": "Example",
+            "job": "Example",
+            "credit_id": "Example",
+            "adult": true,
+            "gender": 1,
+            "id": 1,
+            "known_for_department": "Example",
+            "name": "Example",
+            "original_name": "Example",
+            "popularity": 8.5,
+            "profile_path": "Example"
+          }
+        ],
+        "guest_stars": [
+          {
+            "character": "Example",
+            "credit_id": "Example",
+            "order": 1,
+            "adult": true,
+            "gender": 1,
+            "id": 1,
+            "known_for_department": "Example",
+            "name": "Example",
+            "original_name": "Example",
+            "popularity": 8.5,
+            "profile_path": "Example"
+          }
+        ]
+      }
+    ],
+    "name": "Example",
+    "networks": [
+      {
+        "id": 1,
+        "logo_path": "Example",
+        "name": "Example",
+        "origin_country": "Example"
+      }
+    ],
+    "overview": "Example",
+    "id": 1,
+    "poster_path": "Example",
+    "season_number": 1,
+    "vote_average": 8.5
+  },
+  "tv-season-aggregate-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "roles": [
+          {
+            "credit_id": "Example",
+            "character": "Example",
+            "episode_count": 1
+          }
+        ],
+        "total_episode_count": 1,
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": null,
+        "jobs": [
+          {
+            "credit_id": "Example",
+            "job": "Example",
+            "episode_count": 1
+          }
+        ],
+        "department": "Example",
+        "total_episode_count": 1
+      }
+    ],
+    "id": 1
+  },
+  "tv-season-changes-by-id": {
+    "changes": [
+      {
+        "key": "Example",
+        "items": [
+          {
+            "id": "Example",
+            "action": "Example",
+            "time": "Example",
+            "value": {
+              "episode_id": 1,
+              "episode_number": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tv-season-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": null,
+        "credit_id": "Example",
+        "department": "Example",
+        "job": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "tv-season-external-ids": {
+    "id": 1,
+    "freebase_mid": "Example",
+    "freebase_id": "Example",
+    "tvdb_id": 1,
+    "tvrage_id": null,
+    "wikidata_id": "Example"
+  },
+  "tv-season-images": {
+    "id": 1,
+    "posters": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": "en",
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "tv-season-translations": {
+    "id": 1,
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "name": "Example",
+        "english_name": "Example",
+        "data": {
+          "name": "Example",
+          "overview": "Example"
+        }
+      }
+    ]
+  },
+  "tv-season-videos": {
+    "id": 1,
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Example",
+        "key": "Example",
+        "site": "Example",
+        "size": 1,
+        "type": "Example",
+        "official": true,
+        "published_at": "Example",
+        "id": "Example"
+      }
+    ]
+  },
+  "tv-season-watch-providers": {
+    "id": 42,
+    "results": {
+      "US": {
+        "link": "https://example.test/watch",
+        "flatrate": [
+          {
+            "provider_id": 1,
+            "provider_name": "Example",
+            "logo_path": "/logo.png",
+            "display_priority": 1
+          }
+        ]
+      }
+    }
+  },
+  "tv-episode-details": {
+    "air_date": "Example",
+    "crew": [
+      {
+        "department": "Example",
+        "job": "Example",
+        "credit_id": "Example",
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example"
+      }
+    ],
+    "episode_number": 1,
+    "guest_stars": [
+      {
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1,
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example"
+      }
+    ],
+    "name": "Example",
+    "overview": "Example",
+    "id": 1,
+    "production_code": "Example",
+    "runtime": 1,
+    "season_number": 1,
+    "still_path": "Example",
+    "vote_average": 8.5,
+    "vote_count": 1
+  },
+  "tv-episode-changes-by-id": {
+    "changes": [
+      {
+        "key": "Example",
+        "items": [
+          {
+            "id": "Example",
+            "action": "Example",
+            "time": "Example",
+            "value": "Example"
+          }
+        ]
+      }
+    ]
+  },
+  "tv-episode-credits": {
+    "cast": [
+      {
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example",
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1
+      }
+    ],
+    "crew": [
+      {
+        "department": "Example",
+        "job": "Example",
+        "credit_id": "Example",
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example"
+      }
+    ],
+    "guest_stars": [
+      {
+        "character": "Example",
+        "credit_id": "Example",
+        "order": 1,
+        "adult": true,
+        "gender": 1,
+        "id": 1,
+        "known_for_department": "Example",
+        "name": "Example",
+        "original_name": "Example",
+        "popularity": 8.5,
+        "profile_path": "Example"
+      }
+    ],
+    "id": 1
+  },
+  "tv-episode-external-ids": {
+    "id": 1,
+    "imdb_id": "Example",
+    "freebase_mid": "Example",
+    "freebase_id": "Example",
+    "tvdb_id": 1,
+    "tvrage_id": 1,
+    "wikidata_id": "Example"
+  },
+  "tv-episode-images": {
+    "id": 1,
+    "stills": [
+      {
+        "aspect_ratio": 8.5,
+        "height": 1,
+        "iso_639_1": null,
+        "file_path": "Example",
+        "vote_average": 8.5,
+        "vote_count": 1,
+        "width": 1
+      }
+    ]
+  },
+  "tv-episode-translations": {
+    "id": 1,
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "name": "Example",
+        "english_name": "Example",
+        "data": {
+          "name": "Example",
+          "overview": "Example"
+        }
+      }
+    ]
+  },
+  "tv-episode-videos": {
+    "id": 1,
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Example",
+        "key": "Example",
+        "site": "Example",
+        "size": 1,
+        "type": "Example",
+        "official": true,
+        "published_at": "Example",
+        "id": "Example"
+      }
+    ]
+  },
+  "tv-episode-group-details": {
+    "description": "Example",
+    "episode_count": 1,
+    "group_count": 1,
+    "groups": [
+      {
+        "id": "Example",
+        "name": "Example",
+        "order": 1,
+        "episodes": [
+          {
+            "air_date": "Example",
+            "episode_number": 1,
+            "id": 1,
+            "name": "Example",
+            "overview": "Example",
+            "production_code": "Example",
+            "runtime": null,
+            "season_number": 1,
+            "show_id": 1,
+            "still_path": "Example",
+            "vote_average": 8.5,
+            "vote_count": 1,
+            "order": 1
+          }
+        ],
+        "locked": true
+      }
+    ],
+    "id": "Example",
+    "name": "Example",
+    "network": {
+      "id": 1,
+      "logo_path": "Example",
+      "name": "Example",
+      "origin_country": "Example"
+    },
+    "type": 1
+  },
+  "watch-providers-available-regions": {
+    "results": [
+      {
+        "iso_3166_1": "US",
+        "english_name": "Example",
+        "native_name": "Example"
+      }
+    ]
+  },
+  "watch-providers-movie-list": {
+    "results": [
+      {
+        "display_priorities": {
+          "CA": 1,
+          "AE": 1,
+          "AR": 1,
+          "AT": 1,
+          "AU": 1,
+          "BE": 1,
+          "BO": 1,
+          "BR": 1,
+          "BG": 1,
+          "CH": 1,
+          "CL": 1,
+          "CO": 1,
+          "CR": 1,
+          "CZ": 1,
+          "DE": 1,
+          "DK": 1,
+          "EC": 1,
+          "EE": 1,
+          "EG": 1,
+          "ES": 1,
+          "FI": 1,
+          "FR": 1,
+          "GB": 1,
+          "GR": 1,
+          "GT": 1,
+          "HK": 1,
+          "HN": 1,
+          "HU": 1,
+          "ID": 1,
+          "IE": 1,
+          "IN": 1,
+          "IT": 1,
+          "JP": 1,
+          "LT": 1,
+          "LV": 1,
+          "MX": 1,
+          "MY": 1,
+          "NL": 1,
+          "NO": 1,
+          "NZ": 1,
+          "PE": 1,
+          "PH": 1,
+          "PL": 1,
+          "PT": 1,
+          "PY": 1,
+          "RU": 1,
+          "SA": 1,
+          "SE": 1,
+          "SG": 1,
+          "SK": 1,
+          "TH": 1,
+          "TR": 1,
+          "TW": 1,
+          "US": 1,
+          "VE": 1,
+          "ZA": 1,
+          "SI": 1,
+          "CV": 1,
+          "GH": 1,
+          "MU": 1,
+          "MZ": 1,
+          "UG": 1,
+          "IL": 1
+        },
+        "display_priority": 1,
+        "logo_path": "Example",
+        "provider_name": "Example",
+        "provider_id": 1
+      }
+    ]
+  },
+  "watch-provider-tv-list": {
+    "results": [
+      {
+        "display_priorities": {
+          "CA": 1,
+          "AE": 1,
+          "AR": 1,
+          "AT": 1,
+          "AU": 1,
+          "BE": 1,
+          "BO": 1,
+          "BR": 1,
+          "BG": 1,
+          "CH": 1,
+          "CL": 1,
+          "CO": 1,
+          "CR": 1,
+          "CZ": 1,
+          "DE": 1,
+          "DK": 1,
+          "EC": 1,
+          "EE": 1,
+          "EG": 1,
+          "ES": 1,
+          "FI": 1,
+          "FR": 1,
+          "GB": 1,
+          "GR": 1,
+          "GT": 1,
+          "HK": 1,
+          "HN": 1,
+          "HU": 1,
+          "ID": 1,
+          "IE": 1,
+          "IN": 1,
+          "IT": 1,
+          "JP": 1,
+          "LT": 1,
+          "LV": 1,
+          "MX": 1,
+          "MY": 1,
+          "NL": 1,
+          "NO": 1,
+          "NZ": 1,
+          "PE": 1,
+          "PH": 1,
+          "PL": 1,
+          "PT": 1,
+          "PY": 1,
+          "RU": 1,
+          "SA": 1,
+          "SE": 1,
+          "SG": 1,
+          "SK": 1,
+          "TH": 1,
+          "TR": 1,
+          "TW": 1,
+          "US": 1,
+          "VE": 1,
+          "ZA": 1,
+          "SI": 1,
+          "CV": 1,
+          "GH": 1,
+          "MU": 1,
+          "MZ": 1,
+          "UG": 1,
+          "IL": 1
+        },
+        "display_priority": 1,
+        "logo_path": "Example",
+        "provider_name": "Example",
+        "provider_id": 1
+      }
+    ]
+  }
+}

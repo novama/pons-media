@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Pons.Tmdb;
@@ -32,4 +33,16 @@ public sealed record TmdbImage
 
     /// <summary>Gets the number of votes.</summary>
     public int VoteCount { get; init; }
+
+    /// <summary>Gets the id value.</summary>
+    [JsonPropertyName("id")]
+    public string? Id { get; init; }
+
+    /// <summary>Gets the file type value.</summary>
+    [JsonPropertyName("file_type")]
+    public string? FileType { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

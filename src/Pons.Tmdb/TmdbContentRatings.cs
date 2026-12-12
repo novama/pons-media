@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>The ratings of a series by country.</summary>
@@ -22,4 +24,12 @@ public sealed record TmdbContentRatings
             ?.Rating;
         return string.IsNullOrWhiteSpace(rating) ? null : rating;
     }
+
+    /// <summary>Gets the id value.</summary>
+    [JsonPropertyName("id")]
+    public int? Id { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

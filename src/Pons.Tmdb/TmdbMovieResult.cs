@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>A movie in search or <c>find</c> results.</summary>
@@ -49,4 +51,20 @@ public sealed record TmdbMovieResult
 
     /// <summary>Gets the number of votes.</summary>
     public int VoteCount { get; init; }
+
+    /// <summary>Gets the adult value.</summary>
+    [JsonPropertyName("adult")]
+    public bool? Adult { get; init; }
+
+    /// <summary>Gets the video value.</summary>
+    [JsonPropertyName("video")]
+    public bool? Video { get; init; }
+
+    /// <summary>Gets the media type value.</summary>
+    [JsonPropertyName("media_type")]
+    public string? MediaType { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

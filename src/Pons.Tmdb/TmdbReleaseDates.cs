@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>The releases of a movie by country, with their certifications.</summary>
@@ -30,4 +32,12 @@ public sealed record TmdbReleaseDates
 
         return (releases.FirstOrDefault(r => r.Type == TmdbReleaseType.Theatrical) ?? releases[0]).Certification;
     }
+
+    /// <summary>Gets the id value.</summary>
+    [JsonPropertyName("id")]
+    public int? Id { get; init; }
+
+    /// <summary>Gets or sets additional response fields without losing provider data.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> AdditionalData { get; set; } = new(StringComparer.Ordinal);
 }

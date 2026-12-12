@@ -4,26 +4,27 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
-A small, resilient client for [The Movie Database (TMDB)](https://www.themoviedb.org/) API v3, for identifying
-and describing movies and TV series:
+A resilient client for [The Movie Database (TMDB)](https://www.themoviedb.org/) API v3. It exposes 116
+read-only catalog operations:
 
-- search movies and series by title, page by page, and find them by IMDb or TVDB id;
-- movie, series, season and episode details: synopsis, dates, runtime, genres, collection, seasons, external ids;
-- cast and crew, other titles by country, translations, and certifications by country (`PG-13`, `TV-MA`), on their
-  own or brought with the details in the same request (`TmdbMovieExtras`, `TmdbTvExtras`);
-- posters, backdrops and logos in every language, the genre lists, and the configuration that turns an image path
-  into an address (`TmdbImageConfiguration.ImageUrl`).
+- movie, TV, season, episode and person details, credits, images, videos, translations and external ids;
+- search, discovery, trending, recommendations, reviews, collections, companies, networks and keywords;
+- watch providers and regional availability, certifications, configuration and change tracking;
+- public list contents and membership, global change feeds and individual metadata change histories.
+
+See the [API notes and endpoint mapping](https://github.com/novama/pons-media/blob/main/docs/tmdb-api.md)
+for the reference baseline, supported parameters and compatibility details. User/session management, account
+state, personal ratings, favorites, watchlists, list editing and API v4 are outside the current scope.
 
 How it works:
 
 - Built on `IHttpClientFactory` with the standard resilience pipeline of `Microsoft.Extensions.Http.Resilience`
   (Polly): retries with backoff on 429, 5xx and timeouts, a circuit breaker, timeouts per attempt and in total.
 - `System.Text.Json` source generation: no reflection over the models.
-- Authenticated with the API Read Access Token (Bearer).
-- A resource that does not exist is `null`; any other error throws `TmdbException` with TMDB's own message.
-
-It covers what is listed above, not the whole API (no people, videos, reviews, discover, trending,
-watch providers or accounts). For the whole API, see [TMDbLib](https://github.com/jellyfin/TMDbLib).
+- Authenticated with the application's API Read Access Token (Bearer). All operations send GET requests.
+- Existing convenience methods preserve their missing-resource behavior. New explicit operations, including
+  `WithOptionsAsync` methods, throw `TmdbException` for HTTP failures, including 404, and for `success: false`.
+  They expose `StatusCode` and, when supplied, `ApiStatusCode`; their messages omit private request values.
 
 ## Use
 
@@ -52,6 +53,54 @@ var poster = images.ImageUrl(movie!.PosterPath!, "w500");          // https://im
 
 Keep the token out of files in a repository: user secrets, environment variables (`Tmdb__AccessToken`) or a secret
 store. The options are validated when the host starts.
+
+## Discovery and complete query options
+
+```csharp
+var page = await tmdb.DiscoverMoviesAsync(new TmdbDiscoverMoviesQuery
+{
+    WithGenres = "18|35", // comma means AND; pipe means OR, where supported by TMDB
+    PrimaryReleaseYear = 2026,
+    SortBy = "vote_average.desc",
+    VoteCountGte = 100,
+    Page = 1,
+});
+var person = await tmdb.GetPersonAsync(287);
+var providers = await tmdb.GetMovieWatchProvidersAsync(138);
+var videos = await tmdb.GetMovieVideosAsync(138);
+var detailed = await tmdb.GetMovieWithOptionsAsync(138, new TmdbDetailsQuery
+{
+    AppendToResponse = "videos,recommendations,images",
+    IncludeImageLanguage = "es,en,null",
+    Language = "es-MX",
+});
+```
+
+Typed query records expose the documented filters. Methods ending in `WithOptionsAsync` extend an existing
+convenience operation without changing its signatures or defaults. `Language` overrides the configured
+language; `UseDefaultLanguage = false` omits that default for one request. Page-based operations return
+`TmdbPage<T>`; request each next page explicitly, up to TMDB's page limit of 500. Unknown response fields are
+retained in `AdditionalData`; dynamic country keys remain dictionaries.
+
+## Change feeds
+
+```csharp
+var changed = await tmdb.GetMovieChangeListAsync(new TmdbChangesQuery
+{
+    StartDate = new DateOnly(2026, 12, 1),
+    EndDate = new DateOnly(2026, 12, 2),
+    Page = 1,
+});
+foreach (var item in changed.Results)
+{
+    // Inspect the change history, or fetch the latest catalog details to refresh your cache.
+    var history = await tmdb.GetMovieChangesAsync(item.Id!.Value);
+}
+```
+
+Equivalent change lists exist for TV and people. Individual histories also cover seasons and episodes.
+When both dates are provided, ranges must be ordered and span at most 14 days. Change feeds are paginated;
+the caller owns polling, cache updates and progress tracking. Reading a feed does not modify TMDB data.
 
 ## Resilience
 

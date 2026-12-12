@@ -9,6 +9,12 @@ All notable changes to this package are documented here. The format follows
 ### Added
 
 - Add the ITmdbClient interface and its dependency-injection registration.
+- Expand TMDB v3 coverage to 116 read-only catalog operations, including people, discovery, trending,
+  collections, companies, networks, videos, reviews, watch providers, configuration and public list reads.
+- Add global movie, TV and person change feeds, plus movie, TV, person, season and episode change histories.
+- Add typed catalog queries, extended DTOs, typed appended resources, dynamic country maps and preservation
+  of additional response fields. User/session management, account state and writes remain outside scope.
+- Expose TMDB's numeric API status code separately from the HTTP status on new explicit operation failures.
 
 ### Dependencies
 
@@ -17,6 +23,8 @@ All notable changes to this package are documented here. The format follows
 ### Changed
 
 - Package compatibility validation now uses the published 1.0.2 package as its baseline.
+- New explicit catalog operations throw on HTTP errors including 404 and on `success: false`, with sanitized error
+  messages. Existing convenience methods retain their signatures and missing-resource behavior.
 
 ## [1.0.2] - 2026-12-08
 

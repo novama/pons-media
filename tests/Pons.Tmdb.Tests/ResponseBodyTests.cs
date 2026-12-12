@@ -8,6 +8,35 @@ public sealed class ResponseBodyTests
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task V3ResponseBody_Stalls_IsTimedOutOrCanceledAndDisposed(bool cancelCaller, bool errorResponse)
+    {
+        using var stream = new BlockingStream();
+        using var handler = new BodyHandler(stream, errorResponse);
+        using var http = new HttpClient(handler);
+        var client = new TmdbClient(http, Options.Create(new TmdbOptions
+        {
+            AccessToken = "token",
+            ResponseBodyTimeout = cancelCaller ? TimeSpan.FromSeconds(10) : TimeSpan.FromMilliseconds(50),
+        }));
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(Token);
+        var operation = client.GetMovieWithOptionsAsync(42, cancellationToken: cancellation.Token);
+        await stream.ReadStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), Token);
+        if (cancelCaller)
+        {
+            await cancellation.CancelAsync();
+        }
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation);
+
+        cancellation.IsCancellationRequested.ShouldBe(cancelCaller);
+        stream.Disposed.ShouldBeTrue();
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task ResponseBody_Stalls_IsTimedOut(bool errorResponse)

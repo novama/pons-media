@@ -11,12 +11,13 @@ using Pons.Tmdb.Serialization;
 namespace Pons.Tmdb;
 
 /// <summary>
-///     Client for the TMDB API v3 endpoints that identify and describe movies and series, authenticated with a Read
-///     Access Token.
+///     Read-only client for TMDB API v3 catalog metadata and change feeds, authenticated with an application's
+///     API Read Access Token.
 /// </summary>
 /// <remarks>
-///     A resource that does not exist (HTTP 404) is <see langword="null" />; any other error throws
-///     <see cref="TmdbException" />. Retries belong to the <see cref="HttpClient" /> pipeline, as
+///     Existing convenience methods preserve their nullable or empty-result behavior for HTTP 404.
+///     New explicit catalog operations throw <see cref="TmdbException" /> for HTTP failures, including 404.
+///     Retries belong to the <see cref="HttpClient" /> pipeline, as
 ///     <c>AddTmdb</c> sets them up.
 ///     Response bodies have a separate deadline set by <see cref="TmdbOptions.ResponseBodyTimeout" />.
 ///     A body deadline or caller cancellation throws <see cref="OperationCanceledException" />; partially read
@@ -24,7 +25,7 @@ namespace Pons.Tmdb;
 /// </remarks>
 /// <param name="httpClient">The HTTP client; its base address is not used.</param>
 /// <param name="options">The settings.</param>
-public sealed class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options) : ITmdbClient
+public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options) : ITmdbClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses, to configure its resilience pipeline.</summary>
     public const string HttpClientName = "Pons.Tmdb";
