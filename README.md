@@ -18,9 +18,9 @@ package is versioned and released on its own; install only what you need.
 | [`Pons.Tmdb`](src/Pons.Tmdb/README.md) | The Movie Database (TMDB) API v3: read-only catalog, discovery, people, watch providers, public lists and change feeds | [![Pons.Tmdb](https://img.shields.io/nuget/v/Pons.Tmdb?label=)](https://www.nuget.org/packages/Pons.Tmdb) |
 | [`Pons.OpenSubtitles`](src/Pons.OpenSubtitles/README.md) | OpenSubtitles.com REST API: search, discovery, download conversion, quotas, languages/formats, filename parsing and AI jobs | [![Pons.OpenSubtitles](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |
 | [`Pons.Plex`](src/Pons.Plex/README.md) | Plex Media Server API: server identity, library sections and their folders, section scans (whole or one folder), items, metadata refresh, search | [![Pons.Plex](https://img.shields.io/nuget/v/Pons.Plex?label=)](https://www.nuget.org/packages/Pons.Plex) |
-| [`Pons.Radarr`](src/Pons.Radarr/README.md) | Read-only movies/catalog, status, health, quality profiles, folders, tags, queue and history | In development |
-| [`Pons.Sonarr`](src/Pons.Sonarr/README.md) | Read-only series/catalog, episodes, status, health, profiles, folders, tags, queue and history | In development |
-| [`Pons.Bazarr`](src/Pons.Bazarr/README.md) | Read-only movie/episode subtitles, series, status, health, language profiles, jobs, wanted subtitles and history | In development |
+| [`Pons.Radarr`](src/Pons.Radarr/README.md) | Read-only movies/catalog, calendars, capacity, quality rules, profiles, folders, tags, queue and history | In development |
+| [`Pons.Sonarr`](src/Pons.Sonarr/README.md) | Read-only series/catalog, episodes, calendars, capacity, quality rules, profiles, tags, queue and history | In development |
+| [`Pons.Bazarr`](src/Pons.Bazarr/README.md) | Read-only subtitles, series, language/tag catalogs, profiles, provider status, jobs, wanted subtitles and history statistics | In development |
 | [`Pons.Tautulli`](src/Pons.Tautulli/README.md) | Read-only Plex activity, viewing history, library/user data and watch-time statistics | In development |
 | [`Pons.Http`](src/Pons.Http/README.md) | Shared HTTP composition, URI validation, JSON deadlines and bounded downloads | In development |
 

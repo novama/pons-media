@@ -16,4 +16,7 @@ namespace Pons.Radarr.Serialization;
 [JsonSerializable(typeof(IReadOnlyList<RadarrMovieFile>))]
 [JsonSerializable(typeof(RadarrMovieFile))]
 [JsonSerializable(typeof(RadarrPage<RadarrMovie>))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrDiskSpace>))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrCustomFormat>))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrQualityDefinition>))]
 internal sealed partial class RadarrJsonContext : JsonSerializerContext;

@@ -45,4 +45,10 @@ public sealed record SonarrEpisode
 
     /// <summary>Gets the embedded file details when included by the server.</summary>
     public SonarrEpisodeFile? EpisodeFile { get; init; }
+
+    /// <summary>Gets related series data when requested.</summary>
+    public SonarrSeries? Series { get; init; }
+
+    /// <summary>Gets artwork when requested.</summary>
+    public IReadOnlyList<SonarrImage> Images { get => field ?? []; init; }
 }

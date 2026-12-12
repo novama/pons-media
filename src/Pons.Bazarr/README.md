@@ -5,7 +5,7 @@
 
 Read-only Bazarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
 Contract target: **1.6.2**.
-Sampled read-only checks passed on Bazarr 1.6.2 on 2026-12-10.
+Sampled read-only compatibility and its limits are described in the API notes.
 Coverage limits are recorded in docs/bazarr-api.md; this does not establish compatibility with later versions.
 
 ```csharp
@@ -24,6 +24,10 @@ Clients support concurrent reads; the supplied HTTP client remains caller-owned.
 
 Supported methods:
 
+- GetHistoryStatisticsAsync
+- GetLanguagesAsync
+- GetMovieTagsAsync
+- GetSeriesTagsAsync
 - GetSystemStatusAsync
 - GetHealthAsync
 - GetJobsAsync
@@ -36,7 +40,8 @@ Supported methods:
 - GetMovieHistoryAsync
 - GetEpisodeHistoryAsync
 
-Responses expose a subset of server fields and ignore unknown fields. Collections are empty when
+Existing library responses expose selected server fields and ignore unknown fields; new rule/catalog models
+preserve extensions as described below. Collections are empty when
 missing or null. String statuses preserve future values. Fetch pages explicitly:
 start starts at 0; length defaults to 50. Bazarr exposes jobs and wanted subtitles rather than an Arr download queue.
 
@@ -87,3 +92,27 @@ rather than silently truncating. Invalid paging metadata also throws. Results ar
 concurrent updates may produce missing/duplicate items, and errors can occur after some items have been yielded.
 Do not mutate supplied query collections while a request/enumeration is running.
 Existing paging method signatures and defaults remain unchanged.
+
+## History statistics, languages and tags
+
+`GetHistoryStatisticsAsync(BazarrHistoryStatisticsQuery)` reads daily movie/episode subtitle-event counts.
+Supported time frames are week, month, trimester and year; omitted filters retain server defaults. Dates are
+server-local `DateOnly` values. Statistics are a bare response object, while tags use a `data` envelope.
+
+`GetLanguagesAsync` reads the bare language catalog. Set `history: true` to read history languages; their
+reported disabled state is an upstream placeholder. `Enabled` is nullable when another language response
+does not supply it. `GetMovieTagsAsync` and `GetSeriesTagsAsync` return distinct labels in `BazarrTag.Tag`.
+Use these labels with the existing library tag filters.
+
+```csharp
+var statistics = await client.GetHistoryStatisticsAsync(new BazarrHistoryStatisticsQuery
+{
+    TimeFrame = "week",
+}, cancellationToken);
+var languages = await client.GetLanguagesAsync(cancellationToken: cancellationToken);
+var tags = await client.GetMovieTagsAsync(cancellationToken);
+```
+
+These four reads do not trigger provider searches or subtitle modifications. New statistics/tag models
+retain unmodeled fields in `AdditionalData`. See the [API notes](https://github.com/novama/pons-media/blob/main/docs/bazarr-api.md)
+for exact response shapes and sampled compatibility limits.

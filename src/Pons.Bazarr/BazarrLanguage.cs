@@ -18,4 +18,7 @@ public sealed record BazarrLanguage
 
     /// <summary>Gets the Hi value reported by Bazarr.</summary>
     public bool Hi { get; init; }
+
+    /// <summary>Gets the reported enabled state; null means absent, and history-derived catalog entries report false.</summary>
+    public bool? Enabled { get; init; }
 }

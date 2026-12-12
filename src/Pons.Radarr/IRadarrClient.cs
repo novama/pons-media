@@ -1,7 +1,7 @@
 namespace Pons.Radarr;
 
 /// <summary>Read-only operations supported by the Radarr API client.</summary>
-public interface IRadarrClient
+public partial interface IRadarrClient
 {
     /// <summary>Reads SystemStatus from the server.</summary>
     /// <param name="cancellationToken">Cancels the request and response-body read.</param>

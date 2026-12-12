@@ -1,7 +1,7 @@
 namespace Pons.Sonarr;
 
 /// <summary>Read-only operations supported by the Sonarr API client.</summary>
-public interface ISonarrClient
+public partial interface ISonarrClient
 {
     /// <summary>Reads SystemStatus from the server.</summary>
     /// <param name="cancellationToken">Cancels the request and response-body read.</param>

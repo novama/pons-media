@@ -1,0 +1,128 @@
+{
+  "calendar": [
+    {
+      "id": 7,
+      "seriesId": 3,
+      "title": "Example episode",
+      "airDateUtc": "2026-12-01T20:00:00Z",
+      "series": {
+        "id": 3,
+        "title": "Example series"
+      },
+      "episodeFile": {
+        "id": 12,
+        "size": 9000000000
+      },
+      "images": [
+        {
+          "coverType": "screenshot",
+          "url": "https://example.test/image.jpg",
+          "remoteUrl": null
+        }
+      ]
+    }
+  ],
+  "diskSpace": [
+    {
+      "path": "/media",
+      "label": "Library",
+      "freeSpace": "9000000000",
+      "totalSpace": 12000000000
+    }
+  ],
+  "customFormats": [
+    {
+      "id": 5,
+      "name": "HDR preference",
+      "includeCustomFormatWhenRenaming": true,
+      "specifications": [
+        {
+          "name": "Release Title",
+          "implementation": "ReleaseTitleSpecification",
+          "negate": false,
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "value": "HDR|DV",
+              "type": "textbox"
+            },
+            {
+              "name": "number",
+              "value": 2160
+            },
+            {
+              "name": "flag",
+              "value": true
+            },
+            {
+              "name": "levels",
+              "value": [
+                1,
+                2
+              ]
+            },
+            {
+              "name": "extension",
+              "value": {
+                "mode": "exact"
+              }
+            },
+            {
+              "name": "unset",
+              "value": null
+            }
+          ],
+          "futureSpec": {
+            "added": true
+          }
+        }
+      ],
+      "futureFormat": "kept"
+    }
+  ],
+  "qualityDefinitions": [
+    {
+      "id": 1,
+      "title": "WEB 1080p",
+      "weight": 3,
+      "quality": {
+        "id": 3,
+        "name": "WEBDL-1080p",
+        "source": "web",
+        "resolution": 1080
+      },
+      "minSize": 1.5,
+      "maxSize": null,
+      "preferredSize": 2.25
+    }
+  ],
+  "qualityProfiles": [
+    {
+      "id": 1,
+      "name": "HD",
+      "minFormatScore": 0,
+      "cutoffFormatScore": 100,
+      "minUpgradeFormatScore": 50,
+      "formatItems": [
+        {
+          "id": 5,
+          "format": 5,
+          "name": "HDR preference",
+          "score": 100
+        },
+        {
+          "id": 8,
+          "format": 8,
+          "name": "Unwanted",
+          "score": -10000
+        }
+      ],
+      "items": null,
+      "language": {
+        "id": 1,
+        "name": "English"
+      }
+    }
+  ]
+}

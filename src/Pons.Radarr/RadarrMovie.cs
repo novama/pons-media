@@ -63,4 +63,13 @@ public sealed record RadarrMovie
 
     /// <summary>Gets the embedded file details when included by the server.</summary>
     public RadarrMovieFile? MovieFile { get; init; }
+
+    /// <summary>Gets the cinema release date when supplied.</summary>
+    public DateTimeOffset? InCinemas { get; init; }
+
+    /// <summary>Gets the digital release date when supplied.</summary>
+    public DateTimeOffset? DigitalRelease { get; init; }
+
+    /// <summary>Gets the physical release date when supplied.</summary>
+    public DateTimeOffset? PhysicalRelease { get; init; }
 }

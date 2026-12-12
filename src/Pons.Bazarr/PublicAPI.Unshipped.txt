@@ -1,6 +1,9 @@
 #nullable enable
 const Pons.Bazarr.BazarrClient.HttpClientName = "Pons.Bazarr" -> string!
 const Pons.Bazarr.BazarrOptions.SectionName = "Bazarr" -> string!
+override Pons.Bazarr.BazarrDailyHistoryCount.Equals(object? obj) -> bool
+override Pons.Bazarr.BazarrDailyHistoryCount.GetHashCode() -> int
+override Pons.Bazarr.BazarrDailyHistoryCount.ToString() -> string!
 override Pons.Bazarr.BazarrEpisode.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrEpisode.GetHashCode() -> int
 override Pons.Bazarr.BazarrEpisode.ToString() -> string!
@@ -10,6 +13,12 @@ override Pons.Bazarr.BazarrHealthIssue.ToString() -> string!
 override Pons.Bazarr.BazarrHistoryItem.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrHistoryItem.GetHashCode() -> int
 override Pons.Bazarr.BazarrHistoryItem.ToString() -> string!
+override Pons.Bazarr.BazarrHistoryStatistics.Equals(object? obj) -> bool
+override Pons.Bazarr.BazarrHistoryStatistics.GetHashCode() -> int
+override Pons.Bazarr.BazarrHistoryStatistics.ToString() -> string!
+override Pons.Bazarr.BazarrHistoryStatisticsQuery.Equals(object? obj) -> bool
+override Pons.Bazarr.BazarrHistoryStatisticsQuery.GetHashCode() -> int
+override Pons.Bazarr.BazarrHistoryStatisticsQuery.ToString() -> string!
 override Pons.Bazarr.BazarrJob.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrJob.GetHashCode() -> int
 override Pons.Bazarr.BazarrJob.ToString() -> string!
@@ -46,6 +55,9 @@ override Pons.Bazarr.BazarrSubtitle.ToString() -> string!
 override Pons.Bazarr.BazarrSystemStatus.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrSystemStatus.GetHashCode() -> int
 override Pons.Bazarr.BazarrSystemStatus.ToString() -> string!
+override Pons.Bazarr.BazarrTag.Equals(object? obj) -> bool
+override Pons.Bazarr.BazarrTag.GetHashCode() -> int
+override Pons.Bazarr.BazarrTag.ToString() -> string!
 override Pons.Bazarr.BazarrWantedEpisode.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrWantedEpisode.GetHashCode() -> int
 override Pons.Bazarr.BazarrWantedEpisode.ToString() -> string!
@@ -64,19 +76,33 @@ Pons.Bazarr.BazarrClient.GetEpisodeHistoryAsync(int start = 0, int length = 50, 
 Pons.Bazarr.BazarrClient.GetEpisodesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrEpisode!>!>!
 Pons.Bazarr.BazarrClient.GetEpisodesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrEpisode!>!>!
 Pons.Bazarr.BazarrClient.GetHealthAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrHealthIssue!>!>!
+Pons.Bazarr.BazarrClient.GetHistoryStatisticsAsync(Pons.Bazarr.BazarrHistoryStatisticsQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrHistoryStatistics!>!
 Pons.Bazarr.BazarrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrJob!>!>!
 Pons.Bazarr.BazarrClient.GetLanguageProfilesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrLanguageProfile!>!>!
+Pons.Bazarr.BazarrClient.GetLanguagesAsync(bool? history = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrLanguage!>!>!
 Pons.Bazarr.BazarrClient.GetMovieHistoryAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrHistoryItem!>!>!
 Pons.Bazarr.BazarrClient.GetMoviesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrMovie!>!>!
 Pons.Bazarr.BazarrClient.GetMoviesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrMovie!>!>!
 Pons.Bazarr.BazarrClient.GetMoviesPageAsync(Pons.Bazarr.BazarrLibraryQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrMovie!>!>!
+Pons.Bazarr.BazarrClient.GetMovieTagsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrTag!>!>!
 Pons.Bazarr.BazarrClient.GetProviderStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrProviderStatus!>!>!
 Pons.Bazarr.BazarrClient.GetSeriesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrSeries!>!>!
 Pons.Bazarr.BazarrClient.GetSeriesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrSeries!>!>!
 Pons.Bazarr.BazarrClient.GetSeriesPageAsync(Pons.Bazarr.BazarrLibraryQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrSeries!>!>!
+Pons.Bazarr.BazarrClient.GetSeriesTagsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrTag!>!>!
 Pons.Bazarr.BazarrClient.GetSystemStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrSystemStatus!>!
 Pons.Bazarr.BazarrClient.GetWantedEpisodesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrWantedEpisode!>!>!
 Pons.Bazarr.BazarrClient.GetWantedMoviesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrWantedMovie!>!>!
+Pons.Bazarr.BazarrDailyHistoryCount
+Pons.Bazarr.BazarrDailyHistoryCount.<Clone>$() -> Pons.Bazarr.BazarrDailyHistoryCount!
+Pons.Bazarr.BazarrDailyHistoryCount.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Bazarr.BazarrDailyHistoryCount.AdditionalData.set -> void
+Pons.Bazarr.BazarrDailyHistoryCount.BazarrDailyHistoryCount() -> void
+Pons.Bazarr.BazarrDailyHistoryCount.Count.get -> int
+Pons.Bazarr.BazarrDailyHistoryCount.Count.init -> void
+Pons.Bazarr.BazarrDailyHistoryCount.Date.get -> System.DateOnly
+Pons.Bazarr.BazarrDailyHistoryCount.Date.init -> void
+Pons.Bazarr.BazarrDailyHistoryCount.Equals(Pons.Bazarr.BazarrDailyHistoryCount? other) -> bool
 Pons.Bazarr.BazarrEpisode
 Pons.Bazarr.BazarrEpisode.<Clone>$() -> Pons.Bazarr.BazarrEpisode!
 Pons.Bazarr.BazarrEpisode.AudioLanguage.get -> System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrLanguage!>!
@@ -149,6 +175,28 @@ Pons.Bazarr.BazarrHistoryItem.Title.get -> string?
 Pons.Bazarr.BazarrHistoryItem.Title.init -> void
 Pons.Bazarr.BazarrHistoryItem.Upgradable.get -> bool
 Pons.Bazarr.BazarrHistoryItem.Upgradable.init -> void
+Pons.Bazarr.BazarrHistoryStatistics
+Pons.Bazarr.BazarrHistoryStatistics.<Clone>$() -> Pons.Bazarr.BazarrHistoryStatistics!
+Pons.Bazarr.BazarrHistoryStatistics.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Bazarr.BazarrHistoryStatistics.AdditionalData.set -> void
+Pons.Bazarr.BazarrHistoryStatistics.BazarrHistoryStatistics() -> void
+Pons.Bazarr.BazarrHistoryStatistics.Equals(Pons.Bazarr.BazarrHistoryStatistics? other) -> bool
+Pons.Bazarr.BazarrHistoryStatistics.Movies.get -> System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrDailyHistoryCount!>!
+Pons.Bazarr.BazarrHistoryStatistics.Movies.init -> void
+Pons.Bazarr.BazarrHistoryStatistics.Series.get -> System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrDailyHistoryCount!>!
+Pons.Bazarr.BazarrHistoryStatistics.Series.init -> void
+Pons.Bazarr.BazarrHistoryStatisticsQuery
+Pons.Bazarr.BazarrHistoryStatisticsQuery.<Clone>$() -> Pons.Bazarr.BazarrHistoryStatisticsQuery!
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Action.get -> string?
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Action.init -> void
+Pons.Bazarr.BazarrHistoryStatisticsQuery.BazarrHistoryStatisticsQuery() -> void
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Equals(Pons.Bazarr.BazarrHistoryStatisticsQuery? other) -> bool
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Language.get -> string?
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Language.init -> void
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Provider.get -> string?
+Pons.Bazarr.BazarrHistoryStatisticsQuery.Provider.init -> void
+Pons.Bazarr.BazarrHistoryStatisticsQuery.TimeFrame.get -> string?
+Pons.Bazarr.BazarrHistoryStatisticsQuery.TimeFrame.init -> void
 Pons.Bazarr.BazarrJob
 Pons.Bazarr.BazarrJob.<Clone>$() -> Pons.Bazarr.BazarrJob!
 Pons.Bazarr.BazarrJob.BazarrJob() -> void
@@ -178,6 +226,8 @@ Pons.Bazarr.BazarrLanguage.Code2.get -> string?
 Pons.Bazarr.BazarrLanguage.Code2.init -> void
 Pons.Bazarr.BazarrLanguage.Code3.get -> string?
 Pons.Bazarr.BazarrLanguage.Code3.init -> void
+Pons.Bazarr.BazarrLanguage.Enabled.get -> bool?
+Pons.Bazarr.BazarrLanguage.Enabled.init -> void
 Pons.Bazarr.BazarrLanguage.Equals(Pons.Bazarr.BazarrLanguage? other) -> bool
 Pons.Bazarr.BazarrLanguage.Forced.get -> bool
 Pons.Bazarr.BazarrLanguage.Forced.init -> void
@@ -381,6 +431,14 @@ Pons.Bazarr.BazarrSystemStatus.SonarrVersion.get -> string?
 Pons.Bazarr.BazarrSystemStatus.SonarrVersion.init -> void
 Pons.Bazarr.BazarrSystemStatus.Timezone.get -> string?
 Pons.Bazarr.BazarrSystemStatus.Timezone.init -> void
+Pons.Bazarr.BazarrTag
+Pons.Bazarr.BazarrTag.<Clone>$() -> Pons.Bazarr.BazarrTag!
+Pons.Bazarr.BazarrTag.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Bazarr.BazarrTag.AdditionalData.set -> void
+Pons.Bazarr.BazarrTag.BazarrTag() -> void
+Pons.Bazarr.BazarrTag.Equals(Pons.Bazarr.BazarrTag? other) -> bool
+Pons.Bazarr.BazarrTag.Tag.get -> string?
+Pons.Bazarr.BazarrTag.Tag.init -> void
 Pons.Bazarr.BazarrWantedEpisode
 Pons.Bazarr.BazarrWantedEpisode.<Clone>$() -> Pons.Bazarr.BazarrWantedEpisode!
 Pons.Bazarr.BazarrWantedEpisode.BazarrWantedEpisode() -> void
@@ -426,25 +484,35 @@ Pons.Bazarr.IBazarrClient.GetEpisodeHistoryAsync(int start = 0, int length = 50,
 Pons.Bazarr.IBazarrClient.GetEpisodesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrEpisode!>!>!
 Pons.Bazarr.IBazarrClient.GetEpisodesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrEpisode!>!>!
 Pons.Bazarr.IBazarrClient.GetHealthAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrHealthIssue!>!>!
+Pons.Bazarr.IBazarrClient.GetHistoryStatisticsAsync(Pons.Bazarr.BazarrHistoryStatisticsQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrHistoryStatistics!>!
 Pons.Bazarr.IBazarrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrJob!>!>!
 Pons.Bazarr.IBazarrClient.GetLanguageProfilesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrLanguageProfile!>!>!
+Pons.Bazarr.IBazarrClient.GetLanguagesAsync(bool? history = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrLanguage!>!>!
 Pons.Bazarr.IBazarrClient.GetMovieHistoryAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrHistoryItem!>!>!
 Pons.Bazarr.IBazarrClient.GetMoviesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrMovie!>!>!
 Pons.Bazarr.IBazarrClient.GetMoviesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrMovie!>!>!
 Pons.Bazarr.IBazarrClient.GetMoviesPageAsync(Pons.Bazarr.BazarrLibraryQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrMovie!>!>!
+Pons.Bazarr.IBazarrClient.GetMovieTagsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrTag!>!>!
 Pons.Bazarr.IBazarrClient.GetProviderStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrProviderStatus!>!>!
 Pons.Bazarr.IBazarrClient.GetSeriesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrSeries!>!>!
 Pons.Bazarr.IBazarrClient.GetSeriesByIdsAsync(System.Collections.Generic.IReadOnlyList<int>! ids, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrSeries!>!>!
 Pons.Bazarr.IBazarrClient.GetSeriesPageAsync(Pons.Bazarr.BazarrLibraryQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrSeries!>!>!
+Pons.Bazarr.IBazarrClient.GetSeriesTagsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrTag!>!>!
 Pons.Bazarr.IBazarrClient.GetSystemStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrSystemStatus!>!
 Pons.Bazarr.IBazarrClient.GetWantedEpisodesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrWantedEpisode!>!>!
 Pons.Bazarr.IBazarrClient.GetWantedMoviesAsync(int start = 0, int length = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrPage<Pons.Bazarr.BazarrWantedMovie!>!>!
+static Pons.Bazarr.BazarrDailyHistoryCount.operator !=(Pons.Bazarr.BazarrDailyHistoryCount? left, Pons.Bazarr.BazarrDailyHistoryCount? right) -> bool
+static Pons.Bazarr.BazarrDailyHistoryCount.operator ==(Pons.Bazarr.BazarrDailyHistoryCount? left, Pons.Bazarr.BazarrDailyHistoryCount? right) -> bool
 static Pons.Bazarr.BazarrEpisode.operator !=(Pons.Bazarr.BazarrEpisode? left, Pons.Bazarr.BazarrEpisode? right) -> bool
 static Pons.Bazarr.BazarrEpisode.operator ==(Pons.Bazarr.BazarrEpisode? left, Pons.Bazarr.BazarrEpisode? right) -> bool
 static Pons.Bazarr.BazarrHealthIssue.operator !=(Pons.Bazarr.BazarrHealthIssue? left, Pons.Bazarr.BazarrHealthIssue? right) -> bool
 static Pons.Bazarr.BazarrHealthIssue.operator ==(Pons.Bazarr.BazarrHealthIssue? left, Pons.Bazarr.BazarrHealthIssue? right) -> bool
 static Pons.Bazarr.BazarrHistoryItem.operator !=(Pons.Bazarr.BazarrHistoryItem? left, Pons.Bazarr.BazarrHistoryItem? right) -> bool
 static Pons.Bazarr.BazarrHistoryItem.operator ==(Pons.Bazarr.BazarrHistoryItem? left, Pons.Bazarr.BazarrHistoryItem? right) -> bool
+static Pons.Bazarr.BazarrHistoryStatistics.operator !=(Pons.Bazarr.BazarrHistoryStatistics? left, Pons.Bazarr.BazarrHistoryStatistics? right) -> bool
+static Pons.Bazarr.BazarrHistoryStatistics.operator ==(Pons.Bazarr.BazarrHistoryStatistics? left, Pons.Bazarr.BazarrHistoryStatistics? right) -> bool
+static Pons.Bazarr.BazarrHistoryStatisticsQuery.operator !=(Pons.Bazarr.BazarrHistoryStatisticsQuery? left, Pons.Bazarr.BazarrHistoryStatisticsQuery? right) -> bool
+static Pons.Bazarr.BazarrHistoryStatisticsQuery.operator ==(Pons.Bazarr.BazarrHistoryStatisticsQuery? left, Pons.Bazarr.BazarrHistoryStatisticsQuery? right) -> bool
 static Pons.Bazarr.BazarrJob.operator !=(Pons.Bazarr.BazarrJob? left, Pons.Bazarr.BazarrJob? right) -> bool
 static Pons.Bazarr.BazarrJob.operator ==(Pons.Bazarr.BazarrJob? left, Pons.Bazarr.BazarrJob? right) -> bool
 static Pons.Bazarr.BazarrLanguage.operator !=(Pons.Bazarr.BazarrLanguage? left, Pons.Bazarr.BazarrLanguage? right) -> bool
@@ -471,6 +539,8 @@ static Pons.Bazarr.BazarrSubtitle.operator !=(Pons.Bazarr.BazarrSubtitle? left, 
 static Pons.Bazarr.BazarrSubtitle.operator ==(Pons.Bazarr.BazarrSubtitle? left, Pons.Bazarr.BazarrSubtitle? right) -> bool
 static Pons.Bazarr.BazarrSystemStatus.operator !=(Pons.Bazarr.BazarrSystemStatus? left, Pons.Bazarr.BazarrSystemStatus? right) -> bool
 static Pons.Bazarr.BazarrSystemStatus.operator ==(Pons.Bazarr.BazarrSystemStatus? left, Pons.Bazarr.BazarrSystemStatus? right) -> bool
+static Pons.Bazarr.BazarrTag.operator !=(Pons.Bazarr.BazarrTag? left, Pons.Bazarr.BazarrTag? right) -> bool
+static Pons.Bazarr.BazarrTag.operator ==(Pons.Bazarr.BazarrTag? left, Pons.Bazarr.BazarrTag? right) -> bool
 static Pons.Bazarr.BazarrWantedEpisode.operator !=(Pons.Bazarr.BazarrWantedEpisode? left, Pons.Bazarr.BazarrWantedEpisode? right) -> bool
 static Pons.Bazarr.BazarrWantedEpisode.operator ==(Pons.Bazarr.BazarrWantedEpisode? left, Pons.Bazarr.BazarrWantedEpisode? right) -> bool
 static Pons.Bazarr.BazarrWantedMovie.operator !=(Pons.Bazarr.BazarrWantedMovie? left, Pons.Bazarr.BazarrWantedMovie? right) -> bool

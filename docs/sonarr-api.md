@@ -7,12 +7,12 @@
 | API | v3 |
 | Documentation | OpenAPI document (`info.version: 3.0.0`) |
 | Pinned release | Sonarr v4.0.20.3014 |
-| Last checked | 2026-12-10 |
+| Last checked | 2026-12-12 |
 
 ## Scope and coverage
 
 The client exposes GET reads for series, catalog lookup, episodes and files, server status/health, profiles,
-folders, tags, queue/history and missing/cutoff lists. Catalog lookup does not add or monitor media. See the
+folders, tags, queue/history, missing/cutoff lists, calendars, disk capacity, custom formats and quality definitions. Catalog lookup does not add or monitor media. See the
 [package README](../src/Pons.Sonarr/README.md) for method names and examples.
 
 ## Authentication
@@ -37,6 +37,10 @@ Paths are relative to `/api/v3`.
 | `GET /episodefile?episodeFileIds=...` | Batch selection with repeated file-ID keys |
 | `GET /wanted/missing`, `/wanted/cutoff` | Missing episodes and episodes below cutoff rules |
 | `GET /queue`, `/history` | Paged downloads/imports and history |
+| `GET /calendar` | Scheduled episodes with optional series, file and artwork data |
+| `GET /diskspace` | Filesystem paths, labels and free/total bytes |
+| `GET /customformat` | Custom-format definitions and matching specifications |
+| `GET /qualitydefinition` | Quality identities, ordering and file-size limits |
 
 Routes and payload contracts come from **Official**. Package methods and validation are **Client** decisions;
 see the [package README](../src/Pons.Sonarr/README.md).
@@ -68,6 +72,33 @@ see the [package README](../src/Pons.Sonarr/README.md).
 The existing `GetQueueAsync` and `GetHistoryAsync` signatures keep their defaults. Query-based methods have
 distinct names. Upgrade eligibility remains the server's decision.
 
+### Calendar and quality reads
+
+`GetCalendarAsync` accepts `SonarrCalendarQuery`. Optional `Start` and `End` timestamps are serialized
+in ISO 8601 format with their offsets; when both are supplied, End must not precede Start. The client
+leaves omitted dates and monitoring flags to the server. `IncludeUnmonitored` maps to `unmonitored`.
+Calendar tags are a single comma-separated server filter, supporting labels or identifiers accepted by
+the server. Empty tags and commas inside a tag are rejected rather than changing the requested selection.
+
+`IncludeSeries`, `IncludeEpisodeFile` and `IncludeEpisodeImages` control optional embedded data. Returned
+episodes expose `Series`, `EpisodeFile` and `Images`; missing or null images become an empty list.
+
+`GetDiskSpaceAsync` returns byte counts as 64-bit integers. `GetQualityDefinitionsAsync` reports minimum,
+maximum and preferred sizes in megabytes per minute; a null maximum is preserved. These limits describe
+server rules rather than a new client-side quality decision.
+
+`GetCustomFormatsAsync` returns named matching specifications. Each field's `Value` is a nullable
+`JsonElement`, preserving string, numeric, boolean, array and object values. New format, field, disk-space
+and definition models retain unmodeled data in `AdditionalData`.
+
+Existing `GetQualityProfilesAsync` responses now expose `MinUpgradeFormatScore` and `FormatItems`.
+Each format item contains a `Format` identifier, name and signed score. Join `Format` to the custom-format
+definition's `Id`; negative scores remain negative. Missing or null format-item lists become empty lists.
+
+These are unpaginated GET reads. They do not start searches, scans, downloads, renaming or setting changes.
+The reference check includes these new reads and the quality-profile schema, rather than a claim of full
+upstream API coverage.
+
 ### Enumeration
 
 The following are **Client** behaviors:
@@ -91,6 +122,10 @@ The following are **Client** behaviors:
 
 ## Compatibility and limitations
 
+Sampled calls to the four new reads and quality-profile reads succeeded against the pinned server
+release. Calendars, custom-format definitions and profile mappings were empty in those samples, so populated
+representations and filter combinations remain contract-fixture tested.
+
 Populated series, episode and file payloads, single-resource/file reads and series-filtered queue/history
 requests remain fixture-tested rather than live-confirmed. Catalog lookup and deliberate failure paths are
 also outside the sampled server coverage.
@@ -106,3 +141,5 @@ also outside the sampled server coverage.
 - [Cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs)
 - [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs)
 - [Paging mapper](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Http/PagingResource.cs)
+
+- [Calendar controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Calendar/CalendarController.cs)

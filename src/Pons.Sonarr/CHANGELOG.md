@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Add read-only calendar, disk-space, custom-format and quality-definition operations with typed calendar filters.
+- Expose quality-profile custom-format scores and minimum upgrade scores, preserving negative scores.
+- Add calendar date/embedded-data fields and source-generated rule/storage models with extension-data preservation.
+- Add offline contract tests and package-consumer checks for the new reads.
+
 - Document sampled read-only live checks against Sonarr 4.0.20.3014 and their coverage limits.
 
 - Add typed file details, per-resource and batch file reads, and embedded file metadata.

@@ -43,11 +43,11 @@ services.AddRadarr(o => { o.BaseAddress = new Uri("https://radarr.test/proxy"); 
 services.AddSonarr(o => { o.BaseAddress = new Uri("https://sonarr.test/proxy"); o.ApiKey = "test"; });
 services.AddBazarr(o => { o.BaseAddress = new Uri("https://bazarr.test/proxy"); o.ApiKey = "test"; });
 services.AddHttpClient(RadarrClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("{}"));
+    .ConfigurePrimaryHttpMessageHandler(() => new ArrCatalogHandler(sonarr: false));
 services.AddHttpClient(SonarrClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("{}"));
+    .ConfigurePrimaryHttpMessageHandler(() => new ArrCatalogHandler(sonarr: true));
 services.AddHttpClient(BazarrClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"data":{}}"""));
+    .ConfigurePrimaryHttpMessageHandler(() => new BazarrCatalogHandler());
 services.AddTautulli(o => { o.BaseAddress = new Uri("https://tautulli.test/proxy"); o.ApiKey = "test"; });
 services.AddHttpClient(TautulliClient.HttpClientName)
     .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"response":{"result":"success","data":{}}}"""));
@@ -136,6 +136,38 @@ await provider.GetRequiredService<ITautulliClient>().GetActivityAsync(deadline.T
 await provider.GetRequiredService<IRadarrClient>().GetMovieFilesAsync(7, deadline.Token);
 await provider.GetRequiredService<ISonarrClient>().GetEpisodeFilesAsync(7, deadline.Token);
 await provider.GetRequiredService<IBazarrClient>().GetProviderStatusAsync(deadline.Token);
+var radarr = provider.GetRequiredService<IRadarrClient>();
+var sonarr = provider.GetRequiredService<ISonarrClient>();
+var bazarr = provider.GetRequiredService<IBazarrClient>();
+if ((await radarr.GetCalendarAsync(cancellationToken: deadline.Token)).Single().DigitalRelease is null ||
+    (await sonarr.GetCalendarAsync(new SonarrCalendarQuery { IncludeSeries = true, IncludeEpisodeImages = true }, deadline.Token)).Single().Series?.Id != 3)
+{
+    throw new InvalidOperationException("Packed calendar models lost release dates or embedded series.");
+}
+if ((await radarr.GetDiskSpaceAsync(deadline.Token)).Single().FreeSpace != 9000000000 ||
+    (await sonarr.GetDiskSpaceAsync(deadline.Token)).Single().FreeSpace != 9000000000)
+{
+    throw new InvalidOperationException("Packed disk-space models lost 64-bit byte counts.");
+}
+if ((await radarr.GetCustomFormatsAsync(deadline.Token)).Single().Specifications.Single().Fields.Single().Value?.GetProperty("pattern").GetString() != "HDR" ||
+    (await sonarr.GetCustomFormatsAsync(deadline.Token)).Single().Specifications.Single().Fields.Single().Value?.GetProperty("pattern").GetString() != "HDR")
+{
+    throw new InvalidOperationException("Packed custom-format models lost dynamic matching values.");
+}
+if ((await radarr.GetQualityDefinitionsAsync(deadline.Token)).Single().MinSize != 1.5 ||
+    (await sonarr.GetQualityDefinitionsAsync(deadline.Token)).Single().MinSize != 1.5 ||
+    (await radarr.GetQualityProfilesAsync(deadline.Token)).Single().FormatItems.Single().Score != -100 ||
+    (await sonarr.GetQualityProfilesAsync(deadline.Token)).Single().MinUpgradeFormatScore != 20)
+{
+    throw new InvalidOperationException("Packed quality models lost size limits or profile score mappings.");
+}
+if ((await bazarr.GetHistoryStatisticsAsync(new BazarrHistoryStatisticsQuery { TimeFrame = "week" }, deadline.Token)).Movies.Single().Date != new DateOnly(2026, 12, 1) ||
+    (await bazarr.GetLanguagesAsync(cancellationToken: deadline.Token)).Single().Enabled != true ||
+    (await bazarr.GetMovieTagsAsync(deadline.Token)).Single().Tag != "Example" ||
+    (await bazarr.GetSeriesTagsAsync(deadline.Token)).Single().Tag != "Example")
+{
+    throw new InvalidOperationException("Packed Bazarr catalog models lost statistics, languages or tags.");
+}
 await foreach (var item in provider.GetRequiredService<IRadarrClient>().EnumerateMissingMoviesAsync(
     new RadarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
 {
@@ -188,6 +220,53 @@ sealed class TmdbHandler : HttpMessageHandler
         {
             Content = new StringContent(json, Encoding.UTF8, "application/json"),
         });
+    }
+}
+
+sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        if (request.Method != HttpMethod.Get || request.Content is not null)
+        {
+            throw new InvalidOperationException("Arr package smoke checks permit only body-free GET reads.");
+        }
+        var path = request.RequestUri!.AbsolutePath;
+        var body = path switch
+        {
+            "/proxy/api/v3/calendar" => sonarr
+                ? """[{"id":7,"series":{"id":3},"images":[{"coverType":"screenshot"}]}]"""
+                : """[{"id":7,"digitalRelease":"2026-12-01T00:00:00Z"}]""",
+            "/proxy/api/v3/diskspace" => """[{"path":"/media","freeSpace":9000000000,"totalSpace":12000000000}]""",
+            "/proxy/api/v3/customformat" => """[{"id":5,"specifications":[{"fields":[{"name":"value","value":{"pattern":"HDR"}}]}]}]""",
+            "/proxy/api/v3/qualitydefinition" => """[{"id":1,"minSize":1.5,"maxSize":null}]""",
+            "/proxy/api/v3/qualityprofile" => """[{"id":1,"minUpgradeFormatScore":20,"formatItems":[{"format":5,"score":-100}]}]""",
+            "/proxy/api/v3/moviefile" or "/proxy/api/v3/episodefile" => "[]",
+            "/proxy/api/v3/system/status" or "/proxy/api/v3/wanted/missing" or "/proxy/api/v3/wanted/cutoff" => "{}",
+            _ => throw new InvalidOperationException("Unexpected Arr package smoke route."),
+        };
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+    }
+}
+
+sealed class BazarrCatalogHandler : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        if (request.Method != HttpMethod.Get || request.Content is not null)
+        {
+            throw new InvalidOperationException("Bazarr package smoke checks permit only body-free GET reads.");
+        }
+        var body = request.RequestUri!.AbsolutePath switch
+        {
+            "/proxy/api/system/status" => """{"data":{}}""",
+            "/proxy/api/providers" => """{"data":[]}""",
+            "/proxy/api/history/stats" => """{"series":[],"movies":[{"date":"2026-12-01","count":3}]}""",
+            "/proxy/api/system/languages" => """[{"name":"English","code2":"en","code3":"eng","enabled":true}]""",
+            "/proxy/api/movies/tags" or "/proxy/api/series/tags" => """{"data":[{"tag":"Example"}]}""",
+            _ => throw new InvalidOperationException("Unexpected Bazarr package smoke route."),
+        };
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
     }
 }
 

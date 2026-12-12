@@ -18,4 +18,7 @@ namespace Pons.Sonarr.Serialization;
 [JsonSerializable(typeof(IReadOnlyList<SonarrEpisodeFile>))]
 [JsonSerializable(typeof(SonarrEpisodeFile))]
 [JsonSerializable(typeof(SonarrPage<SonarrEpisode>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrDiskSpace>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrCustomFormat>))]
+[JsonSerializable(typeof(IReadOnlyList<SonarrQualityDefinition>))]
 internal sealed partial class SonarrJsonContext : JsonSerializerContext;

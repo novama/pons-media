@@ -24,4 +24,10 @@ public sealed record SonarrQualityProfile
 
     /// <summary>Gets the Items value reported by Sonarr.</summary>
     public IReadOnlyList<SonarrQualityProfileItem> Items { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the minimum score improvement required for an upgrade.</summary>
+    public int MinUpgradeFormatScore { get; init; }
+
+    /// <summary>Gets custom-format score mappings, including negative scores.</summary>
+    public IReadOnlyList<SonarrQualityProfileFormatItem> FormatItems { get => field ?? []; init; }
 }

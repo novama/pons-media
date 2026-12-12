@@ -5,7 +5,7 @@
 
 Read-only Radarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
 Contract target: **7.0.3.10918 (API v3)**.
-Sampled read-only checks passed on Radarr 7.0.3.10918 on 2026-12-10.
+Sampled read-only compatibility and its limits are described in the API notes.
 Coverage limits are recorded in docs/radarr-api.md; this does not establish compatibility with later versions.
 
 ```csharp
@@ -24,6 +24,10 @@ Clients support concurrent reads; the supplied HTTP client remains caller-owned.
 
 Supported methods:
 
+- GetCalendarAsync
+- GetDiskSpaceAsync
+- GetCustomFormatsAsync
+- GetQualityDefinitionsAsync
 - GetSystemStatusAsync
 - GetHealthAsync
 - GetQualityProfilesAsync
@@ -35,7 +39,8 @@ Supported methods:
 - GetQueueAsync
 - GetHistoryAsync
 
-Responses expose a subset of server fields and ignore unknown fields. Collections are empty when
+Existing library responses expose selected server fields and ignore unknown fields; new rule/catalog models
+preserve extensions as described below. Collections are empty when
 missing or null. String statuses preserve future values. Fetch pages explicitly:
 page starts at 1; pageSize defaults to 50.
 
@@ -85,3 +90,32 @@ and before subsequent requests. Early disposal does not prefetch another page.
 An enumeration is not a transactional snapshot: concurrent library changes may cause missing or duplicate items,
 and a failure can occur after some items have already been yielded. Do not mutate supplied query collections
 while a request/enumeration is running. No caching, background polling, searches or mutations are triggered.
+
+## Calendar, capacity and quality rules
+
+`GetCalendarAsync(RadarrCalendarQuery)` reads upcoming movie releases with optional date, tag and monitoring
+filters. Omitted values use the server defaults. Tag labels or identifiers are sent as a comma-separated
+filter; values containing commas are rejected. Movie results include cinema, digital and physical release timestamps.
+
+`GetDiskSpaceAsync` exposes free/total bytes using 64-bit values. `GetCustomFormatsAsync` exposes matching
+rules, including JSON field values of different types. `GetQualityDefinitionsAsync` exposes quality order
+and size limits in MB/minute. A null maximum remains null.
+
+Quality profiles now expose `MinUpgradeFormatScore` and `FormatItems`. Join each item's `Format` to a
+custom-format definition's `Id`; scores can be negative. Missing/null collections remain empty. These reads
+do not change profiles, search for releases or download media.
+
+`AdditionalData` on the new rule/storage models retains provider extensions. Existing library models still
+expose their documented subset. The [API notes](https://github.com/novama/pons-media/blob/main/docs/radarr-api.md)
+record the reference baseline, response details and limits of sampled live checks.
+
+```csharp
+var upcoming = await client.GetCalendarAsync(new RadarrCalendarQuery
+{
+    Start = new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero),
+    End = new DateTimeOffset(2026, 12, 7, 0, 0, 0, TimeSpan.Zero),
+    IncludeUnmonitored = false,
+}, cancellationToken);
+var formats = await client.GetCustomFormatsAsync(cancellationToken);
+var profiles = await client.GetQualityProfilesAsync(cancellationToken);
+```

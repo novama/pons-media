@@ -7,12 +7,13 @@ Radarr and Sonarr.
 | --- | --- |
 | API | Bazarr API (`/api`) |
 | Pinned release | Bazarr v1.6.2 |
-| Last checked | 2026-12-10 |
+| Last checked | 2026-12-12 |
 
 ## Scope and coverage
 
 The client exposes read operations for movie/series libraries, episode subtitles, wanted subtitles, history,
-status, health, language profiles, jobs and provider status. Subtitle searches/downloads, profile changes,
+status, health, language profiles, jobs, provider status, history statistics, the language catalog and tag
+catalogs. Subtitle searches/downloads, profile changes,
 provider resets and job-management commands are outside its scope.
 
 ## Authentication
@@ -46,6 +47,30 @@ directory](#upstream-implementation), including the
 [episode](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/episodes.py) and
 [provider](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/providers/providers.py) resources.
 Public method names and examples are in the [package README](../src/Pons.Bazarr/README.md).
+
+### Statistics and catalog reads
+
+| Endpoint | Client method | Response shape |
+| --- | --- | --- |
+| `GET /history/stats` | `GetHistoryStatisticsAsync` | Bare object with `series` and `movies` lists |
+| `GET /system/languages` | `GetLanguagesAsync` | Bare language array |
+| `GET /movies/tags` | `GetMovieTagsAsync` | `data` envelope containing tag objects |
+| `GET /series/tags` | `GetSeriesTagsAsync` | `data` envelope containing tag objects |
+
+`BazarrHistoryStatisticsQuery` exposes `TimeFrame` (week, month, trimester or year), `Action`, `Provider`
+and `Language`. Omitted fields retain server defaults: month and All. The server's All action currently
+selects its standard history actions 1, 2 and 3; an explicit action is sent unchanged. Invalid time frames
+and blank supplied filters are rejected before HTTP. Counts are grouped by server-local dates, represented
+as `DateOnly`; the client does not convert these dates to UTC or reschedule work.
+
+Language `history: true` selects languages found in history rather than the configured catalog. The server
+reports `enabled: false` for history-derived entries as a compatibility placeholder. `BazarrLanguage.Enabled`
+is null when absent from other responses, so a missing field is not treated as a disabled language.
+Tag results contain a `Tag` label suitable for the existing library tag filters.
+
+Statistics and tag models preserve additional response fields. Missing/null statistics lists become empty;
+tag reads require a non-null `data` value. All four operations are unpaginated reads and do not invoke
+subtitle-provider searches, downloads, synchronization or profile/tag modifications.
 
 ## Models and pagination
 
@@ -100,6 +125,10 @@ not retried. Reading jobs/provider status does not invoke their write operations
 
 ## Compatibility and limitations
 
+Sampled statistics and both language-catalog modes returned populated responses. Movie and series tag reads
+succeeded with empty collections; populated tag objects remain contract-fixture tested. These checks cover
+the added reads rather than full API compatibility.
+
 Targeted series/episode reads and populated episode/subtitle responses remain fixture-tested rather than
 live-confirmed. Sampled compatibility does not cover every filter/sort combination or provider retry timing.
 
@@ -113,3 +142,8 @@ live-confirmed. Sampled compatibility does not cover every filter/sort combinati
 - [Episode endpoint implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/episodes.py)
 - [Provider status implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/providers/providers.py)
 - [Series endpoint implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/series.py)
+
+- [History statistics implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/history/stats.py)
+- [Language catalog implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/languages.py)
+- [Movie tag implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/tags.py)
+- [Series tag implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/tags.py)

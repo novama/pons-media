@@ -24,4 +24,13 @@ public sealed record RadarrQualityProfile
 
     /// <summary>Gets the Items value reported by Radarr.</summary>
     public IReadOnlyList<RadarrQualityProfileItem> Items { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the minimum score improvement required for an upgrade.</summary>
+    public int MinUpgradeFormatScore { get; init; }
+
+    /// <summary>Gets custom-format score mappings, including negative scores.</summary>
+    public IReadOnlyList<RadarrQualityProfileFormatItem> FormatItems { get => field ?? []; init; }
+
+    /// <summary>Gets the profile language when supplied.</summary>
+    public RadarrLanguage? Language { get; init; }
 }
