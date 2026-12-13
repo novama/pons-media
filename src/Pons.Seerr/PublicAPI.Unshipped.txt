@@ -1,1 +1,32 @@
 #nullable enable
+override Pons.Seerr.SeerrJob.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrJob.GetHashCode() -> int
+override Pons.Seerr.SeerrJob.ToString() -> string!
+Pons.Seerr.ISeerrClient.CancelJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.ISeerrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrJob!>!>!
+Pons.Seerr.ISeerrClient.RunJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrClient.CancelJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrJob!>!>!
+Pons.Seerr.SeerrClient.RunJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrJob
+Pons.Seerr.SeerrJob.<Clone>$() -> Pons.Seerr.SeerrJob!
+Pons.Seerr.SeerrJob.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrJob.AdditionalData.set -> void
+Pons.Seerr.SeerrJob.CronSchedule.get -> string?
+Pons.Seerr.SeerrJob.CronSchedule.init -> void
+Pons.Seerr.SeerrJob.Equals(Pons.Seerr.SeerrJob? other) -> bool
+Pons.Seerr.SeerrJob.Id.get -> string?
+Pons.Seerr.SeerrJob.Id.init -> void
+Pons.Seerr.SeerrJob.Interval.get -> string?
+Pons.Seerr.SeerrJob.Interval.init -> void
+Pons.Seerr.SeerrJob.Name.get -> string?
+Pons.Seerr.SeerrJob.Name.init -> void
+Pons.Seerr.SeerrJob.NextExecutionTime.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrJob.NextExecutionTime.init -> void
+Pons.Seerr.SeerrJob.Running.get -> bool?
+Pons.Seerr.SeerrJob.Running.init -> void
+Pons.Seerr.SeerrJob.SeerrJob() -> void
+Pons.Seerr.SeerrJob.Type.get -> string?
+Pons.Seerr.SeerrJob.Type.init -> void
+static Pons.Seerr.SeerrJob.operator !=(Pons.Seerr.SeerrJob? left, Pons.Seerr.SeerrJob? right) -> bool
+static Pons.Seerr.SeerrJob.operator ==(Pons.Seerr.SeerrJob? left, Pons.Seerr.SeerrJob? right) -> bool

@@ -1,6 +1,6 @@
 # Radarr API notes
 
-`Pons.Radarr` provides read-only access to Radarr movie libraries, file metadata and download activity.
+`Pons.Radarr` reads Radarr movie libraries, file metadata and download activity, with explicit monitoring changes and rescan submissions.
 
 | Item | Value |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Scope and coverage
 
-The client exposes GET reads for movies, catalog lookup, files, server status/health, profiles, folders, tags,
+The client exposes explicit monitoring/rescan operations and GET reads for movies, catalog lookup, files, server status/health, profiles, folders, tags,
 queue/history, missing/cutoff lists, calendars, disk capacity, custom formats, quality definitions and collections. Catalog lookup does not add or monitor media. See the [package
 README](../src/Pons.Radarr/README.md) for method names and examples.
 
@@ -47,6 +47,56 @@ All paths below are relative to `/api/v3`.
 
 The endpoint contracts come from **Official**. Which operations are exposed, their method names and argument
 validation are **Client** decisions; see the [package README](../src/Pons.Radarr/README.md).
+
+### Monitoring and rescan commands
+
+| Endpoint | Client method | Behavior |
+| --- | --- | --- |
+| `GET /command` | GetCommandsAsync | Retained command snapshots, separate from download queue entries |
+| `GET /command/{id}` | GetCommandAsync | One command; HTTP 404 returns null without proving completion |
+| `POST /command` | RescanMovieAsync | Submit only RescanMovie for one positive movie ID |
+| `PUT /movie/editor` | SetMovieMonitoredAsync | Set one movie monitoring flag |
+
+These are Official endpoint contracts, with the narrow request shapes and behavior established by Source.
+SetMovieMonitoredAsync uses the supported movie-editor endpoint with exactly one MovieIds entry and
+Monitored. It does not serialize the curated RadarrMovie DTO back as a full movie update. No profile,
+path, tag, availability or move-file fields are sent, so unrelated settings remain under server control.
+A single-movie preflight GET reports HTTP failures, including missing resources, before sending the PUT.
+
+Monitoring responses must identify the exact selection and explicitly confirm the requested value.
+Incomplete or mismatched replies throw RadarrException with an unconfirmed outcome rather than
+acknowledging success. Preflight checks and response validation are Client behavior, not a transaction:
+a file/resource can change between reads and writes. Caller-owned file-version checks remain necessary.
+
+RescanMovieAsync returns an accepted command identity, not completion. The client submits no search
+or monitoring command as part of a rescan, performs no automatic polling and acquires no per-file lease.
+Provider configuration and concurrent work still govern what the server does during a scan.
+
+### Queued-command cancellation
+
+`CancelQueuedCommandAsync(commandId)` sends a body-free `DELETE /command/{id}`. The pinned
+implementation only removes a command while it is queued. A command already started, absent from the
+queue or otherwise ineligible produces HTTP 409. The client preserves that refusal; it does not claim
+to interrupt a running rescan, cancel downloads or undo completed work. These are Source semantics.
+
+Successful empty 200/204 replies are accepted without JSON parsing. There is no preflight GET that
+could turn a state race into a false guarantee; eligibility is checked by the provider when it removes
+the queued command. The caller explicitly selects the ID. Token cancellation merely cancels waiting.
+DELETE is not automatically retried, including after network interruptions. An uncertain outcome can
+be inspected with command reads, but absence or success of the DELETE is not proof of a rescan's completion.
+
+### Batch movie monitoring
+
+`SetMoviesMonitoredAsync(movieIds, monitored)` extends the same narrow editor operation to distinct,
+positive movie IDs. The client copies the selection, checks each selected identity, then sends one PUT
+with only MovieIds and Monitored. The pinned movie-list API has no movie-ID batch filter, so the client
+uses one targeted GET per selected movie rather than fetching the entire library. Every preflight read
+finishes before any write; a failed/mismatched identity prevents that write.
+
+The response must contain exactly the selected IDs once each, with explicit matching monitoring values;
+server response order is preserved. Partial/mismatched replies are unconfirmed outcomes. These Client
+checks do not establish a transaction or atomic stale-file rejection. PUT is not automatically replayed.
+The existing single-movie method uses the same validation and confirmation implementation.
 
 ## Models and pagination
 
@@ -136,6 +186,21 @@ event IDs at the same timestamp. For incremental synchronization, overlap the bo
 event ID; the client does not store checkpoints or poll. Activity history is not a complete change feed
 for every library edit, so synchronization also needs periodic library reconciliation.
 
+### Presence and command snapshots
+
+`MonitoredState` is nullable on RadarrMovie: omitted/null means unknown,
+and explicit false remains false. `HasMonitoredValue` is a convenience presence check. Existing
+`Monitored` booleans remain compatibility views and return false for unknown; readiness decisions must
+use the nullable state or presence check. Presence indicators are not provider-supplied fields. If an
+application persists snapshots, it must retain unknown state explicitly rather than infer evidence from
+the legacy boolean. Nullable file DateAdded values remain nullable.
+
+RadarrCommand preserves an optional Id, raw Status/Result strings, timestamps and optional command Body.
+The pinned states are queued, started, completed, failed, aborted, cancelled and orphaned. Missing or
+future states are unknown, not idle; completed alone does not establish a successful Result. Command
+history is retained/cleaned by the server, so a missing command is not evidence of successful completion.
+Messages, bodies and extension fields may contain private paths and should not be logged indiscriminately.
+
 ### Enumeration
 
 The following are **Client** behaviors:
@@ -158,6 +223,19 @@ The following are **Client** behaviors:
 - Response bodies have a separate configurable deadline. Partial body reads are not retried.
   Raw provider bodies, credentials and query values are excluded from provider exception messages.
 
+### Explicit-write transport behavior
+
+The default factory registration disables redirects and automatic retries for unsafe HTTP methods,
+including PUT and POST; transient GET failures may still retry. No hedging is configured. Consumers
+that replace the handler or resilience pipeline own the resulting redirect/replay policy. Setting the
+same monitoring value is a repeatable desired-state operation, but these methods do not replay it
+automatically. Command submission may deduplicate on the server, but is not promised to be idempotent.
+
+Cancellation, a connection interruption, an invalid acknowledgment or an HTTP failure after dispatch
+can leave a mutation outcome uncertain. The client preserves standard network/cancellation exceptions;
+it does not infer rollback, perform a compensating write or resubmit a scan. Callers inspect monitoring
+or command state before choosing any recovery action. No API here provides atomic stale-file rejection.
+
 ## Compatibility and limitations
 
 Collection listing, TMDb collection selection and single-collection reads succeeded with populated
@@ -173,6 +251,13 @@ representations and filter combinations remain contract-fixture tested.
 
 Sampled read-only compatibility does not cover catalog lookup, every filter/sort combination, not-found
 responses or deliberate failures. Successful empty results do not establish populated record shapes.
+
+Monitoring/rescan writes and their conservative reply validation are offline contract-tested, not
+live-mutated. Command lists/status reads are separate snapshots, not a transactional exclusion of
+scheduled or manual work. These operations do not implement application handoff, publication or recovery policy.
+
+Command listing and an identified command-detail read succeeded with populated responses against the
+pinned server. Missing/unknown command state and unconfirmed mutation results remain fixture-tested.
 
 ## References
 
@@ -194,3 +279,12 @@ responses or deliberate failures. Successful empty results do not establish popu
 
 - [Collection controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Collections/CollectionController.cs)
 - [Collection resource and mapper](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Collections/CollectionResource.cs)
+
+- [Command controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Commands/CommandController.cs)
+- [Command states](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Messaging/Commands/CommandStatus.cs)
+- [Rescan command](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/MediaFiles/Commands/RescanMovieCommand.cs)
+- [Narrow movie editor](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Movies/MovieEditorController.cs)
+- [Movie editor resource](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Movies/MovieEditorResource.cs)
+
+- [Queued cancellation eligibility](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Messaging/Commands/CommandQueueManager.cs)
+- [Movie read selections](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Movies/MovieController.cs)

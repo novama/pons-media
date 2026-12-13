@@ -20,4 +20,6 @@ namespace Pons.Seerr.Serialization;
 [JsonSerializable(typeof(SeerrPage<SeerrUser>))]
 [JsonSerializable(typeof(SeerrCreateRequest))]
 [JsonSerializable(typeof(SeerrUpdateRequest))]
+[JsonSerializable(typeof(SeerrJob))]
+[JsonSerializable(typeof(IReadOnlyList<SeerrJob>))]
 internal sealed partial class SeerrJsonContext : JsonSerializerContext;

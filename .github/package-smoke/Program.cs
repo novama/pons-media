@@ -218,6 +218,42 @@ await seerr.ApproveRequestAsync(12, deadline.Token);
 await seerr.DeclineRequestAsync(12, deadline.Token);
 await seerr.RetryRequestAsync(12, deadline.Token);
 await seerr.DeleteRequestAsync(12, deadline.Token);
+var radarrMonitoring = await radarr.SetMovieMonitoredAsync(7, false, deadline.Token);
+var radarrBatch = await radarr.SetMoviesMonitoredAsync([7, 8], false, deadline.Token);
+if (radarrBatch.Count != 2 || radarrBatch.Any(movie => movie.MonitoredState != false))
+{
+    throw new InvalidOperationException("Packed batch monitoring lost selection or state.");
+}
+await radarr.CancelQueuedCommandAsync(13, deadline.Token);
+await sonarr.CancelQueuedCommandAsync(13, deadline.Token);
+var sonarrMonitoring = await sonarr.SetEpisodesMonitoredAsync([7, 8], false, deadline.Token);
+var radarrScan = await radarr.RescanMovieAsync(7, deadline.Token);
+var sonarrScan = await sonarr.RescanSeriesAsync(7, deadline.Token);
+if (radarrMonitoring.MonitoredState != false || !radarrMonitoring.HasMonitoredValue ||
+    sonarrMonitoring.Any(e => e.MonitoredState != false) ||
+    (await radarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
+    (await sonarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
+    (await radarr.GetCommandAsync(radarrScan.Id!.Value, deadline.Token))?.Result != "successful" ||
+    (await sonarr.GetCommandAsync(sonarrScan.Id!.Value, deadline.Token))?.Result != "successful")
+{
+    throw new InvalidOperationException("Packed monitoring/command operations lost confirmation or state.");
+}
+var coordination = await bazarr.GetCoordinationSettingsAsync(deadline.Token);
+var tasks = await bazarr.GetScheduledTasksAsync(deadline.Token);
+var subtitleSnapshot = (await bazarr.GetMoviesByIdsAsync([7], deadline.Token)).Single();
+if (coordination.DownloadOnlyMonitoredMovies != true || coordination.DownloadOnlyMonitoredEpisodes != false ||
+    tasks[0].IsRunning != false || tasks[1].IsRunning is not null ||
+    !subtitleSnapshot.HasMissingSubtitlesValue || subtitleSnapshot.MonitoredState != false)
+{
+    throw new InvalidOperationException("Packed Bazarr snapshots lost false/unknown/empty distinctions.");
+}
+var seerrJobs = await seerr.GetJobsAsync(deadline.Token);
+if (seerrJobs.Single().Interval != "minutes" || seerrJobs.Single().Running != false ||
+    (await seerr.RunJobAsync("example-job", deadline.Token)).Id != "example-job" ||
+    (await seerr.CancelJobAsync("example-job", deadline.Token)).Running != true)
+{
+    throw new InvalidOperationException("Packed job operations lost provider values or immediate cancellation state.");
+}
 var section = new PlexLibrarySection { Locations = [new PlexLocation { Path = "/Movies" }] };
 if (section.Contains("/movies/a.mkv", caseSensitive: true) || !section.Contains("/movies/a.mkv"))
 {
@@ -265,18 +301,67 @@ sealed class TmdbHandler : HttpMessageHandler
 
 sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
 {
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        if (request.Method != HttpMethod.Get || request.Content is not null)
-        {
-            throw new InvalidOperationException("Arr package smoke checks permit only body-free GET reads.");
-        }
         var path = request.RequestUri!.AbsolutePath;
+        var batchMovieSelection = false;
+        if (request.Method == HttpMethod.Delete)
+        {
+            if (path != "/proxy/api/v3/command/13" || request.Content is not null)
+            {
+                throw new InvalidOperationException("Unexpected queued-cancellation request.");
+            }
+            return new HttpResponseMessage(HttpStatusCode.NoContent);
+        }
+        if (request.Method != HttpMethod.Get)
+        {
+            using var payload = System.Text.Json.JsonDocument.Parse(await request.Content!.ReadAsStringAsync(cancellationToken));
+            var root = payload.RootElement;
+            if (root.EnumerateObject().Count() != 2)
+            {
+                throw new InvalidOperationException("Packed handoff writes must use narrow payloads.");
+            }
+            if (request.Method == HttpMethod.Post && path == "/proxy/api/v3/command")
+            {
+                if (root.GetProperty("name").GetString() != (sonarr ? "RescanSeries" : "RescanMovie") ||
+                    root.GetProperty(sonarr ? "seriesId" : "movieId").GetInt32() != 7)
+                {
+                    throw new InvalidOperationException("Unexpected rescan payload.");
+                }
+            }
+            else if (request.Method == HttpMethod.Put && path == (sonarr ? "/proxy/api/v3/episode/monitor" : "/proxy/api/v3/movie/editor"))
+            {
+                if (!sonarr)
+                {
+                    batchMovieSelection = root.GetProperty("movieIds").GetArrayLength() == 2;
+                }
+                if (root.GetProperty("monitored").GetBoolean())
+                {
+                    throw new InvalidOperationException("Unexpected monitoring target.");
+                }
+            }
+            else
+            {
+                throw new InvalidOperationException("Unexpected packed handoff mutation.");
+            }
+        }
+        else if (request.Content is not null)
+        {
+            throw new InvalidOperationException("Packed reads must be body-free.");
+        }
         var body = path switch
         {
             "/proxy/api/v3/collection" => """[{"id":4,"tmdbId":900,"movies":[{"tmdbId":901,"isExisting":false}]}]""",
             "/proxy/api/v3/collection/4" => """{"id":4,"tmdbId":900,"movies":[]}""",
+            "/proxy/api/v3/episode" when request.RequestUri.Query.Contains("episodeIds=", StringComparison.Ordinal) => """[{"id":7,"monitored":true},{"id":8,"monitored":true}]""",
             "/proxy/api/v3/episode" => """[{"id":11,"seriesId":7,"seasonNumber":0,"images":[{"coverType":"screenshot"}]}]""",
+            "/proxy/api/v3/movie/8" => """{"id":8,"monitored":true}""",
+            "/proxy/api/v3/movie/7" => """{"id":7,"monitored":true}""",
+            "/proxy/api/v3/movie/editor" => batchMovieSelection ? """[{"id":7,"monitored":false},{"id":8,"monitored":false}]""" : """[{"id":7,"monitored":false}]""",
+            "/proxy/api/v3/episode/monitor" => """[{"id":7,"monitored":false},{"id":8,"monitored":false}]""",
+            "/proxy/api/v3/command" when request.Method == HttpMethod.Post => sonarr ? """{"id":12,"name":"RescanSeries","status":"queued"}""" : """{"id":12,"name":"RescanMovie","status":"queued"}""",
+            "/proxy/api/v3/command" => """[{"id":12,"status":"started"}]""",
+            "/proxy/api/v3/command/12" => """{"id":12,"status":"completed","result":"successful"}""",
             "/proxy/api/v3/queue/status" => """{"totalCount":2}""",
             "/proxy/api/v3/queue/details" => """[{"id":1,"customFormatScore":-10}]""",
             "/proxy/api/v3/history/since" => """[{"id":1,"date":"2026-12-01T00:00:00Z"},{"id":2,"date":"2026-12-01T00:00:00Z"}]""",
@@ -291,7 +376,7 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
             "/proxy/api/v3/system/status" or "/proxy/api/v3/wanted/missing" or "/proxy/api/v3/wanted/cutoff" => "{}",
             _ => throw new InvalidOperationException("Unexpected Arr package smoke route."),
         };
-        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) };
     }
 }
 
@@ -305,6 +390,9 @@ sealed class BazarrCatalogHandler : HttpMessageHandler
         }
         var body = request.RequestUri!.AbsolutePath switch
         {
+            "/proxy/api/system/settings" => """{"general":{"use_radarr":true},"radarr":{"only_monitored":true,"apikey":"synthetic-private"},"sonarr":{"only_monitored":false}}""",
+            "/proxy/api/system/tasks" => """{"data":[{"job_id":"sync","job_running":false},{"job_id":"unknown"}]}""",
+            "/proxy/api/movies" => """{"data":[{"radarrId":7,"monitored":false,"subtitles":[],"missing_subtitles":[]}]}""",
             "/proxy/api/system/status" => """{"data":{}}""",
             "/proxy/api/movies/blacklist" => """{"data":[{"radarrId":1,"subs_id":"example"}]}""",
             "/proxy/api/episodes/blacklist" => """{"data":[{"sonarrSeriesId":1,"episode_number":"1x2"}]}""",
@@ -381,6 +469,8 @@ sealed class SeerrHandler : HttpMessageHandler
         var path = request.RequestUri!.AbsolutePath;
         var body = path switch
         {
+            "/proxy/api/v1/settings/jobs" when request.Method == HttpMethod.Get => """[{"id":"example-job","interval":"minutes","running":false,"cronSchedule":"*/5 * * * *"}]""",
+            "/proxy/api/v1/settings/jobs/example-job/run" or "/proxy/api/v1/settings/jobs/example-job/cancel" when request.Method == HttpMethod.Post => """{"id":"example-job","running":true}""",
             "/proxy/api/v1/search" when request.Method == HttpMethod.Get => """{"page":1,"results":[{"id":1396,"mediaType":"tv","name":"Example"}]}""",
             "/proxy/api/v1/service/sonarr/0" when request.Method == HttpMethod.Get => """{"server":{"id":0},"profiles":[{"id":3,"name":"HD"}]}""",
             _ when path.StartsWith("/proxy/api/v1/request", StringComparison.Ordinal) && request.Method != HttpMethod.Get => """{"id":12,"status":1}""",

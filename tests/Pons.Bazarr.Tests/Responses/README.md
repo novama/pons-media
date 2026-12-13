@@ -13,3 +13,8 @@ fixture-tested where sampled live tag catalogs were empty. Tests make no network
 - `DiagnosticReads.json`: synthetic movie/episode blacklist envelopes derived from the pinned
   blacklist implementations linked in the API notes. Covers wire aliases, language objects, display
   timestamps and future fields, without a fabricated total count or live library data.
+
+CoordinationTests author inline settings/task responses from the pinned settings/configuration/scheduler
+implementation linked in the API notes. Secret-looking values are synthetic privacy sentinels, not credentials.
+Tests verify whitelist-only projection, unknown versus false/empty, discarded parser details and invalid tasks.
+No tests run tasks, alter settings or call a live provider.

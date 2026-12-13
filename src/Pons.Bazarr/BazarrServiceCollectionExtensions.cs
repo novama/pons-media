@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Http.Resilience;
 using Pons.Bazarr.Configuration;
 
 namespace Pons.Bazarr;
@@ -35,7 +36,9 @@ public static class BazarrServiceCollectionExtensions
             services.AddOptions<BazarrOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<BazarrOptions>, BazarrOptionsValidator>());
             services.AddHttpClient<BazarrClient>(BazarrClient.HttpClientName)
-                .RemoveAllLoggers().AddStandardResilienceHandler();
+                .RemoveAllLoggers()
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+                .AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
             services.TryAddTransient<IBazarrClient>(provider => provider.GetRequiredService<BazarrClient>());
             return services;
         }

@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Http.Resilience;
 using Pons.Radarr.Configuration;
 
 namespace Pons.Radarr;
@@ -26,7 +27,7 @@ public static class RadarrServiceCollectionExtensions
         /// <summary>Registers a client with startup validation and standard HTTP resilience.</summary>
         /// <param name="configure">Configures the server address and required API key.</param>
         /// <returns>The service collection.</returns>
-        /// <remarks>Only GET operations are exposed. HTTP failures are retried by the pipeline;
+        /// <remarks>GET failures may be retried. Explicit writes are not automatically retried;
         /// partial body reads are not retried. HTTP loggers are removed to avoid logging media queries.</remarks>
         public IServiceCollection AddRadarr(Action<RadarrOptions> configure)
         {
@@ -35,7 +36,9 @@ public static class RadarrServiceCollectionExtensions
             services.AddOptions<RadarrOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<RadarrOptions>, RadarrOptionsValidator>());
             services.AddHttpClient<RadarrClient>(RadarrClient.HttpClientName)
-                .RemoveAllLoggers().AddStandardResilienceHandler();
+                .RemoveAllLoggers()
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+                .AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
             services.TryAddTransient<IRadarrClient>(provider => provider.GetRequiredService<RadarrClient>());
             return services;
         }

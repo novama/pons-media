@@ -13,7 +13,7 @@ Radarr and Sonarr.
 
 The client exposes read operations for movie/series libraries, episode subtitles, wanted subtitles, history,
 status, health, language profiles, jobs, provider status, history statistics, the language catalog and tag
-catalogs and subtitle blacklists. Subtitle searches/downloads, profile changes,
+catalogs, subtitle blacklists and nonsecret coordination/task snapshots. Subtitle searches/downloads, profile changes,
 provider resets and job-management commands are outside its scope.
 
 ## Authentication
@@ -73,6 +73,22 @@ Statistics and tag models preserve additional response fields. Missing/null stat
 tag reads require a non-null `data` value. All four operations are unpaginated reads and do not invoke
 subtitle-provider searches, downloads, synchronization or profile/tag modifications.
 
+### Coordination settings and scheduler tasks
+
+`GetCoordinationSettingsAsync` reads `GET /system/settings` directly into a whitelist of nullable flags.
+The endpoint returns a secret-bearing settings document, but the client retains no raw JSON or extension
+data. It exposes General.UseRadarr/UseSonarr, Radarr.OnlyMonitored and Sonarr.OnlyMonitored as separate
+movie/episode DownloadOnlyMonitored flags, plus the movie/series/episode SyncOnlyMonitored flags.
+These source keys are snake_case; the returned public model uses descriptive property names. Omitted/null
+flags or sections remain unknown, not false. Invalid JSON errors omit inner parser details for this route.
+
+`GetScheduledTasksAsync` reads `GET /system/tasks`, not `/system/jobs`. Each task has a textual JobId,
+nullable IsRunning (wire `job_running`), name, interval and server-formatted next-run descriptions.
+Missing/null running values remain unknown. The method does not run, delete, cancel or change a task;
+it reads the complete server list without the upstream task-ID filter's fallback behavior.
+
+Both shapes are established by Source. Projection, validation and privacy handling are Client behavior.
+
 ## Models and pagination
 
 ### Subtitle blacklists
@@ -111,6 +127,22 @@ The following are **Client** decisions:
 - Models expose selected fields and preserve unknown status strings. Missing/null list properties
   become empty lists. Server-returned paths remain server-local paths.
 
+### Presence-aware library and progress snapshots
+
+Movie, episode and series records expose nullable MonitoredState and HasMonitoredValue. Existing
+Monitored booleans remain compatibility views and read false for unknown, so they must not establish
+readiness on their own. Progress jobs expose nullable ProgressState and HasProgressValue alongside
+the existing IsProgress compatibility view.
+
+Movie/episode subtitle, missing-subtitle and audio-language lists still normalize missing/null to empty,
+but HasSubtitlesValue, HasMissingSubtitlesValue and HasAudioLanguageValue distinguish supplied non-null
+lists (including empty lists) from unknown. Series audio-language lists have the corresponding presence
+check. Presence indicators are client-derived and ignore identically named input fields. Persist unknown
+state explicitly if snapshots are stored; do not treat legacy values as proof of a complete response.
+
+Reading tasks, jobs or settings does not provide a per-file lease or a transactional exclusion of
+concurrent manual/scheduled work. Applications retain readiness, path mapping and recovery policies.
+
 ### Pagination
 
 Bazarr library, wanted and history reads use zero-based `start` and a `length` limit (**Source**). The package
@@ -139,6 +171,10 @@ Provider exception messages exclude raw bodies, credentials and query values (**
 The response-body deadline is separate from the factory-managed resilience pipeline. Partially read bodies are
 not retried. Reading jobs/provider status does not invoke their write operations (**Client**).
 
+The default primary handler disables redirects, and the standard resilience pipeline disables unsafe-method
+retries. Exposed Bazarr methods remain GET-only, with transient read retries enabled. Replacement handlers
+or pipelines must preserve the application's intended credential and replay policy.
+
 ## Compatibility and limitations
 
 The episode blacklist read succeeded with an empty collection. The bounded movie blacklist read returned
@@ -153,6 +189,13 @@ the added reads rather than full API compatibility.
 
 Targeted series/episode reads and populated episode/subtitle responses remain fixture-tested rather than
 live-confirmed. Sampled compatibility does not cover every filter/sort combination or provider retry timing.
+
+The coordination settings projection, nullable scheduler state and presence-aware snapshots are based on
+release-pinned Source and offline fixtures. Live compatibility does not establish a transactional coordination
+guarantee or permission to run/cancel global jobs.
+
+Coordination-settings and scheduler-task reads succeeded against the pinned server with populated flags
+and task execution state. Missing/null flags, incomplete records and privacy failures remain fixture-tested.
 
 ## References
 
@@ -172,3 +215,8 @@ live-confirmed. Sampled compatibility does not cover every filter/sort combinati
 
 - [Movie blacklist implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/blacklist.py)
 - [Episode blacklist implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/blacklist.py)
+
+- [Settings endpoint](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/settings.py)
+- [Coordination configuration keys](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/config.py)
+- [Scheduler task endpoint](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/tasks.py)
+- [Scheduler task execution snapshots](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/scheduler.py)

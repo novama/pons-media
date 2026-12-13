@@ -10,7 +10,7 @@ using Pons.Seerr.Serialization;
 
 namespace Pons.Seerr;
 
-/// <summary>A Seerr client with catalog reads and explicit request-management operations.</summary>
+/// <summary>A Seerr client with catalog reads and explicit request/job-management operations.</summary>
 /// <remarks>Instances support concurrent calls. Settings are captured at construction. The caller owns
 /// the supplied HttpClient. Only single-resource GET reads translate HTTP 404 to null. Mutations can
 /// trigger downloads or notifications; the default pipeline does not retry them automatically.</remarks>

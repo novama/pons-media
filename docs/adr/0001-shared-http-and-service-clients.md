@@ -25,8 +25,9 @@ Status strings remain strings to preserve unknown future server values. Response
 typed subset of the wire contract. Missing/null collections become empty collections.
 
 Radarr and Sonarr use API v3 with server-specific models. Bazarr keeps its data envelopes, offset pagination,
-language profiles, jobs and wanted-subtitle lists. Radarr, Sonarr, Bazarr and Tautulli expose reads only.
-Seerr additionally exposes explicit request mutations; its factory pipeline disables retries for unsafe
+language profiles, jobs and wanted-subtitle lists. Bazarr and Tautulli expose reads only. Radarr/Sonarr additionally expose explicit monitoring and rescan
+operations, using narrow provider payloads and retries disabled for unsafe methods.
+Seerr additionally exposes explicit request/job mutations; its factory pipeline disables retries for unsafe
 HTTP methods and disables redirects. Tautulli additionally uses a fixed allowlist of named read
 commands because its API also accepts mutating commands over GET. Its credentials use headers only
 (requiring Tautulli 2.18.0 or newer), and result envelopes are checked before typed payload deserialization.
@@ -42,7 +43,13 @@ from HTTP pipeline deadlines. Callers own supplied HttpClient instances and requ
 
 Existing public members and behavior are retained. Adding provider interfaces is additive. The existing
 packages acquire a transitive Pons.Http dependency; applications still install only the provider they use.
-PublicAPI files track new members; package validation compares existing clients against 1.0.2.
+PublicAPI files track new members; package validation compares existing clients against 1.1.0.
+The handoff/job batch intentionally adds required operations to the published Radarr, Sonarr, Bazarr
+and Seerr interfaces. This requires custom implementations to add those members. The maintainer confirmed
+there are no external consumers to migrate. Keep these operations as required contracts rather than adding
+unsupported default implementations. Per-package CompatibilitySuppressions.xml files acknowledge only
+these exact CP0006 additions against 1.1.0; all other compatibility checks remain enabled. Review and
+remove obsolete entries when advancing the baseline after release.
 Offline fixture tests verify routes and selected fields, with separate streamed-body cancellation tests.
 The packed consumer restores all packages from an isolated local feed. These checks do not establish
 live-server compatibility; fixtures for the new clients are authored from pinned upstream contracts.
@@ -66,3 +73,20 @@ Typed query records retain provider-specific parameter names and semantics. Pagi
 each provider: Radarr/Sonarr use page numbers and reported page sizes; Bazarr uses record offsets.
 Public async iterators have cancellation and configurable page limits, do not prefetch and do not claim snapshot
 consistency. Server errors, invalid paging metadata and limit exhaustion propagate to the consumer.
+
+## Explicit provider coordination
+
+Monitoring mutations preflight resource identity, send narrow ID/state payloads and require a confirmed
+response. These checks are not atomic file-version guards. Rescan submissions return command acceptance;
+separate command reads expose status without automatic polling. Unknown status and lost command history
+are not successful completion. No mutation is automatically replayed by the default resilience pipeline.
+
+Presence-aware nullable state coexists with shipped compatibility booleans. Subtitle-list presence remains
+separate from collection normalization. Bazarr system settings are deserialized into a nonsecret whitelist
+without raw JSON or extension-data retention. Provider operations do not implement consumer readiness,
+path mapping, file operations, leases, publication journals or recovery policy.
+
+Cancellation stays provider-specific. Radarr/Sonarr only cancel queued commands and can refuse with 409
+once work starts. Seerr invokes an optional job cancellation callback and can acknowledge a request even
+when no callback exists. Neither contract is a universal stop/rollback operation. Batch movie monitoring
+uses selected identity reads followed by one narrow write; it adds no transaction or stale-file guarantee.

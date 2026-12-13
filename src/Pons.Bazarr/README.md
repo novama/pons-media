@@ -131,3 +131,29 @@ These are read-only offset selections, not a transactional snapshot or automatic
 Bounded movie-blacklist reads returned HTTP 500 on the sampled Bazarr v1.6.2 server, including a direct GET
 outside the client. The client preserves this failure rather than retrying with an unbounded selection.
 See the API notes for the pinned implementation issue; populated entries remain contract-fixture tested.
+
+## Coordination settings, scheduler tasks and presence
+
+`GetCoordinationSettingsAsync` exposes only nullable, nonsecret integration/monitoring flags. Movie and
+episode Download Only Monitored settings are separate. Sync-only-monitored settings are exposed for
+movies, series and episodes. Unknown flags remain null; the full settings document, provider keys and
+arbitrary settings extensions are not returned or logged.
+
+`GetScheduledTasksAsync` reads scheduler tasks independently of GetJobsAsync progress jobs. JobId is a
+string and IsRunning is nullable; unknown is not false. Timing fields remain server-formatted text.
+No task execution, cancellation, subtitle download or settings modification is exposed.
+
+```csharp
+var settings = await client.GetCoordinationSettingsAsync(cancellationToken);
+var tasks = await client.GetScheduledTasksAsync(cancellationToken);
+// Null flags or unknown running state require an application decision, not an assumed idle state.
+```
+
+Library movie/episode/series snapshots expose MonitoredState and HasMonitoredValue. Progress jobs expose
+ProgressState and HasProgressValue. Existing boolean properties are compatibility views where unknown
+reads false. Use nullable state for readiness checks. Subtitle/missing-subtitle/audio-language lists retain
+their empty-list behavior, with HasSubtitlesValue, HasMissingSubtitlesValue and HasAudioLanguageValue
+indicating whether a non-null list was supplied. Store unknown state explicitly if snapshots are persisted.
+
+The default handler disables redirects; GET retries remain enabled and unsafe-method retries are disabled.
+These reads do not provide file leases, transactional snapshots or application handoff/recovery policies.

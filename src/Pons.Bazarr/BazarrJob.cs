@@ -21,9 +21,21 @@ public sealed record BazarrJob
     [JsonPropertyName("last_run_time")]
     public string? LastRunTime { get; init; }
 
-    /// <summary>Gets the IsProgress value reported by Bazarr.</summary>
+    /// <summary>Gets the compatibility boolean value; use ProgressState to distinguish unknown from false.</summary>
+    [JsonIgnore]
+    public bool IsProgress
+    {
+        get => ProgressState.GetValueOrDefault();
+        init => ProgressState = value;
+    }
+
+    /// <summary>Gets the explicit provider value; omitted/null values remain unknown.</summary>
     [JsonPropertyName("is_progress")]
-    public bool IsProgress { get; init; }
+    public bool? ProgressState { get; init; }
+
+    /// <summary>Gets whether the provider supplied a non-null IsProgress value.</summary>
+    [JsonIgnore]
+    public bool HasProgressValue => ProgressState.HasValue;
 
     /// <summary>Gets the IsSignalr value reported by Bazarr.</summary>
     [JsonPropertyName("is_signalr")]
