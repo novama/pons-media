@@ -1,7 +1,8 @@
 # Pons.Sonarr
 
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
-![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue)
+[![NuGet](https://img.shields.io/nuget/v/Pons.Sonarr?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Pons.Sonarr)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
 Read-only Sonarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
 Contract target: **4.0.20.3014 (API v3)**.

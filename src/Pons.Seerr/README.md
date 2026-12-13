@@ -1,7 +1,8 @@
 # Pons.Seerr
 
-![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)
-![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue)
+[![NuGet](https://img.shields.io/nuget/v/Pons.Seerr?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Pons.Seerr)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
 Seerr catalog, availability and request-management client using source-generated JSON and factory-managed HTTP resilience.
 
@@ -14,8 +15,7 @@ supported operations, identifiers, request side effects and compatibility limits
 dotnet add package Pons.Seerr
 ```
 
-The package is in development. Install a published version once available, or use a project reference
-while developing in this repository. It depends on Pons.Http and never on other provider packages.
+It depends on Pons.Http and never on other provider packages.
 
 ```csharp
 services.AddSeerr(configuration, "Seerr");

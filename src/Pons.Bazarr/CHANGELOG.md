@@ -1,19 +1,25 @@
 # Changelog
 
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 ## [Unreleased]
 
-- Add bounded read-only movie and episode subtitle-blacklist operations and typed entries.
-- Document the sampled upstream bounded movie-blacklist HTTP 500 without adding an unbounded fallback.
+## [1.1.0] - 2026-12-12
 
-- Add read-only subtitle-history statistics with validated filters and server-local daily dates.
-- Add language-catalog and movie/series tag reads using the correct bare and enveloped response shapes.
-- Expose nullable language enabled state and preserve extension fields in statistics/tag models.
-- Add offline contract tests and package-consumer checks for the new reads.
+### Added
 
-- Document sampled read-only live checks against Bazarr 1.6.2 and their coverage limits.
+- First release, versioned 1.1.0 together with the other Pons packages.
+- Read-only Bazarr client with validated options, the IBazarrClient interface and dependency-injection registration.
+- Movies, series and episodes with targeted ID queries and typed filters for monitoring, missing subtitles, language
+  profiles, audio language, tags and sorting; wanted subtitles; history and subtitle-history statistics.
+- Bounded movie and episode subtitle blacklists, language catalog and profiles, movie and series tags, provider
+  status with retry information, jobs, system status and health.
+- Lazy async pagination for libraries, wanted subtitles and history with cancellation and explicit page limits.
+- Source-generated JSON models that preserve additional response fields, and offline contract tests.
+- Document that Bazarr can answer HTTP 500 for a bounded movie-blacklist read; the client adds no unbounded fallback.
 
-- Add targeted movie/series/episode ID queries and provider status with retry information.
-- Add typed movie/series filters for monitoring, missing subtitles, language profiles, audio language, tags and sorting.
-- Add lazy async pagination for libraries, wanted subtitles and history with cancellation and explicit page limits.
+### Dependencies
 
-- Add the initial read-only Bazarr client, validated options, interface and contract-fixture tests.
+- Pons.Http for shared URI validation, query construction and response-body reading.

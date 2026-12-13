@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageValidationBaselineVersion>1.0.2</PackageValidationBaselineVersion>
-    <Description>Small, resilient client for The Movie Database (TMDB) API v3: search movies and TV series, find by IMDb or TVDB id, and read movie, series and episode details. Built on IHttpClientFactory with the standard resilience pipeline and System.Text.Json source generation.</Description>
+    <Description>Small, resilient client for The Movie Database (TMDB) API v3: 116 read-only catalog operations for movies, TV series, seasons, episodes and people, with search, discovery, trending, watch providers, public lists and change feeds. Built on IHttpClientFactory with the standard resilience pipeline and System.Text.Json source generation.</Description>
     <PackageTags>tmdb;themoviedb;movies;tv;metadata;api;client;httpclient;resilience</PackageTags>
   </PropertyGroup>
 

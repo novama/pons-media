@@ -1,7 +1,8 @@
 # Pons.Tautulli
 
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
-![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue)
+[![NuGet](https://img.shields.io/nuget/v/Pons.Tautulli?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Pons.Tautulli)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
 Read-only Tautulli API v2 client for .NET 10, composed with the BCL-only Pons.Http foundation.
 Contract target: **Tautulli v2.19.2**. Header authentication requires **v2.18.0 or later**.
