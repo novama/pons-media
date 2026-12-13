@@ -1,13 +1,15 @@
 # Plex Media Server API notes
 
-`Pons.Plex` accesses library metadata and search on a Plex Media Server, with explicit operations for
-library scans and metadata refreshes.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Plex` accesses library metadata and search on a Plex Media Server, with explicit operations for library scans and metadata refreshes.
 
 | Item | Value |
 | --- | --- |
 | API | Plex Media Server API |
 | Documentation | API specification 1.2.5 (rolling) |
 | Last checked | 2026-12-10 |
+| Capability groups | `status.read`, `library.read`, `catalog.read`, `library.scan`, `metadata.refresh` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -96,5 +98,7 @@ can vary between server releases; observed timing and search category counts are
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [API specification](https://developer.plex.tv/pms/)
 - [X-Plex-Token authentication](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/)
+<!-- END GENERATED API REFERENCES -->

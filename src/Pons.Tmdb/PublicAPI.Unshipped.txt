@@ -1,1 +1,3 @@
 #nullable enable
+Pons.Tmdb.TmdbClientInfo
+static Pons.Tmdb.TmdbClientInfo.About.get -> Pons.Http.ApiClientAbout!

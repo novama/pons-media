@@ -11,6 +11,18 @@ using Pons.Bazarr;
 using Pons.Tautulli;
 using Pons.Seerr;
 
+Pons.Http.ApiClientAbout[] clientMetadata =
+[
+    TmdbClientInfo.About, PlexClientInfo.About, OpenSubtitlesClientInfo.About, RadarrClientInfo.About,
+    SonarrClientInfo.About, BazarrClientInfo.About, TautulliClientInfo.About, SeerrClientInfo.About,
+];
+if (clientMetadata.Select(about => about.PackageId).Distinct(StringComparer.Ordinal).Count() != 8 ||
+    clientMetadata.Any(about => string.IsNullOrWhiteSpace(about.PackageVersion) ||
+        about.Capabilities.Count == 0 || about.OfficialReferences.Count == 0))
+{
+    throw new InvalidOperationException("Installed client About metadata is incomplete.");
+}
+
 var services = new ServiceCollection();
 services.AddTmdb(o =>
 {

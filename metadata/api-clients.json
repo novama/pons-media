@@ -1,0 +1,326 @@
+{
+  "clients": [
+    {
+      "slug": "tmdb",
+      "packageSuffix": "Tmdb",
+      "providerName": "TMDB",
+      "apiVersion": "REST v3",
+      "apiBasePath": "/3",
+      "documentationVersion": "OpenAPI info.version: 3 and rolling developer reference",
+      "pinnedProviderRelease": null,
+      "lastReferenceReview": "2026-12-12",
+      "coverageSummary": "Pons.Tmdb retrieves TMDB v3 catalog metadata, artwork, people, recommendations and regional watch availability. Read-only change feeds support refreshing cached metadata.",
+      "capabilities": [
+        "catalog.read",
+        "change-feeds.read"
+      ],
+      "officialReferences": [
+        {
+          "title": "v3 OpenAPI document",
+          "address": "https://developer.themoviedb.org/openapi/tmdb-api.json"
+        },
+        {
+          "title": "API reference",
+          "address": "https://developer.themoviedb.org/reference/intro/getting-started"
+        },
+        {
+          "title": "Application authentication",
+          "address": "https://developer.themoviedb.org/docs/authentication-application"
+        },
+        {
+          "title": "Append to response",
+          "address": "https://developer.themoviedb.org/docs/append-to-response"
+        },
+        {
+          "title": "Tracking changes",
+          "address": "https://developer.themoviedb.org/docs/tracking-content-changes"
+        },
+        {
+          "title": "Error and limit codes",
+          "address": "https://developer.themoviedb.org/docs/errors"
+        },
+        {
+          "title": "Rate limiting",
+          "address": "https://developer.themoviedb.org/docs/rate-limiting"
+        },
+        {
+          "title": "Keyword movies and its replacement",
+          "address": "https://developer.themoviedb.org/reference/keyword-movies"
+        },
+        {
+          "title": "Movie watch providers and JustWatch attribution",
+          "address": "https://developer.themoviedb.org/reference/movie-watch-providers"
+        },
+        {
+          "title": "FAQ and attribution",
+          "address": "https://developer.themoviedb.org/docs/faq"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
+      "slug": "plex",
+      "packageSuffix": "Plex",
+      "providerName": "Plex Media Server",
+      "apiVersion": "Plex Media Server API",
+      "apiBasePath": null,
+      "documentationVersion": "API specification 1.2.5 (rolling)",
+      "pinnedProviderRelease": null,
+      "lastReferenceReview": "2026-12-10",
+      "coverageSummary": "Pons.Plex accesses library metadata and search on a Plex Media Server, with explicit operations for library scans and metadata refreshes.",
+      "capabilities": [
+        "status.read",
+        "library.read",
+        "catalog.read",
+        "library.scan",
+        "metadata.refresh"
+      ],
+      "officialReferences": [
+        {
+          "title": "API specification",
+          "address": "https://developer.plex.tv/pms/"
+        },
+        {
+          "title": "X-Plex-Token authentication",
+          "address": "https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
+      "slug": "opensubtitles",
+      "packageSuffix": "OpenSubtitles",
+      "providerName": "OpenSubtitles",
+      "apiVersion": "REST v1",
+      "apiBasePath": "/api/v1",
+      "documentationVersion": "v1.0.1 (rolling)",
+      "pinnedProviderRelease": null,
+      "lastReferenceReview": "2026-12-11",
+      "coverageSummary": "Pons.OpenSubtitles searches subtitle catalogs, requests download conversions and manages explicit AI translation, transcription and language-detection jobs. AI job submissions require account credits.",
+      "capabilities": [
+        "subtitles.search",
+        "subtitles.download",
+        "account.read",
+        "ai-jobs.read",
+        "ai-jobs.submit",
+        "ai-jobs.manage"
+      ],
+      "officialReferences": [
+        {
+          "title": "OpenAPI document",
+          "address": "https://opensubtitles.stoplight.io/api/v1/projects/opensubtitles/opensubtitles-api/nodes/open_api.json"
+        },
+        {
+          "title": "Expanded API reference",
+          "address": "https://ai.opensubtitles.com/api-docs"
+        },
+        {
+          "title": "Help center",
+          "address": "https://opensubtitles.tawk.help/article/about-the-api"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
+      "slug": "radarr",
+      "packageSuffix": "Radarr",
+      "providerName": "Radarr",
+      "apiVersion": "v3",
+      "apiBasePath": "/api/v3",
+      "documentationVersion": "OpenAPI document (info.version: 3.0.0)",
+      "pinnedProviderRelease": "Radarr v7.0.3.10918",
+      "lastReferenceReview": "2026-12-12",
+      "coverageSummary": "Pons.Radarr reads Radarr movie libraries, file metadata and download activity, with explicit monitoring changes and rescan submissions.",
+      "capabilities": [
+        "status.read",
+        "catalog.read",
+        "activity.read",
+        "profiles.read",
+        "monitoring.write",
+        "rescan.submit",
+        "commands.read",
+        "commands.cancel"
+      ],
+      "officialReferences": [
+        {
+          "title": "Release-pinned OpenAPI document",
+          "address": "https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/openapi.json"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
+      "slug": "sonarr",
+      "packageSuffix": "Sonarr",
+      "providerName": "Sonarr",
+      "apiVersion": "v3",
+      "apiBasePath": "/api/v3",
+      "documentationVersion": "OpenAPI document (info.version: 3.0.0)",
+      "pinnedProviderRelease": "Sonarr v4.0.20.3014",
+      "lastReferenceReview": "2026-12-12",
+      "coverageSummary": "Pons.Sonarr reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring changes and rescan submissions.",
+      "capabilities": [
+        "status.read",
+        "catalog.read",
+        "activity.read",
+        "profiles.read",
+        "monitoring.write",
+        "rescan.submit",
+        "commands.read",
+        "commands.cancel"
+      ],
+      "officialReferences": [
+        {
+          "title": "Release-pinned OpenAPI document",
+          "address": "https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/openapi.json"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
+      "slug": "bazarr",
+      "packageSuffix": "Bazarr",
+      "providerName": "Bazarr",
+      "apiVersion": "Bazarr API",
+      "apiBasePath": "/api",
+      "documentationVersion": null,
+      "pinnedProviderRelease": "Bazarr v1.6.2",
+      "lastReferenceReview": "2026-12-12",
+      "coverageSummary": "Pons.Bazarr reads subtitle availability, missing subtitles and subtitle history for media managed by Radarr and Sonarr.",
+      "capabilities": [
+        "status.read",
+        "subtitles.read",
+        "activity.read",
+        "profiles.read",
+        "coordination.read",
+        "scheduled-tasks.read"
+      ],
+      "officialReferences": [
+        {
+          "title": "Release-pinned API implementation",
+          "address": "https://github.com/morpheus65535/bazarr/tree/v1.6.2/bazarr/api"
+        },
+        {
+          "title": "Authentication and query helpers",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/utils.py"
+        },
+        {
+          "title": "Movie endpoint implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/movies.py"
+        },
+        {
+          "title": "Episode endpoint implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/episodes.py"
+        },
+        {
+          "title": "Provider status implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/providers/providers.py"
+        },
+        {
+          "title": "Series endpoint implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/series.py"
+        },
+        {
+          "title": "History statistics implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/history/stats.py"
+        },
+        {
+          "title": "Language catalog implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/languages.py"
+        },
+        {
+          "title": "Movie tag implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/tags.py"
+        },
+        {
+          "title": "Series tag implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/tags.py"
+        },
+        {
+          "title": "Movie blacklist implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/blacklist.py"
+        },
+        {
+          "title": "Episode blacklist implementation",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/blacklist.py"
+        },
+        {
+          "title": "Settings endpoint",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/settings.py"
+        },
+        {
+          "title": "Coordination configuration keys",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/config.py"
+        },
+        {
+          "title": "Scheduler task endpoint",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/tasks.py"
+        },
+        {
+          "title": "Scheduler task execution snapshots",
+          "address": "https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/scheduler.py"
+        }
+      ],
+      "referenceSection": "Upstream implementation"
+    },
+    {
+      "slug": "tautulli",
+      "packageSuffix": "Tautulli",
+      "providerName": "Tautulli",
+      "apiVersion": "v2",
+      "apiBasePath": "/api/v2",
+      "documentationVersion": "Rolling command reference",
+      "pinnedProviderRelease": "Tautulli v2.19.2",
+      "lastReferenceReview": "2026-12-10",
+      "coverageSummary": "Pons.Tautulli reads Plex activity and viewing statistics through Tautulli, including playback history and library/user data.",
+      "capabilities": [
+        "status.read",
+        "activity.read",
+        "history.read",
+        "statistics.read",
+        "library.read",
+        "users.read"
+      ],
+      "officialReferences": [
+        {
+          "title": "API reference",
+          "address": "https://docs.tautulli.com/api-reference"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
+      "slug": "seerr",
+      "packageSuffix": "Seerr",
+      "providerName": "Seerr",
+      "apiVersion": "v1",
+      "apiBasePath": "/api/v1",
+      "documentationVersion": "OpenAPI 3.0.2 document (info.version: 1.0.0)",
+      "pinnedProviderRelease": "Seerr v3.5.2",
+      "lastReferenceReview": "2026-12-12",
+      "coverageSummary": "Pons.Seerr reads discovery, media availability, requests, user quotas and service profiles, and exposes explicit request and background-job management. Actions can trigger downloads, scans and notifications.",
+      "capabilities": [
+        "status.read",
+        "catalog.read",
+        "requests.read",
+        "requests.manage",
+        "users.read",
+        "profiles.read",
+        "jobs.read",
+        "jobs.run",
+        "jobs.cancel"
+      ],
+      "officialReferences": [
+        {
+          "title": "Release-pinned OpenAPI document",
+          "address": "https://github.com/seerr-team/seerr/blob/v3.5.2/seerr-api.yml"
+        },
+        {
+          "title": "API-key settings",
+          "address": "https://docs.seerr.dev/using-seerr/settings/general/"
+        }
+      ],
+      "referenceSection": "Official documentation"
+    }
+  ]
+}

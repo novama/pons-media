@@ -12,6 +12,7 @@ Pons.Sonarr.SonarrClient.GetCommandAsync(int commandId, System.Threading.Cancell
 Pons.Sonarr.SonarrClient.GetCommandsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrCommand!>!>!
 Pons.Sonarr.SonarrClient.RescanSeriesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
 Pons.Sonarr.SonarrClient.SetEpisodesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! episodeIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisode!>!>!
+Pons.Sonarr.SonarrClientInfo
 Pons.Sonarr.SonarrCommand
 Pons.Sonarr.SonarrCommand.<Clone>$() -> Pons.Sonarr.SonarrCommand!
 Pons.Sonarr.SonarrCommand.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
@@ -46,5 +47,6 @@ Pons.Sonarr.SonarrEpisode.MonitoredState.init -> void
 Pons.Sonarr.SonarrSeries.HasMonitoredValue.get -> bool
 Pons.Sonarr.SonarrSeries.MonitoredState.get -> bool?
 Pons.Sonarr.SonarrSeries.MonitoredState.init -> void
+static Pons.Sonarr.SonarrClientInfo.About.get -> Pons.Http.ApiClientAbout!
 static Pons.Sonarr.SonarrCommand.operator !=(Pons.Sonarr.SonarrCommand? left, Pons.Sonarr.SonarrCommand? right) -> bool
 static Pons.Sonarr.SonarrCommand.operator ==(Pons.Sonarr.SonarrCommand? left, Pons.Sonarr.SonarrCommand? right) -> bool

@@ -157,3 +157,16 @@ indicating whether a non-null list was supplied. Store unknown state explicitly 
 
 The default handler disables redirects; GET retries remain enabled and unsafe-method retries are disabled.
 These reads do not provide file leases, transactional snapshots or application handoff/recovery policies.
+
+## Local About metadata
+
+Read `BazarrClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = BazarrClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.

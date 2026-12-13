@@ -1,14 +1,17 @@
 # Tautulli API notes
 
-`Pons.Tautulli` reads Plex activity and viewing statistics through Tautulli, including playback history and
-library/user data.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Tautulli` reads Plex activity and viewing statistics through Tautulli, including playback history and library/user data.
 
 | Item | Value |
 | --- | --- |
 | API | v2 |
+| Base path | `/api/v2` |
 | Documentation | Rolling command reference |
 | Pinned release | Tautulli v2.19.2 |
 | Last checked | 2026-12-10 |
+| Capability groups | `status.read`, `activity.read`, `history.read`, `statistics.read`, `library.read`, `users.read` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -110,7 +113,9 @@ all nested payload representations or query combinations.
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [API reference](https://docs.tautulli.com/api-reference)
+<!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
 

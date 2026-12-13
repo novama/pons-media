@@ -112,3 +112,16 @@ This package is not affiliated with or endorsed by Plex.
 This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
 IPlexClient for consumer mocks or PlexClient for the concrete implementation. Both expose
 the existing provider operations. The interface uses the same lifetime as the concrete client.
+
+## Local About metadata
+
+Read `PlexClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = PlexClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.

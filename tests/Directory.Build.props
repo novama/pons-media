@@ -18,4 +18,11 @@
     <Using Include="Xunit" />
     <Using Include="Shouldly" />
   </ItemGroup>
+
+  <!-- Provider About tests validate the compiled metadata and generated docs against the same source. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Pons.Http.Tests'">
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/ApiClientAboutAssertions.cs" Link="Shared/ApiClientAboutAssertions.cs" />
+    <None Include="$(MSBuildThisFileDirectory)../metadata/api-clients.json" Link="AboutMetadata/api-clients.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)../docs/*-api.md" Link="AboutMetadata/docs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

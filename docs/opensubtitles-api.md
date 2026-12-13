@@ -1,13 +1,16 @@
 # OpenSubtitles API notes
 
-`Pons.OpenSubtitles` searches subtitle catalogs, requests download conversions and manages explicit AI
-translation, transcription and language-detection jobs. AI job submissions require account credits.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.OpenSubtitles` searches subtitle catalogs, requests download conversions and manages explicit AI translation, transcription and language-detection jobs. AI job submissions require account credits.
 
 | Item | Value |
 | --- | --- |
 | API | REST v1 |
+| Base path | `/api/v1` |
 | Documentation | v1.0.1 (rolling) |
 | Last checked | 2026-12-11 |
+| Capability groups | `subtitles.search`, `subtitles.download`, `account.read`, `ai-jobs.read`, `ai-jobs.submit`, `ai-jobs.manage` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -200,9 +203,11 @@ not establish server acceptance of every route variant or unspecified field.
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [OpenAPI document](https://opensubtitles.stoplight.io/api/v1/projects/opensubtitles/opensubtitles-api/nodes/open_api.json)
 - [Expanded API reference](https://ai.opensubtitles.com/api-docs)
 - [Help center](https://opensubtitles.tawk.help/article/about-the-api)
+<!-- END GENERATED API REFERENCES -->
 
 ### Community references
 

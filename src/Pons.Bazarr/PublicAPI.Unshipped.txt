@@ -7,6 +7,7 @@ override Pons.Bazarr.BazarrScheduledTask.GetHashCode() -> int
 override Pons.Bazarr.BazarrScheduledTask.ToString() -> string!
 Pons.Bazarr.BazarrClient.GetCoordinationSettingsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrCoordinationSettings!>!
 Pons.Bazarr.BazarrClient.GetScheduledTasksAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrScheduledTask!>!>!
+Pons.Bazarr.BazarrClientInfo
 Pons.Bazarr.BazarrCoordinationSettings
 Pons.Bazarr.BazarrCoordinationSettings.<Clone>$() -> Pons.Bazarr.BazarrCoordinationSettings!
 Pons.Bazarr.BazarrCoordinationSettings.BazarrCoordinationSettings() -> void
@@ -62,6 +63,7 @@ Pons.Bazarr.BazarrSeries.MonitoredState.get -> bool?
 Pons.Bazarr.BazarrSeries.MonitoredState.init -> void
 Pons.Bazarr.IBazarrClient.GetCoordinationSettingsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrCoordinationSettings!>!
 Pons.Bazarr.IBazarrClient.GetScheduledTasksAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrScheduledTask!>!>!
+static Pons.Bazarr.BazarrClientInfo.About.get -> Pons.Http.ApiClientAbout!
 static Pons.Bazarr.BazarrCoordinationSettings.operator !=(Pons.Bazarr.BazarrCoordinationSettings? left, Pons.Bazarr.BazarrCoordinationSettings? right) -> bool
 static Pons.Bazarr.BazarrCoordinationSettings.operator ==(Pons.Bazarr.BazarrCoordinationSettings? left, Pons.Bazarr.BazarrCoordinationSettings? right) -> bool
 static Pons.Bazarr.BazarrScheduledTask.operator !=(Pons.Bazarr.BazarrScheduledTask? left, Pons.Bazarr.BazarrScheduledTask? right) -> bool

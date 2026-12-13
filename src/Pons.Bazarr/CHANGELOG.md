@@ -8,6 +8,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 - Add whitelisted nonsecret coordination-settings reads and nullable scheduler task execution snapshots.
 - Add nullable monitoring/progress state and subtitle-list presence indicators, preserving existing members.
 

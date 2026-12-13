@@ -15,3 +15,6 @@ any provider package. Applications normally install the provider package they ne
 Service clients retain their own authentication, options, DTOs, pagination, exceptions and retry policy. The transport
 does not retry reads or interpret service errors. Callers own requests and HttpClient; the transport owns responses.
 The reader's download-limit failures use HttpRequestException with HttpRequestError.ConfigurationLimitExceeded.
+
+`ApiClientAbout` and `ApiReference` provide immutable local metadata for each provider's static
+`ClientInfo.About` property. They have no provider or network dependency. See [local About metadata](../../docs/local-about.md).

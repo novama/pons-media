@@ -39,6 +39,10 @@ Pons is not affiliated with or endorsed by the services it calls. Applications t
 must follow that service's terms of use; each package README says what they require (for TMDB, an
 attribution).
 
+Every client exposes local `ClientInfo.About` metadata without credentials or network calls.
+See [local About metadata](docs/local-about.md) for supported fields and how its canonical source
+also generates the API documentation metadata.
+
 ## Building
 
 ```shell

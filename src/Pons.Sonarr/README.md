@@ -212,3 +212,16 @@ commands only and returns HTTP 409 when cancellation is unavailable, including c
 This does not stop a running rescan, cancel downloads or undo prior work. The default pipeline never
 retries DELETE. Cancellation of the method token stops waiting; it does not issue another server action.
 An interrupted request can have an uncertain outcome, so inspect command state before choosing recovery.
+
+## Local About metadata
+
+Read `SonarrClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = SonarrClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.

@@ -123,3 +123,16 @@ handler exists, and may report Running=false when there is no running observer. 
 global idleness, stopped work or rollback. Both POST actions are explicit and never automatically retried
 by the default pipeline. Inspect state before repeating an uncertain action. These job operations are
 contract-tested and have not been exercised against a live Seerr server.
+
+## Local About metadata
+
+Read `SeerrClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = SeerrClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.

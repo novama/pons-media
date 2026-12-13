@@ -1,1 +1,3 @@
 #nullable enable
+Pons.Tautulli.TautulliClientInfo
+static Pons.Tautulli.TautulliClientInfo.About.get -> Pons.Http.ApiClientAbout!

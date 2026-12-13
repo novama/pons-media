@@ -1,13 +1,17 @@
 # Sonarr API notes
 
+<!-- BEGIN GENERATED API METADATA -->
 `Pons.Sonarr` reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring changes and rescan submissions.
 
 | Item | Value |
 | --- | --- |
 | API | v3 |
-| Documentation | OpenAPI document (`info.version: 3.0.0`) |
+| Base path | `/api/v3` |
+| Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Sonarr v4.0.20.3014 |
 | Last checked | 2026-12-12 |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `commands.read`, `commands.cancel` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -255,7 +259,9 @@ pinned server. Missing/unknown command state and unconfirmed mutation results re
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [Release-pinned OpenAPI document](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/openapi.json)
+<!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
 

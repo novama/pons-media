@@ -1,1 +1,3 @@
 #nullable enable
+Pons.Plex.PlexClientInfo
+static Pons.Plex.PlexClientInfo.About.get -> Pons.Http.ApiClientAbout!

@@ -8,6 +8,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 - Add background-job listing and explicit run/cancel methods with source-generated job snapshots.
 - Preserve nullable running state, future interval/type values and actual cron-schedule fields.
 - Document immediate acknowledgments, optional cancellation handlers and provider running-state fallbacks.

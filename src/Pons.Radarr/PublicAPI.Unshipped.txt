@@ -14,6 +14,7 @@ Pons.Radarr.RadarrClient.GetCommandsAsync(System.Threading.CancellationToken can
 Pons.Radarr.RadarrClient.RescanMovieAsync(int movieId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand!>!
 Pons.Radarr.RadarrClient.SetMovieMonitoredAsync(int movieId, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrMovie!>!
 Pons.Radarr.RadarrClient.SetMoviesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! movieIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.RadarrClientInfo
 Pons.Radarr.RadarrCommand
 Pons.Radarr.RadarrCommand.<Clone>$() -> Pons.Radarr.RadarrCommand!
 Pons.Radarr.RadarrCommand.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
@@ -45,5 +46,6 @@ Pons.Radarr.RadarrCommand.Status.init -> void
 Pons.Radarr.RadarrMovie.HasMonitoredValue.get -> bool
 Pons.Radarr.RadarrMovie.MonitoredState.get -> bool?
 Pons.Radarr.RadarrMovie.MonitoredState.init -> void
+static Pons.Radarr.RadarrClientInfo.About.get -> Pons.Http.ApiClientAbout!
 static Pons.Radarr.RadarrCommand.operator !=(Pons.Radarr.RadarrCommand? left, Pons.Radarr.RadarrCommand? right) -> bool
 static Pons.Radarr.RadarrCommand.operator ==(Pons.Radarr.RadarrCommand? left, Pons.Radarr.RadarrCommand? right) -> bool

@@ -1,13 +1,16 @@
 # TMDB API notes
 
-`Pons.Tmdb` retrieves TMDB v3 catalog metadata, artwork, people, recommendations and regional watch
-availability. Read-only change feeds support refreshing cached metadata.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Tmdb` retrieves TMDB v3 catalog metadata, artwork, people, recommendations and regional watch availability. Read-only change feeds support refreshing cached metadata.
 
 | Item | Value |
 | --- | --- |
-| API | REST v3, base path `/3` |
-| Documentation | OpenAPI `info.version: 3` and rolling developer reference |
+| API | REST v3 |
+| Base path | `/3` |
+| Documentation | OpenAPI info.version: 3 and rolling developer reference |
 | Last checked | 2026-12-12 |
+| Capability groups | `catalog.read`, `change-feeds.read` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -280,6 +283,7 @@ has additional JustWatch requirements. See the official references and the packa
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [v3 OpenAPI document](https://developer.themoviedb.org/openapi/tmdb-api.json)
 - [API reference](https://developer.themoviedb.org/reference/intro/getting-started)
 - [Application authentication](https://developer.themoviedb.org/docs/authentication-application)
@@ -290,3 +294,4 @@ has additional JustWatch requirements. See the official references and the packa
 - [Keyword movies and its replacement](https://developer.themoviedb.org/reference/keyword-movies)
 - [Movie watch providers and JustWatch attribution](https://developer.themoviedb.org/reference/movie-watch-providers)
 - [FAQ and attribution](https://developer.themoviedb.org/docs/faq)
+<!-- END GENERATED API REFERENCES -->

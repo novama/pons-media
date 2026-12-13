@@ -8,6 +8,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 - Add explicit queued-command cancellation with 409 refusal semantics and no automatic DELETE replay.
 - Add batch movie monitoring with complete identity preflight and one narrow confirmed write.
 - Add explicit single-movie monitoring with identity preflight and confirmed-state replies.

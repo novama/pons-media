@@ -1,14 +1,17 @@
 # Seerr API notes
 
-`Pons.Seerr` reads discovery, media availability, requests, user quotas and service profiles, and exposes
-explicit request and background-job management. Actions can trigger downloads, scans and notifications.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Seerr` reads discovery, media availability, requests, user quotas and service profiles, and exposes explicit request and background-job management. Actions can trigger downloads, scans and notifications.
 
 | Item | Value |
 | --- | --- |
-| API | v1 (`/api/v1`) |
-| Documentation | OpenAPI 3.0.2 document (`info.version: 1.0.0`) |
+| API | v1 |
+| Base path | `/api/v1` |
+| Documentation | OpenAPI 3.0.2 document (info.version: 1.0.0) |
 | Pinned release | Seerr v3.5.2 |
 | Last checked | 2026-12-12 |
+| Capability groups | `status.read`, `catalog.read`, `requests.read`, `requests.manage`, `users.read`, `profiles.read`, `jobs.read`, `jobs.run`, `jobs.cancel` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -181,8 +184,10 @@ every permission combination or every server-side request transition. Legacy Ove
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [Release-pinned OpenAPI document](https://github.com/seerr-team/seerr/blob/v3.5.2/seerr-api.yml)
 - [API-key settings](https://docs.seerr.dev/using-seerr/settings/general/)
+<!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
 
