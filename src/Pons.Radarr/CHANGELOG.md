@@ -1,21 +1,25 @@
 # Changelog
 
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 ## [Unreleased]
 
-- Add read-only collection listing, TMDb collection selection and single-collection reads with member/artwork models.
+## [1.1.0] - 2026-12-12
 
-- Add read-only queue status, queue details and history-since operations with typed filters.
-- Expose queue/history languages, custom formats and signed scores, plus queue protocol/added time and history cutoff state.
+### Added
 
-- Add read-only calendar, disk-space, custom-format and quality-definition operations with typed calendar filters.
-- Expose quality-profile custom-format scores and minimum upgrade scores, preserving negative scores.
-- Add calendar date/embedded-data fields and source-generated rule/storage models with extension-data preservation.
-- Add offline contract tests and package-consumer checks for the new reads.
+- First release, versioned 1.1.0 together with the other Pons packages.
+- Read-only Radarr client with validated options, the IRadarrClient interface and dependency-injection registration.
+- Movies and movie lookup, collections (all, by TMDb ID and single), files (per movie, single and batch) and embedded file metadata.
+- Queue status, details and filtered/sorted pages; history pages and history since a date; missing and cutoff-unmet
+  movies, with download diagnostics, languages, custom formats and signed scores.
+- Calendar with typed filters, disk space, custom formats, quality definitions, quality profiles with custom-format
+  and minimum upgrade scores, root folders, tags, system status and health.
+- Lazy async pagination with cancellation, bounded pages and explicit page-limit failures.
+- Source-generated JSON models that preserve additional response fields, and offline contract tests.
 
-- Document sampled read-only live checks against Radarr 7.0.3.10918 and their coverage limits.
+### Dependencies
 
-- Add typed file details, per-resource and batch file reads, and embedded file metadata.
-- Add missing and cutoff-unmet reads, filtered/sorted queue and history queries, and detailed download diagnostics.
-- Add lazy async pagination with cancellation, bounded pages and explicit page-limit failures.
-
-- Add the initial read-only Radarr client, validated options, interface and contract-fixture tests.
+- Pons.Http for shared URI validation, query construction and response-body reading.

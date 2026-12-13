@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
+### Breaking changes
+
+- The default HTTP handler no longer follows redirects, so API credentials stay on the selected host. A redirect
+  response now throws OpenSubtitlesException instead of being followed. Use the canonical API and file URLs; a
+  replacement primary handler must also disable redirects to keep this protection.
+
 ### Added
 
 - Add the IOpenSubtitlesClient interface and its dependency-injection registration.
@@ -30,8 +38,6 @@ All notable changes to this package are documented here. The format follows
 - Allow empty subtitle language selections (all languages) and searches without an identifier, matching
   the upstream optional query parameters. Validate identifiers, hashes, filter values and conversion
   settings before sending requests.
-- Disable automatic redirects in the default HTTP handler to keep API credentials on the selected host.
-  Redirect responses now surface as OpenSubtitlesException; custom primary handlers must preserve this policy.
 
 ## [1.0.2] - 2026-12-08
 

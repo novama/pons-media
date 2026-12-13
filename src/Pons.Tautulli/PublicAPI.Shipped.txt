@@ -1,1 +1,345 @@
 #nullable enable
+const Pons.Tautulli.TautulliClient.HttpClientName = "Pons.Tautulli" -> string!
+const Pons.Tautulli.TautulliOptions.SectionName = "Tautulli" -> string!
+override Pons.Tautulli.TautulliActivity.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliActivity.GetHashCode() -> int
+override Pons.Tautulli.TautulliActivity.ToString() -> string!
+override Pons.Tautulli.TautulliHistory.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliHistory.GetHashCode() -> int
+override Pons.Tautulli.TautulliHistory.ToString() -> string!
+override Pons.Tautulli.TautulliHistoryItem.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliHistoryItem.GetHashCode() -> int
+override Pons.Tautulli.TautulliHistoryItem.ToString() -> string!
+override Pons.Tautulli.TautulliHistoryQuery.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliHistoryQuery.GetHashCode() -> int
+override Pons.Tautulli.TautulliHistoryQuery.ToString() -> string!
+override Pons.Tautulli.TautulliLibrary.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliLibrary.GetHashCode() -> int
+override Pons.Tautulli.TautulliLibrary.ToString() -> string!
+override Pons.Tautulli.TautulliMediaItem.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliMediaItem.GetHashCode() -> int
+override Pons.Tautulli.TautulliMediaItem.ToString() -> string!
+override Pons.Tautulli.TautulliRecentlyAdded.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliRecentlyAdded.GetHashCode() -> int
+override Pons.Tautulli.TautulliRecentlyAdded.ToString() -> string!
+override Pons.Tautulli.TautulliServerInfo.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliServerInfo.GetHashCode() -> int
+override Pons.Tautulli.TautulliServerInfo.ToString() -> string!
+override Pons.Tautulli.TautulliSession.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliSession.GetHashCode() -> int
+override Pons.Tautulli.TautulliSession.ToString() -> string!
+override Pons.Tautulli.TautulliUser.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliUser.GetHashCode() -> int
+override Pons.Tautulli.TautulliUser.ToString() -> string!
+override Pons.Tautulli.TautulliWatchTimeStats.Equals(object? obj) -> bool
+override Pons.Tautulli.TautulliWatchTimeStats.GetHashCode() -> int
+override Pons.Tautulli.TautulliWatchTimeStats.ToString() -> string!
+Pons.Tautulli.ITautulliClient
+Pons.Tautulli.ITautulliClient.GetActivityAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliActivity!>!
+Pons.Tautulli.ITautulliClient.GetHistoryAsync(Pons.Tautulli.TautulliHistoryQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliHistory!>!
+Pons.Tautulli.ITautulliClient.GetLibrariesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliLibrary!>!>!
+Pons.Tautulli.ITautulliClient.GetLibraryWatchTimeStatsAsync(string! sectionId, int? days = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliWatchTimeStats!>!>!
+Pons.Tautulli.ITautulliClient.GetMetadataAsync(string! ratingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliMediaItem!>!
+Pons.Tautulli.ITautulliClient.GetRecentlyAddedAsync(int start = 0, int count = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliRecentlyAdded!>!
+Pons.Tautulli.ITautulliClient.GetServerInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliServerInfo!>!
+Pons.Tautulli.ITautulliClient.GetUsersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliUser!>!>!
+Pons.Tautulli.ITautulliClient.GetUserWatchTimeStatsAsync(string! userId, int? days = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliWatchTimeStats!>!>!
+Pons.Tautulli.TautulliActivity
+Pons.Tautulli.TautulliActivity.<Clone>$() -> Pons.Tautulli.TautulliActivity!
+Pons.Tautulli.TautulliActivity.DirectPlayCount.get -> int
+Pons.Tautulli.TautulliActivity.DirectPlayCount.init -> void
+Pons.Tautulli.TautulliActivity.DirectStreamCount.get -> int
+Pons.Tautulli.TautulliActivity.DirectStreamCount.init -> void
+Pons.Tautulli.TautulliActivity.Equals(Pons.Tautulli.TautulliActivity? other) -> bool
+Pons.Tautulli.TautulliActivity.LanBandwidth.get -> long
+Pons.Tautulli.TautulliActivity.LanBandwidth.init -> void
+Pons.Tautulli.TautulliActivity.Sessions.get -> System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliSession!>!
+Pons.Tautulli.TautulliActivity.Sessions.init -> void
+Pons.Tautulli.TautulliActivity.StreamCount.get -> int
+Pons.Tautulli.TautulliActivity.StreamCount.init -> void
+Pons.Tautulli.TautulliActivity.TautulliActivity() -> void
+Pons.Tautulli.TautulliActivity.TotalBandwidth.get -> long
+Pons.Tautulli.TautulliActivity.TotalBandwidth.init -> void
+Pons.Tautulli.TautulliActivity.TranscodeCount.get -> int
+Pons.Tautulli.TautulliActivity.TranscodeCount.init -> void
+Pons.Tautulli.TautulliActivity.WanBandwidth.get -> long
+Pons.Tautulli.TautulliActivity.WanBandwidth.init -> void
+Pons.Tautulli.TautulliClient
+Pons.Tautulli.TautulliClient.GetActivityAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliActivity!>!
+Pons.Tautulli.TautulliClient.GetHistoryAsync(Pons.Tautulli.TautulliHistoryQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliHistory!>!
+Pons.Tautulli.TautulliClient.GetLibrariesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliLibrary!>!>!
+Pons.Tautulli.TautulliClient.GetLibraryWatchTimeStatsAsync(string! sectionId, int? days = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliWatchTimeStats!>!>!
+Pons.Tautulli.TautulliClient.GetMetadataAsync(string! ratingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliMediaItem!>!
+Pons.Tautulli.TautulliClient.GetRecentlyAddedAsync(int start = 0, int count = 50, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliRecentlyAdded!>!
+Pons.Tautulli.TautulliClient.GetServerInfoAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Tautulli.TautulliServerInfo!>!
+Pons.Tautulli.TautulliClient.GetUsersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliUser!>!>!
+Pons.Tautulli.TautulliClient.GetUserWatchTimeStatsAsync(string! userId, int? days = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliWatchTimeStats!>!>!
+Pons.Tautulli.TautulliClient.TautulliClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Tautulli.TautulliOptions!>! options) -> void
+Pons.Tautulli.TautulliException
+Pons.Tautulli.TautulliException.StatusCode.get -> System.Net.HttpStatusCode?
+Pons.Tautulli.TautulliException.TautulliException() -> void
+Pons.Tautulli.TautulliException.TautulliException(string! message, System.Exception! innerException) -> void
+Pons.Tautulli.TautulliException.TautulliException(string! message) -> void
+Pons.Tautulli.TautulliException.TautulliException(System.Net.HttpStatusCode statusCode, string! message) -> void
+Pons.Tautulli.TautulliHistory
+Pons.Tautulli.TautulliHistory.<Clone>$() -> Pons.Tautulli.TautulliHistory!
+Pons.Tautulli.TautulliHistory.Data.get -> System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliHistoryItem!>!
+Pons.Tautulli.TautulliHistory.Data.init -> void
+Pons.Tautulli.TautulliHistory.Equals(Pons.Tautulli.TautulliHistory? other) -> bool
+Pons.Tautulli.TautulliHistory.FilterDuration.get -> string?
+Pons.Tautulli.TautulliHistory.FilterDuration.init -> void
+Pons.Tautulli.TautulliHistory.RecordsFiltered.get -> int
+Pons.Tautulli.TautulliHistory.RecordsFiltered.init -> void
+Pons.Tautulli.TautulliHistory.RecordsTotal.get -> int
+Pons.Tautulli.TautulliHistory.RecordsTotal.init -> void
+Pons.Tautulli.TautulliHistory.TautulliHistory() -> void
+Pons.Tautulli.TautulliHistory.TotalDuration.get -> string?
+Pons.Tautulli.TautulliHistory.TotalDuration.init -> void
+Pons.Tautulli.TautulliHistoryItem
+Pons.Tautulli.TautulliHistoryItem.<Clone>$() -> Pons.Tautulli.TautulliHistoryItem!
+Pons.Tautulli.TautulliHistoryItem.DateUnixSeconds.get -> long?
+Pons.Tautulli.TautulliHistoryItem.DateUnixSeconds.init -> void
+Pons.Tautulli.TautulliHistoryItem.Equals(Pons.Tautulli.TautulliHistoryItem? other) -> bool
+Pons.Tautulli.TautulliHistoryItem.FriendlyName.get -> string?
+Pons.Tautulli.TautulliHistoryItem.FriendlyName.init -> void
+Pons.Tautulli.TautulliHistoryItem.FullTitle.get -> string?
+Pons.Tautulli.TautulliHistoryItem.FullTitle.init -> void
+Pons.Tautulli.TautulliHistoryItem.GrandparentTitle.get -> string?
+Pons.Tautulli.TautulliHistoryItem.GrandparentTitle.init -> void
+Pons.Tautulli.TautulliHistoryItem.LibraryIsArchived.get -> bool?
+Pons.Tautulli.TautulliHistoryItem.LibraryIsArchived.init -> void
+Pons.Tautulli.TautulliHistoryItem.MediaType.get -> string?
+Pons.Tautulli.TautulliHistoryItem.MediaType.init -> void
+Pons.Tautulli.TautulliHistoryItem.Platform.get -> string?
+Pons.Tautulli.TautulliHistoryItem.Platform.init -> void
+Pons.Tautulli.TautulliHistoryItem.PlayDurationSeconds.get -> long?
+Pons.Tautulli.TautulliHistoryItem.PlayDurationSeconds.init -> void
+Pons.Tautulli.TautulliHistoryItem.Player.get -> string?
+Pons.Tautulli.TautulliHistoryItem.Player.init -> void
+Pons.Tautulli.TautulliHistoryItem.RatingKey.get -> string?
+Pons.Tautulli.TautulliHistoryItem.RatingKey.init -> void
+Pons.Tautulli.TautulliHistoryItem.RowId.get -> long?
+Pons.Tautulli.TautulliHistoryItem.RowId.init -> void
+Pons.Tautulli.TautulliHistoryItem.StartedUnixSeconds.get -> long?
+Pons.Tautulli.TautulliHistoryItem.StartedUnixSeconds.init -> void
+Pons.Tautulli.TautulliHistoryItem.StoppedUnixSeconds.get -> long?
+Pons.Tautulli.TautulliHistoryItem.StoppedUnixSeconds.init -> void
+Pons.Tautulli.TautulliHistoryItem.TautulliHistoryItem() -> void
+Pons.Tautulli.TautulliHistoryItem.Title.get -> string?
+Pons.Tautulli.TautulliHistoryItem.Title.init -> void
+Pons.Tautulli.TautulliHistoryItem.TranscodeDecision.get -> string?
+Pons.Tautulli.TautulliHistoryItem.TranscodeDecision.init -> void
+Pons.Tautulli.TautulliHistoryItem.User.get -> string?
+Pons.Tautulli.TautulliHistoryItem.User.init -> void
+Pons.Tautulli.TautulliHistoryItem.UserId.get -> string?
+Pons.Tautulli.TautulliHistoryItem.UserId.init -> void
+Pons.Tautulli.TautulliHistoryItem.UserIsArchived.get -> bool?
+Pons.Tautulli.TautulliHistoryItem.UserIsArchived.init -> void
+Pons.Tautulli.TautulliHistoryItem.WatchedStatus.get -> double?
+Pons.Tautulli.TautulliHistoryItem.WatchedStatus.init -> void
+Pons.Tautulli.TautulliHistoryQuery
+Pons.Tautulli.TautulliHistoryQuery.<Clone>$() -> Pons.Tautulli.TautulliHistoryQuery!
+Pons.Tautulli.TautulliHistoryQuery.Equals(Pons.Tautulli.TautulliHistoryQuery? other) -> bool
+Pons.Tautulli.TautulliHistoryQuery.Grouping.get -> bool?
+Pons.Tautulli.TautulliHistoryQuery.Grouping.init -> void
+Pons.Tautulli.TautulliHistoryQuery.IncludeActivity.get -> bool
+Pons.Tautulli.TautulliHistoryQuery.IncludeActivity.init -> void
+Pons.Tautulli.TautulliHistoryQuery.Length.get -> int
+Pons.Tautulli.TautulliHistoryQuery.Length.init -> void
+Pons.Tautulli.TautulliHistoryQuery.MediaType.get -> string?
+Pons.Tautulli.TautulliHistoryQuery.MediaType.init -> void
+Pons.Tautulli.TautulliHistoryQuery.RatingKey.get -> string?
+Pons.Tautulli.TautulliHistoryQuery.RatingKey.init -> void
+Pons.Tautulli.TautulliHistoryQuery.Search.get -> string?
+Pons.Tautulli.TautulliHistoryQuery.Search.init -> void
+Pons.Tautulli.TautulliHistoryQuery.SectionId.get -> string?
+Pons.Tautulli.TautulliHistoryQuery.SectionId.init -> void
+Pons.Tautulli.TautulliHistoryQuery.Start.get -> int
+Pons.Tautulli.TautulliHistoryQuery.Start.init -> void
+Pons.Tautulli.TautulliHistoryQuery.TautulliHistoryQuery() -> void
+Pons.Tautulli.TautulliHistoryQuery.UserId.get -> string?
+Pons.Tautulli.TautulliHistoryQuery.UserId.init -> void
+Pons.Tautulli.TautulliLibrary
+Pons.Tautulli.TautulliLibrary.<Clone>$() -> Pons.Tautulli.TautulliLibrary!
+Pons.Tautulli.TautulliLibrary.ChildCount.get -> long?
+Pons.Tautulli.TautulliLibrary.ChildCount.init -> void
+Pons.Tautulli.TautulliLibrary.Count.get -> long?
+Pons.Tautulli.TautulliLibrary.Count.init -> void
+Pons.Tautulli.TautulliLibrary.Equals(Pons.Tautulli.TautulliLibrary? other) -> bool
+Pons.Tautulli.TautulliLibrary.IsActive.get -> bool?
+Pons.Tautulli.TautulliLibrary.IsActive.init -> void
+Pons.Tautulli.TautulliLibrary.ParentCount.get -> long?
+Pons.Tautulli.TautulliLibrary.ParentCount.init -> void
+Pons.Tautulli.TautulliLibrary.SectionId.get -> string?
+Pons.Tautulli.TautulliLibrary.SectionId.init -> void
+Pons.Tautulli.TautulliLibrary.SectionName.get -> string?
+Pons.Tautulli.TautulliLibrary.SectionName.init -> void
+Pons.Tautulli.TautulliLibrary.SectionType.get -> string?
+Pons.Tautulli.TautulliLibrary.SectionType.init -> void
+Pons.Tautulli.TautulliLibrary.TautulliLibrary() -> void
+Pons.Tautulli.TautulliMediaItem
+Pons.Tautulli.TautulliMediaItem.<Clone>$() -> Pons.Tautulli.TautulliMediaItem!
+Pons.Tautulli.TautulliMediaItem.AddedAt.get -> string?
+Pons.Tautulli.TautulliMediaItem.AddedAt.init -> void
+Pons.Tautulli.TautulliMediaItem.DurationMilliseconds.get -> long?
+Pons.Tautulli.TautulliMediaItem.DurationMilliseconds.init -> void
+Pons.Tautulli.TautulliMediaItem.Equals(Pons.Tautulli.TautulliMediaItem? other) -> bool
+Pons.Tautulli.TautulliMediaItem.FullTitle.get -> string?
+Pons.Tautulli.TautulliMediaItem.FullTitle.init -> void
+Pons.Tautulli.TautulliMediaItem.Genres.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tautulli.TautulliMediaItem.Genres.init -> void
+Pons.Tautulli.TautulliMediaItem.GrandparentRatingKey.get -> string?
+Pons.Tautulli.TautulliMediaItem.GrandparentRatingKey.init -> void
+Pons.Tautulli.TautulliMediaItem.GrandparentTitle.get -> string?
+Pons.Tautulli.TautulliMediaItem.GrandparentTitle.init -> void
+Pons.Tautulli.TautulliMediaItem.Guids.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tautulli.TautulliMediaItem.Guids.init -> void
+Pons.Tautulli.TautulliMediaItem.LibraryName.get -> string?
+Pons.Tautulli.TautulliMediaItem.LibraryName.init -> void
+Pons.Tautulli.TautulliMediaItem.MediaType.get -> string?
+Pons.Tautulli.TautulliMediaItem.MediaType.init -> void
+Pons.Tautulli.TautulliMediaItem.ParentRatingKey.get -> string?
+Pons.Tautulli.TautulliMediaItem.ParentRatingKey.init -> void
+Pons.Tautulli.TautulliMediaItem.RatingKey.get -> string?
+Pons.Tautulli.TautulliMediaItem.RatingKey.init -> void
+Pons.Tautulli.TautulliMediaItem.SectionId.get -> string?
+Pons.Tautulli.TautulliMediaItem.SectionId.init -> void
+Pons.Tautulli.TautulliMediaItem.Summary.get -> string?
+Pons.Tautulli.TautulliMediaItem.Summary.init -> void
+Pons.Tautulli.TautulliMediaItem.TautulliMediaItem() -> void
+Pons.Tautulli.TautulliMediaItem.Thumb.get -> string?
+Pons.Tautulli.TautulliMediaItem.Thumb.init -> void
+Pons.Tautulli.TautulliMediaItem.Title.get -> string?
+Pons.Tautulli.TautulliMediaItem.Title.init -> void
+Pons.Tautulli.TautulliMediaItem.Year.get -> string?
+Pons.Tautulli.TautulliMediaItem.Year.init -> void
+Pons.Tautulli.TautulliOptions
+Pons.Tautulli.TautulliOptions.ApiKey.get -> string!
+Pons.Tautulli.TautulliOptions.ApiKey.set -> void
+Pons.Tautulli.TautulliOptions.BaseAddress.get -> System.Uri?
+Pons.Tautulli.TautulliOptions.BaseAddress.set -> void
+Pons.Tautulli.TautulliOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.Tautulli.TautulliOptions.ResponseBodyTimeout.set -> void
+Pons.Tautulli.TautulliOptions.TautulliOptions() -> void
+Pons.Tautulli.TautulliRecentlyAdded
+Pons.Tautulli.TautulliRecentlyAdded.<Clone>$() -> Pons.Tautulli.TautulliRecentlyAdded!
+Pons.Tautulli.TautulliRecentlyAdded.Equals(Pons.Tautulli.TautulliRecentlyAdded? other) -> bool
+Pons.Tautulli.TautulliRecentlyAdded.Items.get -> System.Collections.Generic.IReadOnlyList<Pons.Tautulli.TautulliMediaItem!>!
+Pons.Tautulli.TautulliRecentlyAdded.Items.init -> void
+Pons.Tautulli.TautulliRecentlyAdded.TautulliRecentlyAdded() -> void
+Pons.Tautulli.TautulliServerInfo
+Pons.Tautulli.TautulliServerInfo.<Clone>$() -> Pons.Tautulli.TautulliServerInfo!
+Pons.Tautulli.TautulliServerInfo.Branch.get -> string?
+Pons.Tautulli.TautulliServerInfo.Branch.init -> void
+Pons.Tautulli.TautulliServerInfo.Commit.get -> string?
+Pons.Tautulli.TautulliServerInfo.Commit.init -> void
+Pons.Tautulli.TautulliServerInfo.Equals(Pons.Tautulli.TautulliServerInfo? other) -> bool
+Pons.Tautulli.TautulliServerInfo.InstallType.get -> string?
+Pons.Tautulli.TautulliServerInfo.InstallType.init -> void
+Pons.Tautulli.TautulliServerInfo.Platform.get -> string?
+Pons.Tautulli.TautulliServerInfo.Platform.init -> void
+Pons.Tautulli.TautulliServerInfo.PlatformRelease.get -> string?
+Pons.Tautulli.TautulliServerInfo.PlatformRelease.init -> void
+Pons.Tautulli.TautulliServerInfo.PythonVersion.get -> string?
+Pons.Tautulli.TautulliServerInfo.PythonVersion.init -> void
+Pons.Tautulli.TautulliServerInfo.TautulliServerInfo() -> void
+Pons.Tautulli.TautulliServerInfo.Version.get -> string?
+Pons.Tautulli.TautulliServerInfo.Version.init -> void
+Pons.Tautulli.TautulliServiceCollectionExtensions
+Pons.Tautulli.TautulliServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Pons.Tautulli.TautulliServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTautulli(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Tautulli.TautulliServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTautulli(System.Action<Pons.Tautulli.TautulliOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Tautulli.TautulliSession
+Pons.Tautulli.TautulliSession.<Clone>$() -> Pons.Tautulli.TautulliSession!
+Pons.Tautulli.TautulliSession.Bandwidth.get -> long?
+Pons.Tautulli.TautulliSession.Bandwidth.init -> void
+Pons.Tautulli.TautulliSession.DurationMilliseconds.get -> long?
+Pons.Tautulli.TautulliSession.DurationMilliseconds.init -> void
+Pons.Tautulli.TautulliSession.Equals(Pons.Tautulli.TautulliSession? other) -> bool
+Pons.Tautulli.TautulliSession.FriendlyName.get -> string?
+Pons.Tautulli.TautulliSession.FriendlyName.init -> void
+Pons.Tautulli.TautulliSession.FullTitle.get -> string?
+Pons.Tautulli.TautulliSession.FullTitle.init -> void
+Pons.Tautulli.TautulliSession.GrandparentTitle.get -> string?
+Pons.Tautulli.TautulliSession.GrandparentTitle.init -> void
+Pons.Tautulli.TautulliSession.MediaType.get -> string?
+Pons.Tautulli.TautulliSession.MediaType.init -> void
+Pons.Tautulli.TautulliSession.Platform.get -> string?
+Pons.Tautulli.TautulliSession.Platform.init -> void
+Pons.Tautulli.TautulliSession.Player.get -> string?
+Pons.Tautulli.TautulliSession.Player.init -> void
+Pons.Tautulli.TautulliSession.RatingKey.get -> string?
+Pons.Tautulli.TautulliSession.RatingKey.init -> void
+Pons.Tautulli.TautulliSession.SessionId.get -> string?
+Pons.Tautulli.TautulliSession.SessionId.init -> void
+Pons.Tautulli.TautulliSession.SessionKey.get -> string?
+Pons.Tautulli.TautulliSession.SessionKey.init -> void
+Pons.Tautulli.TautulliSession.State.get -> string?
+Pons.Tautulli.TautulliSession.State.init -> void
+Pons.Tautulli.TautulliSession.TautulliSession() -> void
+Pons.Tautulli.TautulliSession.Title.get -> string?
+Pons.Tautulli.TautulliSession.Title.init -> void
+Pons.Tautulli.TautulliSession.TranscodeDecision.get -> string?
+Pons.Tautulli.TautulliSession.TranscodeDecision.init -> void
+Pons.Tautulli.TautulliSession.User.get -> string?
+Pons.Tautulli.TautulliSession.User.init -> void
+Pons.Tautulli.TautulliSession.UserId.get -> string?
+Pons.Tautulli.TautulliSession.UserId.init -> void
+Pons.Tautulli.TautulliSession.ViewOffsetMilliseconds.get -> long?
+Pons.Tautulli.TautulliSession.ViewOffsetMilliseconds.init -> void
+Pons.Tautulli.TautulliUser
+Pons.Tautulli.TautulliUser.<Clone>$() -> Pons.Tautulli.TautulliUser!
+Pons.Tautulli.TautulliUser.Email.get -> string?
+Pons.Tautulli.TautulliUser.Email.init -> void
+Pons.Tautulli.TautulliUser.Equals(Pons.Tautulli.TautulliUser? other) -> bool
+Pons.Tautulli.TautulliUser.IsActive.get -> bool?
+Pons.Tautulli.TautulliUser.IsActive.init -> void
+Pons.Tautulli.TautulliUser.IsAdmin.get -> bool?
+Pons.Tautulli.TautulliUser.IsAdmin.init -> void
+Pons.Tautulli.TautulliUser.IsArchived.get -> bool?
+Pons.Tautulli.TautulliUser.IsArchived.init -> void
+Pons.Tautulli.TautulliUser.IsHomeUser.get -> bool?
+Pons.Tautulli.TautulliUser.IsHomeUser.init -> void
+Pons.Tautulli.TautulliUser.SharedLibraries.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Tautulli.TautulliUser.SharedLibraries.init -> void
+Pons.Tautulli.TautulliUser.TautulliUser() -> void
+Pons.Tautulli.TautulliUser.Thumb.get -> string?
+Pons.Tautulli.TautulliUser.Thumb.init -> void
+Pons.Tautulli.TautulliUser.UserId.get -> string?
+Pons.Tautulli.TautulliUser.UserId.init -> void
+Pons.Tautulli.TautulliUser.Username.get -> string?
+Pons.Tautulli.TautulliUser.Username.init -> void
+Pons.Tautulli.TautulliWatchTimeStats
+Pons.Tautulli.TautulliWatchTimeStats.<Clone>$() -> Pons.Tautulli.TautulliWatchTimeStats!
+Pons.Tautulli.TautulliWatchTimeStats.Equals(Pons.Tautulli.TautulliWatchTimeStats? other) -> bool
+Pons.Tautulli.TautulliWatchTimeStats.QueryDays.get -> int
+Pons.Tautulli.TautulliWatchTimeStats.QueryDays.init -> void
+Pons.Tautulli.TautulliWatchTimeStats.TautulliWatchTimeStats() -> void
+Pons.Tautulli.TautulliWatchTimeStats.TotalPlays.get -> long
+Pons.Tautulli.TautulliWatchTimeStats.TotalPlays.init -> void
+Pons.Tautulli.TautulliWatchTimeStats.TotalTimeSeconds.get -> long
+Pons.Tautulli.TautulliWatchTimeStats.TotalTimeSeconds.init -> void
+static Pons.Tautulli.TautulliActivity.operator !=(Pons.Tautulli.TautulliActivity? left, Pons.Tautulli.TautulliActivity? right) -> bool
+static Pons.Tautulli.TautulliActivity.operator ==(Pons.Tautulli.TautulliActivity? left, Pons.Tautulli.TautulliActivity? right) -> bool
+static Pons.Tautulli.TautulliHistory.operator !=(Pons.Tautulli.TautulliHistory? left, Pons.Tautulli.TautulliHistory? right) -> bool
+static Pons.Tautulli.TautulliHistory.operator ==(Pons.Tautulli.TautulliHistory? left, Pons.Tautulli.TautulliHistory? right) -> bool
+static Pons.Tautulli.TautulliHistoryItem.operator !=(Pons.Tautulli.TautulliHistoryItem? left, Pons.Tautulli.TautulliHistoryItem? right) -> bool
+static Pons.Tautulli.TautulliHistoryItem.operator ==(Pons.Tautulli.TautulliHistoryItem? left, Pons.Tautulli.TautulliHistoryItem? right) -> bool
+static Pons.Tautulli.TautulliHistoryQuery.operator !=(Pons.Tautulli.TautulliHistoryQuery? left, Pons.Tautulli.TautulliHistoryQuery? right) -> bool
+static Pons.Tautulli.TautulliHistoryQuery.operator ==(Pons.Tautulli.TautulliHistoryQuery? left, Pons.Tautulli.TautulliHistoryQuery? right) -> bool
+static Pons.Tautulli.TautulliLibrary.operator !=(Pons.Tautulli.TautulliLibrary? left, Pons.Tautulli.TautulliLibrary? right) -> bool
+static Pons.Tautulli.TautulliLibrary.operator ==(Pons.Tautulli.TautulliLibrary? left, Pons.Tautulli.TautulliLibrary? right) -> bool
+static Pons.Tautulli.TautulliMediaItem.operator !=(Pons.Tautulli.TautulliMediaItem? left, Pons.Tautulli.TautulliMediaItem? right) -> bool
+static Pons.Tautulli.TautulliMediaItem.operator ==(Pons.Tautulli.TautulliMediaItem? left, Pons.Tautulli.TautulliMediaItem? right) -> bool
+static Pons.Tautulli.TautulliRecentlyAdded.operator !=(Pons.Tautulli.TautulliRecentlyAdded? left, Pons.Tautulli.TautulliRecentlyAdded? right) -> bool
+static Pons.Tautulli.TautulliRecentlyAdded.operator ==(Pons.Tautulli.TautulliRecentlyAdded? left, Pons.Tautulli.TautulliRecentlyAdded? right) -> bool
+static Pons.Tautulli.TautulliServerInfo.operator !=(Pons.Tautulli.TautulliServerInfo? left, Pons.Tautulli.TautulliServerInfo? right) -> bool
+static Pons.Tautulli.TautulliServerInfo.operator ==(Pons.Tautulli.TautulliServerInfo? left, Pons.Tautulli.TautulliServerInfo? right) -> bool
+static Pons.Tautulli.TautulliServiceCollectionExtensions.AddTautulli(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Tautulli.TautulliServiceCollectionExtensions.AddTautulli(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Tautulli.TautulliOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Tautulli.TautulliSession.operator !=(Pons.Tautulli.TautulliSession? left, Pons.Tautulli.TautulliSession? right) -> bool
+static Pons.Tautulli.TautulliSession.operator ==(Pons.Tautulli.TautulliSession? left, Pons.Tautulli.TautulliSession? right) -> bool
+static Pons.Tautulli.TautulliUser.operator !=(Pons.Tautulli.TautulliUser? left, Pons.Tautulli.TautulliUser? right) -> bool
+static Pons.Tautulli.TautulliUser.operator ==(Pons.Tautulli.TautulliUser? left, Pons.Tautulli.TautulliUser? right) -> bool
+static Pons.Tautulli.TautulliWatchTimeStats.operator !=(Pons.Tautulli.TautulliWatchTimeStats? left, Pons.Tautulli.TautulliWatchTimeStats? right) -> bool
+static Pons.Tautulli.TautulliWatchTimeStats.operator ==(Pons.Tautulli.TautulliWatchTimeStats? left, Pons.Tautulli.TautulliWatchTimeStats? right) -> bool

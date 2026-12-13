@@ -1,12 +1,21 @@
 # Changelog
 
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 ## [Unreleased]
 
-- Document sampled read-only live checks against Tautulli v2.19.1 and their coverage limits.
+## [1.1.0] - 2026-12-12
 
 ### Added
 
+- First release, versioned 1.1.0 together with the other Pons packages.
 - Read-only Tautulli API v2 client: server information, current activity, libraries, users,
   paged history, recently added media, item metadata and library/user watch-time statistics.
-- Validated options, dependency injection, provider interface, source-generated JSON and Pons.Http composition.
+- Validated options, dependency injection, provider interface and source-generated JSON.
 - Header-only API-key authentication, explicit safe commands, bounded paging and offline contract tests.
+
+### Dependencies
+
+- Pons.Http for shared URI validation, query construction and response-body reading.

@@ -1,1 +1,18 @@
 #nullable enable
+Pons.Http.HttpApiResponse<T>
+Pons.Http.HttpApiResponse<T>.IsSuccessStatusCode.get -> bool
+Pons.Http.HttpApiResponse<T>.StatusCode.get -> System.Net.HttpStatusCode
+Pons.Http.HttpApiResponse<T>.Value.get -> T?
+Pons.Http.HttpApiUri
+Pons.Http.HttpApiValidation
+Pons.Http.HttpResponseReader
+Pons.Http.JsonHttpTransport
+Pons.Http.JsonHttpTransport.JsonHttpTransport(System.Net.Http.HttpClient! httpClient) -> void
+Pons.Http.JsonHttpTransport.SendAsync<T>(System.Net.Http.HttpRequestMessage! request, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T!>! typeInfo, System.TimeSpan responseBodyTimeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Http.HttpApiResponse<T!>!>!
+static Pons.Http.HttpApiUri.WithQuery(string! path, params System.Collections.Generic.KeyValuePair<string!, string?>[]! parameters) -> string!
+static Pons.Http.HttpApiUri.WithTrailingSlash(System.Uri! address) -> System.Uri!
+static Pons.Http.HttpApiValidation.IsValidBaseAddress(System.Uri? address) -> bool
+static Pons.Http.HttpApiValidation.IsValidRequestInterval(System.TimeSpan interval) -> bool
+static Pons.Http.HttpApiValidation.IsValidTimeout(System.TimeSpan timeout) -> bool
+static Pons.Http.HttpResponseReader.ReadBytesAsync(System.Net.Http.HttpResponseMessage! response, int maximumBytes, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+static Pons.Http.HttpResponseReader.ReadJsonAsync<T>(System.Net.Http.HttpResponseMessage! response, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! typeInfo, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<T?>!
