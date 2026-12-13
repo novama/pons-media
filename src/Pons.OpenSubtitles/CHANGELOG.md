@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Package compatibility validation now uses the published 1.1.0 package as its baseline.
+
 ## [1.1.0] - 2026-12-12
 
 ### Breaking changes
