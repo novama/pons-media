@@ -8,7 +8,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
-- Package compatibility validation now uses the published 1.1.0 package as its baseline.
+- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 
 ## [1.1.0] - 2026-12-12
 

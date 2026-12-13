@@ -43,13 +43,15 @@ from HTTP pipeline deadlines. Callers own supplied HttpClient instances and requ
 
 Existing public members and behavior are retained. Adding provider interfaces is additive. The existing
 packages acquire a transitive Pons.Http dependency; applications still install only the provider they use.
-PublicAPI files track new members; package validation compares existing clients against 1.1.0.
+PublicAPI files track new members; package validation remains enabled for all packages.
 The handoff/job batch intentionally adds required operations to the published Radarr, Sonarr, Bazarr
 and Seerr interfaces. This requires custom implementations to add those members. The maintainer confirmed
 there are no external consumers to migrate. Keep these operations as required contracts rather than adding
-unsupported default implementations. Per-package CompatibilitySuppressions.xml files acknowledge only
-these exact CP0006 additions against 1.1.0; all other compatibility checks remain enabled. Review and
-remove obsolete entries when advancing the baseline after release.
+unsupported default implementations. The maintainer approved an intentional API reset: remove the 1.1.0
+compatibility baselines and their suppression files while retaining package validation. The replacement
+release will establish the new supported contract. After publication, set each package's baseline to its
+replacement version so future releases are checked against that contract. Deprecating 1.1.0 is a separate
+publication action; it does not change the compatibility of these interface additions.
 Offline fixture tests verify routes and selected fields, with separate streamed-body cancellation tests.
 The packed consumer restores all packages from an isolated local feed. These checks do not establish
 live-server compatibility; fixtures for the new clients are authored from pinned upstream contracts.
