@@ -18,6 +18,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
+- Clarify ambiguous catalog 500 responses and latency; retain and test the default GET retry policy.
 - Expand the provider interface with the new operations; custom implementations must implement these members.
 - Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 

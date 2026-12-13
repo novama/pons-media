@@ -19,7 +19,8 @@ state, personal ratings, favorites, watchlists, list editing and API v4 are outs
 How it works:
 
 - Built on `IHttpClientFactory` with the standard resilience pipeline of `Microsoft.Extensions.Http.Resilience`
-  (Polly): retries with backoff on 429, 5xx and timeouts, a circuit breaker, timeouts per attempt and in total.
+  (Polly): GET reads retry with backoff on 429, 5xx and timeouts, with a circuit breaker and attempt/total timeouts.
+  Unsafe HTTP methods are excluded from automatic retries; the client exposes only GET operations.
 - `System.Text.Json` source generation: no reflection over the models.
 - Authenticated with the application's API Read Access Token (Bearer). All operations send GET requests.
 - Existing convenience methods preserve their missing-resource behavior. New explicit operations, including

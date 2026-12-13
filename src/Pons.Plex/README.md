@@ -15,7 +15,9 @@ A small, resilient client for the [Plex Media Server API](https://developer.plex
 How it works:
 
 - Built on `IHttpClientFactory` with the standard resilience pipeline of `Microsoft.Extensions.Http.Resilience`
-  (Polly): retries with backoff on 429, 5xx and timeouts, a circuit breaker, timeouts per attempt and in total.
+  (Polly): transient reads retry with backoff on 429, 5xx and timeouts; circuit breaking and attempt/total timeouts
+  still apply. Mutations are not automatically retried. A section scan falls back from POST to GET only after
+  HTTP 405; this legacy GET submits work and is explicitly non-retryable in the default pipeline.
 - Asks for JSON, sends the token and the client identification headers (`X-Plex-Client-Identifier`,
   `X-Plex-Product`, `X-Plex-Version`) with every request.
 - `System.Text.Json` source generation: no reflection over the models.

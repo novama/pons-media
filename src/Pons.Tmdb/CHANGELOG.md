@@ -14,6 +14,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
+- Clarify that default transient retries apply to GET reads, with unsafe HTTP methods excluded.
 - Disable unsafe-method retries in the default HTTP pipeline while retaining transient read retries.
 - Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 

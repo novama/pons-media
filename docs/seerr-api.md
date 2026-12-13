@@ -157,6 +157,17 @@ TMDb outage. Missing requests and users do answer 404 (`Request not found.`, `Us
 null (Observed). A successful mutation requiring JSON must return a non-null response; the
 delete method handles the documented empty 204 response without attempting JSON deserialization.
 
+These generic catalog 500 responses retain the default transient GET retry policy. The client does not
+interpret their message as proof of not-found, or disable 500 retries for by-ID reads: an upstream outage
+can produce the same response and recover on a later attempt. Actual HTTP 404 still returns null without
+retrying a single-resource lookup. Repeated 500s remain HTTP failures, including the HttpFailure diagnostic
+outcome. Error bodies are not inspected to decide this policy.
+
+Retries add latency. Elapsed time depends on backoff, jitter, server response timing and the application's
+resilience/deadline settings; it is not a fixed duration. Latency-sensitive applications can supply an
+appropriate caller deadline or customize the named Seerr pipeline (`SeerrClient.HttpClientName`). Faster
+failure does not make an ambiguous 500 equivalent to not-found.
+
 Malformed JSON and missing required root values throw SeerrException. Provider exception messages
 exclude raw bodies, keys and query/body values. Network errors and cancellation retain their .NET
 types. The factory-managed standard resilience handler may retry GET failures, but automatic retries

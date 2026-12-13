@@ -47,6 +47,11 @@ Endpoint: `GET /library/sections/all`.
 | A section that does not exist gets 404 | Observed |
 | `PUT /library/metadata/{ratingKey}/refresh` refreshes one item's metadata; 200 with an empty body | Official; Observed |
 
+The client attempts a section scan with POST, then falls back once to GET only after HTTP 405. The GET
+fallback remains a mutation and carries an internal non-retryable marker honored by the default pipeline,
+including after network failures and timeouts. Ordinary GET reads retain transient retries. A failure after
+dispatch does not establish that the scan was rejected or undone; replacement pipelines own their policy.
+
 ### Items
 
 | Fact | Evidence |

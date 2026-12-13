@@ -212,7 +212,8 @@ public sealed partial class PlexClient : IPlexClient
         where T : class
     {
         var endpoint = "/" + path.Split('?')[0];
-        using var response = await SendRawAsync(method, path, cancellationToken).ConfigureAwait(false);
+        using var response = await SendRawAsync(method, path, method != HttpMethod.Get, cancellationToken)
+            .ConfigureAwait(false);
         var answer = response;
         HttpResponseMessage? retried = null;
         try
@@ -220,7 +221,7 @@ public sealed partial class PlexClient : IPlexClient
             if (getWhenNotAllowed && response.StatusCode == HttpStatusCode.MethodNotAllowed)
             {
                 // Servers older than the published API document take GET for this call.
-                retried = await SendRawAsync(HttpMethod.Get, path, cancellationToken).ConfigureAwait(false);
+                retried = await SendRawAsync(HttpMethod.Get, path, true, cancellationToken).ConfigureAwait(false);
                 answer = retried;
             }
 
@@ -259,13 +260,17 @@ public sealed partial class PlexClient : IPlexClient
         }
     }
 
-    private async Task<HttpResponseMessage> SendRawAsync(HttpMethod method, string path,
+    private async Task<HttpResponseMessage> SendRawAsync(HttpMethod method, string path, bool mutatesState,
         CancellationToken cancellationToken)
     {
         var baseAddress = _options.BaseAddress ?? throw new InvalidOperationException("PlexOptions.BaseAddress is not set.");
         baseAddress = HttpApiUri.WithTrailingSlash(baseAddress);
 
         using var request = new HttpRequestMessage(method, new Uri(baseAddress, path));
+        if (mutatesState)
+        {
+            request.Options.Set(PlexRequestOptions.MutatesState, true);
+        }
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         request.Headers.Add("X-Plex-Token", _options.Token);
         request.Headers.Add("X-Plex-Client-Identifier", _options.ClientIdentifier);

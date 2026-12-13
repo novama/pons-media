@@ -3,7 +3,9 @@
 Pons emits one Debug completion event per logical asynchronous operation. It adds no Information,
 Warning or Error events, quota alerts, header/body dumps or per-attempt logs. Applications choose
 logging providers and filters. At the usual Information threshold, Pons operation logging is quiet.
-HTTP/resilience components retain their own independent telemetry and configuration.
+HTTP/resilience components retain their own independent telemetry and configuration. In particular,
+Polly emits an Information event for successful HTTP attempts, even when no retry occurs. Wiring a
+logging provider at Information can therefore produce per-attempt logs despite Pons itself being quiet.
 
 ## Enable diagnostic logging
 
@@ -16,11 +18,47 @@ For example, enable only Radarr operation logs in the application's logging conf
   "Logging": {
     "LogLevel": {
       "Default": "Information",
-      "Pons.Radarr": "Debug"
+      "Pons.Radarr": "Debug",
+      "Polly": "Warning"
     }
   }
 }
 ```
+
+The `Polly` filter is an application-wide choice for that logging category, not a filter installed by
+Pons. It suppresses healthy-attempt Information events while retaining Warning/Error events. With the
+currently pinned Polly 8.4.2 defaults:
+
+| Event | Level | Retained by Warning filter? |
+| --- | --- | --- |
+| Successful execution attempt | Information | No |
+| OnRetry | Warning | Yes |
+| OnCircuitOpened | Error | Yes |
+| OnCircuitHalfOpened | Warning | Yes |
+| OnCircuitClosed | Information | No |
+
+This filter intentionally hides circuit recovery/closed notifications; it does not retain every
+circuit transition. Failed-attempt events can also be Warning/Error. Applications that customize Polly
+telemetry severity should adjust filters accordingly.
+
+For an application that configures Serilog from `appsettings.json`, the equivalent provider configuration is:
+
+```json
+{
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Pons.Radarr": "Debug",
+        "Polly": "Warning"
+      }
+    }
+  }
+}
+```
+
+Use the configuration section consumed by the application's logging setup. Serilog and its configuration
+integration belong to the application; Pons neither references them nor configures its providers.
 
 The category is the concrete client type, such as `Pons.Radarr.RadarrClient`. The package prefix filters
 that category. Use `Pons` to include all clients. Applications still need a logging provider to collect
@@ -121,8 +159,10 @@ dependencies or enable header/body logging. Because named Pons clients remove fa
 configure the desired client logging and verify registration ordering and redaction in the application.
 
 All eight default registrations disable retries for POST, PUT, PATCH, DELETE and CONNECT while keeping
-transient read retries. Plex scan submission, metadata refresh and queued scan cancellation therefore
-do not receive automatic transient retries. Tautulli exposes only an allowlist of read commands, since
+transient read retries. Plex scan submission, metadata refresh and scan cancellation do not receive
+automatic transient retries. A section scan can fall back from POST to GET only after HTTP 405; that
+legacy GET still submits work, so it is explicitly marked non-retryable by the default Plex pipeline.
+Ordinary Plex GET reads retain transient retries. Tautulli exposes only an allowlist of read commands, since
 its upstream API also has mutating GET commands. These restrictions apply to the default registration;
 applications supplying a replacement handler/pipeline own its policy. Body parsing/partial-read failures
 are not replayed by the client. OpenSubtitles retains its explicit one-time token renewal after a rejected
@@ -149,3 +189,5 @@ Only enabled listeners/loggers cause operation recording; enumeration checks ena
 - [Extended HTTP logging and redaction setup](https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-logging)
 - [HTTP resilience and unsafe-method retries](https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience)
 - [ActivitySource instrumentation](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/distributed-tracing-instrumentation-walkthroughs)
+- [Polly retry telemetry](https://www.pollydocs.org/strategies/retry.html#telemetry)
+- [Polly 8.4.2 circuit-transition levels](https://github.com/App-vNext/Polly/blob/8.4.2/src/Polly.Core/CircuitBreaker/Controller/CircuitStateController.cs)

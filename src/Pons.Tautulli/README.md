@@ -72,6 +72,9 @@ Status/media-type strings preserve future values.
 [Official API documentation](https://docs.tautulli.com/api-reference) ·
 [Pinned command implementation](https://github.com/Tautulli/Tautulli/blob/v2.19.2/plexpy/webserve.py)
 
+Default transient retries apply to exposed read commands. Unsafe HTTP methods are not automatically
+retried; upstream mutating GET commands are not exposed by this client.
+
 ## Local About metadata
 
 Read `TautulliClientInfo.About` without configuring a client or making a network request:
