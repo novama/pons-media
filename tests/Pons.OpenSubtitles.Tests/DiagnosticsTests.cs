@@ -8,8 +8,10 @@ namespace Pons.OpenSubtitles.Tests;
 
 public sealed class DiagnosticsTests : ClientDiagnosticsContract
 {
-    [Fact]
-    public async Task LoginRejection_RecordsOnlyTheOuterOperationWithoutCredentialsOrException()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LoginRejection_RecordsOnlyTheOuterOperationWithoutCredentialsOrException(bool useStandardResilience)
     {
         using var root = new Activity("test-root").Start();
         var stopped = new ConcurrentQueue<Activity>();
@@ -21,7 +23,7 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
         {
             options.Username = PrivateValue;
             options.Password = PrivateValue;
-        }));
+        }), useStandardResilience: useStandardResilience);
 
         var error = await Should.ThrowAsync<OpenSubtitlesException>(() => Invoke(services, Token));
 
@@ -31,8 +33,10 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
         AssertSpan(stopped, root, Operation, "HttpFailure");
     }
 
-    [Fact]
-    public async Task AuthenticationRenewal_IsIncludedInOneLogicalOperation()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AuthenticationRenewal_IsIncludedInOneLogicalOperation(bool useStandardResilience)
     {
         using var root = new Activity("test-root").Start();
         var stopped = new ConcurrentQueue<Activity>();
@@ -49,7 +53,7 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
         {
             options.Username = PrivateValue;
             options.Password = PrivateValue;
-        }));
+        }), useStandardResilience: useStandardResilience);
 
         await Invoke(services, Token);
 
@@ -64,6 +68,8 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
     protected override string ResponseJson => "{\"page\":1,\"total_pages\":1,\"total_count\":0,\"data\":[]}";
     protected override Type ClientType => typeof(OpenSubtitlesClient);
     protected override void Register(IServiceCollection services) => services.AddOpenSubtitles(o => { o.ApiKey = PrivateValue; o.UserAgent = PrivateValue + "/1"; o.MinRequestInterval = TimeSpan.Zero; });
+    protected override void RegisterWithoutResilience(IServiceCollection services) =>
+        services.AddOpenSubtitles(o => { o.ApiKey = PrivateValue; o.UserAgent = PrivateValue + "/1"; o.MinRequestInterval = TimeSpan.Zero; }, registration => registration.UseStandardResilience = false);
     protected override void ConfigureBodyTimeout(IServiceCollection services, TimeSpan timeout) =>
         services.Configure<OpenSubtitlesOptions>(options => options.ResponseBodyTimeout = timeout);
     protected override Task Invoke(IServiceProvider services, CancellationToken cancellationToken) =>

@@ -30,6 +30,14 @@ Pons.Seerr.SeerrJob.Running.init -> void
 Pons.Seerr.SeerrJob.SeerrJob() -> void
 Pons.Seerr.SeerrJob.Type.get -> string?
 Pons.Seerr.SeerrJob.Type.init -> void
+Pons.Seerr.SeerrRegistrationOptions
+Pons.Seerr.SeerrRegistrationOptions.SeerrRegistrationOptions() -> void
+Pons.Seerr.SeerrRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Seerr.SeerrRegistrationOptions.UseStandardResilience.set -> void
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSeerr(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSeerr(System.Action<Pons.Seerr.SeerrOptions!>! configure, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Pons.Seerr.SeerrClientInfo.About.get -> Pons.Http.ApiClientAbout!
 static Pons.Seerr.SeerrJob.operator !=(Pons.Seerr.SeerrJob? left, Pons.Seerr.SeerrJob? right) -> bool
 static Pons.Seerr.SeerrJob.operator ==(Pons.Seerr.SeerrJob? left, Pons.Seerr.SeerrJob? right) -> bool
+static Pons.Seerr.SeerrServiceCollectionExtensions.AddSeerr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Seerr.SeerrServiceCollectionExtensions.AddSeerr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Seerr.SeerrOptions!>! configure, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

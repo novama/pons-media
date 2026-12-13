@@ -106,6 +106,11 @@ Timing includes response reading and validation. These signals do not establish 
 or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
 privacy boundaries and the default no-replay policy for unsafe HTTP methods.
 
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Official documentation

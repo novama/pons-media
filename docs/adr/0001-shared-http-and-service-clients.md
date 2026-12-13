@@ -62,6 +62,13 @@ async boundaries encompass authentication, retries and body processing, with sep
 lifetimes. Only fixed operation/outcome fields are emitted. ActivitySource uses BCL APIs, and applications
 own listeners, logging providers and exporters. See [observability](../observability.md).
 
+Each provider also owns a sealed registration-options type and eager callback overloads. Their scalar
+values are snapshotted before services are registered; connection options retain deferred binding and startup
+validation. Existing overloads retain standard resilience by default. Opting out skips only Pons's standard
+handler and never removes application-owned handlers. An internally linked registration helper centralizes
+installation and unsafe-method protection, with provider-specific safety composed into it. Pons.Http remains
+unchanged. See [resilience registration](../resilience-registration.md).
+
 ## Consequences
 
 Foundation changes require regression checks across all eight clients. Keep it focused: add a shared abstraction

@@ -45,9 +45,17 @@ Pons.Sonarr.SonarrCommand.Status.init -> void
 Pons.Sonarr.SonarrEpisode.HasMonitoredValue.get -> bool
 Pons.Sonarr.SonarrEpisode.MonitoredState.get -> bool?
 Pons.Sonarr.SonarrEpisode.MonitoredState.init -> void
+Pons.Sonarr.SonarrRegistrationOptions
+Pons.Sonarr.SonarrRegistrationOptions.SonarrRegistrationOptions() -> void
+Pons.Sonarr.SonarrRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Sonarr.SonarrRegistrationOptions.UseStandardResilience.set -> void
 Pons.Sonarr.SonarrSeries.HasMonitoredValue.get -> bool
 Pons.Sonarr.SonarrSeries.MonitoredState.get -> bool?
 Pons.Sonarr.SonarrSeries.MonitoredState.init -> void
+Pons.Sonarr.SonarrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSonarr(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Sonarr.SonarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Sonarr.SonarrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSonarr(System.Action<Pons.Sonarr.SonarrOptions!>! configure, System.Action<Pons.Sonarr.SonarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Pons.Sonarr.SonarrClientInfo.About.get -> Pons.Http.ApiClientAbout!
 static Pons.Sonarr.SonarrCommand.operator !=(Pons.Sonarr.SonarrCommand? left, Pons.Sonarr.SonarrCommand? right) -> bool
 static Pons.Sonarr.SonarrCommand.operator ==(Pons.Sonarr.SonarrCommand? left, Pons.Sonarr.SonarrCommand? right) -> bool
+static Pons.Sonarr.SonarrServiceCollectionExtensions.AddSonarr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Sonarr.SonarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Sonarr.SonarrServiceCollectionExtensions.AddSonarr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Sonarr.SonarrOptions!>! configure, System.Action<Pons.Sonarr.SonarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

@@ -11,6 +11,8 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
     protected override string ResponseJson => "{\"data\":[],\"total\":0}";
     protected override Type ClientType => typeof(BazarrClient);
     protected override void Register(IServiceCollection services) => services.AddBazarr(o => { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = PrivateValue; });
+    protected override void RegisterWithoutResilience(IServiceCollection services) =>
+        services.AddBazarr(o => { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = PrivateValue; }, registration => registration.UseStandardResilience = false);
     protected override void ConfigureBodyTimeout(IServiceCollection services, TimeSpan timeout) =>
         services.Configure<BazarrOptions>(options => options.ResponseBodyTimeout = timeout);
     protected override Task Invoke(IServiceProvider services, CancellationToken cancellationToken) =>

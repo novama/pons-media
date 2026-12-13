@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Http.Resilience;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Pons.Internal;
 using Pons.Seerr.Configuration;
 
 namespace Pons.Seerr;
@@ -18,10 +18,7 @@ public static class SeerrServiceCollectionExtensions
         /// <returns>The service collection.</returns>
         public IServiceCollection AddSeerr(IConfiguration configuration, string sectionName)
         {
-            ArgumentNullException.ThrowIfNull(services);
-            ArgumentNullException.ThrowIfNull(configuration);
-            ArgumentException.ThrowIfNullOrWhiteSpace(sectionName);
-            return services.AddSeerr(options => configuration.GetSection(sectionName).Bind(options));
+            return services.AddSeerr(configuration, sectionName, static _ => { });
         }
 
         /// <summary>Registers a client with startup validation and standard HTTP resilience.</summary>
@@ -31,14 +28,45 @@ public static class SeerrServiceCollectionExtensions
         /// partial body reads are not retried. HTTP loggers are removed to avoid logging media queries.</remarks>
         public IServiceCollection AddSeerr(Action<SeerrOptions> configure)
         {
+            return services.AddSeerr(configure, static _ => { });
+        }
+
+        /// <summary>Binds connection settings and consumes startup-only registration settings immediately.</summary>
+        /// <param name="configuration">The application configuration; connection binding remains deferred.</param>
+        /// <param name="sectionName">The connection-settings section name.</param>
+        /// <param name="configureRegistration">Runs once immediately; this is not an IOptions or reload callback.</param>
+        /// <returns>The service collection.</returns>
+        public IServiceCollection AddSeerr(IConfiguration configuration, string sectionName,
+            Action<SeerrRegistrationOptions> configureRegistration)
+        {
+            ArgumentNullException.ThrowIfNull(services);
+            ArgumentNullException.ThrowIfNull(configuration);
+            ArgumentException.ThrowIfNullOrWhiteSpace(sectionName);
+            ArgumentNullException.ThrowIfNull(configureRegistration);
+            return services.AddSeerr(options => configuration.GetSection(sectionName).Bind(options), configureRegistration);
+        }
+
+        /// <summary>Registers the client with explicit startup-only registration settings.</summary>
+        /// <param name="configure">Configures connection settings when client options are resolved.</param>
+        /// <param name="configureRegistration">Runs once immediately; its values are snapshotted before Pons services are added.</param>
+        /// <returns>The service collection.</returns>
+        /// <remarks>Disabling Pons resilience preserves application handlers, body deadlines, authentication,
+        /// pacing and operation diagnostics. Replacement retry policies are owned by the application.</remarks>
+        public IServiceCollection AddSeerr(Action<SeerrOptions> configure,
+            Action<SeerrRegistrationOptions> configureRegistration)
+        {
             ArgumentNullException.ThrowIfNull(services);
             ArgumentNullException.ThrowIfNull(configure);
+            ArgumentNullException.ThrowIfNull(configureRegistration);
+            var registration = new SeerrRegistrationOptions();
+            configureRegistration(registration);
+            var useStandardResilience = registration.UseStandardResilience;
             services.AddOptions<SeerrOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<SeerrOptions>, SeerrOptionsValidator>());
-            services.AddHttpClient<SeerrClient>(SeerrClient.HttpClientName)
+            var client = services.AddHttpClient<SeerrClient>(SeerrClient.HttpClientName)
                 .RemoveAllLoggers()
-                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
-                .AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+            ClientResilienceRegistration.Configure(client, useStandardResilience);
             services.TryAddTransient<ISeerrClient>(provider => provider.GetRequiredService<SeerrClient>());
             return services;
         }

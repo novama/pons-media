@@ -33,6 +33,8 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
     protected override string ResponseJson => "{\"response\":{\"result\":\"success\",\"data\":{\"stream_count\":0,\"sessions\":[]}}}";
     protected override Type ClientType => typeof(TautulliClient);
     protected override void Register(IServiceCollection services) => services.AddTautulli(o => { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = PrivateValue; });
+    protected override void RegisterWithoutResilience(IServiceCollection services) =>
+        services.AddTautulli(o => { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = PrivateValue; }, registration => registration.UseStandardResilience = false);
     protected override void ConfigureBodyTimeout(IServiceCollection services, TimeSpan timeout) =>
         services.Configure<TautulliOptions>(options => options.ResponseBodyTimeout = timeout);
     protected override Task Invoke(IServiceProvider services, CancellationToken cancellationToken) =>

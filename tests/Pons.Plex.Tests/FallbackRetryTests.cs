@@ -10,16 +10,17 @@ public sealed class FallbackRetryTests
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Theory]
-    [InlineData("success")]
-    [InlineData("server")]
-    [InlineData("rate-limit")]
-    [InlineData("network")]
-    [InlineData("timeout")]
-    public async Task LegacyScanFallback_IsSentOnce_AndNeverRetried(string outcome)
+    [InlineData("success", true)]
+    [InlineData("server", true)]
+    [InlineData("rate-limit", true)]
+    [InlineData("network", true)]
+    [InlineData("timeout", true)]
+    [InlineData("success", false)]
+    public async Task LegacyScanFallback_IsSentOnce_AndNeverRetried(string outcome, bool useStandardResilience)
     {
         using var handler = new Handler(attempt => attempt == 1
             ? Reply(HttpStatusCode.MethodNotAllowed) : Answer(outcome));
-        using var provider = Provider(handler);
+        using var provider = Provider(handler, useStandardResilience);
         var client = provider.GetRequiredService<IPlexClient>();
 
         var error = await Record.ExceptionAsync(() => client.RefreshSectionAsync(7, "/private/folder", true, Token));
@@ -66,7 +67,7 @@ public sealed class FallbackRetryTests
         handler.Methods.ShouldBe([HttpMethod.Get, HttpMethod.Get]);
     }
 
-    private static ServiceProvider Provider(Handler handler)
+    private static ServiceProvider Provider(Handler handler, bool useStandardResilience = true)
     {
         var services = new ServiceCollection();
         services.AddPlex(options =>
@@ -75,7 +76,7 @@ public sealed class FallbackRetryTests
             options.Token = "test-token";
             options.ClientIdentifier = "tests";
             options.Product = "Tests";
-        });
+        }, registration => registration.UseStandardResilience = useStandardResilience);
         services.AddHttpClient(PlexClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => handler);
         services.Configure<HttpStandardResilienceOptions>(PlexClient.HttpClientName + "-standard", options =>
         {

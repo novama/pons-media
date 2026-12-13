@@ -32,6 +32,8 @@ public sealed class DiagnosticsTests : ClientDiagnosticsContract
     protected override string ResponseJson => "[]";
     protected override Type ClientType => typeof(RadarrClient);
     protected override void Register(IServiceCollection services) => services.AddRadarr(o => { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = PrivateValue; });
+    protected override void RegisterWithoutResilience(IServiceCollection services) =>
+        services.AddRadarr(o => { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = PrivateValue; }, registration => registration.UseStandardResilience = false);
     protected override void ConfigureBodyTimeout(IServiceCollection services, TimeSpan timeout) =>
         services.Configure<RadarrOptions>(options => options.ResponseBodyTimeout = timeout);
     protected override Task Invoke(IServiceProvider services, CancellationToken cancellationToken) =>

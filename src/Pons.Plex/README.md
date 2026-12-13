@@ -98,13 +98,19 @@ builder.Services.Configure<HttpStandardResilienceOptions>(PlexClient.HttpClientN
 });
 ```
 
-Or replace it with a pipeline of your own (`RemoveAllResilienceHandlers` is still marked experimental, EXTEXP0001):
+To replace the Pons pipeline, opt out during registration and then configure the named client:
 
 ```csharp
+builder.Services.AddPlex(builder.Configuration, "Plex", registration =>
+{
+    registration.UseStandardResilience = false;
+});
 builder.Services.AddHttpClient(PlexClient.HttpClientName)
-    .RemoveAllResilienceHandlers()
     .AddResilienceHandler("custom", pipeline => pipeline.AddTimeout(TimeSpan.FromSeconds(20)));
 ```
+
+This supported path does not require the experimental removal API. Application-owned policies remain
+responsible for retry and hedging safety. See [resilience registration](../../docs/resilience-registration.md).
 
 This package is not affiliated with or endorsed by Plex.
 
@@ -137,3 +143,21 @@ by the library. Neither signal includes request values or exception objects.
 
 See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
 privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Registration options
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<PlexRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddPlex(builder.Configuration, "Plex", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.

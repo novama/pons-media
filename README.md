@@ -47,6 +47,10 @@ Pons offers [safe Debug operation logging and lightweight tracing](docs/observab
 Applications opt in through logging filters or activity listeners; no logging sinks or telemetry
 exporters are configured by the libraries.
 
+Each provider supports [startup-only resilience registration options](docs/resilience-registration.md).
+Existing registrations keep standard resilience enabled; applications can opt out without an experimental
+removal API and install their own named-client policy.
+
 ## Building
 
 ```shell

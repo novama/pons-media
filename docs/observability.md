@@ -158,7 +158,7 @@ details can consider Microsoft's extended HTTP logging and redaction services. P
 dependencies or enable header/body logging. Because named Pons clients remove factory loggers, deliberately
 configure the desired client logging and verify registration ordering and redaction in the application.
 
-All eight default registrations disable retries for POST, PUT, PATCH, DELETE and CONNECT while keeping
+With standard resilience enabled, all eight default registrations disable retries for POST, PUT, PATCH, DELETE and CONNECT while keeping
 transient read retries. Plex scan submission, metadata refresh and scan cancellation do not receive
 automatic transient retries. A section scan can fall back from POST to GET only after HTTP 405; that
 legacy GET still submits work, so it is explicitly marked non-retryable by the default Plex pipeline.
@@ -167,6 +167,10 @@ its upstream API also has mutating GET commands. These restrictions apply to the
 applications supplying a replacement handler/pipeline own its policy. Body parsing/partial-read failures
 are not replayed by the client. OpenSubtitles retains its explicit one-time token renewal after a rejected
 401 response; that authentication flow is separate from transient HTTP retries and belongs to one operation.
+
+Use the eager registration callback to skip Pons's standard pipeline without changing operation logging
+or tracing. See [resilience registration](resilience-registration.md) for the supported opt-out, retained
+timeouts/client behavior and application-owned policies.
 
 ## Implementation conventions
 

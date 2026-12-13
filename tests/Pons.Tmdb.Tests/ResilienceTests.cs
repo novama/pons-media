@@ -65,13 +65,9 @@ public sealed class ResilienceTests
     public async Task StandardPipeline_CanBeReplaced()
     {
         var handler = new FailingHandler();
-        var services = Services(handler);
-        // RemoveAllResilienceHandlers is still marked experimental by Microsoft.
-#pragma warning disable EXTEXP0001
+        var services = Services(handler, useStandardResilience: false);
         services.AddHttpClient(TmdbClient.HttpClientName)
-            .RemoveAllResilienceHandlers()
             .AddResilienceHandler("custom", pipeline => pipeline.AddTimeout(TimeSpan.FromSeconds(5)));
-#pragma warning restore EXTEXP0001
         using var provider = services.BuildServiceProvider();
 
         await Should.ThrowAsync<TmdbException>(() => provider.GetRequiredService<TmdbClient>().GetMovieAsync(1, Token));
@@ -79,10 +75,11 @@ public sealed class ResilienceTests
         handler.Calls.ShouldBe(1);
     }
 
-    private static ServiceCollection Services(FailingHandler handler)
+    private static ServiceCollection Services(FailingHandler handler, bool useStandardResilience = true)
     {
         var services = new ServiceCollection();
-        services.AddTmdb(options => options.AccessToken = "test-token");
+        services.AddTmdb(options => options.AccessToken = "test-token",
+            registration => registration.UseStandardResilience = useStandardResilience);
         services.AddHttpClient(TmdbClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => handler);
         return services;
     }

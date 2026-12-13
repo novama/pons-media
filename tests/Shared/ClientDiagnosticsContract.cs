@@ -20,6 +20,7 @@ public abstract class ClientDiagnosticsContract
     protected abstract string ResponseJson { get; }
     protected abstract Type ClientType { get; }
     protected abstract void Register(IServiceCollection services);
+    protected abstract void RegisterWithoutResilience(IServiceCollection services);
     protected abstract void ConfigureBodyTimeout(IServiceCollection services, TimeSpan timeout);
     protected abstract Task Invoke(IServiceProvider services, CancellationToken cancellationToken);
     protected virtual IAsyncEnumerable<object>? Enumerate(IServiceProvider services, CancellationToken token) => null;
@@ -27,11 +28,18 @@ public abstract class ClientDiagnosticsContract
     private string SourceName => "Pons." + Provider;
 
     protected ServiceProvider Build(Handler handler, Capture logs, LogLevel level = LogLevel.Debug,
-        Action<IServiceCollection>? configure = null)
+        Action<IServiceCollection>? configure = null, bool useStandardResilience = true)
     {
         var services = new ServiceCollection();
         services.AddLogging(builder => builder.SetMinimumLevel(level).AddProvider(logs));
-        Register(services);
+        if (useStandardResilience)
+        {
+            Register(services);
+        }
+        else
+        {
+            RegisterWithoutResilience(services);
+        }
         configure?.Invoke(services);
         services.AddHttpClient(SourceName).ConfigurePrimaryHttpMessageHandler(() => handler);
         services.Configure<HttpStandardResilienceOptions>(SourceName + "-standard", options =>
@@ -133,8 +141,10 @@ public abstract class ClientDiagnosticsContract
         Activity.Current.ShouldBeSameAs(root);
     }
 
-    [Fact]
-    public async Task Cancellation_RemainsCancellationWithoutRecordingAnException()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Cancellation_RemainsCancellationWithoutRecordingAnException(bool useStandardResilience)
     {
         using var root = new Activity("test-root").Start();
         var stopped = new ConcurrentQueue<Activity>();
@@ -143,7 +153,7 @@ public abstract class ClientDiagnosticsContract
         using var logs = new Capture(SourceName);
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(Token);
         using var handler = new Handler(_ => throw new OperationCanceledException(PrivateValue, cancellation.Token));
-        using var services = Build(handler, logs);
+        using var services = Build(handler, logs, useStandardResilience: useStandardResilience);
         cancellation.Cancel();
 
         await Should.ThrowAsync<OperationCanceledException>(() => Invoke(services, cancellation.Token));
@@ -228,8 +238,10 @@ public abstract class ClientDiagnosticsContract
         Activity.Current.ShouldBeSameAs(root);
     }
 
-    [Fact]
-    public async Task BodyDeadline_IsTimeoutAndDoesNotReplayTheRequest()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task BodyDeadline_IsTimeoutAndDoesNotReplayTheRequest(bool useStandardResilience)
     {
         using var root = new Activity("test-root").Start();
         var stopped = new ConcurrentQueue<Activity>();
@@ -239,7 +251,7 @@ public abstract class ClientDiagnosticsContract
         using var content = new DelayedContent(ResponseJson);
         using var handler = new Handler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
         using var services = Build(handler, logs, configure: services =>
-            ConfigureBodyTimeout(services, TimeSpan.FromMilliseconds(100)));
+            ConfigureBodyTimeout(services, TimeSpan.FromMilliseconds(100)), useStandardResilience: useStandardResilience);
 
         await Should.ThrowAsync<OperationCanceledException>(() => Invoke(services, Token));
 
@@ -281,6 +293,91 @@ public abstract class ClientDiagnosticsContract
     }
 
     [Fact]
+    public async Task OptOut_PreservesApplicationHandlers_LoggingAndTracing()
+    {
+        using var root = new Activity("test-root").Start();
+        var stopped = new ConcurrentQueue<Activity>();
+        using var listener = Listen(root, stopped);
+        ActivitySource.AddActivityListener(listener);
+        using var logs = new Capture(SourceName);
+        using var handler = new Handler(_ => Reply(ResponseJson));
+        var applicationCalls = 0;
+        using var services = Build(handler, logs, configure: services => services.AddHttpClient(SourceName)
+            .AddHttpMessageHandler(() => new ApplicationHandler(() => applicationCalls++)), useStandardResilience: false);
+
+        await Invoke(services, Token);
+
+        handler.Calls.ShouldBe(1);
+        applicationCalls.ShouldBe(1);
+        AssertLog(logs, Operation, "Success");
+        AssertSpan(stopped, root, Operation, "Success");
+    }
+
+    [Theory]
+    [InlineData("server", "HttpFailure")]
+    [InlineData("network", "NetworkFailure")]
+    [InlineData("timeout", "Timeout")]
+    public async Task OptOut_DoesNotRetryReads_AndRetainsDiagnosticOutcomes(string failure, string outcome)
+    {
+        using var root = new Activity("test-root").Start();
+        var stopped = new ConcurrentQueue<Activity>();
+        using var listener = Listen(root, stopped);
+        ActivitySource.AddActivityListener(listener);
+        using var logs = new Capture(SourceName);
+        using var handler = new Handler(_ => failure switch
+        {
+            "network" => throw new HttpRequestException(PrivateValue),
+            "timeout" => throw new TimeoutRejectedException(PrivateValue),
+            _ => Reply(PrivateValue, HttpStatusCode.ServiceUnavailable),
+        });
+        using var services = Build(handler, logs, useStandardResilience: false);
+
+        (await Record.ExceptionAsync(() => Invoke(services, Token))).ShouldNotBeNull();
+
+        handler.Calls.ShouldBe(1);
+        AssertLog(logs, Operation, outcome);
+        AssertSpan(stopped, root, Operation, outcome);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task OptOut_PreservesHttpClientTimeoutAndCallerCancellation(bool cancel)
+    {
+        using var root = new Activity("test-root").Start();
+        var stopped = new ConcurrentQueue<Activity>();
+        using var listener = Listen(root, stopped);
+        ActivitySource.AddActivityListener(listener);
+        using var logs = new Capture(SourceName);
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(Token);
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var handler = new Handler(_ => Reply(ResponseJson))
+        {
+            AsyncReply = async token =>
+            {
+                entered.TrySetResult();
+                await Task.Delay(Timeout.InfiniteTimeSpan, token);
+                return Reply(ResponseJson);
+            },
+        };
+        using var services = Build(handler, logs, configure: services => services.AddHttpClient(SourceName)
+            .ConfigureHttpClient(client => client.Timeout = cancel ? TimeSpan.FromSeconds(10) : TimeSpan.FromMilliseconds(100)),
+            useStandardResilience: false);
+
+        var pending = Invoke(services, cancellation.Token);
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(10), Token);
+        if (cancel)
+        {
+            cancellation.Cancel();
+        }
+        await Should.ThrowAsync<OperationCanceledException>(() => pending);
+
+        handler.Calls.ShouldBe(1);
+        AssertLog(logs, Operation, cancel ? "Canceled" : "Timeout");
+        AssertSpan(stopped, root, Operation, cancel ? "Canceled" : "Timeout");
+    }
+
+    [Fact]
     public void EveryPublicAsyncEntryPoint_HasAnInstrumentedBoundary()
     {
         var methods = ClientType.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
@@ -295,9 +392,11 @@ public abstract class ClientDiagnosticsContract
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Enumeration_IsLazy_AndDistinguishesAbandonedFromCompleted(bool finish)
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    public async Task Enumeration_IsLazy_AndDistinguishesAbandonedFromCompleted(bool finish, bool useStandardResilience)
     {
         using var root = new Activity("test-root").Start();
         var stopped = new ConcurrentQueue<Activity>();
@@ -305,7 +404,7 @@ public abstract class ClientDiagnosticsContract
         ActivitySource.AddActivityListener(listener);
         using var logs = new Capture(SourceName);
         using var handler = new Handler(_ => Reply(EnumerationJson));
-        using var services = Build(handler, logs);
+        using var services = Build(handler, logs, useStandardResilience: useStandardResilience);
         var source = Enumerate(services, Token);
         if (source is null)
         {
@@ -429,10 +528,11 @@ public abstract class ClientDiagnosticsContract
     protected sealed class Handler(Func<int, HttpResponseMessage> reply) : HttpMessageHandler
     {
         internal int Calls { get; private set; }
+        internal Func<CancellationToken, Task<HttpResponseMessage>>? AsyncReply { get; init; }
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Calls++;
-            return Task.FromResult(reply(Calls));
+            return AsyncReply is { } asyncReply ? asyncReply(cancellationToken) : Task.FromResult(reply(Calls));
         }
     }
 
@@ -466,6 +566,15 @@ public abstract class ClientDiagnosticsContract
     }
 
     protected sealed record Entry(LogLevel Level, EventId Id, Exception? Exception, string Text, Dictionary<string, object?> State);
+
+    private sealed class ApplicationHandler(Action called) : DelegatingHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            called();
+            return base.SendAsync(request, cancellationToken);
+        }
+    }
 
     private sealed class DelayedContent(string json) : HttpContent
     {

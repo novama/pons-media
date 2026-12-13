@@ -146,3 +146,21 @@ by the library. Neither signal includes request values or exception objects.
 
 See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
 privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Resilience
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<SeerrRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddSeerr(builder.Configuration, "Seerr", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.

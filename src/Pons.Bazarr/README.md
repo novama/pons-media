@@ -20,7 +20,7 @@ var status = await client.GetSystemStatusAsync(cancellationToken);
 Required settings: BaseAddress (server root including reverse-proxy prefix, without /api) and
 ApiKey (supply through secrets or environment configuration). No caller-identity defaults.
 ResponseBodyTimeout defaults to 30 seconds. Startup validates options.
-IHttpClientFactory supplies the standard resilience handler. All exposed requests use GET.
+IHttpClientFactory supplies standard resilience by default. All exposed requests use GET.
 Clients support concurrent reads; the supplied HTTP client remains caller-owned.
 
 Supported methods:
@@ -180,3 +180,21 @@ by the library. Neither signal includes request values or exception objects.
 
 See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
 privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Resilience
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<BazarrRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddBazarr(builder.Configuration, "Bazarr", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
