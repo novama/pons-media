@@ -1,8 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.OpenSubtitles.Http;
 using Pons.OpenSubtitles.Serialization;
 
@@ -45,16 +48,29 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <param name="options">The settings.</param>
     /// <param name="time">The clock, for spacing requests.</param>
     public OpenSubtitlesClient(IHttpClientFactory httpClientFactory, IOptions<OpenSubtitlesOptions> options,
-        TimeProvider time)
+        TimeProvider time) : this(httpClientFactory, options, time, NullLogger<OpenSubtitlesClient>.Instance)
+    {
+    }
+
+    /// <summary>Creates a session-aware client with an application-provided logger.</summary>
+    /// <param name="httpClientFactory">Creates the named HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="time">The clock used for request pacing.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public OpenSubtitlesClient(IHttpClientFactory httpClientFactory, IOptions<OpenSubtitlesOptions> options,
+        TimeProvider time, ILogger<OpenSubtitlesClient> logger)
         : this(() => httpClientFactory.CreateClient(HttpClientName),
-            (options ?? throw new ArgumentNullException(nameof(options))).Value, time)
+            (options ?? throw new ArgumentNullException(nameof(options))).Value, time, logger)
     {
         ArgumentNullException.ThrowIfNull(httpClientFactory);
     }
 
-    internal OpenSubtitlesClient(Func<HttpClient> http, OpenSubtitlesOptions options, TimeProvider time)
+    internal OpenSubtitlesClient(Func<HttpClient> http, OpenSubtitlesOptions options, TimeProvider time,
+        ILogger<OpenSubtitlesClient>? logger = null)
     {
         ArgumentNullException.ThrowIfNull(time);
+        _diagnostics = new ClientOperationDiagnostics<OpenSubtitlesClient>(logger ?? NullLogger<OpenSubtitlesClient>.Instance);
         _options = options;
         _transport = new OpenSubtitlesTransport(http, options, time);
         _session = new OpenSubtitlesSession(_transport, options, time);
@@ -67,20 +83,20 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The account; <see langword="null" /> when the settings have no account.</returns>
     /// <exception cref="OpenSubtitlesException">The login failed (<see cref="OpenSubtitlesException.LoginRefused" /> for wrong credentials).</exception>
-    public async Task<OpenSubtitlesUser?> LoginAsync(CancellationToken cancellationToken = default) =>
+    private async Task<OpenSubtitlesUser?> CoreLoginAsync(CancellationToken cancellationToken = default) =>
         (await _session.EnsureAsync(cancellationToken).ConfigureAwait(false)).User;
 
     /// <summary>Logs out, if logged in: the API destroys the token. A later request logs in again.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A task that completes when the session is closed.</returns>
     /// <exception cref="OpenSubtitlesException">The API refused the logout for a reason other than an expired token.</exception>
-    public Task LogoutAsync(CancellationToken cancellationToken = default) => _session.LogOutAsync(cancellationToken);
+    private Task CoreLogoutAsync(CancellationToken cancellationToken = default) => _session.LogOutAsync(cancellationToken);
 
     /// <summary>Gets the account and its download quota today, without spending a download. Needs an account.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The account and its quota.</returns>
     /// <exception cref="OpenSubtitlesException">The API refused the request, as it does without an account.</exception>
-    public async Task<OpenSubtitlesUserInfo> GetUserInfoAsync(CancellationToken cancellationToken = default) =>
+    private async Task<OpenSubtitlesUserInfo> CoreGetUserInfoAsync(CancellationToken cancellationToken = default) =>
         (await SendAsync(HttpMethod.Get, "infos/user", null,
             OpenSubtitlesJsonContext.Default.DataEnvelopeOpenSubtitlesUserInfo, false, cancellationToken)
             .ConfigureAwait(false)).Data
@@ -90,7 +106,7 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The languages.</returns>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
-    public async Task<IReadOnlyList<SubtitleLanguage>> GetLanguagesAsync(CancellationToken cancellationToken = default) =>
+    private async Task<IReadOnlyList<SubtitleLanguage>> CoreGetLanguagesAsync(CancellationToken cancellationToken = default) =>
         (await SendAsync(HttpMethod.Get, "infos/languages", null,
             OpenSubtitlesJsonContext.Default.DataEnvelopeIReadOnlyListSubtitleLanguage, false, cancellationToken)
             .ConfigureAwait(false)).Data ?? [];
@@ -101,7 +117,7 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <returns>The features found.</returns>
     /// <exception cref="ArgumentException">The search has nothing to search by.</exception>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
-    public async Task<IReadOnlyList<Feature>> SearchFeaturesAsync(FeatureSearch search,
+    private async Task<IReadOnlyList<Feature>> CoreSearchFeaturesAsync(FeatureSearch search,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(search);
@@ -116,7 +132,7 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>What the API's guessit found.</returns>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
-    public Task<FileNameGuess> GuessFileNameAsync(string fileName, CancellationToken cancellationToken = default)
+    private Task<FileNameGuess> CoreGuessFileNameAsync(string fileName, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
         return SendAsync(HttpMethod.Get, "utilities/guessit?filename=" + Uri.EscapeDataString(fileName.Trim()), null,
@@ -130,7 +146,7 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <exception cref="ArgumentException">A search parameter or parameter combination is invalid.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The search page is below one.</exception>
     /// <exception cref="OpenSubtitlesException">The API refused the request.</exception>
-    public Task<SubtitlePage> SearchAsync(SubtitleSearch search, CancellationToken cancellationToken = default)
+    private Task<SubtitlePage> CoreSearchAsync(SubtitleSearch search, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(search);
         var path = "subtitles?" + search.ToQueryString();
@@ -145,7 +161,7 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <exception cref="OpenSubtitlesException">
     ///     The API refused it; <see cref="OpenSubtitlesException.QuotaExceeded" /> when the quota is used up.
     /// </exception>
-    public Task<SubtitleDownload> GetDownloadAsync(int fileId, CancellationToken cancellationToken = default)
+    private Task<SubtitleDownload> CoreGetDownloadAsync(int fileId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(fileId);
         return SendAsync(HttpMethod.Post, "download",
@@ -158,7 +174,7 @@ public sealed partial class OpenSubtitlesClient : IOpenSubtitlesClient
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The bytes of the file.</returns>
     /// <exception cref="OpenSubtitlesException">The link did not give a file, or the file exceeds 10 MiB.</exception>
-    public async Task<byte[]> DownloadFileAsync(SubtitleDownload download, CancellationToken cancellationToken = default)
+    private async Task<byte[]> CoreDownloadFileAsync(SubtitleDownload download, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(download);
         using var request = new HttpRequestMessage(HttpMethod.Get, download.Link);

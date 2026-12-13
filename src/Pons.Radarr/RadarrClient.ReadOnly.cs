@@ -6,7 +6,7 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public Task<RadarrPage<RadarrQueueItem>> GetQueuePageAsync(RadarrQueueQuery query,
+    private Task<RadarrPage<RadarrQueueItem>> CoreGetQueuePageAsync(RadarrQueueQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -14,7 +14,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrPage<RadarrHistoryItem>> GetHistoryPageAsync(RadarrHistoryQuery query,
+    private Task<RadarrPage<RadarrHistoryItem>> CoreGetHistoryPageAsync(RadarrHistoryQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -22,7 +22,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrPage<RadarrMovie>> GetMissingMoviesAsync(RadarrWantedQuery? query = null,
+    private Task<RadarrPage<RadarrMovie>> CoreGetMissingMoviesAsync(RadarrWantedQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new RadarrWantedQuery();
@@ -33,7 +33,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrPage<RadarrMovie>> GetUpgradeNeededMoviesAsync(RadarrWantedQuery? query = null,
+    private Task<RadarrPage<RadarrMovie>> CoreGetUpgradeNeededMoviesAsync(RadarrWantedQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new RadarrWantedQuery();
@@ -44,7 +44,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrMovieFile>> GetMovieFilesAsync(int movieId,
+    private Task<IReadOnlyList<RadarrMovieFile>> CoreGetMovieFilesAsync(int movieId,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(movieId);
@@ -53,14 +53,14 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrMovieFile?> GetMovieFileAsync(int id, CancellationToken cancellationToken = default)
+    private Task<RadarrMovieFile?> CoreGetMovieFileAsync(int id, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return GetAsync($"moviefile/{Number(id)}", Metadata<RadarrMovieFile>(), true, cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrMovieFile>> GetMovieFilesByIdsAsync(IReadOnlyList<int> ids,
+    private Task<IReadOnlyList<RadarrMovieFile>> CoreGetMovieFilesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(ids);
@@ -75,14 +75,14 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<RadarrQueueItem> EnumerateQueueAsync(RadarrQueueQuery? query = null, int maxPages = 1000,
+    private IAsyncEnumerable<RadarrQueueItem> CoreEnumerateQueueAsync(RadarrQueueQuery? query = null, int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
         query ??= new RadarrQueueQuery();
         _ = BuildQueuePath(query);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetQueuePageAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetQueuePageAsync(initial with
         {
             Page = page,
             PageSize = size,
@@ -90,7 +90,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<RadarrHistoryItem> EnumerateHistoryAsync(RadarrHistoryQuery? query = null,
+    private IAsyncEnumerable<RadarrHistoryItem> CoreEnumerateHistoryAsync(RadarrHistoryQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -98,7 +98,7 @@ public sealed partial class RadarrClient
         _ = BuildHistoryPath(query);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetHistoryPageAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetHistoryPageAsync(initial with
         {
             Page = page,
             PageSize = size,
@@ -106,7 +106,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<RadarrMovie> EnumerateMissingMoviesAsync(RadarrWantedQuery? query = null,
+    private IAsyncEnumerable<RadarrMovie> CoreEnumerateMissingMoviesAsync(RadarrWantedQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -114,7 +114,7 @@ public sealed partial class RadarrClient
         _ = PageParameters(query.Page, query.PageSize, query.SortKey, query.SortDescending, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetMissingMoviesAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetMissingMoviesAsync(initial with
         {
             Page = page,
             PageSize = size,
@@ -122,7 +122,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<RadarrMovie> EnumerateUpgradeNeededMoviesAsync(RadarrWantedQuery? query = null,
+    private IAsyncEnumerable<RadarrMovie> CoreEnumerateUpgradeNeededMoviesAsync(RadarrWantedQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -130,7 +130,7 @@ public sealed partial class RadarrClient
         _ = PageParameters(query.Page, query.PageSize, query.SortKey, query.SortDescending, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetUpgradeNeededMoviesAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetUpgradeNeededMoviesAsync(initial with
         {
             Page = page,
             PageSize = size,

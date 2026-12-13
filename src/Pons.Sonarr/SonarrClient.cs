@@ -3,8 +3,11 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.Sonarr.Serialization;
 
 namespace Pons.Sonarr;
@@ -29,7 +32,19 @@ public sealed partial class SonarrClient : ISonarrClient
     /// <param name="httpClient">The HTTP pipeline. Its base address is not used.</param>
     /// <param name="options">The server settings.</param>
     public SonarrClient(HttpClient httpClient, IOptions<SonarrOptions> options)
+        : this(httpClient, options, NullLogger<SonarrClient>.Instance)
     {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public SonarrClient(HttpClient httpClient, IOptions<SonarrOptions> options, ILogger<SonarrClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        _diagnostics = new ClientOperationDiagnostics<SonarrClient>(logger);
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(options);
         var settings = options.Value;
@@ -46,49 +61,49 @@ public sealed partial class SonarrClient : ISonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrSystemStatus> GetSystemStatusAsync(CancellationToken cancellationToken = default)
+    private Task<SonarrSystemStatus> CoreGetSystemStatusAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "system/status", Metadata<SonarrSystemStatus>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrHealthIssue>> GetHealthAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<SonarrHealthIssue>> CoreGetHealthAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "health", Metadata<IReadOnlyList<SonarrHealthIssue>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrQualityProfile>> GetQualityProfilesAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<SonarrQualityProfile>> CoreGetQualityProfilesAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "qualityprofile", Metadata<IReadOnlyList<SonarrQualityProfile>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrRootFolder>> GetRootFoldersAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<SonarrRootFolder>> CoreGetRootFoldersAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "rootfolder", Metadata<IReadOnlyList<SonarrRootFolder>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrTag>> GetTagsAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<SonarrTag>> CoreGetTagsAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "tag", Metadata<IReadOnlyList<SonarrTag>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrSeries>> GetAllSeriesAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<SonarrSeries>> CoreGetAllSeriesAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "series", Metadata<IReadOnlyList<SonarrSeries>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SonarrSeries?> GetSeriesAsync(int id, CancellationToken cancellationToken = default)
+    private Task<SonarrSeries?> CoreGetSeriesAsync(int id, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return GetAsync(
@@ -96,7 +111,7 @@ public sealed partial class SonarrClient : ISonarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrSeries>> LookupSeriesAsync(string term,
+    private Task<IReadOnlyList<SonarrSeries>> CoreLookupSeriesAsync(string term,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(term);
@@ -106,7 +121,7 @@ public sealed partial class SonarrClient : ISonarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrEpisode>> GetEpisodesAsync(int seriesId,
+    private Task<IReadOnlyList<SonarrEpisode>> CoreGetEpisodesAsync(int seriesId,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(seriesId);
@@ -116,7 +131,7 @@ public sealed partial class SonarrClient : ISonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrEpisode?> GetEpisodeAsync(int id, CancellationToken cancellationToken = default)
+    private Task<SonarrEpisode?> CoreGetEpisodeAsync(int id, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return GetAsync(
@@ -124,7 +139,7 @@ public sealed partial class SonarrClient : ISonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrPage<SonarrQueueItem>> GetQueueAsync(int page = 1, int pageSize = 50,
+    private Task<SonarrPage<SonarrQueueItem>> CoreGetQueueAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(page);
@@ -136,7 +151,7 @@ public sealed partial class SonarrClient : ISonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrPage<SonarrHistoryItem>> GetHistoryAsync(int page = 1, int pageSize = 50,
+    private Task<SonarrPage<SonarrHistoryItem>> CoreGetHistoryAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(page);

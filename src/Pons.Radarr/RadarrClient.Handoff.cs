@@ -10,7 +10,7 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public async Task<IReadOnlyList<RadarrCommand>> GetCommandsAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<RadarrCommand>> CoreGetCommandsAsync(CancellationToken cancellationToken = default)
     {
         var commands = await RequiredAsync("command", Metadata<IReadOnlyList<RadarrCommand>>(), cancellationToken)
             .ConfigureAwait(false);
@@ -22,14 +22,14 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrCommand?> GetCommandAsync(int commandId, CancellationToken cancellationToken = default)
+    private Task<RadarrCommand?> CoreGetCommandAsync(int commandId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(commandId);
         return GetAsync($"command/{Number(commandId)}", Metadata<RadarrCommand>(), true, cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<RadarrCommand> RescanMovieAsync(int movieId, CancellationToken cancellationToken = default)
+    private Task<RadarrCommand> CoreRescanMovieAsync(int movieId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(movieId);
         return RescanCoreAsync(movieId, cancellationToken);

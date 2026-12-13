@@ -8,7 +8,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbMovieResult>> DiscoverMoviesAsync(TmdbDiscoverMoviesQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbMovieResult>> CoreDiscoverMoviesAsync(TmdbDiscoverMoviesQuery? query = null, CancellationToken cancellationToken = default)
     {
         var parameters = (query ?? new TmdbDiscoverMoviesQuery()).ToParameters(_options.Language);
         var path = "discover/movie";
@@ -21,7 +21,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbTvResult>> DiscoverTvAsync(TmdbDiscoverTvQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbTvResult>> CoreDiscoverTvAsync(TmdbDiscoverTvQuery? query = null, CancellationToken cancellationToken = default)
     {
         var parameters = (query ?? new TmdbDiscoverTvQuery()).ToParameters(_options.Language);
         var path = "discover/tv";
@@ -35,7 +35,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbFindResult> FindWithOptionsAsync(string externalId, TmdbFindQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbFindResult> CoreFindWithOptionsAsync(string externalId, TmdbFindQuery query, CancellationToken cancellationToken = default)
     {
         TmdbRequestValidation.PathSegment(externalId, nameof(externalId));
         ArgumentNullException.ThrowIfNull(query);
@@ -50,7 +50,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbCollectionSummary>> SearchCollectionsAsync(TmdbCollectionsQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbCollectionSummary>> CoreSearchCollectionsAsync(TmdbCollectionsQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -64,7 +64,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbCompanySummary>> SearchCompaniesAsync(TmdbCompaniesQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbCompanySummary>> CoreSearchCompaniesAsync(TmdbCompaniesQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -78,7 +78,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbKeyword>> SearchKeywordsAsync(TmdbCompaniesQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbKeyword>> CoreSearchKeywordsAsync(TmdbCompaniesQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -92,7 +92,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbMovieResult>> SearchMoviesWithOptionsAsync(TmdbMovieSearchQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbMovieResult>> CoreSearchMoviesWithOptionsAsync(TmdbMovieSearchQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -106,7 +106,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbMediaResult>> SearchMultiAsync(TmdbMultiQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbMediaResult>> CoreSearchMultiAsync(TmdbMultiQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -120,7 +120,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbPersonResult>> SearchPeopleAsync(TmdbMultiQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbPersonResult>> CoreSearchPeopleAsync(TmdbMultiQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -134,7 +134,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbTvResult>> SearchTvWithOptionsAsync(TmdbTvSearchQuery query, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbTvResult>> CoreSearchTvWithOptionsAsync(TmdbTvSearchQuery query, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
         var parameters = query.ToParameters(_options.Language);
@@ -149,7 +149,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbMediaResult>> GetTrendingAllAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbMediaResult>> CoreGetTrendingAllAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         TmdbRequestValidation.PathSegment(timeWindow, nameof(timeWindow));
         TmdbRequestValidation.Choice(timeWindow, nameof(timeWindow), "day", "week");
@@ -165,7 +165,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbMovieResult>> GetTrendingMoviesAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbMovieResult>> CoreGetTrendingMoviesAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         TmdbRequestValidation.PathSegment(timeWindow, nameof(timeWindow));
         TmdbRequestValidation.Choice(timeWindow, nameof(timeWindow), "day", "week");
@@ -181,7 +181,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbPersonResult>> GetTrendingPeopleAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbPersonResult>> CoreGetTrendingPeopleAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         TmdbRequestValidation.PathSegment(timeWindow, nameof(timeWindow));
         TmdbRequestValidation.Choice(timeWindow, nameof(timeWindow), "day", "week");
@@ -197,7 +197,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbTvResult>> GetTrendingTvAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbTvResult>> CoreGetTrendingTvAsync(string timeWindow, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         TmdbRequestValidation.PathSegment(timeWindow, nameof(timeWindow));
         TmdbRequestValidation.Choice(timeWindow, nameof(timeWindow), "day", "week");

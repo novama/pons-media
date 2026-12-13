@@ -199,6 +199,13 @@ AI job, upload, account-history and file operations have not been live-verified;
 credit-package and service-catalog reads have. Authored contract fixtures verify client handling; they do
 not establish server acceptance of every route variant or unspecified field.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
 ## References
 
 ### Official documentation

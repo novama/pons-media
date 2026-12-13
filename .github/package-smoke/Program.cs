@@ -1,15 +1,18 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Pons.Bazarr;
 using Pons.OpenSubtitles;
 using Pons.Plex;
-using Pons.Tmdb;
 using Pons.Radarr;
-using Pons.Sonarr;
-using Pons.Bazarr;
-using Pons.Tautulli;
 using Pons.Seerr;
+using Pons.Sonarr;
+using Pons.Tautulli;
+using Pons.Tmdb;
 
 Pons.Http.ApiClientAbout[] clientMetadata =
 [
@@ -24,6 +27,16 @@ if (clientMetadata.Select(about => about.PackageId).Distinct(StringComparer.Ordi
 }
 
 var services = new ServiceCollection();
+using var operationLogs = new OperationLogCapture();
+var tracedProviders = new ConcurrentDictionary<string, byte>(StringComparer.Ordinal);
+using var operationListener = new ActivityListener
+{
+    ShouldListenTo = source => clientMetadata.Any(about => about.PackageId == source.Name),
+    Sample = (ref ActivityCreationOptions<ActivityContext> options) => ActivitySamplingResult.AllDataAndRecorded,
+    ActivityStopped = activity => tracedProviders.TryAdd(activity.Source.Name, 0),
+};
+ActivitySource.AddActivityListener(operationListener);
+services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Debug).AddProvider(operationLogs));
 services.AddTmdb(o =>
 {
     o.AccessToken = "test";
@@ -285,7 +298,46 @@ catch (OptionsValidationException)
     Console.WriteLine("Startup rejected incomplete credentials as expected.");
 }
 
-Console.WriteLine("Package smoke test passed: all eight clients and foundation, public APIs and startup validation.");
+foreach (var about in clientMetadata)
+{
+    if (!operationLogs.Providers.ContainsKey(about.PackageId) || !tracedProviders.ContainsKey(about.PackageId))
+    {
+        throw new InvalidOperationException("Installed client operation logging or tracing is missing.");
+    }
+}
+Console.WriteLine("Package smoke test passed: all eight clients and foundation, public APIs, operation diagnostics and startup validation.");
+
+sealed class OperationLogCapture : ILoggerProvider
+{
+    internal ConcurrentDictionary<string, byte> Providers { get; } = new(StringComparer.Ordinal);
+    public ILogger CreateLogger(string categoryName) => new OperationLogger(this, categoryName);
+    public void Dispose() { }
+
+    private sealed class OperationLogger(OperationLogCapture capture, string category) : ILogger
+    {
+        public bool IsEnabled(LogLevel logLevel) => category.StartsWith("Pons.", StringComparison.Ordinal);
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (!IsEnabled(logLevel))
+            {
+                return;
+            }
+            if (logLevel != LogLevel.Debug || eventId.Name != "OperationCompleted" || exception is not null)
+            {
+                throw new InvalidOperationException("Installed client emitted unexpected diagnostic fields or levels.");
+            }
+            var fields = ((IEnumerable<KeyValuePair<string, object?>>)state!).ToDictionary(pair => pair.Key, pair => pair.Value);
+            if (fields.Count != 5 || !fields.ContainsKey("Operation") || !fields.ContainsKey("Outcome") ||
+                !fields.ContainsKey("DurationMs") || !fields.ContainsKey("{OriginalFormat}"))
+            {
+                throw new InvalidOperationException("Installed client diagnostic fields are not allowlisted.");
+            }
+            capture.Providers.TryAdd("Pons." + fields["Provider"], 0);
+        }
+    }
+}
 
 sealed class TmdbHandler : HttpMessageHandler
 {

@@ -4,8 +4,11 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.Seerr.Serialization;
 
 namespace Pons.Seerr;
@@ -29,7 +32,19 @@ public sealed partial class SeerrClient : ISeerrClient
     /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
     /// <param name="options">Server root, API key and response-body timeout.</param>
     public SeerrClient(HttpClient httpClient, IOptions<SeerrOptions> options)
+        : this(httpClient, options, NullLogger<SeerrClient>.Instance)
     {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public SeerrClient(HttpClient httpClient, IOptions<SeerrOptions> options, ILogger<SeerrClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        _diagnostics = new ClientOperationDiagnostics<SeerrClient>(logger);
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(options);
         var settings = options.Value;

@@ -5,6 +5,7 @@ override Pons.Bazarr.BazarrCoordinationSettings.ToString() -> string!
 override Pons.Bazarr.BazarrScheduledTask.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrScheduledTask.GetHashCode() -> int
 override Pons.Bazarr.BazarrScheduledTask.ToString() -> string!
+Pons.Bazarr.BazarrClient.BazarrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Bazarr.BazarrOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Bazarr.BazarrClient!>! logger) -> void
 Pons.Bazarr.BazarrClient.GetCoordinationSettingsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrCoordinationSettings!>!
 Pons.Bazarr.BazarrClient.GetScheduledTasksAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrScheduledTask!>!>!
 Pons.Bazarr.BazarrClientInfo

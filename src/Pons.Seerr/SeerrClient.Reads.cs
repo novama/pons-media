@@ -5,11 +5,11 @@ namespace Pons.Seerr;
 public sealed partial class SeerrClient
 {
     /// <inheritdoc />
-    public Task<SeerrSystemStatus> GetSystemStatusAsync(bool? checkUpdateAvailable = null, CancellationToken cancellationToken = default) =>
+    private Task<SeerrSystemStatus> CoreGetSystemStatusAsync(bool? checkUpdateAvailable = null, CancellationToken cancellationToken = default) =>
         ReadAsync<SeerrSystemStatus>(HttpApiUri.WithQuery("status", [new("checkUpdateAvailable", Flag(checkUpdateAvailable))]), cancellationToken);
 
     /// <inheritdoc />
-    public Task<SeerrCatalogPage> SearchAsync(string query, SeerrCatalogQuery? options = null, CancellationToken cancellationToken = default)
+    private Task<SeerrCatalogPage> CoreSearchAsync(string query, SeerrCatalogQuery? options = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
         OptionalText(query, nameof(query));
@@ -20,15 +20,15 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrCatalogPage> DiscoverMoviesAsync(SeerrCatalogQuery? query = null, CancellationToken cancellationToken = default) =>
+    private Task<SeerrCatalogPage> CoreDiscoverMoviesAsync(SeerrCatalogQuery? query = null, CancellationToken cancellationToken = default) =>
         DiscoverAsync("discover/movies", query, cancellationToken);
 
     /// <inheritdoc />
-    public Task<SeerrCatalogPage> DiscoverTvAsync(SeerrCatalogQuery? query = null, CancellationToken cancellationToken = default) =>
+    private Task<SeerrCatalogPage> CoreDiscoverTvAsync(SeerrCatalogQuery? query = null, CancellationToken cancellationToken = default) =>
         DiscoverAsync("discover/tv", query, cancellationToken);
 
     /// <inheritdoc />
-    public Task<SeerrCatalogPage> GetTrendingAsync(SeerrTrendingQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<SeerrCatalogPage> CoreGetTrendingAsync(SeerrTrendingQuery? query = null, CancellationToken cancellationToken = default)
     {
         query ??= new SeerrTrendingQuery();
         Choice(query.MediaType, nameof(query), "all", "movie", "tv");
@@ -40,7 +40,7 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrMovieDetails?> GetMovieAsync(int tmdbId, string? language = null, CancellationToken cancellationToken = default)
+    private Task<SeerrMovieDetails?> CoreGetMovieAsync(int tmdbId, string? language = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tmdbId);
         OptionalText(language, nameof(language));
@@ -48,7 +48,7 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrTvDetails?> GetTvAsync(int tmdbId, string? language = null, CancellationToken cancellationToken = default)
+    private Task<SeerrTvDetails?> CoreGetTvAsync(int tmdbId, string? language = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tmdbId);
         OptionalText(language, nameof(language));
@@ -56,7 +56,7 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrSeason?> GetSeasonAsync(int tmdbId, int seasonNumber, string? language = null, CancellationToken cancellationToken = default)
+    private Task<SeerrSeason?> CoreGetSeasonAsync(int tmdbId, int seasonNumber, string? language = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(tmdbId);
         ArgumentOutOfRangeException.ThrowIfNegative(seasonNumber);
@@ -65,7 +65,7 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrPage<SeerrMediaRequest>> GetRequestsAsync(SeerrRequestQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<SeerrPage<SeerrMediaRequest>> CoreGetRequestsAsync(SeerrRequestQuery? query = null, CancellationToken cancellationToken = default)
     {
         query ??= new SeerrRequestQuery();
         var values = Paging(query.Take, query.Skip, nameof(query));
@@ -83,18 +83,18 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrRequestCounts> GetRequestCountsAsync(CancellationToken cancellationToken = default) =>
+    private Task<SeerrRequestCounts> CoreGetRequestCountsAsync(CancellationToken cancellationToken = default) =>
         ReadAsync<SeerrRequestCounts>("request/count", cancellationToken);
 
     /// <inheritdoc />
-    public Task<SeerrMediaRequest?> GetRequestAsync(int requestId, CancellationToken cancellationToken = default)
+    private Task<SeerrMediaRequest?> CoreGetRequestAsync(int requestId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requestId);
         return ReadSingleAsync<SeerrMediaRequest>($"request/{Number(requestId)}", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SeerrPage<SeerrMediaInfo>> GetMediaAsync(SeerrMediaQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<SeerrPage<SeerrMediaInfo>> CoreGetMediaAsync(SeerrMediaQuery? query = null, CancellationToken cancellationToken = default)
     {
         query ??= new SeerrMediaQuery();
         var values = Paging(query.Take, query.Skip, nameof(query));
@@ -105,7 +105,7 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrPage<SeerrUser>> GetUsersAsync(SeerrUserQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<SeerrPage<SeerrUser>> CoreGetUsersAsync(SeerrUserQuery? query = null, CancellationToken cancellationToken = default)
     {
         query ??= new SeerrUserQuery();
         var values = Paging(query.Take, query.Skip, nameof(query));
@@ -117,33 +117,33 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrUser?> GetUserAsync(int userId, CancellationToken cancellationToken = default)
+    private Task<SeerrUser?> CoreGetUserAsync(int userId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(userId);
         return ReadSingleAsync<SeerrUser>($"user/{Number(userId)}", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SeerrUserQuota> GetUserQuotaAsync(int userId, CancellationToken cancellationToken = default)
+    private Task<SeerrUserQuota> CoreGetUserQuotaAsync(int userId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(userId);
         return ReadAsync<SeerrUserQuota>($"user/{Number(userId)}/quota", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SeerrServiceServer>> GetRadarrServersAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<SeerrServiceServer>> CoreGetRadarrServersAsync(CancellationToken cancellationToken = default) =>
         ReadAsync<IReadOnlyList<SeerrServiceServer>>("service/radarr", cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SeerrServiceServer>> GetSonarrServersAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<SeerrServiceServer>> CoreGetSonarrServersAsync(CancellationToken cancellationToken = default) =>
         ReadAsync<IReadOnlyList<SeerrServiceServer>>("service/sonarr", cancellationToken);
 
     /// <inheritdoc />
-    public Task<SeerrServiceDetails?> GetRadarrServerAsync(int serverId, CancellationToken cancellationToken = default) =>
+    private Task<SeerrServiceDetails?> CoreGetRadarrServerAsync(int serverId, CancellationToken cancellationToken = default) =>
         ServiceAsync("radarr", serverId, cancellationToken);
 
     /// <inheritdoc />
-    public Task<SeerrServiceDetails?> GetSonarrServerAsync(int serverId, CancellationToken cancellationToken = default) =>
+    private Task<SeerrServiceDetails?> CoreGetSonarrServerAsync(int serverId, CancellationToken cancellationToken = default) =>
         ServiceAsync("sonarr", serverId, cancellationToken);
 
     private Task<SeerrCatalogPage> DiscoverAsync(string path, SeerrCatalogQuery? query, CancellationToken token)

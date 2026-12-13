@@ -200,6 +200,13 @@ guarantee or permission to run/cancel global jobs.
 Coordination-settings and scheduler-task reads succeeded against the pinned server with populated flags
 and task execution state. Missing/null flags, incomplete records and privacy failures remain fixture-tested.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
 ## References
 
 ### Upstream implementation

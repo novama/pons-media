@@ -5,7 +5,7 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrCollectionDetails>> GetCollectionsAsync(int? tmdbId = null,
+    private Task<IReadOnlyList<RadarrCollectionDetails>> CoreGetCollectionsAsync(int? tmdbId = null,
         CancellationToken cancellationToken = default)
     {
         if (tmdbId is { } value)
@@ -17,7 +17,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrCollectionDetails?> GetCollectionAsync(int id, CancellationToken cancellationToken = default)
+    private Task<RadarrCollectionDetails?> CoreGetCollectionAsync(int id, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return GetAsync($"collection/{Number(id)}", Metadata<RadarrCollectionDetails>(), true, cancellationToken);

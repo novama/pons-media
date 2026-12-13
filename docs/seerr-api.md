@@ -180,6 +180,13 @@ values, have been checked against a live Seerr v3.5.2 server. Job reads/actions 
 have not been live-verified. These checks do not establish
 every permission combination or every server-side request transition. Legacy Overseerr/Jellyseerr compatibility is not claimed.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
 ## References
 
 ### Official documentation

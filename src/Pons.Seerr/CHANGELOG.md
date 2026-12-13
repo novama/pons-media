@@ -8,6 +8,8 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add safe Debug operation-completion events and optional ActivitySource tracing across all async entry points.
+- Add logger constructor overloads while retaining existing constructors and quiet logging defaults.
 - Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 - Add background-job listing and explicit run/cancel methods with source-generated job snapshots.
 - Preserve nullable running state, future interval/type values and actual cron-schedule fields.

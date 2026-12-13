@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
 using Pons.Tmdb.Configuration;
 
@@ -40,7 +41,8 @@ public static class TmdbServiceCollectionExtensions
             services.AddOptions<TmdbOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<TmdbOptions>, TmdbOptionsValidator>());
             // Each request would otherwise log four lines at Information; failures and retries still log.
-            services.AddHttpClient<TmdbClient>(TmdbClient.HttpClientName).RemoveAllLoggers().AddStandardResilienceHandler();
+            services.AddHttpClient<TmdbClient>(TmdbClient.HttpClientName).RemoveAllLoggers()
+                .AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
             services.TryAddTransient<ITmdbClient>(provider => provider.GetRequiredService<TmdbClient>());
             return services;
         }

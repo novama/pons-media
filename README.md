@@ -43,6 +43,10 @@ Every client exposes local `ClientInfo.About` metadata without credentials or ne
 See [local About metadata](docs/local-about.md) for supported fields and how its canonical source
 also generates the API documentation metadata.
 
+Pons offers [safe Debug operation logging and lightweight tracing](docs/observability.md).
+Applications opt in through logging filters or activity listeners; no logging sinks or telemetry
+exporters are configured by the libraries.
+
 ## Building
 
 ```shell

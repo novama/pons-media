@@ -109,6 +109,13 @@ Header authentication requires Tautulli v2.18.0 or later. The reference release 
 live-verified; sampled read compatibility covers v2.19.1. Empty collections do not establish
 all nested payload representations or query combinations.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
 ## References
 
 ### Official documentation

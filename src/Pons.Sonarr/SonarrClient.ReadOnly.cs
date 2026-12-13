@@ -7,7 +7,7 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public Task<SonarrPage<SonarrQueueItem>> GetQueuePageAsync(SonarrQueueQuery query,
+    private Task<SonarrPage<SonarrQueueItem>> CoreGetQueuePageAsync(SonarrQueueQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -15,7 +15,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrPage<SonarrHistoryItem>> GetHistoryPageAsync(SonarrHistoryQuery query,
+    private Task<SonarrPage<SonarrHistoryItem>> CoreGetHistoryPageAsync(SonarrHistoryQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -23,7 +23,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrPage<SonarrEpisode>> GetMissingEpisodesAsync(SonarrWantedQuery? query = null,
+    private Task<SonarrPage<SonarrEpisode>> CoreGetMissingEpisodesAsync(SonarrWantedQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new SonarrWantedQuery();
@@ -34,7 +34,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrPage<SonarrEpisode>> GetUpgradeNeededEpisodesAsync(SonarrWantedQuery? query = null,
+    private Task<SonarrPage<SonarrEpisode>> CoreGetUpgradeNeededEpisodesAsync(SonarrWantedQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new SonarrWantedQuery();
@@ -46,7 +46,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrEpisodeFile>> GetEpisodeFilesAsync(int seriesId,
+    private Task<IReadOnlyList<SonarrEpisodeFile>> CoreGetEpisodeFilesAsync(int seriesId,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(seriesId);
@@ -55,14 +55,14 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrEpisodeFile?> GetEpisodeFileAsync(int id, CancellationToken cancellationToken = default)
+    private Task<SonarrEpisodeFile?> CoreGetEpisodeFileAsync(int id, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return GetAsync($"episodefile/{Number(id)}", Metadata<SonarrEpisodeFile>(), true, cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrEpisodeFile>> GetEpisodeFilesByIdsAsync(IReadOnlyList<int> ids,
+    private Task<IReadOnlyList<SonarrEpisodeFile>> CoreGetEpisodeFilesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(ids);
@@ -77,14 +77,14 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<SonarrQueueItem> EnumerateQueueAsync(SonarrQueueQuery? query = null, int maxPages = 1000,
+    private IAsyncEnumerable<SonarrQueueItem> CoreEnumerateQueueAsync(SonarrQueueQuery? query = null, int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
         query ??= new SonarrQueueQuery();
         _ = BuildQueuePath(query);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetQueuePageAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetQueuePageAsync(initial with
         {
             Page = page,
             PageSize = size,
@@ -92,7 +92,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<SonarrHistoryItem> EnumerateHistoryAsync(SonarrHistoryQuery? query = null,
+    private IAsyncEnumerable<SonarrHistoryItem> CoreEnumerateHistoryAsync(SonarrHistoryQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -100,7 +100,7 @@ public sealed partial class SonarrClient
         _ = BuildHistoryPath(query);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetHistoryPageAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetHistoryPageAsync(initial with
         {
             Page = page,
             PageSize = size,
@@ -108,7 +108,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<SonarrEpisode> EnumerateMissingEpisodesAsync(SonarrWantedQuery? query = null,
+    private IAsyncEnumerable<SonarrEpisode> CoreEnumerateMissingEpisodesAsync(SonarrWantedQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -116,7 +116,7 @@ public sealed partial class SonarrClient
         _ = PageParameters(query.Page, query.PageSize, query.SortKey, query.SortDescending, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetMissingEpisodesAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetMissingEpisodesAsync(initial with
         {
             Page = page,
             PageSize = size,
@@ -124,7 +124,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<SonarrEpisode> EnumerateUpgradeNeededEpisodesAsync(SonarrWantedQuery? query = null,
+    private IAsyncEnumerable<SonarrEpisode> CoreEnumerateUpgradeNeededEpisodesAsync(SonarrWantedQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -132,7 +132,7 @@ public sealed partial class SonarrClient
         _ = PageParameters(query.Page, query.PageSize, query.SortKey, query.SortDescending, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((page, size, token) => GetUpgradeNeededEpisodesAsync(initial with
+        return EnumeratePagesAsync((page, size, token) => CoreGetUpgradeNeededEpisodesAsync(initial with
         {
             Page = page,
             PageSize = size,

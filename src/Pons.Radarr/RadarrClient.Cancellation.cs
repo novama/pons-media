@@ -6,7 +6,7 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public Task CancelQueuedCommandAsync(int commandId, CancellationToken cancellationToken = default)
+    private Task CoreCancelQueuedCommandAsync(int commandId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(commandId);
         return CancelQueuedCommandCoreAsync(commandId, cancellationToken);

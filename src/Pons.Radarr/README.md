@@ -225,3 +225,13 @@ Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}
 The immutable value describes library scope, capability groups and reference versions/dates. It does not
 report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
 for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Radarr.RadarrClient`, using stable event
+`OperationCompleted` (4001; reserved range 4000–4999). ActivitySource `Pons.Radarr`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.

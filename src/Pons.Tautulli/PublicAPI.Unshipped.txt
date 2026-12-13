@@ -1,3 +1,4 @@
 #nullable enable
+Pons.Tautulli.TautulliClient.TautulliClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Tautulli.TautulliOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Tautulli.TautulliClient!>! logger) -> void
 Pons.Tautulli.TautulliClientInfo
 static Pons.Tautulli.TautulliClientInfo.About.get -> Pons.Http.ApiClientAbout!

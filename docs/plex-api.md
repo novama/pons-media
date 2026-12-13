@@ -94,6 +94,13 @@ return an empty page, and rejected scan/refresh operations throw `PlexException`
 The API specification version is distinct from the server application version. Scan HTTP-method compatibility
 can vary between server releases; observed timing and search category counts are not guarantees.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
 ## References
 
 ### Official documentation

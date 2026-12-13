@@ -1,3 +1,4 @@
 #nullable enable
+Pons.OpenSubtitles.OpenSubtitlesClient.OpenSubtitlesClient(System.Net.Http.IHttpClientFactory! httpClientFactory, Microsoft.Extensions.Options.IOptions<Pons.OpenSubtitles.OpenSubtitlesOptions!>! options, System.TimeProvider! time, Microsoft.Extensions.Logging.ILogger<Pons.OpenSubtitles.OpenSubtitlesClient!>! logger) -> void
 Pons.OpenSubtitles.OpenSubtitlesClientInfo
 static Pons.OpenSubtitles.OpenSubtitlesClientInfo.About.get -> Pons.Http.ApiClientAbout!

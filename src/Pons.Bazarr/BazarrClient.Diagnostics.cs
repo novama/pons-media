@@ -5,7 +5,7 @@ namespace Pons.Bazarr;
 public sealed partial class BazarrClient
 {
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrMovieBlacklistItem>> GetMovieBlacklistAsync(BazarrPageQuery? query = null,
+    private Task<IReadOnlyList<BazarrMovieBlacklistItem>> CoreGetMovieBlacklistAsync(BazarrPageQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new BazarrPageQuery();
@@ -15,7 +15,7 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrEpisodeBlacklistItem>> GetEpisodeBlacklistAsync(BazarrPageQuery? query = null,
+    private Task<IReadOnlyList<BazarrEpisodeBlacklistItem>> CoreGetEpisodeBlacklistAsync(BazarrPageQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new BazarrPageQuery();

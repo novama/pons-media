@@ -12,6 +12,7 @@ Pons.Sonarr.SonarrClient.GetCommandAsync(int commandId, System.Threading.Cancell
 Pons.Sonarr.SonarrClient.GetCommandsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrCommand!>!>!
 Pons.Sonarr.SonarrClient.RescanSeriesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
 Pons.Sonarr.SonarrClient.SetEpisodesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! episodeIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisode!>!>!
+Pons.Sonarr.SonarrClient.SonarrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Sonarr.SonarrOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Sonarr.SonarrClient!>! logger) -> void
 Pons.Sonarr.SonarrClientInfo
 Pons.Sonarr.SonarrCommand
 Pons.Sonarr.SonarrCommand.<Clone>$() -> Pons.Sonarr.SonarrCommand!

@@ -1,3 +1,4 @@
 #nullable enable
+Pons.Tmdb.TmdbClient.TmdbClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Tmdb.TmdbOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Tmdb.TmdbClient!>! logger) -> void
 Pons.Tmdb.TmdbClientInfo
 static Pons.Tmdb.TmdbClientInfo.About.get -> Pons.Http.ApiClientAbout!

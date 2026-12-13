@@ -8,6 +8,7 @@ Pons.Seerr.ISeerrClient.RunJobAsync(string! jobId, System.Threading.Cancellation
 Pons.Seerr.SeerrClient.CancelJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
 Pons.Seerr.SeerrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrJob!>!>!
 Pons.Seerr.SeerrClient.RunJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrClient.SeerrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Seerr.SeerrOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Seerr.SeerrClient!>! logger) -> void
 Pons.Seerr.SeerrClientInfo
 Pons.Seerr.SeerrJob
 Pons.Seerr.SeerrJob.<Clone>$() -> Pons.Seerr.SeerrJob!

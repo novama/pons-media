@@ -8,10 +8,13 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add safe Debug operation-completion events and optional ActivitySource tracing across all async entry points.
+- Add logger constructor overloads while retaining existing constructors and quiet logging defaults.
 - Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 
 ### Changed
 
+- Disable unsafe-method retries in the default HTTP pipeline while retaining transient read retries.
 - Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 
 ## [1.1.0] - 2026-12-12

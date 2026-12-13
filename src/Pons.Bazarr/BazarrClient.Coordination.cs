@@ -8,7 +8,7 @@ namespace Pons.Bazarr;
 public sealed partial class BazarrClient
 {
     /// <inheritdoc />
-    public async Task<IReadOnlyList<BazarrScheduledTask>> GetScheduledTasksAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<BazarrScheduledTask>> CoreGetScheduledTasksAsync(CancellationToken cancellationToken = default)
     {
         var tasks = await ReadEnvelopeAsync<IReadOnlyList<BazarrScheduledTask>>("system/tasks", cancellationToken)
             .ConfigureAwait(false);
@@ -20,7 +20,7 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public async Task<BazarrCoordinationSettings> GetCoordinationSettingsAsync(CancellationToken cancellationToken = default)
+    private async Task<BazarrCoordinationSettings> CoreGetCoordinationSettingsAsync(CancellationToken cancellationToken = default)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_baseAddress, "api/system/settings"));
         request.Headers.Add("X-Api-Key", _apiKey);

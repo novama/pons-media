@@ -56,6 +56,12 @@ Offline fixture tests verify routes and selected fields, with separate streamed-
 The packed consumer restores all packages from an isolated local feed. These checks do not establish
 live-server compatibility; fixtures for the new clients are authored from pinned upstream contracts.
 
+Provider observability remains outside Pons.Http: an internally linked operation helper composes with
+provider clients, and each provider owns its source-generated logging methods and event range. Public
+async boundaries encompass authentication, retries and body processing, with separate lazy-enumeration
+lifetimes. Only fixed operation/outcome fields are emitted. ActivitySource uses BCL APIs, and applications
+own listeners, logging providers and exporters. See [observability](../observability.md).
+
 ## Consequences
 
 Foundation changes require regression checks across all eight clients. Keep it focused: add a shared abstraction

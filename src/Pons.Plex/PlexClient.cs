@@ -1,11 +1,14 @@
 using System.Globalization;
-using System.Net.Http.Headers;
 using System.Net;
-using System.Text.Json.Serialization.Metadata;
-using System.Text.Json;
+using System.Net.Http.Headers;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.Plex.Serialization;
 
 namespace Pons.Plex;
@@ -22,20 +25,42 @@ namespace Pons.Plex;
 ///     A body deadline or caller cancellation throws <see cref="OperationCanceledException" />; partially read
 ///     bodies are not retried.
 /// </remarks>
-/// <param name="httpClient">The HTTP client; its base address is not used.</param>
-/// <param name="options">The settings.</param>
-public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> options) : IPlexClient
+public sealed partial class PlexClient : IPlexClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses, to configure its resilience pipeline.</summary>
     public const string HttpClientName = "Pons.Plex";
 
-    private readonly PlexOptions _options = (options ?? throw new ArgumentNullException(nameof(options))).Value;
+    private readonly PlexOptions _options;
+    private readonly HttpClient _httpClient;
+
+    /// <summary>Creates a client without an application logger. Operation tracing remains available.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    public PlexClient(HttpClient httpClient, IOptions<PlexOptions> options)
+        : this(httpClient, options, NullLogger<PlexClient>.Instance)
+    {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public PlexClient(HttpClient httpClient, IOptions<PlexOptions> options, ILogger<PlexClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(httpClient);
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(logger);
+        _httpClient = httpClient;
+        _options = options.Value;
+        _diagnostics = new ClientOperationDiagnostics<PlexClient>(logger);
+    }
 
     /// <summary>Gets the identity of the server: its unique id and version. Also a quick check of the connection.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The identity.</returns>
     /// <exception cref="PlexException">The server answered with an error.</exception>
-    public async Task<PlexIdentity> GetIdentityAsync(CancellationToken cancellationToken = default) =>
+    private async Task<PlexIdentity> CoreGetIdentityAsync(CancellationToken cancellationToken = default) =>
         await SendAsync(HttpMethod.Get, "identity", PlexJsonContext.Default.PlexEnvelopePlexIdentity, false, cancellationToken)
             .ConfigureAwait(false) is { MediaContainer: { } identity }
             ? identity
@@ -45,7 +70,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The setup.</returns>
     /// <exception cref="PlexException">The server answered with an error.</exception>
-    public async Task<PlexServerInfo> GetServerInfoAsync(CancellationToken cancellationToken = default) =>
+    private async Task<PlexServerInfo> CoreGetServerInfoAsync(CancellationToken cancellationToken = default) =>
         await SendAsync(HttpMethod.Get, "", PlexJsonContext.Default.PlexEnvelopePlexServerInfo, false, cancellationToken)
             .ConfigureAwait(false) is { MediaContainer: { } info }
             ? info
@@ -55,7 +80,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The sections.</returns>
     /// <exception cref="PlexException">The server answered with an error.</exception>
-    public async Task<IReadOnlyList<PlexLibrarySection>> GetLibrarySectionsAsync(
+    private async Task<IReadOnlyList<PlexLibrarySection>> CoreGetLibrarySectionsAsync(
         CancellationToken cancellationToken = default) =>
         (await SendAsync(HttpMethod.Get, "library/sections/all", PlexJsonContext.Default.PlexEnvelopePlexSectionsContainer,
             false, cancellationToken).ConfigureAwait(false))?.MediaContainer?.Directory ?? [];
@@ -73,7 +98,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A task that completes when the server accepted the scan.</returns>
     /// <exception cref="PlexException">The server refused it, such as for an unknown section (404).</exception>
-    public async Task RefreshSectionAsync(int sectionId, string? path = null, bool force = false,
+    private async Task CoreRefreshSectionAsync(int sectionId, string? path = null, bool force = false,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
@@ -87,7 +112,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A task that completes when the server accepted the cancellation.</returns>
     /// <exception cref="PlexException">The server refused it.</exception>
-    public async Task CancelSectionRefreshAsync(int sectionId, CancellationToken cancellationToken = default)
+    private async Task CoreCancelSectionRefreshAsync(int sectionId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
         await SendAsync<PlexEnvelope<PlexIdentity>>(HttpMethod.Delete, $"library/sections/{Number(sectionId)}/refresh",
@@ -101,7 +126,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The page; empty when the section does not exist.</returns>
     /// <exception cref="PlexException">The server answered with an error.</exception>
-    public async Task<PlexPage<PlexMetadata>> GetSectionItemsAsync(int sectionId, int start = 0, int size = 50,
+    private async Task<PlexPage<PlexMetadata>> CoreGetSectionItemsAsync(int sectionId, int start = 0, int size = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
@@ -126,7 +151,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The item, or <see langword="null" /> when it does not exist.</returns>
     /// <exception cref="PlexException">The server answered with an error.</exception>
-    public async Task<PlexMetadata?> GetMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
+    private async Task<PlexMetadata?> CoreGetMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(ratingKey);
         var container = (await SendAsync(HttpMethod.Get, $"library/metadata/{Uri.EscapeDataString(ratingKey)}",
@@ -140,7 +165,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>A task that completes when the server accepted the refresh.</returns>
     /// <exception cref="PlexException">The server refused it, such as for an unknown item (404).</exception>
-    public async Task RefreshMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
+    private async Task CoreRefreshMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(ratingKey);
         await SendAsync<PlexEnvelope<PlexIdentity>>(HttpMethod.Put,
@@ -154,7 +179,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The hubs, best results first; empty when nothing matches.</returns>
     /// <exception cref="PlexException">The server answered with an error.</exception>
-    public async Task<IReadOnlyList<PlexHub>> SearchAsync(string query, int? sectionId = null, int? limit = null,
+    private async Task<IReadOnlyList<PlexHub>> CoreSearchAsync(string query, int? sectionId = null, int? limit = null,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
@@ -250,7 +275,7 @@ public sealed class PlexClient(HttpClient httpClient, IOptions<PlexOptions> opti
             request.Headers.Add("X-Plex-Version", _options.Version);
         }
 
-        return await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+        return await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
     }
 

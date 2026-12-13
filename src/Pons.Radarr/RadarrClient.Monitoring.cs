@@ -5,14 +5,14 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public Task<RadarrMovie> SetMovieMonitoredAsync(int movieId, bool monitored, CancellationToken cancellationToken = default)
+    private Task<RadarrMovie> CoreSetMovieMonitoredAsync(int movieId, bool monitored, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(movieId);
         return SetMovieMonitoredCoreAsync(movieId, monitored, cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrMovie>> SetMoviesMonitoredAsync(IReadOnlyList<int> movieIds, bool monitored,
+    private Task<IReadOnlyList<RadarrMovie>> CoreSetMoviesMonitoredAsync(IReadOnlyList<int> movieIds, bool monitored,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(movieIds);

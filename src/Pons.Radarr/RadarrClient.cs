@@ -3,8 +3,11 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.Radarr.Serialization;
 
 namespace Pons.Radarr;
@@ -29,7 +32,19 @@ public sealed partial class RadarrClient : IRadarrClient
     /// <param name="httpClient">The HTTP pipeline. Its base address is not used.</param>
     /// <param name="options">The server settings.</param>
     public RadarrClient(HttpClient httpClient, IOptions<RadarrOptions> options)
+        : this(httpClient, options, NullLogger<RadarrClient>.Instance)
     {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public RadarrClient(HttpClient httpClient, IOptions<RadarrOptions> options, ILogger<RadarrClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        _diagnostics = new ClientOperationDiagnostics<RadarrClient>(logger);
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(options);
         var settings = options.Value;
@@ -46,49 +61,49 @@ public sealed partial class RadarrClient : IRadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrSystemStatus> GetSystemStatusAsync(CancellationToken cancellationToken = default)
+    private Task<RadarrSystemStatus> CoreGetSystemStatusAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "system/status", Metadata<RadarrSystemStatus>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrHealthIssue>> GetHealthAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<RadarrHealthIssue>> CoreGetHealthAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "health", Metadata<IReadOnlyList<RadarrHealthIssue>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrQualityProfile>> GetQualityProfilesAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<RadarrQualityProfile>> CoreGetQualityProfilesAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "qualityprofile", Metadata<IReadOnlyList<RadarrQualityProfile>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrRootFolder>> GetRootFoldersAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<RadarrRootFolder>> CoreGetRootFoldersAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "rootfolder", Metadata<IReadOnlyList<RadarrRootFolder>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrTag>> GetTagsAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<RadarrTag>> CoreGetTagsAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "tag", Metadata<IReadOnlyList<RadarrTag>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrMovie>> GetMoviesAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<RadarrMovie>> CoreGetMoviesAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "movie", Metadata<IReadOnlyList<RadarrMovie>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<RadarrMovie?> GetMovieAsync(int id, CancellationToken cancellationToken = default)
+    private Task<RadarrMovie?> CoreGetMovieAsync(int id, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
         return GetAsync(
@@ -96,7 +111,7 @@ public sealed partial class RadarrClient : IRadarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrMovie>> LookupMoviesAsync(string term,
+    private Task<IReadOnlyList<RadarrMovie>> CoreLookupMoviesAsync(string term,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(term);
@@ -106,7 +121,7 @@ public sealed partial class RadarrClient : IRadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrPage<RadarrQueueItem>> GetQueueAsync(int page = 1, int pageSize = 50,
+    private Task<RadarrPage<RadarrQueueItem>> CoreGetQueueAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(page);
@@ -118,7 +133,7 @@ public sealed partial class RadarrClient : IRadarrClient
     }
 
     /// <inheritdoc />
-    public Task<RadarrPage<RadarrHistoryItem>> GetHistoryAsync(int page = 1, int pageSize = 50,
+    private Task<RadarrPage<RadarrHistoryItem>> CoreGetHistoryAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(page);

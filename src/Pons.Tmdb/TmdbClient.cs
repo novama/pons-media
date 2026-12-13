@@ -1,11 +1,14 @@
 using System.Globalization;
-using System.Net.Http.Headers;
 using System.Net;
-using System.Text.Json.Serialization.Metadata;
-using System.Text.Json;
+using System.Net.Http.Headers;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.Tmdb.Serialization;
 
 namespace Pons.Tmdb;
@@ -23,14 +26,36 @@ namespace Pons.Tmdb;
 ///     A body deadline or caller cancellation throws <see cref="OperationCanceledException" />; partially read
 ///     bodies are not retried.
 /// </remarks>
-/// <param name="httpClient">The HTTP client; its base address is not used.</param>
-/// <param name="options">The settings.</param>
-public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options) : ITmdbClient
+public sealed partial class TmdbClient : ITmdbClient
 {
     /// <summary>The name of the <see cref="HttpClient" /> this client uses, to configure its resilience pipeline.</summary>
     public const string HttpClientName = "Pons.Tmdb";
 
-    private readonly TmdbOptions _options = (options ?? throw new ArgumentNullException(nameof(options))).Value;
+    private readonly TmdbOptions _options;
+    private readonly HttpClient _httpClient;
+
+    /// <summary>Creates a client without an application logger. Operation tracing remains available.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    public TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options)
+        : this(httpClient, options, NullLogger<TmdbClient>.Instance)
+    {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public TmdbClient(HttpClient httpClient, IOptions<TmdbOptions> options, ILogger<TmdbClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(httpClient);
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(logger);
+        _httpClient = httpClient;
+        _options = options.Value;
+        _diagnostics = new ClientOperationDiagnostics<TmdbClient>(logger);
+    }
 
     /// <summary>Searches movies by title.</summary>
     /// <param name="query">The title.</param>
@@ -38,7 +63,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="page">The page, from 1.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>One page of results.</returns>
-    public async Task<TmdbPage<TmdbMovieResult>> SearchMoviesAsync(string query, int? year = null, int page = 1,
+    private async Task<TmdbPage<TmdbMovieResult>> CoreSearchMoviesAsync(string query, int? year = null, int page = 1,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
@@ -56,7 +81,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="page">The page, from 1.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>One page of results.</returns>
-    public async Task<TmdbPage<TmdbTvResult>> SearchTvAsync(string query, int? firstAirYear = null, int page = 1,
+    private async Task<TmdbPage<TmdbTvResult>> CoreSearchTvAsync(string query, int? firstAirYear = null, int page = 1,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
@@ -73,7 +98,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="externalSource">The catalog: <c>imdb_id</c> or <c>tvdb_id</c>.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The movies and series with that id.</returns>
-    public async Task<TmdbFindResult> FindAsync(string externalId, string externalSource,
+    private async Task<TmdbFindResult> CoreFindAsync(string externalId, string externalSource,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(externalId);
@@ -89,15 +114,15 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The movie, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbMovie?> GetMovieAsync(int id, CancellationToken cancellationToken) =>
-        GetMovieAsync(id, TmdbMovieExtras.None, cancellationToken);
+    private Task<TmdbMovie?> CoreGetMovieAsync(int id, CancellationToken cancellationToken) =>
+        CoreGetMovieAsync(id, TmdbMovieExtras.None, cancellationToken);
 
     /// <summary>Gets a movie with its external ids and the extras asked, in one request.</summary>
     /// <param name="id">The TMDB id.</param>
     /// <param name="extras">What else to bring: credits, images, other titles, translations, release dates.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The movie, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbMovie?> GetMovieAsync(int id, TmdbMovieExtras extras = TmdbMovieExtras.None,
+    private Task<TmdbMovie?> CoreGetMovieAsync(int id, TmdbMovieExtras extras = TmdbMovieExtras.None,
         CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}", true, Append(extras.HasFlag(TmdbMovieExtras.Credits),
                 extras.HasFlag(TmdbMovieExtras.Images), extras.HasFlag(TmdbMovieExtras.AlternativeTitles),
@@ -108,15 +133,15 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The series, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbTv?> GetTvAsync(int id, CancellationToken cancellationToken) =>
-        GetTvAsync(id, TmdbTvExtras.None, cancellationToken);
+    private Task<TmdbTv?> CoreGetTvAsync(int id, CancellationToken cancellationToken) =>
+        CoreGetTvAsync(id, TmdbTvExtras.None, cancellationToken);
 
     /// <summary>Gets a series with its external ids and the extras asked, in one request.</summary>
     /// <param name="id">The TMDB id.</param>
     /// <param name="extras">What else to bring: credits, images, other titles, translations, ratings.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The series, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbTv?> GetTvAsync(int id, TmdbTvExtras extras = TmdbTvExtras.None,
+    private Task<TmdbTv?> CoreGetTvAsync(int id, TmdbTvExtras extras = TmdbTvExtras.None,
         CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}", true, Append(extras.HasFlag(TmdbTvExtras.Credits),
                 extras.HasFlag(TmdbTvExtras.Images), extras.HasFlag(TmdbTvExtras.AlternativeTitles),
@@ -127,21 +152,21 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The credits, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbCredits?> GetMovieCreditsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbCredits?> CoreGetMovieCreditsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}/credits", true), TmdbJsonContext.Default.TmdbCredits, cancellationToken);
 
     /// <summary>Gets the cast and crew of the latest season of a series.</summary>
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The credits, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbCredits?> GetTvCreditsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbCredits?> CoreGetTvCreditsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}/credits", true), TmdbJsonContext.Default.TmdbCredits, cancellationToken);
 
     /// <summary>Gets the ids of a movie in other catalogs (IMDb, Wikidata, social networks).</summary>
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The ids, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbExternalIds?> GetMovieExternalIdsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbExternalIds?> CoreGetMovieExternalIdsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}/external_ids", false), TmdbJsonContext.Default.TmdbExternalIds,
             cancellationToken);
 
@@ -149,7 +174,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The ids, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbExternalIds?> GetTvExternalIdsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbExternalIds?> CoreGetTvExternalIdsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}/external_ids", false), TmdbJsonContext.Default.TmdbExternalIds,
             cancellationToken);
 
@@ -157,7 +182,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The titles, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbAlternativeTitles?> GetMovieAlternativeTitlesAsync(int id,
+    private Task<TmdbAlternativeTitles?> CoreGetMovieAlternativeTitlesAsync(int id,
         CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}/alternative_titles", false), TmdbJsonContext.Default.TmdbAlternativeTitles,
             cancellationToken);
@@ -166,7 +191,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The titles, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbAlternativeTitles?> GetTvAlternativeTitlesAsync(int id,
+    private Task<TmdbAlternativeTitles?> CoreGetTvAlternativeTitlesAsync(int id,
         CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}/alternative_titles", false), TmdbJsonContext.Default.TmdbAlternativeTitles,
             cancellationToken);
@@ -175,7 +200,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The translations, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbTranslations?> GetMovieTranslationsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbTranslations?> CoreGetMovieTranslationsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}/translations", false), TmdbJsonContext.Default.TmdbTranslations,
             cancellationToken);
 
@@ -183,7 +208,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The translations, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbTranslations?> GetTvTranslationsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbTranslations?> CoreGetTvTranslationsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}/translations", false), TmdbJsonContext.Default.TmdbTranslations,
             cancellationToken);
 
@@ -191,7 +216,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The releases, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbReleaseDates?> GetMovieReleaseDatesAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbReleaseDates?> CoreGetMovieReleaseDatesAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}/release_dates", false), TmdbJsonContext.Default.TmdbReleaseDates,
             cancellationToken);
 
@@ -199,7 +224,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The ratings, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbContentRatings?> GetTvContentRatingsAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbContentRatings?> CoreGetTvContentRatingsAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}/content_ratings", false), TmdbJsonContext.Default.TmdbContentRatings,
             cancellationToken);
 
@@ -209,7 +234,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="episode">The episode number within its season.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The episode, or <see langword="null" /> when it does not exist.</returns>
-    public Task<TmdbEpisode?> GetEpisodeAsync(int seriesId, int season, int episode,
+    private Task<TmdbEpisode?> CoreGetEpisodeAsync(int seriesId, int season, int episode,
         CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(seriesId)}/season/{Number(season)}/episode/{Number(episode)}", true),
             TmdbJsonContext.Default.TmdbEpisode, cancellationToken);
@@ -219,7 +244,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="season">The season number; 0 for specials.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The season, or <see langword="null" /> when it does not exist.</returns>
-    public Task<TmdbSeason?> GetSeasonAsync(int seriesId, int season, CancellationToken cancellationToken = default) =>
+    private Task<TmdbSeason?> CoreGetSeasonAsync(int seriesId, int season, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(seriesId)}/season/{Number(season)}", true),
             TmdbJsonContext.Default.TmdbSeason, cancellationToken);
 
@@ -227,27 +252,27 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The images, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbImages?> GetMovieImagesAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbImages?> CoreGetMovieImagesAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"movie/{Number(id)}/images", false), TmdbJsonContext.Default.TmdbImages, cancellationToken);
 
     /// <summary>Gets the posters, backdrops and logos of a series, in every language.</summary>
     /// <param name="id">The TMDB id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The images, or <see langword="null" /> when the id does not exist.</returns>
-    public Task<TmdbImages?> GetTvImagesAsync(int id, CancellationToken cancellationToken = default) =>
+    private Task<TmdbImages?> CoreGetTvImagesAsync(int id, CancellationToken cancellationToken = default) =>
         GetAsync(Path($"tv/{Number(id)}/images", false), TmdbJsonContext.Default.TmdbImages, cancellationToken);
 
     /// <summary>Gets the movie genres, named in the requested language.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The genres.</returns>
-    public async Task<IReadOnlyList<TmdbGenre>> GetMovieGenresAsync(CancellationToken cancellationToken = default) =>
+    private async Task<IReadOnlyList<TmdbGenre>> CoreGetMovieGenresAsync(CancellationToken cancellationToken = default) =>
         (await GetAsync(Path("genre/movie/list", true), TmdbJsonContext.Default.TmdbGenreList, cancellationToken)
             .ConfigureAwait(false))?.Genres ?? [];
 
     /// <summary>Gets the series genres, named in the requested language.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The genres.</returns>
-    public async Task<IReadOnlyList<TmdbGenre>> GetTvGenresAsync(CancellationToken cancellationToken = default) =>
+    private async Task<IReadOnlyList<TmdbGenre>> CoreGetTvGenresAsync(CancellationToken cancellationToken = default) =>
         (await GetAsync(Path("genre/tv/list", true), TmdbJsonContext.Default.TmdbGenreList, cancellationToken)
             .ConfigureAwait(false))?.Genres ?? [];
 
@@ -255,7 +280,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The configuration. It changes rarely: keep it for days rather than asking for it on every image.</returns>
     /// <exception cref="TmdbException">TMDB answered with an error.</exception>
-    public async Task<TmdbConfiguration> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
+    private async Task<TmdbConfiguration> CoreGetConfigurationAsync(CancellationToken cancellationToken = default) =>
         await GetAsync(Path("configuration", false), TmdbJsonContext.Default.TmdbConfiguration, cancellationToken)
             .ConfigureAwait(false)
         ?? throw new TmdbException(HttpStatusCode.NotFound, "TMDB answered 404 for 'configuration'.");
@@ -303,7 +328,7 @@ public sealed partial class TmdbClient(HttpClient httpClient, IOptions<TmdbOptio
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.AccessToken);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
+        using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
             cancellationToken).ConfigureAwait(false);
 
         if (response.StatusCode == HttpStatusCode.NotFound)
