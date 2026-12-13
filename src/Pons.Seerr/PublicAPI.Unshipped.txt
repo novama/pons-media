@@ -1,0 +1,795 @@
+#nullable enable
+const Pons.Seerr.SeerrClient.HttpClientName = "Pons.Seerr" -> string!
+const Pons.Seerr.SeerrOptions.SectionName = "Seerr" -> string!
+override Pons.Seerr.SeerrCatalogPage.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrCatalogPage.GetHashCode() -> int
+override Pons.Seerr.SeerrCatalogPage.ToString() -> string!
+override Pons.Seerr.SeerrCatalogQuery.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrCatalogQuery.GetHashCode() -> int
+override Pons.Seerr.SeerrCatalogQuery.ToString() -> string!
+override Pons.Seerr.SeerrCreateRequest.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrCreateRequest.GetHashCode() -> int
+override Pons.Seerr.SeerrCreateRequest.ToString() -> string!
+override Pons.Seerr.SeerrEpisode.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrEpisode.GetHashCode() -> int
+override Pons.Seerr.SeerrEpisode.ToString() -> string!
+override Pons.Seerr.SeerrGenre.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrGenre.GetHashCode() -> int
+override Pons.Seerr.SeerrGenre.ToString() -> string!
+override Pons.Seerr.SeerrMediaInfo.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrMediaInfo.GetHashCode() -> int
+override Pons.Seerr.SeerrMediaInfo.ToString() -> string!
+override Pons.Seerr.SeerrMediaQuery.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrMediaQuery.GetHashCode() -> int
+override Pons.Seerr.SeerrMediaQuery.ToString() -> string!
+override Pons.Seerr.SeerrMediaRequest.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrMediaRequest.GetHashCode() -> int
+override Pons.Seerr.SeerrMediaRequest.ToString() -> string!
+override Pons.Seerr.SeerrMediaResult.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrMediaResult.GetHashCode() -> int
+override Pons.Seerr.SeerrMediaResult.ToString() -> string!
+override Pons.Seerr.SeerrMediaSeason.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrMediaSeason.GetHashCode() -> int
+override Pons.Seerr.SeerrMediaSeason.ToString() -> string!
+override Pons.Seerr.SeerrMovieDetails.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrMovieDetails.GetHashCode() -> int
+override Pons.Seerr.SeerrMovieDetails.ToString() -> string!
+override Pons.Seerr.SeerrPage<T>.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrPage<T>.GetHashCode() -> int
+override Pons.Seerr.SeerrPage<T>.ToString() -> string!
+override Pons.Seerr.SeerrPageInfo.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrPageInfo.GetHashCode() -> int
+override Pons.Seerr.SeerrPageInfo.ToString() -> string!
+override Pons.Seerr.SeerrQuota.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrQuota.GetHashCode() -> int
+override Pons.Seerr.SeerrQuota.ToString() -> string!
+override Pons.Seerr.SeerrRequestCounts.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrRequestCounts.GetHashCode() -> int
+override Pons.Seerr.SeerrRequestCounts.ToString() -> string!
+override Pons.Seerr.SeerrRequestQuery.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrRequestQuery.GetHashCode() -> int
+override Pons.Seerr.SeerrRequestQuery.ToString() -> string!
+override Pons.Seerr.SeerrRequestSeason.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrRequestSeason.GetHashCode() -> int
+override Pons.Seerr.SeerrRequestSeason.ToString() -> string!
+override Pons.Seerr.SeerrRootFolder.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrRootFolder.GetHashCode() -> int
+override Pons.Seerr.SeerrRootFolder.ToString() -> string!
+override Pons.Seerr.SeerrSeason.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrSeason.GetHashCode() -> int
+override Pons.Seerr.SeerrSeason.ToString() -> string!
+override Pons.Seerr.SeerrServiceDetails.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrServiceDetails.GetHashCode() -> int
+override Pons.Seerr.SeerrServiceDetails.ToString() -> string!
+override Pons.Seerr.SeerrServiceProfile.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrServiceProfile.GetHashCode() -> int
+override Pons.Seerr.SeerrServiceProfile.ToString() -> string!
+override Pons.Seerr.SeerrServiceServer.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrServiceServer.GetHashCode() -> int
+override Pons.Seerr.SeerrServiceServer.ToString() -> string!
+override Pons.Seerr.SeerrServiceTag.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrServiceTag.GetHashCode() -> int
+override Pons.Seerr.SeerrServiceTag.ToString() -> string!
+override Pons.Seerr.SeerrSystemStatus.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrSystemStatus.GetHashCode() -> int
+override Pons.Seerr.SeerrSystemStatus.ToString() -> string!
+override Pons.Seerr.SeerrTrendingQuery.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrTrendingQuery.GetHashCode() -> int
+override Pons.Seerr.SeerrTrendingQuery.ToString() -> string!
+override Pons.Seerr.SeerrTvDetails.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrTvDetails.GetHashCode() -> int
+override Pons.Seerr.SeerrTvDetails.ToString() -> string!
+override Pons.Seerr.SeerrUpdateRequest.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrUpdateRequest.GetHashCode() -> int
+override Pons.Seerr.SeerrUpdateRequest.ToString() -> string!
+override Pons.Seerr.SeerrUser.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrUser.GetHashCode() -> int
+override Pons.Seerr.SeerrUser.ToString() -> string!
+override Pons.Seerr.SeerrUserQuery.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrUserQuery.GetHashCode() -> int
+override Pons.Seerr.SeerrUserQuery.ToString() -> string!
+override Pons.Seerr.SeerrUserQuota.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrUserQuota.GetHashCode() -> int
+override Pons.Seerr.SeerrUserQuota.ToString() -> string!
+Pons.Seerr.ISeerrClient
+Pons.Seerr.ISeerrClient.ApproveRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.ISeerrClient.CreateRequestAsync(Pons.Seerr.SeerrCreateRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.ISeerrClient.DeclineRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.ISeerrClient.DeleteRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Seerr.ISeerrClient.DiscoverMoviesAsync(Pons.Seerr.SeerrCatalogQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.ISeerrClient.DiscoverTvAsync(Pons.Seerr.SeerrCatalogQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.ISeerrClient.GetMediaAsync(Pons.Seerr.SeerrMediaQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrPage<Pons.Seerr.SeerrMediaInfo!>!>!
+Pons.Seerr.ISeerrClient.GetMovieAsync(int tmdbId, string? language = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMovieDetails?>!
+Pons.Seerr.ISeerrClient.GetRadarrServerAsync(int serverId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrServiceDetails?>!
+Pons.Seerr.ISeerrClient.GetRadarrServersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceServer!>!>!
+Pons.Seerr.ISeerrClient.GetRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest?>!
+Pons.Seerr.ISeerrClient.GetRequestCountsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrRequestCounts!>!
+Pons.Seerr.ISeerrClient.GetRequestsAsync(Pons.Seerr.SeerrRequestQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrPage<Pons.Seerr.SeerrMediaRequest!>!>!
+Pons.Seerr.ISeerrClient.GetSeasonAsync(int tmdbId, int seasonNumber, string? language = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrSeason?>!
+Pons.Seerr.ISeerrClient.GetSonarrServerAsync(int serverId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrServiceDetails?>!
+Pons.Seerr.ISeerrClient.GetSonarrServersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceServer!>!>!
+Pons.Seerr.ISeerrClient.GetSystemStatusAsync(bool? checkUpdateAvailable = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrSystemStatus!>!
+Pons.Seerr.ISeerrClient.GetTrendingAsync(Pons.Seerr.SeerrTrendingQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.ISeerrClient.GetTvAsync(int tmdbId, string? language = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrTvDetails?>!
+Pons.Seerr.ISeerrClient.GetUserAsync(int userId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrUser?>!
+Pons.Seerr.ISeerrClient.GetUserQuotaAsync(int userId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrUserQuota!>!
+Pons.Seerr.ISeerrClient.GetUsersAsync(Pons.Seerr.SeerrUserQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrPage<Pons.Seerr.SeerrUser!>!>!
+Pons.Seerr.ISeerrClient.RetryRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.ISeerrClient.SearchAsync(string! query, Pons.Seerr.SeerrCatalogQuery? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.ISeerrClient.UpdateRequestAsync(int requestId, Pons.Seerr.SeerrUpdateRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrCatalogPage
+Pons.Seerr.SeerrCatalogPage.<Clone>$() -> Pons.Seerr.SeerrCatalogPage!
+Pons.Seerr.SeerrCatalogPage.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrCatalogPage.AdditionalData.set -> void
+Pons.Seerr.SeerrCatalogPage.Equals(Pons.Seerr.SeerrCatalogPage? other) -> bool
+Pons.Seerr.SeerrCatalogPage.Page.get -> int
+Pons.Seerr.SeerrCatalogPage.Page.init -> void
+Pons.Seerr.SeerrCatalogPage.Results.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrMediaResult!>!
+Pons.Seerr.SeerrCatalogPage.Results.init -> void
+Pons.Seerr.SeerrCatalogPage.SeerrCatalogPage() -> void
+Pons.Seerr.SeerrCatalogPage.TotalPages.get -> int
+Pons.Seerr.SeerrCatalogPage.TotalPages.init -> void
+Pons.Seerr.SeerrCatalogPage.TotalResults.get -> int
+Pons.Seerr.SeerrCatalogPage.TotalResults.init -> void
+Pons.Seerr.SeerrCatalogQuery
+Pons.Seerr.SeerrCatalogQuery.<Clone>$() -> Pons.Seerr.SeerrCatalogQuery!
+Pons.Seerr.SeerrCatalogQuery.Equals(Pons.Seerr.SeerrCatalogQuery? other) -> bool
+Pons.Seerr.SeerrCatalogQuery.Language.get -> string?
+Pons.Seerr.SeerrCatalogQuery.Language.init -> void
+Pons.Seerr.SeerrCatalogQuery.Page.get -> int
+Pons.Seerr.SeerrCatalogQuery.Page.init -> void
+Pons.Seerr.SeerrCatalogQuery.SeerrCatalogQuery() -> void
+Pons.Seerr.SeerrClient
+Pons.Seerr.SeerrClient.ApproveRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrClient.CreateRequestAsync(Pons.Seerr.SeerrCreateRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrClient.DeclineRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrClient.DeleteRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Seerr.SeerrClient.DiscoverMoviesAsync(Pons.Seerr.SeerrCatalogQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.SeerrClient.DiscoverTvAsync(Pons.Seerr.SeerrCatalogQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.SeerrClient.GetMediaAsync(Pons.Seerr.SeerrMediaQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrPage<Pons.Seerr.SeerrMediaInfo!>!>!
+Pons.Seerr.SeerrClient.GetMovieAsync(int tmdbId, string? language = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMovieDetails?>!
+Pons.Seerr.SeerrClient.GetRadarrServerAsync(int serverId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrServiceDetails?>!
+Pons.Seerr.SeerrClient.GetRadarrServersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceServer!>!>!
+Pons.Seerr.SeerrClient.GetRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest?>!
+Pons.Seerr.SeerrClient.GetRequestCountsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrRequestCounts!>!
+Pons.Seerr.SeerrClient.GetRequestsAsync(Pons.Seerr.SeerrRequestQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrPage<Pons.Seerr.SeerrMediaRequest!>!>!
+Pons.Seerr.SeerrClient.GetSeasonAsync(int tmdbId, int seasonNumber, string? language = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrSeason?>!
+Pons.Seerr.SeerrClient.GetSonarrServerAsync(int serverId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrServiceDetails?>!
+Pons.Seerr.SeerrClient.GetSonarrServersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceServer!>!>!
+Pons.Seerr.SeerrClient.GetSystemStatusAsync(bool? checkUpdateAvailable = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrSystemStatus!>!
+Pons.Seerr.SeerrClient.GetTrendingAsync(Pons.Seerr.SeerrTrendingQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.SeerrClient.GetTvAsync(int tmdbId, string? language = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrTvDetails?>!
+Pons.Seerr.SeerrClient.GetUserAsync(int userId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrUser?>!
+Pons.Seerr.SeerrClient.GetUserQuotaAsync(int userId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrUserQuota!>!
+Pons.Seerr.SeerrClient.GetUsersAsync(Pons.Seerr.SeerrUserQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrPage<Pons.Seerr.SeerrUser!>!>!
+Pons.Seerr.SeerrClient.RetryRequestAsync(int requestId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrClient.SearchAsync(string! query, Pons.Seerr.SeerrCatalogQuery? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrCatalogPage!>!
+Pons.Seerr.SeerrClient.SeerrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Seerr.SeerrOptions!>! options) -> void
+Pons.Seerr.SeerrClient.UpdateRequestAsync(int requestId, Pons.Seerr.SeerrUpdateRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrCreateRequest
+Pons.Seerr.SeerrCreateRequest.<Clone>$() -> Pons.Seerr.SeerrCreateRequest!
+Pons.Seerr.SeerrCreateRequest.Equals(Pons.Seerr.SeerrCreateRequest? other) -> bool
+Pons.Seerr.SeerrCreateRequest.IgnoreQuota.get -> bool?
+Pons.Seerr.SeerrCreateRequest.IgnoreQuota.init -> void
+Pons.Seerr.SeerrCreateRequest.Is4k.get -> bool?
+Pons.Seerr.SeerrCreateRequest.Is4k.init -> void
+Pons.Seerr.SeerrCreateRequest.LanguageProfileId.get -> int?
+Pons.Seerr.SeerrCreateRequest.LanguageProfileId.init -> void
+Pons.Seerr.SeerrCreateRequest.MediaId.get -> int
+Pons.Seerr.SeerrCreateRequest.MediaId.init -> void
+Pons.Seerr.SeerrCreateRequest.MediaType.get -> string!
+Pons.Seerr.SeerrCreateRequest.MediaType.init -> void
+Pons.Seerr.SeerrCreateRequest.ProfileId.get -> int?
+Pons.Seerr.SeerrCreateRequest.ProfileId.init -> void
+Pons.Seerr.SeerrCreateRequest.RootFolder.get -> string?
+Pons.Seerr.SeerrCreateRequest.RootFolder.init -> void
+Pons.Seerr.SeerrCreateRequest.Seasons.get -> Pons.Seerr.SeerrSeasonSelection?
+Pons.Seerr.SeerrCreateRequest.Seasons.init -> void
+Pons.Seerr.SeerrCreateRequest.SeerrCreateRequest() -> void
+Pons.Seerr.SeerrCreateRequest.ServerId.get -> int?
+Pons.Seerr.SeerrCreateRequest.ServerId.init -> void
+Pons.Seerr.SeerrCreateRequest.TvdbId.get -> int?
+Pons.Seerr.SeerrCreateRequest.TvdbId.init -> void
+Pons.Seerr.SeerrCreateRequest.UserId.get -> int?
+Pons.Seerr.SeerrCreateRequest.UserId.init -> void
+Pons.Seerr.SeerrEpisode
+Pons.Seerr.SeerrEpisode.<Clone>$() -> Pons.Seerr.SeerrEpisode!
+Pons.Seerr.SeerrEpisode.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrEpisode.AdditionalData.set -> void
+Pons.Seerr.SeerrEpisode.AirDate.get -> string?
+Pons.Seerr.SeerrEpisode.AirDate.init -> void
+Pons.Seerr.SeerrEpisode.EpisodeNumber.get -> int
+Pons.Seerr.SeerrEpisode.EpisodeNumber.init -> void
+Pons.Seerr.SeerrEpisode.Equals(Pons.Seerr.SeerrEpisode? other) -> bool
+Pons.Seerr.SeerrEpisode.Id.get -> int
+Pons.Seerr.SeerrEpisode.Id.init -> void
+Pons.Seerr.SeerrEpisode.Name.get -> string?
+Pons.Seerr.SeerrEpisode.Name.init -> void
+Pons.Seerr.SeerrEpisode.Overview.get -> string?
+Pons.Seerr.SeerrEpisode.Overview.init -> void
+Pons.Seerr.SeerrEpisode.SeasonNumber.get -> int
+Pons.Seerr.SeerrEpisode.SeasonNumber.init -> void
+Pons.Seerr.SeerrEpisode.SeerrEpisode() -> void
+Pons.Seerr.SeerrEpisode.StillPath.get -> string?
+Pons.Seerr.SeerrEpisode.StillPath.init -> void
+Pons.Seerr.SeerrException
+Pons.Seerr.SeerrException.SeerrException() -> void
+Pons.Seerr.SeerrException.SeerrException(string! message, System.Exception! innerException) -> void
+Pons.Seerr.SeerrException.SeerrException(string! message) -> void
+Pons.Seerr.SeerrException.SeerrException(System.Net.HttpStatusCode statusCode, string! message) -> void
+Pons.Seerr.SeerrException.StatusCode.get -> System.Net.HttpStatusCode?
+Pons.Seerr.SeerrGenre
+Pons.Seerr.SeerrGenre.<Clone>$() -> Pons.Seerr.SeerrGenre!
+Pons.Seerr.SeerrGenre.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrGenre.AdditionalData.set -> void
+Pons.Seerr.SeerrGenre.Equals(Pons.Seerr.SeerrGenre? other) -> bool
+Pons.Seerr.SeerrGenre.Id.get -> int
+Pons.Seerr.SeerrGenre.Id.init -> void
+Pons.Seerr.SeerrGenre.Name.get -> string?
+Pons.Seerr.SeerrGenre.Name.init -> void
+Pons.Seerr.SeerrGenre.SeerrGenre() -> void
+Pons.Seerr.SeerrMediaInfo
+Pons.Seerr.SeerrMediaInfo.<Clone>$() -> Pons.Seerr.SeerrMediaInfo!
+Pons.Seerr.SeerrMediaInfo.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrMediaInfo.AdditionalData.set -> void
+Pons.Seerr.SeerrMediaInfo.CreatedAt.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrMediaInfo.CreatedAt.init -> void
+Pons.Seerr.SeerrMediaInfo.Equals(Pons.Seerr.SeerrMediaInfo? other) -> bool
+Pons.Seerr.SeerrMediaInfo.Id.get -> int
+Pons.Seerr.SeerrMediaInfo.Id.init -> void
+Pons.Seerr.SeerrMediaInfo.MediaType.get -> string?
+Pons.Seerr.SeerrMediaInfo.MediaType.init -> void
+Pons.Seerr.SeerrMediaInfo.Requests.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrMediaRequest!>!
+Pons.Seerr.SeerrMediaInfo.Requests.init -> void
+Pons.Seerr.SeerrMediaInfo.Seasons.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrMediaSeason!>!
+Pons.Seerr.SeerrMediaInfo.Seasons.init -> void
+Pons.Seerr.SeerrMediaInfo.SeerrMediaInfo() -> void
+Pons.Seerr.SeerrMediaInfo.Status.get -> int
+Pons.Seerr.SeerrMediaInfo.Status.init -> void
+Pons.Seerr.SeerrMediaInfo.Status4k.get -> int?
+Pons.Seerr.SeerrMediaInfo.Status4k.init -> void
+Pons.Seerr.SeerrMediaInfo.TmdbId.get -> int
+Pons.Seerr.SeerrMediaInfo.TmdbId.init -> void
+Pons.Seerr.SeerrMediaInfo.TvdbId.get -> int?
+Pons.Seerr.SeerrMediaInfo.TvdbId.init -> void
+Pons.Seerr.SeerrMediaInfo.UpdatedAt.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrMediaInfo.UpdatedAt.init -> void
+Pons.Seerr.SeerrMediaQuery
+Pons.Seerr.SeerrMediaQuery.<Clone>$() -> Pons.Seerr.SeerrMediaQuery!
+Pons.Seerr.SeerrMediaQuery.Equals(Pons.Seerr.SeerrMediaQuery? other) -> bool
+Pons.Seerr.SeerrMediaQuery.Filter.get -> string?
+Pons.Seerr.SeerrMediaQuery.Filter.init -> void
+Pons.Seerr.SeerrMediaQuery.SeerrMediaQuery() -> void
+Pons.Seerr.SeerrMediaQuery.Skip.get -> int
+Pons.Seerr.SeerrMediaQuery.Skip.init -> void
+Pons.Seerr.SeerrMediaQuery.Sort.get -> string?
+Pons.Seerr.SeerrMediaQuery.Sort.init -> void
+Pons.Seerr.SeerrMediaQuery.Take.get -> int
+Pons.Seerr.SeerrMediaQuery.Take.init -> void
+Pons.Seerr.SeerrMediaRequest
+Pons.Seerr.SeerrMediaRequest.<Clone>$() -> Pons.Seerr.SeerrMediaRequest!
+Pons.Seerr.SeerrMediaRequest.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrMediaRequest.AdditionalData.set -> void
+Pons.Seerr.SeerrMediaRequest.CreatedAt.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrMediaRequest.CreatedAt.init -> void
+Pons.Seerr.SeerrMediaRequest.Equals(Pons.Seerr.SeerrMediaRequest? other) -> bool
+Pons.Seerr.SeerrMediaRequest.Id.get -> int
+Pons.Seerr.SeerrMediaRequest.Id.init -> void
+Pons.Seerr.SeerrMediaRequest.IgnoreQuota.get -> bool?
+Pons.Seerr.SeerrMediaRequest.IgnoreQuota.init -> void
+Pons.Seerr.SeerrMediaRequest.Is4k.get -> bool
+Pons.Seerr.SeerrMediaRequest.Is4k.init -> void
+Pons.Seerr.SeerrMediaRequest.Media.get -> Pons.Seerr.SeerrMediaInfo?
+Pons.Seerr.SeerrMediaRequest.Media.init -> void
+Pons.Seerr.SeerrMediaRequest.ModifiedBy.get -> System.Text.Json.JsonElement?
+Pons.Seerr.SeerrMediaRequest.ModifiedBy.init -> void
+Pons.Seerr.SeerrMediaRequest.ProfileId.get -> int?
+Pons.Seerr.SeerrMediaRequest.ProfileId.init -> void
+Pons.Seerr.SeerrMediaRequest.RequestedBy.get -> Pons.Seerr.SeerrUser?
+Pons.Seerr.SeerrMediaRequest.RequestedBy.init -> void
+Pons.Seerr.SeerrMediaRequest.RootFolder.get -> string?
+Pons.Seerr.SeerrMediaRequest.RootFolder.init -> void
+Pons.Seerr.SeerrMediaRequest.Seasons.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrRequestSeason!>!
+Pons.Seerr.SeerrMediaRequest.Seasons.init -> void
+Pons.Seerr.SeerrMediaRequest.SeerrMediaRequest() -> void
+Pons.Seerr.SeerrMediaRequest.ServerId.get -> int?
+Pons.Seerr.SeerrMediaRequest.ServerId.init -> void
+Pons.Seerr.SeerrMediaRequest.Status.get -> int
+Pons.Seerr.SeerrMediaRequest.Status.init -> void
+Pons.Seerr.SeerrMediaRequest.Type.get -> string?
+Pons.Seerr.SeerrMediaRequest.Type.init -> void
+Pons.Seerr.SeerrMediaRequest.UpdatedAt.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrMediaRequest.UpdatedAt.init -> void
+Pons.Seerr.SeerrMediaResult
+Pons.Seerr.SeerrMediaResult.<Clone>$() -> Pons.Seerr.SeerrMediaResult!
+Pons.Seerr.SeerrMediaResult.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrMediaResult.AdditionalData.set -> void
+Pons.Seerr.SeerrMediaResult.BackdropPath.get -> string?
+Pons.Seerr.SeerrMediaResult.BackdropPath.init -> void
+Pons.Seerr.SeerrMediaResult.Equals(Pons.Seerr.SeerrMediaResult? other) -> bool
+Pons.Seerr.SeerrMediaResult.FirstAirDate.get -> string?
+Pons.Seerr.SeerrMediaResult.FirstAirDate.init -> void
+Pons.Seerr.SeerrMediaResult.GenreIds.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Seerr.SeerrMediaResult.GenreIds.init -> void
+Pons.Seerr.SeerrMediaResult.Id.get -> int
+Pons.Seerr.SeerrMediaResult.Id.init -> void
+Pons.Seerr.SeerrMediaResult.KnownFor.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrMediaResult!>!
+Pons.Seerr.SeerrMediaResult.KnownFor.init -> void
+Pons.Seerr.SeerrMediaResult.MediaInfo.get -> Pons.Seerr.SeerrMediaInfo?
+Pons.Seerr.SeerrMediaResult.MediaInfo.init -> void
+Pons.Seerr.SeerrMediaResult.MediaType.get -> string?
+Pons.Seerr.SeerrMediaResult.MediaType.init -> void
+Pons.Seerr.SeerrMediaResult.Name.get -> string?
+Pons.Seerr.SeerrMediaResult.Name.init -> void
+Pons.Seerr.SeerrMediaResult.OriginalLanguage.get -> string?
+Pons.Seerr.SeerrMediaResult.OriginalLanguage.init -> void
+Pons.Seerr.SeerrMediaResult.OriginalName.get -> string?
+Pons.Seerr.SeerrMediaResult.OriginalName.init -> void
+Pons.Seerr.SeerrMediaResult.OriginalTitle.get -> string?
+Pons.Seerr.SeerrMediaResult.OriginalTitle.init -> void
+Pons.Seerr.SeerrMediaResult.Overview.get -> string?
+Pons.Seerr.SeerrMediaResult.Overview.init -> void
+Pons.Seerr.SeerrMediaResult.Popularity.get -> double?
+Pons.Seerr.SeerrMediaResult.Popularity.init -> void
+Pons.Seerr.SeerrMediaResult.PosterPath.get -> string?
+Pons.Seerr.SeerrMediaResult.PosterPath.init -> void
+Pons.Seerr.SeerrMediaResult.ProfilePath.get -> string?
+Pons.Seerr.SeerrMediaResult.ProfilePath.init -> void
+Pons.Seerr.SeerrMediaResult.ReleaseDate.get -> string?
+Pons.Seerr.SeerrMediaResult.ReleaseDate.init -> void
+Pons.Seerr.SeerrMediaResult.SeerrMediaResult() -> void
+Pons.Seerr.SeerrMediaResult.Title.get -> string?
+Pons.Seerr.SeerrMediaResult.Title.init -> void
+Pons.Seerr.SeerrMediaResult.VoteAverage.get -> double?
+Pons.Seerr.SeerrMediaResult.VoteAverage.init -> void
+Pons.Seerr.SeerrMediaResult.VoteCount.get -> long?
+Pons.Seerr.SeerrMediaResult.VoteCount.init -> void
+Pons.Seerr.SeerrMediaSeason
+Pons.Seerr.SeerrMediaSeason.<Clone>$() -> Pons.Seerr.SeerrMediaSeason!
+Pons.Seerr.SeerrMediaSeason.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrMediaSeason.AdditionalData.set -> void
+Pons.Seerr.SeerrMediaSeason.Equals(Pons.Seerr.SeerrMediaSeason? other) -> bool
+Pons.Seerr.SeerrMediaSeason.Id.get -> int
+Pons.Seerr.SeerrMediaSeason.Id.init -> void
+Pons.Seerr.SeerrMediaSeason.SeasonNumber.get -> int
+Pons.Seerr.SeerrMediaSeason.SeasonNumber.init -> void
+Pons.Seerr.SeerrMediaSeason.SeerrMediaSeason() -> void
+Pons.Seerr.SeerrMediaSeason.Status.get -> int
+Pons.Seerr.SeerrMediaSeason.Status.init -> void
+Pons.Seerr.SeerrMediaSeason.Status4k.get -> int?
+Pons.Seerr.SeerrMediaSeason.Status4k.init -> void
+Pons.Seerr.SeerrMovieDetails
+Pons.Seerr.SeerrMovieDetails.<Clone>$() -> Pons.Seerr.SeerrMovieDetails!
+Pons.Seerr.SeerrMovieDetails.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrMovieDetails.AdditionalData.set -> void
+Pons.Seerr.SeerrMovieDetails.BackdropPath.get -> string?
+Pons.Seerr.SeerrMovieDetails.BackdropPath.init -> void
+Pons.Seerr.SeerrMovieDetails.Equals(Pons.Seerr.SeerrMovieDetails? other) -> bool
+Pons.Seerr.SeerrMovieDetails.Genres.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrGenre!>!
+Pons.Seerr.SeerrMovieDetails.Genres.init -> void
+Pons.Seerr.SeerrMovieDetails.Id.get -> int
+Pons.Seerr.SeerrMovieDetails.Id.init -> void
+Pons.Seerr.SeerrMovieDetails.ImdbId.get -> string?
+Pons.Seerr.SeerrMovieDetails.ImdbId.init -> void
+Pons.Seerr.SeerrMovieDetails.MediaInfo.get -> Pons.Seerr.SeerrMediaInfo?
+Pons.Seerr.SeerrMovieDetails.MediaInfo.init -> void
+Pons.Seerr.SeerrMovieDetails.OriginalTitle.get -> string?
+Pons.Seerr.SeerrMovieDetails.OriginalTitle.init -> void
+Pons.Seerr.SeerrMovieDetails.Overview.get -> string?
+Pons.Seerr.SeerrMovieDetails.Overview.init -> void
+Pons.Seerr.SeerrMovieDetails.PosterPath.get -> string?
+Pons.Seerr.SeerrMovieDetails.PosterPath.init -> void
+Pons.Seerr.SeerrMovieDetails.ReleaseDate.get -> string?
+Pons.Seerr.SeerrMovieDetails.ReleaseDate.init -> void
+Pons.Seerr.SeerrMovieDetails.Runtime.get -> int?
+Pons.Seerr.SeerrMovieDetails.Runtime.init -> void
+Pons.Seerr.SeerrMovieDetails.SeerrMovieDetails() -> void
+Pons.Seerr.SeerrMovieDetails.Status.get -> string?
+Pons.Seerr.SeerrMovieDetails.Status.init -> void
+Pons.Seerr.SeerrMovieDetails.Title.get -> string?
+Pons.Seerr.SeerrMovieDetails.Title.init -> void
+Pons.Seerr.SeerrMovieDetails.VoteAverage.get -> double?
+Pons.Seerr.SeerrMovieDetails.VoteAverage.init -> void
+Pons.Seerr.SeerrOptions
+Pons.Seerr.SeerrOptions.ApiKey.get -> string!
+Pons.Seerr.SeerrOptions.ApiKey.set -> void
+Pons.Seerr.SeerrOptions.BaseAddress.get -> System.Uri?
+Pons.Seerr.SeerrOptions.BaseAddress.set -> void
+Pons.Seerr.SeerrOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.Seerr.SeerrOptions.ResponseBodyTimeout.set -> void
+Pons.Seerr.SeerrOptions.SeerrOptions() -> void
+Pons.Seerr.SeerrPage<T>
+Pons.Seerr.SeerrPage<T>.<Clone>$() -> Pons.Seerr.SeerrPage<T>!
+Pons.Seerr.SeerrPage<T>.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrPage<T>.AdditionalData.set -> void
+Pons.Seerr.SeerrPage<T>.Equals(Pons.Seerr.SeerrPage<T>? other) -> bool
+Pons.Seerr.SeerrPage<T>.PageInfo.get -> Pons.Seerr.SeerrPageInfo?
+Pons.Seerr.SeerrPage<T>.PageInfo.init -> void
+Pons.Seerr.SeerrPage<T>.Results.get -> System.Collections.Generic.IReadOnlyList<T>!
+Pons.Seerr.SeerrPage<T>.Results.init -> void
+Pons.Seerr.SeerrPage<T>.SeerrPage() -> void
+Pons.Seerr.SeerrPageInfo
+Pons.Seerr.SeerrPageInfo.<Clone>$() -> Pons.Seerr.SeerrPageInfo!
+Pons.Seerr.SeerrPageInfo.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrPageInfo.AdditionalData.set -> void
+Pons.Seerr.SeerrPageInfo.Equals(Pons.Seerr.SeerrPageInfo? other) -> bool
+Pons.Seerr.SeerrPageInfo.Page.get -> int
+Pons.Seerr.SeerrPageInfo.Page.init -> void
+Pons.Seerr.SeerrPageInfo.Pages.get -> int
+Pons.Seerr.SeerrPageInfo.Pages.init -> void
+Pons.Seerr.SeerrPageInfo.Results.get -> int
+Pons.Seerr.SeerrPageInfo.Results.init -> void
+Pons.Seerr.SeerrPageInfo.SeerrPageInfo() -> void
+Pons.Seerr.SeerrQuota
+Pons.Seerr.SeerrQuota.<Clone>$() -> Pons.Seerr.SeerrQuota!
+Pons.Seerr.SeerrQuota.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrQuota.AdditionalData.set -> void
+Pons.Seerr.SeerrQuota.Days.get -> int?
+Pons.Seerr.SeerrQuota.Days.init -> void
+Pons.Seerr.SeerrQuota.Equals(Pons.Seerr.SeerrQuota? other) -> bool
+Pons.Seerr.SeerrQuota.Limit.get -> int?
+Pons.Seerr.SeerrQuota.Limit.init -> void
+Pons.Seerr.SeerrQuota.Remaining.get -> int?
+Pons.Seerr.SeerrQuota.Remaining.init -> void
+Pons.Seerr.SeerrQuota.Restricted.get -> bool?
+Pons.Seerr.SeerrQuota.Restricted.init -> void
+Pons.Seerr.SeerrQuota.SeerrQuota() -> void
+Pons.Seerr.SeerrQuota.Used.get -> int?
+Pons.Seerr.SeerrQuota.Used.init -> void
+Pons.Seerr.SeerrRequestCounts
+Pons.Seerr.SeerrRequestCounts.<Clone>$() -> Pons.Seerr.SeerrRequestCounts!
+Pons.Seerr.SeerrRequestCounts.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrRequestCounts.AdditionalData.set -> void
+Pons.Seerr.SeerrRequestCounts.Approved.get -> int
+Pons.Seerr.SeerrRequestCounts.Approved.init -> void
+Pons.Seerr.SeerrRequestCounts.Available.get -> int
+Pons.Seerr.SeerrRequestCounts.Available.init -> void
+Pons.Seerr.SeerrRequestCounts.Completed.get -> int
+Pons.Seerr.SeerrRequestCounts.Completed.init -> void
+Pons.Seerr.SeerrRequestCounts.Declined.get -> int
+Pons.Seerr.SeerrRequestCounts.Declined.init -> void
+Pons.Seerr.SeerrRequestCounts.Equals(Pons.Seerr.SeerrRequestCounts? other) -> bool
+Pons.Seerr.SeerrRequestCounts.Movie.get -> int
+Pons.Seerr.SeerrRequestCounts.Movie.init -> void
+Pons.Seerr.SeerrRequestCounts.Pending.get -> int
+Pons.Seerr.SeerrRequestCounts.Pending.init -> void
+Pons.Seerr.SeerrRequestCounts.Processing.get -> int
+Pons.Seerr.SeerrRequestCounts.Processing.init -> void
+Pons.Seerr.SeerrRequestCounts.SeerrRequestCounts() -> void
+Pons.Seerr.SeerrRequestCounts.Total.get -> int
+Pons.Seerr.SeerrRequestCounts.Total.init -> void
+Pons.Seerr.SeerrRequestCounts.Tv.get -> int
+Pons.Seerr.SeerrRequestCounts.Tv.init -> void
+Pons.Seerr.SeerrRequestQuery
+Pons.Seerr.SeerrRequestQuery.<Clone>$() -> Pons.Seerr.SeerrRequestQuery!
+Pons.Seerr.SeerrRequestQuery.Equals(Pons.Seerr.SeerrRequestQuery? other) -> bool
+Pons.Seerr.SeerrRequestQuery.Filter.get -> string?
+Pons.Seerr.SeerrRequestQuery.Filter.init -> void
+Pons.Seerr.SeerrRequestQuery.MediaType.get -> string?
+Pons.Seerr.SeerrRequestQuery.MediaType.init -> void
+Pons.Seerr.SeerrRequestQuery.RequestedBy.get -> int?
+Pons.Seerr.SeerrRequestQuery.RequestedBy.init -> void
+Pons.Seerr.SeerrRequestQuery.SeerrRequestQuery() -> void
+Pons.Seerr.SeerrRequestQuery.Skip.get -> int
+Pons.Seerr.SeerrRequestQuery.Skip.init -> void
+Pons.Seerr.SeerrRequestQuery.Sort.get -> string?
+Pons.Seerr.SeerrRequestQuery.Sort.init -> void
+Pons.Seerr.SeerrRequestQuery.SortDirection.get -> string?
+Pons.Seerr.SeerrRequestQuery.SortDirection.init -> void
+Pons.Seerr.SeerrRequestQuery.Take.get -> int
+Pons.Seerr.SeerrRequestQuery.Take.init -> void
+Pons.Seerr.SeerrRequestSeason
+Pons.Seerr.SeerrRequestSeason.<Clone>$() -> Pons.Seerr.SeerrRequestSeason!
+Pons.Seerr.SeerrRequestSeason.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrRequestSeason.AdditionalData.set -> void
+Pons.Seerr.SeerrRequestSeason.Equals(Pons.Seerr.SeerrRequestSeason? other) -> bool
+Pons.Seerr.SeerrRequestSeason.Id.get -> int
+Pons.Seerr.SeerrRequestSeason.Id.init -> void
+Pons.Seerr.SeerrRequestSeason.SeasonNumber.get -> int
+Pons.Seerr.SeerrRequestSeason.SeasonNumber.init -> void
+Pons.Seerr.SeerrRequestSeason.SeerrRequestSeason() -> void
+Pons.Seerr.SeerrRequestSeason.Status.get -> int
+Pons.Seerr.SeerrRequestSeason.Status.init -> void
+Pons.Seerr.SeerrRootFolder
+Pons.Seerr.SeerrRootFolder.<Clone>$() -> Pons.Seerr.SeerrRootFolder!
+Pons.Seerr.SeerrRootFolder.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrRootFolder.AdditionalData.set -> void
+Pons.Seerr.SeerrRootFolder.Equals(Pons.Seerr.SeerrRootFolder? other) -> bool
+Pons.Seerr.SeerrRootFolder.FreeSpace.get -> long?
+Pons.Seerr.SeerrRootFolder.FreeSpace.init -> void
+Pons.Seerr.SeerrRootFolder.Id.get -> int
+Pons.Seerr.SeerrRootFolder.Id.init -> void
+Pons.Seerr.SeerrRootFolder.Path.get -> string?
+Pons.Seerr.SeerrRootFolder.Path.init -> void
+Pons.Seerr.SeerrRootFolder.SeerrRootFolder() -> void
+Pons.Seerr.SeerrRootFolder.TotalSpace.get -> long?
+Pons.Seerr.SeerrRootFolder.TotalSpace.init -> void
+Pons.Seerr.SeerrSeason
+Pons.Seerr.SeerrSeason.<Clone>$() -> Pons.Seerr.SeerrSeason!
+Pons.Seerr.SeerrSeason.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrSeason.AdditionalData.set -> void
+Pons.Seerr.SeerrSeason.AirDate.get -> string?
+Pons.Seerr.SeerrSeason.AirDate.init -> void
+Pons.Seerr.SeerrSeason.EpisodeCount.get -> int?
+Pons.Seerr.SeerrSeason.EpisodeCount.init -> void
+Pons.Seerr.SeerrSeason.Episodes.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrEpisode!>!
+Pons.Seerr.SeerrSeason.Episodes.init -> void
+Pons.Seerr.SeerrSeason.Equals(Pons.Seerr.SeerrSeason? other) -> bool
+Pons.Seerr.SeerrSeason.Id.get -> int
+Pons.Seerr.SeerrSeason.Id.init -> void
+Pons.Seerr.SeerrSeason.Name.get -> string?
+Pons.Seerr.SeerrSeason.Name.init -> void
+Pons.Seerr.SeerrSeason.Overview.get -> string?
+Pons.Seerr.SeerrSeason.Overview.init -> void
+Pons.Seerr.SeerrSeason.PosterPath.get -> string?
+Pons.Seerr.SeerrSeason.PosterPath.init -> void
+Pons.Seerr.SeerrSeason.SeasonNumber.get -> int
+Pons.Seerr.SeerrSeason.SeasonNumber.init -> void
+Pons.Seerr.SeerrSeason.SeerrSeason() -> void
+Pons.Seerr.SeerrSeasonSelection
+Pons.Seerr.SeerrSeasonSelection.IsAll.get -> bool
+Pons.Seerr.SeerrSeasonSelection.Seasons.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Seerr.SeerrServiceCollectionExtensions
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSeerr(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSeerr(System.Action<Pons.Seerr.SeerrOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Seerr.SeerrServiceDetails
+Pons.Seerr.SeerrServiceDetails.<Clone>$() -> Pons.Seerr.SeerrServiceDetails!
+Pons.Seerr.SeerrServiceDetails.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrServiceDetails.AdditionalData.set -> void
+Pons.Seerr.SeerrServiceDetails.Equals(Pons.Seerr.SeerrServiceDetails? other) -> bool
+Pons.Seerr.SeerrServiceDetails.LanguageProfiles.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceProfile!>!
+Pons.Seerr.SeerrServiceDetails.LanguageProfiles.init -> void
+Pons.Seerr.SeerrServiceDetails.Profiles.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceProfile!>!
+Pons.Seerr.SeerrServiceDetails.Profiles.init -> void
+Pons.Seerr.SeerrServiceDetails.RootFolders.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrRootFolder!>!
+Pons.Seerr.SeerrServiceDetails.RootFolders.init -> void
+Pons.Seerr.SeerrServiceDetails.SeerrServiceDetails() -> void
+Pons.Seerr.SeerrServiceDetails.Server.get -> Pons.Seerr.SeerrServiceServer?
+Pons.Seerr.SeerrServiceDetails.Server.init -> void
+Pons.Seerr.SeerrServiceDetails.Tags.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrServiceTag!>!
+Pons.Seerr.SeerrServiceDetails.Tags.init -> void
+Pons.Seerr.SeerrServiceProfile
+Pons.Seerr.SeerrServiceProfile.<Clone>$() -> Pons.Seerr.SeerrServiceProfile!
+Pons.Seerr.SeerrServiceProfile.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrServiceProfile.AdditionalData.set -> void
+Pons.Seerr.SeerrServiceProfile.Equals(Pons.Seerr.SeerrServiceProfile? other) -> bool
+Pons.Seerr.SeerrServiceProfile.Id.get -> int
+Pons.Seerr.SeerrServiceProfile.Id.init -> void
+Pons.Seerr.SeerrServiceProfile.Name.get -> string?
+Pons.Seerr.SeerrServiceProfile.Name.init -> void
+Pons.Seerr.SeerrServiceProfile.SeerrServiceProfile() -> void
+Pons.Seerr.SeerrServiceServer
+Pons.Seerr.SeerrServiceServer.<Clone>$() -> Pons.Seerr.SeerrServiceServer!
+Pons.Seerr.SeerrServiceServer.ActiveAnimeDirectory.get -> string?
+Pons.Seerr.SeerrServiceServer.ActiveAnimeDirectory.init -> void
+Pons.Seerr.SeerrServiceServer.ActiveAnimeLanguageProfileId.get -> int?
+Pons.Seerr.SeerrServiceServer.ActiveAnimeLanguageProfileId.init -> void
+Pons.Seerr.SeerrServiceServer.ActiveAnimeProfileId.get -> int?
+Pons.Seerr.SeerrServiceServer.ActiveAnimeProfileId.init -> void
+Pons.Seerr.SeerrServiceServer.ActiveDirectory.get -> string?
+Pons.Seerr.SeerrServiceServer.ActiveDirectory.init -> void
+Pons.Seerr.SeerrServiceServer.ActiveLanguageProfileId.get -> int?
+Pons.Seerr.SeerrServiceServer.ActiveLanguageProfileId.init -> void
+Pons.Seerr.SeerrServiceServer.ActiveProfileId.get -> int?
+Pons.Seerr.SeerrServiceServer.ActiveProfileId.init -> void
+Pons.Seerr.SeerrServiceServer.ActiveTags.get -> System.Collections.Generic.IReadOnlyList<int>!
+Pons.Seerr.SeerrServiceServer.ActiveTags.init -> void
+Pons.Seerr.SeerrServiceServer.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrServiceServer.AdditionalData.set -> void
+Pons.Seerr.SeerrServiceServer.Equals(Pons.Seerr.SeerrServiceServer? other) -> bool
+Pons.Seerr.SeerrServiceServer.Id.get -> int
+Pons.Seerr.SeerrServiceServer.Id.init -> void
+Pons.Seerr.SeerrServiceServer.Is4k.get -> bool
+Pons.Seerr.SeerrServiceServer.Is4k.init -> void
+Pons.Seerr.SeerrServiceServer.IsDefault.get -> bool
+Pons.Seerr.SeerrServiceServer.IsDefault.init -> void
+Pons.Seerr.SeerrServiceServer.Name.get -> string?
+Pons.Seerr.SeerrServiceServer.Name.init -> void
+Pons.Seerr.SeerrServiceServer.SeerrServiceServer() -> void
+Pons.Seerr.SeerrServiceTag
+Pons.Seerr.SeerrServiceTag.<Clone>$() -> Pons.Seerr.SeerrServiceTag!
+Pons.Seerr.SeerrServiceTag.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrServiceTag.AdditionalData.set -> void
+Pons.Seerr.SeerrServiceTag.Equals(Pons.Seerr.SeerrServiceTag? other) -> bool
+Pons.Seerr.SeerrServiceTag.Id.get -> int
+Pons.Seerr.SeerrServiceTag.Id.init -> void
+Pons.Seerr.SeerrServiceTag.Label.get -> string?
+Pons.Seerr.SeerrServiceTag.Label.init -> void
+Pons.Seerr.SeerrServiceTag.SeerrServiceTag() -> void
+Pons.Seerr.SeerrSystemStatus
+Pons.Seerr.SeerrSystemStatus.<Clone>$() -> Pons.Seerr.SeerrSystemStatus!
+Pons.Seerr.SeerrSystemStatus.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrSystemStatus.AdditionalData.set -> void
+Pons.Seerr.SeerrSystemStatus.CommitsBehind.get -> int?
+Pons.Seerr.SeerrSystemStatus.CommitsBehind.init -> void
+Pons.Seerr.SeerrSystemStatus.CommitTag.get -> string?
+Pons.Seerr.SeerrSystemStatus.CommitTag.init -> void
+Pons.Seerr.SeerrSystemStatus.Equals(Pons.Seerr.SeerrSystemStatus? other) -> bool
+Pons.Seerr.SeerrSystemStatus.RestartRequired.get -> bool?
+Pons.Seerr.SeerrSystemStatus.RestartRequired.init -> void
+Pons.Seerr.SeerrSystemStatus.SeerrSystemStatus() -> void
+Pons.Seerr.SeerrSystemStatus.UpdateAvailable.get -> bool?
+Pons.Seerr.SeerrSystemStatus.UpdateAvailable.init -> void
+Pons.Seerr.SeerrSystemStatus.Version.get -> string?
+Pons.Seerr.SeerrSystemStatus.Version.init -> void
+Pons.Seerr.SeerrTrendingQuery
+Pons.Seerr.SeerrTrendingQuery.<Clone>$() -> Pons.Seerr.SeerrTrendingQuery!
+Pons.Seerr.SeerrTrendingQuery.Equals(Pons.Seerr.SeerrTrendingQuery? other) -> bool
+Pons.Seerr.SeerrTrendingQuery.Language.get -> string?
+Pons.Seerr.SeerrTrendingQuery.Language.init -> void
+Pons.Seerr.SeerrTrendingQuery.MediaType.get -> string?
+Pons.Seerr.SeerrTrendingQuery.MediaType.init -> void
+Pons.Seerr.SeerrTrendingQuery.Page.get -> int
+Pons.Seerr.SeerrTrendingQuery.Page.init -> void
+Pons.Seerr.SeerrTrendingQuery.SeerrTrendingQuery() -> void
+Pons.Seerr.SeerrTrendingQuery.TimeWindow.get -> string?
+Pons.Seerr.SeerrTrendingQuery.TimeWindow.init -> void
+Pons.Seerr.SeerrTvDetails
+Pons.Seerr.SeerrTvDetails.<Clone>$() -> Pons.Seerr.SeerrTvDetails!
+Pons.Seerr.SeerrTvDetails.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrTvDetails.AdditionalData.set -> void
+Pons.Seerr.SeerrTvDetails.BackdropPath.get -> string?
+Pons.Seerr.SeerrTvDetails.BackdropPath.init -> void
+Pons.Seerr.SeerrTvDetails.Equals(Pons.Seerr.SeerrTvDetails? other) -> bool
+Pons.Seerr.SeerrTvDetails.FirstAirDate.get -> string?
+Pons.Seerr.SeerrTvDetails.FirstAirDate.init -> void
+Pons.Seerr.SeerrTvDetails.Genres.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrGenre!>!
+Pons.Seerr.SeerrTvDetails.Genres.init -> void
+Pons.Seerr.SeerrTvDetails.Id.get -> int
+Pons.Seerr.SeerrTvDetails.Id.init -> void
+Pons.Seerr.SeerrTvDetails.LastAirDate.get -> string?
+Pons.Seerr.SeerrTvDetails.LastAirDate.init -> void
+Pons.Seerr.SeerrTvDetails.MediaInfo.get -> Pons.Seerr.SeerrMediaInfo?
+Pons.Seerr.SeerrTvDetails.MediaInfo.init -> void
+Pons.Seerr.SeerrTvDetails.Name.get -> string?
+Pons.Seerr.SeerrTvDetails.Name.init -> void
+Pons.Seerr.SeerrTvDetails.NumberOfEpisodes.get -> int?
+Pons.Seerr.SeerrTvDetails.NumberOfEpisodes.init -> void
+Pons.Seerr.SeerrTvDetails.NumberOfSeasons.get -> int?
+Pons.Seerr.SeerrTvDetails.NumberOfSeasons.init -> void
+Pons.Seerr.SeerrTvDetails.OriginalName.get -> string?
+Pons.Seerr.SeerrTvDetails.OriginalName.init -> void
+Pons.Seerr.SeerrTvDetails.Overview.get -> string?
+Pons.Seerr.SeerrTvDetails.Overview.init -> void
+Pons.Seerr.SeerrTvDetails.PosterPath.get -> string?
+Pons.Seerr.SeerrTvDetails.PosterPath.init -> void
+Pons.Seerr.SeerrTvDetails.Seasons.get -> System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrSeason!>!
+Pons.Seerr.SeerrTvDetails.Seasons.init -> void
+Pons.Seerr.SeerrTvDetails.SeerrTvDetails() -> void
+Pons.Seerr.SeerrTvDetails.Status.get -> string?
+Pons.Seerr.SeerrTvDetails.Status.init -> void
+Pons.Seerr.SeerrUpdateRequest
+Pons.Seerr.SeerrUpdateRequest.<Clone>$() -> Pons.Seerr.SeerrUpdateRequest!
+Pons.Seerr.SeerrUpdateRequest.Equals(Pons.Seerr.SeerrUpdateRequest? other) -> bool
+Pons.Seerr.SeerrUpdateRequest.Is4k.get -> bool?
+Pons.Seerr.SeerrUpdateRequest.Is4k.init -> void
+Pons.Seerr.SeerrUpdateRequest.LanguageProfileId.get -> int?
+Pons.Seerr.SeerrUpdateRequest.LanguageProfileId.init -> void
+Pons.Seerr.SeerrUpdateRequest.MediaType.get -> string!
+Pons.Seerr.SeerrUpdateRequest.MediaType.init -> void
+Pons.Seerr.SeerrUpdateRequest.ProfileId.get -> int?
+Pons.Seerr.SeerrUpdateRequest.ProfileId.init -> void
+Pons.Seerr.SeerrUpdateRequest.RootFolder.get -> string?
+Pons.Seerr.SeerrUpdateRequest.RootFolder.init -> void
+Pons.Seerr.SeerrUpdateRequest.Seasons.get -> System.Collections.Generic.IReadOnlyList<int>?
+Pons.Seerr.SeerrUpdateRequest.Seasons.init -> void
+Pons.Seerr.SeerrUpdateRequest.SeerrUpdateRequest() -> void
+Pons.Seerr.SeerrUpdateRequest.ServerId.get -> int?
+Pons.Seerr.SeerrUpdateRequest.ServerId.init -> void
+Pons.Seerr.SeerrUpdateRequest.UserId.get -> int?
+Pons.Seerr.SeerrUpdateRequest.UserId.init -> void
+Pons.Seerr.SeerrUser
+Pons.Seerr.SeerrUser.<Clone>$() -> Pons.Seerr.SeerrUser!
+Pons.Seerr.SeerrUser.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrUser.AdditionalData.set -> void
+Pons.Seerr.SeerrUser.Avatar.get -> string?
+Pons.Seerr.SeerrUser.Avatar.init -> void
+Pons.Seerr.SeerrUser.CreatedAt.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrUser.CreatedAt.init -> void
+Pons.Seerr.SeerrUser.DisplayName.get -> string?
+Pons.Seerr.SeerrUser.DisplayName.init -> void
+Pons.Seerr.SeerrUser.Email.get -> string?
+Pons.Seerr.SeerrUser.Email.init -> void
+Pons.Seerr.SeerrUser.Equals(Pons.Seerr.SeerrUser? other) -> bool
+Pons.Seerr.SeerrUser.Id.get -> int
+Pons.Seerr.SeerrUser.Id.init -> void
+Pons.Seerr.SeerrUser.Permissions.get -> long?
+Pons.Seerr.SeerrUser.Permissions.init -> void
+Pons.Seerr.SeerrUser.RequestCount.get -> int?
+Pons.Seerr.SeerrUser.RequestCount.init -> void
+Pons.Seerr.SeerrUser.SeerrUser() -> void
+Pons.Seerr.SeerrUser.UpdatedAt.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrUser.UpdatedAt.init -> void
+Pons.Seerr.SeerrUser.Username.get -> string?
+Pons.Seerr.SeerrUser.Username.init -> void
+Pons.Seerr.SeerrUser.UserType.get -> int?
+Pons.Seerr.SeerrUser.UserType.init -> void
+Pons.Seerr.SeerrUserQuery
+Pons.Seerr.SeerrUserQuery.<Clone>$() -> Pons.Seerr.SeerrUserQuery!
+Pons.Seerr.SeerrUserQuery.Equals(Pons.Seerr.SeerrUserQuery? other) -> bool
+Pons.Seerr.SeerrUserQuery.Search.get -> string?
+Pons.Seerr.SeerrUserQuery.Search.init -> void
+Pons.Seerr.SeerrUserQuery.SeerrUserQuery() -> void
+Pons.Seerr.SeerrUserQuery.Skip.get -> int
+Pons.Seerr.SeerrUserQuery.Skip.init -> void
+Pons.Seerr.SeerrUserQuery.Sort.get -> string?
+Pons.Seerr.SeerrUserQuery.Sort.init -> void
+Pons.Seerr.SeerrUserQuery.SortDirection.get -> string?
+Pons.Seerr.SeerrUserQuery.SortDirection.init -> void
+Pons.Seerr.SeerrUserQuery.Take.get -> int
+Pons.Seerr.SeerrUserQuery.Take.init -> void
+Pons.Seerr.SeerrUserQuota
+Pons.Seerr.SeerrUserQuota.<Clone>$() -> Pons.Seerr.SeerrUserQuota!
+Pons.Seerr.SeerrUserQuota.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrUserQuota.AdditionalData.set -> void
+Pons.Seerr.SeerrUserQuota.Equals(Pons.Seerr.SeerrUserQuota? other) -> bool
+Pons.Seerr.SeerrUserQuota.Movie.get -> Pons.Seerr.SeerrQuota?
+Pons.Seerr.SeerrUserQuota.Movie.init -> void
+Pons.Seerr.SeerrUserQuota.SeerrUserQuota() -> void
+Pons.Seerr.SeerrUserQuota.Tv.get -> Pons.Seerr.SeerrQuota?
+Pons.Seerr.SeerrUserQuota.Tv.init -> void
+static Pons.Seerr.SeerrCatalogPage.operator !=(Pons.Seerr.SeerrCatalogPage? left, Pons.Seerr.SeerrCatalogPage? right) -> bool
+static Pons.Seerr.SeerrCatalogPage.operator ==(Pons.Seerr.SeerrCatalogPage? left, Pons.Seerr.SeerrCatalogPage? right) -> bool
+static Pons.Seerr.SeerrCatalogQuery.operator !=(Pons.Seerr.SeerrCatalogQuery? left, Pons.Seerr.SeerrCatalogQuery? right) -> bool
+static Pons.Seerr.SeerrCatalogQuery.operator ==(Pons.Seerr.SeerrCatalogQuery? left, Pons.Seerr.SeerrCatalogQuery? right) -> bool
+static Pons.Seerr.SeerrCreateRequest.operator !=(Pons.Seerr.SeerrCreateRequest? left, Pons.Seerr.SeerrCreateRequest? right) -> bool
+static Pons.Seerr.SeerrCreateRequest.operator ==(Pons.Seerr.SeerrCreateRequest? left, Pons.Seerr.SeerrCreateRequest? right) -> bool
+static Pons.Seerr.SeerrEpisode.operator !=(Pons.Seerr.SeerrEpisode? left, Pons.Seerr.SeerrEpisode? right) -> bool
+static Pons.Seerr.SeerrEpisode.operator ==(Pons.Seerr.SeerrEpisode? left, Pons.Seerr.SeerrEpisode? right) -> bool
+static Pons.Seerr.SeerrGenre.operator !=(Pons.Seerr.SeerrGenre? left, Pons.Seerr.SeerrGenre? right) -> bool
+static Pons.Seerr.SeerrGenre.operator ==(Pons.Seerr.SeerrGenre? left, Pons.Seerr.SeerrGenre? right) -> bool
+static Pons.Seerr.SeerrMediaInfo.operator !=(Pons.Seerr.SeerrMediaInfo? left, Pons.Seerr.SeerrMediaInfo? right) -> bool
+static Pons.Seerr.SeerrMediaInfo.operator ==(Pons.Seerr.SeerrMediaInfo? left, Pons.Seerr.SeerrMediaInfo? right) -> bool
+static Pons.Seerr.SeerrMediaQuery.operator !=(Pons.Seerr.SeerrMediaQuery? left, Pons.Seerr.SeerrMediaQuery? right) -> bool
+static Pons.Seerr.SeerrMediaQuery.operator ==(Pons.Seerr.SeerrMediaQuery? left, Pons.Seerr.SeerrMediaQuery? right) -> bool
+static Pons.Seerr.SeerrMediaRequest.operator !=(Pons.Seerr.SeerrMediaRequest? left, Pons.Seerr.SeerrMediaRequest? right) -> bool
+static Pons.Seerr.SeerrMediaRequest.operator ==(Pons.Seerr.SeerrMediaRequest? left, Pons.Seerr.SeerrMediaRequest? right) -> bool
+static Pons.Seerr.SeerrMediaResult.operator !=(Pons.Seerr.SeerrMediaResult? left, Pons.Seerr.SeerrMediaResult? right) -> bool
+static Pons.Seerr.SeerrMediaResult.operator ==(Pons.Seerr.SeerrMediaResult? left, Pons.Seerr.SeerrMediaResult? right) -> bool
+static Pons.Seerr.SeerrMediaSeason.operator !=(Pons.Seerr.SeerrMediaSeason? left, Pons.Seerr.SeerrMediaSeason? right) -> bool
+static Pons.Seerr.SeerrMediaSeason.operator ==(Pons.Seerr.SeerrMediaSeason? left, Pons.Seerr.SeerrMediaSeason? right) -> bool
+static Pons.Seerr.SeerrMovieDetails.operator !=(Pons.Seerr.SeerrMovieDetails? left, Pons.Seerr.SeerrMovieDetails? right) -> bool
+static Pons.Seerr.SeerrMovieDetails.operator ==(Pons.Seerr.SeerrMovieDetails? left, Pons.Seerr.SeerrMovieDetails? right) -> bool
+static Pons.Seerr.SeerrPage<T>.operator !=(Pons.Seerr.SeerrPage<T>? left, Pons.Seerr.SeerrPage<T>? right) -> bool
+static Pons.Seerr.SeerrPage<T>.operator ==(Pons.Seerr.SeerrPage<T>? left, Pons.Seerr.SeerrPage<T>? right) -> bool
+static Pons.Seerr.SeerrPageInfo.operator !=(Pons.Seerr.SeerrPageInfo? left, Pons.Seerr.SeerrPageInfo? right) -> bool
+static Pons.Seerr.SeerrPageInfo.operator ==(Pons.Seerr.SeerrPageInfo? left, Pons.Seerr.SeerrPageInfo? right) -> bool
+static Pons.Seerr.SeerrQuota.operator !=(Pons.Seerr.SeerrQuota? left, Pons.Seerr.SeerrQuota? right) -> bool
+static Pons.Seerr.SeerrQuota.operator ==(Pons.Seerr.SeerrQuota? left, Pons.Seerr.SeerrQuota? right) -> bool
+static Pons.Seerr.SeerrRequestCounts.operator !=(Pons.Seerr.SeerrRequestCounts? left, Pons.Seerr.SeerrRequestCounts? right) -> bool
+static Pons.Seerr.SeerrRequestCounts.operator ==(Pons.Seerr.SeerrRequestCounts? left, Pons.Seerr.SeerrRequestCounts? right) -> bool
+static Pons.Seerr.SeerrRequestQuery.operator !=(Pons.Seerr.SeerrRequestQuery? left, Pons.Seerr.SeerrRequestQuery? right) -> bool
+static Pons.Seerr.SeerrRequestQuery.operator ==(Pons.Seerr.SeerrRequestQuery? left, Pons.Seerr.SeerrRequestQuery? right) -> bool
+static Pons.Seerr.SeerrRequestSeason.operator !=(Pons.Seerr.SeerrRequestSeason? left, Pons.Seerr.SeerrRequestSeason? right) -> bool
+static Pons.Seerr.SeerrRequestSeason.operator ==(Pons.Seerr.SeerrRequestSeason? left, Pons.Seerr.SeerrRequestSeason? right) -> bool
+static Pons.Seerr.SeerrRootFolder.operator !=(Pons.Seerr.SeerrRootFolder? left, Pons.Seerr.SeerrRootFolder? right) -> bool
+static Pons.Seerr.SeerrRootFolder.operator ==(Pons.Seerr.SeerrRootFolder? left, Pons.Seerr.SeerrRootFolder? right) -> bool
+static Pons.Seerr.SeerrSeason.operator !=(Pons.Seerr.SeerrSeason? left, Pons.Seerr.SeerrSeason? right) -> bool
+static Pons.Seerr.SeerrSeason.operator ==(Pons.Seerr.SeerrSeason? left, Pons.Seerr.SeerrSeason? right) -> bool
+static Pons.Seerr.SeerrSeasonSelection.All.get -> Pons.Seerr.SeerrSeasonSelection!
+static Pons.Seerr.SeerrSeasonSelection.FromSeasons(System.Collections.Generic.IReadOnlyList<int>! seasons) -> Pons.Seerr.SeerrSeasonSelection!
+static Pons.Seerr.SeerrServiceCollectionExtensions.AddSeerr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Seerr.SeerrServiceCollectionExtensions.AddSeerr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Seerr.SeerrOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Seerr.SeerrServiceDetails.operator !=(Pons.Seerr.SeerrServiceDetails? left, Pons.Seerr.SeerrServiceDetails? right) -> bool
+static Pons.Seerr.SeerrServiceDetails.operator ==(Pons.Seerr.SeerrServiceDetails? left, Pons.Seerr.SeerrServiceDetails? right) -> bool
+static Pons.Seerr.SeerrServiceProfile.operator !=(Pons.Seerr.SeerrServiceProfile? left, Pons.Seerr.SeerrServiceProfile? right) -> bool
+static Pons.Seerr.SeerrServiceProfile.operator ==(Pons.Seerr.SeerrServiceProfile? left, Pons.Seerr.SeerrServiceProfile? right) -> bool
+static Pons.Seerr.SeerrServiceServer.operator !=(Pons.Seerr.SeerrServiceServer? left, Pons.Seerr.SeerrServiceServer? right) -> bool
+static Pons.Seerr.SeerrServiceServer.operator ==(Pons.Seerr.SeerrServiceServer? left, Pons.Seerr.SeerrServiceServer? right) -> bool
+static Pons.Seerr.SeerrServiceTag.operator !=(Pons.Seerr.SeerrServiceTag? left, Pons.Seerr.SeerrServiceTag? right) -> bool
+static Pons.Seerr.SeerrServiceTag.operator ==(Pons.Seerr.SeerrServiceTag? left, Pons.Seerr.SeerrServiceTag? right) -> bool
+static Pons.Seerr.SeerrSystemStatus.operator !=(Pons.Seerr.SeerrSystemStatus? left, Pons.Seerr.SeerrSystemStatus? right) -> bool
+static Pons.Seerr.SeerrSystemStatus.operator ==(Pons.Seerr.SeerrSystemStatus? left, Pons.Seerr.SeerrSystemStatus? right) -> bool
+static Pons.Seerr.SeerrTrendingQuery.operator !=(Pons.Seerr.SeerrTrendingQuery? left, Pons.Seerr.SeerrTrendingQuery? right) -> bool
+static Pons.Seerr.SeerrTrendingQuery.operator ==(Pons.Seerr.SeerrTrendingQuery? left, Pons.Seerr.SeerrTrendingQuery? right) -> bool
+static Pons.Seerr.SeerrTvDetails.operator !=(Pons.Seerr.SeerrTvDetails? left, Pons.Seerr.SeerrTvDetails? right) -> bool
+static Pons.Seerr.SeerrTvDetails.operator ==(Pons.Seerr.SeerrTvDetails? left, Pons.Seerr.SeerrTvDetails? right) -> bool
+static Pons.Seerr.SeerrUpdateRequest.operator !=(Pons.Seerr.SeerrUpdateRequest? left, Pons.Seerr.SeerrUpdateRequest? right) -> bool
+static Pons.Seerr.SeerrUpdateRequest.operator ==(Pons.Seerr.SeerrUpdateRequest? left, Pons.Seerr.SeerrUpdateRequest? right) -> bool
+static Pons.Seerr.SeerrUser.operator !=(Pons.Seerr.SeerrUser? left, Pons.Seerr.SeerrUser? right) -> bool
+static Pons.Seerr.SeerrUser.operator ==(Pons.Seerr.SeerrUser? left, Pons.Seerr.SeerrUser? right) -> bool
+static Pons.Seerr.SeerrUserQuery.operator !=(Pons.Seerr.SeerrUserQuery? left, Pons.Seerr.SeerrUserQuery? right) -> bool
+static Pons.Seerr.SeerrUserQuery.operator ==(Pons.Seerr.SeerrUserQuery? left, Pons.Seerr.SeerrUserQuery? right) -> bool
+static Pons.Seerr.SeerrUserQuota.operator !=(Pons.Seerr.SeerrUserQuota? left, Pons.Seerr.SeerrUserQuota? right) -> bool
+static Pons.Seerr.SeerrUserQuota.operator ==(Pons.Seerr.SeerrUserQuota? left, Pons.Seerr.SeerrUserQuota? right) -> bool
