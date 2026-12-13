@@ -119,7 +119,15 @@ resources; the client does not download files automatically.
 
 Single-resource GET methods for movies, TV, seasons, requests, users and individual service selections
 translate HTTP 404 to null. List reads, quotas and every mutation preserve 404 and other failures in
-SeerrException.StatusCode. A successful mutation requiring JSON must return a non-null response; the
+SeerrException.StatusCode.
+
+The movie, TV and season routes do not answer 404 for an unknown TMDb ID. They catch every failure to read
+the item from TMDb, including TMDb not knowing it, and answer HTTP 500 with `Unable to retrieve movie.`,
+`Unable to retrieve series.` or `Unable to retrieve season.` (Source; Observed). GetMovieAsync, GetTvAsync and
+GetSeasonAsync therefore throw SeerrException with StatusCode 500 for an unknown ID, after the default
+pipeline's GET retries, rather than returning null. The response does not distinguish an unknown ID from a
+TMDb outage. Missing requests and users do answer 404 (`Request not found.`, `User not found.`) and return
+null (Observed). A successful mutation requiring JSON must return a non-null response; the
 delete method handles the documented empty 204 response without attempting JSON deserialization.
 
 Malformed JSON and missing required root values throw SeerrException. Provider exception messages
@@ -140,8 +148,9 @@ endpoints to compensate for that discrepancy. The TV schema also spells the seas
 `numberOfSeason`; the implementation uses `numberOfSeasons`.
 
 Offline authored fixtures verify routes, serialization, validation, deadlines and resilience behavior.
-No Seerr live server has been checked. These tests do not establish live compatibility, every permission
-combination or every server-side request transition. Legacy Overseerr/Jellyseerr compatibility is not claimed.
+The read operations, including every request, media and user filter and sort value, have been checked
+against a live Seerr v3.5.2 server; request creation and management have not. These checks do not establish
+every permission combination or every server-side request transition. Legacy Overseerr/Jellyseerr compatibility is not claimed.
 
 ## References
 
@@ -152,6 +161,8 @@ combination or every server-side request transition. Legacy Overseerr/Jellyseerr
 
 ### Upstream implementation
 
+- [Movie details and their error response](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/movie.ts)
+- [TV and season details and their error responses](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/tv.ts)
 - [Request operations](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/request.ts)
 - [Service selection responses](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/service.ts)
 - [User reads](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/user/index.ts)

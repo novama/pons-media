@@ -36,6 +36,13 @@ public interface ISeerrClient
     Task<SeerrCatalogPage> GetTrendingAsync(SeerrTrendingQuery? query = null, CancellationToken cancellationToken = default);
 
     /// <summary>Reads movie details by TMDb ID; HTTP 404 returns null.</summary>
+    /// <remarks>
+    ///     Seerr v3.5.2 answers HTTP 500 ("Unable to retrieve movie."), not 404, when TMDb has no
+    ///     movie with this ID, and for any other failure to read it from TMDb. The method then
+    ///     throws <see cref="SeerrException" /> with <see cref="SeerrException.StatusCode" /> 500,
+    ///     after the default pipeline's GET retries, instead of returning null. The response does not
+    ///     tell an unknown ID from a TMDb outage.
+    /// </remarks>
     /// <param name="tmdbId">A positive TMDb identifier.</param>
     /// <param name="language">Optional nonblank catalog language.</param>
     /// <param name="cancellationToken">Cancels the request and body read; cancellation does not undo a server action.</param>
@@ -43,6 +50,13 @@ public interface ISeerrClient
     Task<SeerrMovieDetails?> GetMovieAsync(int tmdbId, string? language = null, CancellationToken cancellationToken = default);
 
     /// <summary>Reads TV details by TMDb ID; HTTP 404 returns null.</summary>
+    /// <remarks>
+    ///     Seerr v3.5.2 answers HTTP 500 ("Unable to retrieve series."), not 404, when TMDb has no
+    ///     series with this ID, and for any other failure to read it from TMDb. The method then
+    ///     throws <see cref="SeerrException" /> with <see cref="SeerrException.StatusCode" /> 500,
+    ///     after the default pipeline's GET retries, instead of returning null. The response does not
+    ///     tell an unknown ID from a TMDb outage.
+    /// </remarks>
     /// <param name="tmdbId">A positive TMDb identifier.</param>
     /// <param name="language">Optional nonblank catalog language.</param>
     /// <param name="cancellationToken">Cancels the request and body read; cancellation does not undo a server action.</param>
@@ -50,6 +64,13 @@ public interface ISeerrClient
     Task<SeerrTvDetails?> GetTvAsync(int tmdbId, string? language = null, CancellationToken cancellationToken = default);
 
     /// <summary>Reads a TV season, including season zero for specials; HTTP 404 returns null.</summary>
+    /// <remarks>
+    ///     Seerr v3.5.2 answers HTTP 500 ("Unable to retrieve season."), not 404, when TMDb does not
+    ///     know this series or season, and for any other failure to read it from TMDb. The method then
+    ///     throws <see cref="SeerrException" /> with <see cref="SeerrException.StatusCode" /> 500,
+    ///     after the default pipeline's GET retries, instead of returning null. The response does not
+    ///     tell an unknown ID from a TMDb outage.
+    /// </remarks>
     /// <param name="tmdbId">A positive TMDb identifier.</param>
     /// <param name="seasonNumber">A nonnegative season number; zero selects specials.</param>
     /// <param name="language">Optional nonblank catalog language.</param>

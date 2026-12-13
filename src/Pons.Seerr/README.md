@@ -84,7 +84,10 @@ No live mutation is performed by tests or by registration.
 ## Errors and resilience
 
 Single-resource GET reads return null for HTTP 404. Other reads and all mutations throw SeerrException
-with StatusCode on HTTP failures; raw bodies and credentials are excluded from messages. Malformed or
+with StatusCode on HTTP failures; raw bodies and credentials are excluded from messages. Seerr answers
+HTTP 500, not 404, when TMDb does not know a movie, series or season ID, and also when TMDb cannot be
+reached: GetMovieAsync, GetTvAsync and GetSeasonAsync then throw SeerrException with StatusCode 500
+instead of returning null. Malformed or
 missing JSON throws SeerrException. Delete accepts a successful empty response. Network and cancellation
 exceptions retain their .NET types.
 
