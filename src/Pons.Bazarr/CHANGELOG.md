@@ -13,6 +13,8 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
+- Expand the provider interface with the new operations; custom implementations must implement these members.
+- Package compatibility validation now uses the published 1.1.0 package as its baseline.
 - Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; exposed methods remain GET-only.
 - Exclude parser details from secret-bearing settings errors.
 

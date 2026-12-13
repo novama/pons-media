@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageValidationBaselineVersion>1.1.0</PackageValidationBaselineVersion>
     <Description>Resilient Radarr API client with typed responses and source-generated JSON.</Description>
     <PackageTags>radarr;media;api;client;resilience</PackageTags>
   </PropertyGroup>

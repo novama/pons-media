@@ -13,6 +13,11 @@ All notable changes to this package are documented here. The format follows
 - Document immediate acknowledgments, optional cancellation handlers and provider running-state fallbacks.
 
 
+### Changed
+
+- Expand the provider interface with the new operations; custom implementations must implement these members.
+- Package compatibility validation now uses the published 1.1.0 package as its baseline.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

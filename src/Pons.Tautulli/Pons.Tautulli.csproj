@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageValidationBaselineVersion>1.1.0</PackageValidationBaselineVersion>
     <Description>Read-only, resilient Tautulli API client with typed responses and source-generated JSON.</Description>
     <PackageTags>tautulli;media;api;client;resilience</PackageTags>
   </PropertyGroup>
