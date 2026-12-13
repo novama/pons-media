@@ -4,7 +4,7 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
-Read-only Radarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
+Resilient Radarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
 Contract target: **7.0.3.10918 (API v3)**.
 Sampled read-only compatibility and its limits are described in the API notes.
 Coverage limits are recorded in docs/radarr-api.md; this does not establish compatibility with later versions.
@@ -48,7 +48,7 @@ page starts at 1; pageSize defaults to 50.
 Single-resource methods return null for HTTP 404; other failures throw RadarrException with StatusCode.
 Malformed or empty JSON also throws RadarrException. Network failures remain HttpRequestException;
 cancellation and body deadlines throw OperationCanceledException. Partial reads are never retried.
-No writes, commands, automatic subtitle searches or downloads are exposed.
+Monitoring changes and file-rescan submissions are explicit methods described below. Catalog reads do not start searches or downloads.
 
 Contract source: [tagged OpenAPI](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/openapi.json).
 
@@ -159,4 +159,56 @@ if (collections.Count > 0)
 {
     var details = await client.GetCollectionAsync(collections[0].Id, cancellationToken);
 }
+```
+
+## Explicit monitoring and file rescans
+
+`SetMovieMonitoredAsync(movieId, monitored)` updates exactly one movie using the narrow movie editor. It sends only MovieIds and Monitored, preserving unrelated settings.
+The client preflights identity and verifies that the response explicitly confirms the exact selection and
+desired state. Missing, partial or mismatched replies throw RadarrException. These checks are not atomic
+file-version guards; applications must check their own expected file identity around the operation.
+
+`RescanMovieAsync(movieId)` submits only RescanMovie and returns an accepted command ID.
+`GetCommandsAsync` and `GetCommandAsync` expose retained command status independently of download queues.
+Acceptance does not mean completion; missing/unknown statuses or a missing command do not mean successful
+completion. Inspect the result as well as the state. There is no automatic polling, search or monitoring
+change submitted with a rescan; the server's own configuration and concurrent work still apply.
+
+```csharp
+var updated = await client.SetMovieMonitoredAsync(movieId, false, cancellationToken);
+var accepted = await client.RescanMovieAsync(movieId, cancellationToken);
+var command = await client.GetCommandAsync(accepted.Id!.Value, cancellationToken);
+```
+
+These calls mutate server state. The default factory pipeline never automatically retries PUT/POST and
+disables redirects; GET failures may retry. Cancellation or an error after sending does not undo a server
+action. Inspect state before choosing to repeat an uncertain operation. Consumers replacing the pipeline
+or primary handler must preserve their desired replay/redirect policy.
+
+## Presence-aware state
+
+`MonitoredState` on RadarrMovie distinguishes unknown (null) from explicit false.
+`HasMonitoredValue` tests presence. The existing Monitored boolean remains a compatibility view, where
+unknown reads false; use the nullable property for readiness decisions. File DateAdded stays nullable.
+If you persist snapshots, preserve nullable state explicitly. Command statuses/results remain strings;
+unknown values are preserved, and private command bodies/messages are not suitable for indiscriminate logging.
+See the API notes for source contracts, uncertain outcomes and the limits of snapshot-based coordination.
+
+## Explicit queued-command cancellation
+
+`CancelQueuedCommandAsync(commandId)` requests cancellation by ID. The pinned server supports queued
+commands only and returns HTTP 409 when cancellation is unavailable, including commands already started.
+This does not stop a running rescan, cancel downloads or undo prior work. The default pipeline never
+retries DELETE. Cancellation of the method token stops waiting; it does not issue another server action.
+An interrupted request can have an uncertain outcome, so inspect command state before choosing recovery.
+
+## Batch movie monitoring
+
+`SetMoviesMonitoredAsync(movieIds, monitored)` accepts a copied nonempty selection of distinct positive
+IDs. It checks each selected identity with a targeted GET, then performs one narrow PUT. It sends no
+unrelated movie settings and requires a reply identifying exactly the selection with confirmed states.
+Response order follows the server. Preflight reads and validation are not a transaction or file-version lease.
+
+```csharp
+var updated = await client.SetMoviesMonitoredAsync([7, 8], false, cancellationToken);
 ```

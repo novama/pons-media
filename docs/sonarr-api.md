@@ -1,6 +1,6 @@
 # Sonarr API notes
 
-`Pons.Sonarr` provides read-only access to Sonarr series, episodes, file metadata and download activity.
+`Pons.Sonarr` reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring changes and rescan submissions.
 
 | Item | Value |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Scope and coverage
 
-The client exposes GET reads for series, catalog lookup, episodes and files, server status/health, profiles,
+The client exposes explicit monitoring/rescan operations and GET reads for series, catalog lookup, episodes and files, server status/health, profiles,
 folders, tags, queue/history, missing/cutoff lists, calendars, disk capacity, custom formats and quality definitions. Catalog lookup does not add or monitor media. See the
 [package README](../src/Pons.Sonarr/README.md) for method names and examples.
 
@@ -47,6 +47,43 @@ Paths are relative to `/api/v3`.
 
 Routes and payload contracts come from **Official**. Package methods and validation are **Client** decisions;
 see the [package README](../src/Pons.Sonarr/README.md).
+
+### Monitoring and rescan commands
+
+| Endpoint | Client method | Behavior |
+| --- | --- | --- |
+| `GET /command` | GetCommandsAsync | Retained command snapshots, separate from download queue entries |
+| `GET /command/{id}` | GetCommandAsync | One command; HTTP 404 returns null without proving completion |
+| `POST /command` | RescanSeriesAsync | Submit only RescanSeries for one positive series ID |
+| `PUT /episode/monitor` | SetEpisodesMonitoredAsync | Set monitoring only for an explicit nonempty episode selection |
+
+These are Official endpoint contracts, with the narrow request shapes and behavior established by Source.
+SetEpisodesMonitoredAsync requires distinct positive episode IDs and copies the selection before I/O.
+It preflights the exact episode set, then sends only EpisodeIds and Monitored. It never writes series or
+future-episode monitoring. The caller uses file-ID episode selection when all episodes sharing a file
+must be included; the library does not silently expand the selection.
+
+Monitoring responses must identify the exact selection and explicitly confirm the requested value.
+Incomplete or mismatched replies throw SonarrException with an unconfirmed outcome rather than
+acknowledging success. Preflight checks and response validation are Client behavior, not a transaction:
+a file/resource can change between reads and writes. Caller-owned file-version checks remain necessary.
+
+RescanSeriesAsync returns an accepted command identity, not completion. The client submits no search
+or monitoring command as part of a rescan, performs no automatic polling and acquires no per-file lease.
+Provider configuration and concurrent work still govern what the server does during a scan.
+
+### Queued-command cancellation
+
+`CancelQueuedCommandAsync(commandId)` sends a body-free `DELETE /command/{id}`. The pinned
+implementation only removes a command while it is queued. A command already started, absent from the
+queue or otherwise ineligible produces HTTP 409. The client preserves that refusal; it does not claim
+to interrupt a running rescan, cancel downloads or undo completed work. These are Source semantics.
+
+Successful empty 200/204 replies are accepted without JSON parsing. There is no preflight GET that
+could turn a state race into a false guarantee; eligibility is checked by the provider when it removes
+the queued command. The caller explicitly selects the ID. Token cancellation merely cancels waiting.
+DELETE is not automatically retried, including after network interruptions. An uncertain outcome can
+be inspected with command reads, but absence or success of the DELETE is not proof of a rescan's completion.
 
 ## Models and pagination
 
@@ -139,6 +176,21 @@ event IDs at the same timestamp. For incremental synchronization, overlap the bo
 event ID; the client does not store checkpoints or poll. Activity history is not a complete change feed
 for every library edit, so synchronization also needs periodic library reconciliation.
 
+### Presence and command snapshots
+
+`MonitoredState` is nullable on SonarrEpisode and SonarrSeries: omitted/null means unknown,
+and explicit false remains false. `HasMonitoredValue` is a convenience presence check. Existing
+`Monitored` booleans remain compatibility views and return false for unknown; readiness decisions must
+use the nullable state or presence check. Presence indicators are not provider-supplied fields. If an
+application persists snapshots, it must retain unknown state explicitly rather than infer evidence from
+the legacy boolean. Nullable file DateAdded values remain nullable.
+
+SonarrCommand preserves an optional Id, raw Status/Result strings, timestamps and optional command Body.
+The pinned states are queued, started, completed, failed, aborted, cancelled and orphaned. Missing or
+future states are unknown, not idle; completed alone does not establish a successful Result. Command
+history is retained/cleaned by the server, so a missing command is not evidence of successful completion.
+Messages, bodies and extension fields may contain private paths and should not be logged indiscriminately.
+
 ### Enumeration
 
 The following are **Client** behaviors:
@@ -160,6 +212,19 @@ The following are **Client** behaviors:
 - Response bodies have a configurable deadline independent of the HTTP pipeline. Partial body reads
   are not retried. Provider exception messages exclude raw response bodies, credentials and query values.
 
+### Explicit-write transport behavior
+
+The default factory registration disables redirects and automatic retries for unsafe HTTP methods,
+including PUT and POST; transient GET failures may still retry. No hedging is configured. Consumers
+that replace the handler or resilience pipeline own the resulting redirect/replay policy. Setting the
+same monitoring value is a repeatable desired-state operation, but these methods do not replay it
+automatically. Command submission may deduplicate on the server, but is not promised to be idempotent.
+
+Cancellation, a connection interruption, an invalid acknowledgment or an HTTP failure after dispatch
+can leave a mutation outcome uncertain. The client preserves standard network/cancellation exceptions;
+it does not infer rollback, perform a compensating write or resubmit a scan. Callers inspect monitoring
+or command state before choosing any recovery action. No API here provides atomic stale-file rejection.
+
 ## Compatibility and limitations
 
 The sampled server has no series, so populated episode selection, season filtering and related-resource
@@ -178,6 +243,13 @@ representations and filter combinations remain contract-fixture tested.
 Populated series, episode and file payloads, single-resource/file reads and series-filtered queue/history
 requests remain fixture-tested rather than live-confirmed. Catalog lookup and deliberate failure paths are
 also outside the sampled server coverage.
+
+Monitoring/rescan writes and their conservative reply validation are offline contract-tested, not
+live-mutated. Command lists/status reads are separate snapshots, not a transactional exclusion of
+scheduled or manual work. These operations do not implement application handoff, publication or recovery policy.
+
+Command listing and an identified command-detail read succeeded with populated responses against the
+pinned server. Missing/unknown command state and unconfirmed mutation results remain fixture-tested.
 
 ## References
 
@@ -199,3 +271,9 @@ also outside the sampled server coverage.
 
 - [Episode selection controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Episodes/EpisodeController.cs)
 - [Episode response resource](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Episodes/EpisodeResource.cs)
+
+- [Command controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Commands/CommandController.cs)
+- [Command states](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Messaging/Commands/CommandStatus.cs)
+- [Rescan command](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/MediaFiles/Commands/RescanSeriesCommand.cs)
+
+- [Queued cancellation eligibility](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Messaging/Commands/CommandQueueManager.cs)

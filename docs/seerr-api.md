@@ -1,7 +1,7 @@
 # Seerr API notes
 
 `Pons.Seerr` reads discovery, media availability, requests, user quotas and service profiles, and exposes
-explicit request creation and management. Request actions can trigger downloads and notifications.
+explicit request and background-job management. Actions can trigger downloads, scans and notifications.
 
 | Item | Value |
 | --- | --- |
@@ -12,13 +12,13 @@ explicit request creation and management. Request actions can trigger downloads 
 
 ## Scope and coverage
 
-The initial client exposes 25 methods covering status, search, basic movie/TV discovery, trending,
+The client exposes 28 methods covering status, search, basic movie/TV discovery, trending,
 movie/TV/season details, media availability, requests and counts, users and quotas, service selections,
-and explicit request mutations. Discovery currently exposes page and language parameters; it does not
+explicit request mutations and background-job listing/run/cancel operations. Discovery currently exposes page and language parameters; it does not
 expose every upstream discovery filter. This is not full Seerr API coverage.
 
-User administration, session login, application settings, notification setup, library scans, issues,
-watchlists, media-status changes and media-file deletion are outside this initial scope. The client has
+User administration, session login, general application settings, notification setup, job-schedule edits,
+issues, watchlists, media-status changes and media-file deletion are outside this scope. The client has
 no dependency on Pons.Tmdb, Pons.Radarr, Pons.Sonarr or any other provider package.
 
 ## Authentication
@@ -81,6 +81,30 @@ request does not directly call the separate media-file deletion route.
 All mutations require explicit method calls. There is no automatic submission, approval, polling or
 retry action. Cancellation or an HTTP failure after dispatch does not prove that a mutation was undone;
 inspect request state before repeating an action with an uncertain outcome.
+
+### Background jobs
+
+| Endpoint | Client method | Use |
+| --- | --- | --- |
+| `GET /settings/jobs` | GetJobsAsync | Unpaginated recurring-job snapshots |
+| `POST /settings/jobs/{jobId}/run` | RunJobAsync | Explicitly invoke the selected job |
+| `POST /settings/jobs/{jobId}/cancel` | CancelJobAsync | Request its cancellation handler, when one exists |
+
+Job IDs are opaque strings selected by the caller, escaped as one path segment. Blank IDs, path
+separators, control characters and dot segments are rejected before HTTP. The client submits no body
+for run/cancel, changes no schedule and performs no automatic polling or action replay. Mutating replies
+must identify the requested job; missing/mismatched identity leaves the outcome unconfirmed.
+
+The pinned implementation invokes the job and immediately returns a snapshot. This is not a completed
+scan or synchronization acknowledgment. Cancellation calls cancelFn only when the job has one and still
+returns HTTP 200 if it does not; success therefore does not prove a running job stopped. The server also
+reports running=false when no running observer exists. Treat Running as a server report, not a global
+idle guarantee or proof that work finished. These limitations come from Source, not client inference.
+
+SeerrJob exposes nullable Running, optional NextExecutionTime, raw Type/Interval strings and CronSchedule.
+Missing/null Running remains unknown. The schema lists short/long/fixed intervals, while the implementation
+uses categories such as minutes/hours and includes cronSchedule. The client follows Source and preserves
+future values. Null entries or invalid root arrays are rejected rather than treated as idle snapshots.
 
 ## Models and pagination
 
@@ -148,8 +172,9 @@ endpoints to compensate for that discrepancy. The TV schema also spells the seas
 `numberOfSeason`; the implementation uses `numberOfSeasons`.
 
 Offline authored fixtures verify routes, serialization, validation, deadlines and resilience behavior.
-The read operations, including every request, media and user filter and sort value, have been checked
-against a live Seerr v3.5.2 server; request creation and management have not. These checks do not establish
+Status, catalog, request, media, user and service reads, including request/media/user filter and sort
+values, have been checked against a live Seerr v3.5.2 server. Job reads/actions and request creation/management
+have not been live-verified. These checks do not establish
 every permission combination or every server-side request transition. Legacy Overseerr/Jellyseerr compatibility is not claimed.
 
 ## References
@@ -168,3 +193,6 @@ every permission combination or every server-side request transition. Legacy Ove
 - [User reads](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/user/index.ts)
 - [Availability and request-state codes](https://github.com/seerr-team/seerr/blob/v3.5.2/server/constants/media.ts)
 - [TV response mapping](https://github.com/seerr-team/seerr/blob/v3.5.2/server/models/Tv.ts)
+
+- [Job read/run/cancel routes](https://github.com/seerr-team/seerr/blob/v3.5.2/server/routes/settings/index.ts)
+- [Scheduled job definitions and optional status/cancellation callbacks](https://github.com/seerr-team/seerr/blob/v3.5.2/server/job/schedule.ts)

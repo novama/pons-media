@@ -9,7 +9,7 @@ using Pons.Radarr.Serialization;
 
 namespace Pons.Radarr;
 
-/// <summary>A read-only client for a Radarr server.</summary>
+/// <summary>A Radarr client with reads and explicit monitoring/rescan operations.</summary>
 /// <remarks>Instances support concurrent calls. Settings are captured at construction.
 /// The caller owns the supplied HttpClient. HTTP 404 returns null only for single-resource methods.
 /// API errors and malformed JSON throw RadarrException. Network failures remain HttpRequestException;
@@ -19,6 +19,7 @@ public sealed partial class RadarrClient : IRadarrClient
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Radarr";
 
+    private readonly HttpClient _httpClient;
     private readonly JsonHttpTransport _transport;
     private readonly Uri _baseAddress;
     private readonly string _apiKey;
@@ -37,6 +38,7 @@ public sealed partial class RadarrClient : IRadarrClient
         {
             throw new OptionsValidationException(Options.DefaultName, typeof(RadarrOptions), validation.Failures);
         }
+        _httpClient = httpClient;
         _transport = new JsonHttpTransport(httpClient);
         _baseAddress = HttpApiUri.WithTrailingSlash(settings.BaseAddress!);
         _apiKey = settings.ApiKey;

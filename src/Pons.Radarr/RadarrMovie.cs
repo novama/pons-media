@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Pons.Radarr;
 
 /// <summary>A Movie response from Radarr. Unknown fields are ignored.</summary>
@@ -31,8 +33,21 @@ public sealed record RadarrMovie
     /// <summary>Gets the HasFile value reported by Radarr.</summary>
     public bool HasFile { get; init; }
 
-    /// <summary>Gets the Monitored value reported by Radarr.</summary>
-    public bool Monitored { get; init; }
+    /// <summary>Gets the compatibility boolean value; use MonitoredState to distinguish unknown from false.</summary>
+    [JsonIgnore]
+    public bool Monitored
+    {
+        get => MonitoredState.GetValueOrDefault();
+        init => MonitoredState = value;
+    }
+
+    /// <summary>Gets the explicit provider value; omitted/null values remain unknown.</summary>
+    [JsonPropertyName("monitored")]
+    public bool? MonitoredState { get; init; }
+
+    /// <summary>Gets whether the provider supplied a non-null Monitored value.</summary>
+    [JsonIgnore]
+    public bool HasMonitoredValue => MonitoredState.HasValue;
 
     /// <summary>Gets the Status value reported by Radarr.</summary>
     public string? Status { get; init; }

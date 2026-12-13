@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>Read-only, resilient Sonarr API client with typed responses and source-generated JSON.</Description>
+    <Description>Resilient Sonarr API client with typed responses and source-generated JSON.</Description>
     <PackageTags>sonarr;media;api;client;resilience</PackageTags>
   </PropertyGroup>
   <ItemGroup>

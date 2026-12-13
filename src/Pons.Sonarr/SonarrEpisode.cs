@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Pons.Sonarr;
 
 /// <summary>A Episode response from Sonarr. Unknown fields are ignored.</summary>
@@ -37,8 +39,21 @@ public sealed record SonarrEpisode
     /// <summary>Gets the HasFile value reported by Sonarr.</summary>
     public bool HasFile { get; init; }
 
-    /// <summary>Gets the Monitored value reported by Sonarr.</summary>
-    public bool Monitored { get; init; }
+    /// <summary>Gets the compatibility boolean value; use MonitoredState to distinguish unknown from false.</summary>
+    [JsonIgnore]
+    public bool Monitored
+    {
+        get => MonitoredState.GetValueOrDefault();
+        init => MonitoredState = value;
+    }
+
+    /// <summary>Gets the explicit provider value; omitted/null values remain unknown.</summary>
+    [JsonPropertyName("monitored")]
+    public bool? MonitoredState { get; init; }
+
+    /// <summary>Gets whether the provider supplied a non-null Monitored value.</summary>
+    [JsonIgnore]
+    public bool HasMonitoredValue => MonitoredState.HasValue;
 
     /// <summary>Gets the AbsoluteEpisodeNumber value reported by Sonarr.</summary>
     public int? AbsoluteEpisodeNumber { get; init; }

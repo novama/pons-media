@@ -17,3 +17,12 @@ populated payload compatibility. Tests make no network calls and send GET reques
 
 - `FilteredEpisodes.json`: authored from the pinned episode schema/controller, including specials, two episodes sharing one file and optional series/file/artwork data.
   Synthetic data only; no live library details or credentials. See the corresponding API notes for pinned sources.
+
+HandoffTests and HandoffResponseBodyTests author inline responses from the pinned command, rescan and
+episode-monitor contracts linked in the API notes. They cover exact selection, nullable monitoring,
+unknown command states, partial acknowledgments, failed/cancelled dispatch, body deadlines and no write replay.
+Fixtures are synthetic; tests do not mutate a live server or assert a transactional file lease.
+
+QueuedCancellationTests use authored empty responses and synthetic failures derived from the pinned
+command controller/queue manager. They cover 200/204 handling, 409 refusal, disposal, uncertain network
+outcomes and no DELETE replay.

@@ -6,6 +6,19 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add explicit queued-command cancellation with 409 refusal semantics and no automatic DELETE replay.
+- Add explicit selected-episode monitoring with identity preflight and confirmed-state replies.
+- Add command list/detail reads and explicit RescanSeries submission with acceptance identities.
+- Add nullable monitoring state and presence checks while preserving existing boolean API members.
+
+### Changed
+
+- Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; GET retries remain enabled.
+- Document uncertain mutation outcomes, snapshot limitations and caller-owned file-version checks.
+
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

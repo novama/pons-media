@@ -1,6 +1,6 @@
 namespace Pons.Sonarr;
 
-/// <summary>Read-only operations supported by the Sonarr API client.</summary>
+/// <summary>Reads and explicit monitoring/rescan operations supported by the Sonarr API client.</summary>
 public partial interface ISonarrClient
 {
     /// <summary>Reads SystemStatus from the server.</summary>

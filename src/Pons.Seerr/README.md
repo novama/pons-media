@@ -4,7 +4,7 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
-Seerr catalog, availability and request-management client using source-generated JSON and factory-managed HTTP resilience.
+Seerr catalog, availability, request and background-job management client using source-generated JSON and factory-managed HTTP resilience.
 
 See the [API notes](https://github.com/novama/pons-media/blob/main/docs/seerr-api.md) for the reference baseline,
 supported operations, identifiers, request side effects and compatibility limits.
@@ -100,5 +100,26 @@ Cancellation or an HTTP failure after sending a mutation does not establish that
 back. Inspect request state before deciding to repeat an uncertain action. Returned user data and
 AdditionalData may be private; do not log responses indiscriminately.
 
-The initial subset targets Seerr's pinned API contract. No live Seerr compatibility check has been made;
-the API notes describe the authored fixtures and remaining scope. This package is not affiliated with Seerr.
+The client targets Seerr's pinned API contract. Live checks cover the status/catalog/request/media/user/service
+reads described in the API notes; mutations and background-job operations remain contract-tested.
+This package is not affiliated with Seerr.
+
+## Background-job status and explicit actions
+
+`GetJobsAsync` returns recurring jobs with opaque Id, Name, Type, Interval, CronSchedule, nullable
+NextExecutionTime and nullable Running. Raw strings preserve provider changes; omitted/null running
+state remains unknown. No automatic polling or job-schedule editing is implemented.
+
+```csharp
+var jobs = await client.GetJobsAsync(cancellationToken);
+// Explicit mutation examples; select an intended job from the returned IDs:
+var invoked = await client.RunJobAsync(jobId, cancellationToken);
+var cancellationReply = await client.CancelJobAsync(jobId, cancellationToken);
+```
+
+Running a job can initiate scans, synchronization or other server work. Run replies are immediate
+snapshots, not completion. The pinned server may return success for cancel even when no cancellation
+handler exists, and may report Running=false when there is no running observer. Neither is proof of
+global idleness, stopped work or rollback. Both POST actions are explicit and never automatically retried
+by the default pipeline. Inspect state before repeating an uncertain action. These job operations are
+contract-tested and have not been exercised against a live Seerr server.

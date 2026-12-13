@@ -1,6 +1,6 @@
 namespace Pons.Radarr;
 
-/// <summary>Read-only operations supported by the Radarr API client.</summary>
+/// <summary>Reads and explicit monitoring/rescan operations supported by the Radarr API client.</summary>
 public partial interface IRadarrClient
 {
     /// <summary>Reads SystemStatus from the server.</summary>

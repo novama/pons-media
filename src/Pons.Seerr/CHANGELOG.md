@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add background-job listing and explicit run/cancel methods with source-generated job snapshots.
+- Preserve nullable running state, future interval/type values and actual cron-schedule fields.
+- Document immediate acknowledgments, optional cancellation handlers and provider running-state fallbacks.
+
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

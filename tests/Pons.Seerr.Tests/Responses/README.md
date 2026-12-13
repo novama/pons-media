@@ -11,3 +11,8 @@ season zero, a string ModifiedBy value, a zero service ID and future fields. Cou
 
 Tests also author mutation payloads, HTTP failures, null lists, future state codes and streamed-body
 responses. They verify client behavior without making network calls or submitting requests to a server.
+
+JobTests author synthetic job snapshots from the pinned settings routes and schedule definitions linked
+in the API notes, including cronSchedule and actual interval categories. Tests cover nullable running
+state, opaque IDs, immediate action replies that still report running, malformed snapshots and no POST
+replay after HTTP/network failures. No tests invoke or cancel a live job.

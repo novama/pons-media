@@ -1,8 +1,8 @@
 namespace Pons.Seerr;
 
-/// <summary>Seerr catalog, availability and request-management operations.</summary>
+/// <summary>Seerr catalog, availability, request and background-job management operations.</summary>
 /// <remarks>Implementations support concurrent calls. Mutations are explicit and may trigger server actions.</remarks>
-public interface ISeerrClient
+public partial interface ISeerrClient
 {
     /// <summary>Reads server status with optional upstream update checking.</summary>
     /// <param name="checkUpdateAvailable">Optional upstream update check; null retains the server setting.</param>

@@ -1,1 +1,50 @@
 #nullable enable
+override Pons.Sonarr.SonarrCommand.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrCommand.GetHashCode() -> int
+override Pons.Sonarr.SonarrCommand.ToString() -> string!
+Pons.Sonarr.ISonarrClient.CancelQueuedCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Sonarr.ISonarrClient.GetCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand?>!
+Pons.Sonarr.ISonarrClient.GetCommandsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrCommand!>!>!
+Pons.Sonarr.ISonarrClient.RescanSeriesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
+Pons.Sonarr.ISonarrClient.SetEpisodesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! episodeIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisode!>!>!
+Pons.Sonarr.SonarrClient.CancelQueuedCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Sonarr.SonarrClient.GetCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand?>!
+Pons.Sonarr.SonarrClient.GetCommandsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrCommand!>!>!
+Pons.Sonarr.SonarrClient.RescanSeriesAsync(int seriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
+Pons.Sonarr.SonarrClient.SetEpisodesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! episodeIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrEpisode!>!>!
+Pons.Sonarr.SonarrCommand
+Pons.Sonarr.SonarrCommand.<Clone>$() -> Pons.Sonarr.SonarrCommand!
+Pons.Sonarr.SonarrCommand.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Sonarr.SonarrCommand.AdditionalData.set -> void
+Pons.Sonarr.SonarrCommand.Body.get -> System.Text.Json.JsonElement?
+Pons.Sonarr.SonarrCommand.Body.init -> void
+Pons.Sonarr.SonarrCommand.CommandName.get -> string?
+Pons.Sonarr.SonarrCommand.CommandName.init -> void
+Pons.Sonarr.SonarrCommand.Duration.get -> string?
+Pons.Sonarr.SonarrCommand.Duration.init -> void
+Pons.Sonarr.SonarrCommand.Ended.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrCommand.Ended.init -> void
+Pons.Sonarr.SonarrCommand.Equals(Pons.Sonarr.SonarrCommand? other) -> bool
+Pons.Sonarr.SonarrCommand.Id.get -> int?
+Pons.Sonarr.SonarrCommand.Id.init -> void
+Pons.Sonarr.SonarrCommand.Message.get -> string?
+Pons.Sonarr.SonarrCommand.Message.init -> void
+Pons.Sonarr.SonarrCommand.Name.get -> string?
+Pons.Sonarr.SonarrCommand.Name.init -> void
+Pons.Sonarr.SonarrCommand.Queued.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrCommand.Queued.init -> void
+Pons.Sonarr.SonarrCommand.Result.get -> string?
+Pons.Sonarr.SonarrCommand.Result.init -> void
+Pons.Sonarr.SonarrCommand.SonarrCommand() -> void
+Pons.Sonarr.SonarrCommand.Started.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrCommand.Started.init -> void
+Pons.Sonarr.SonarrCommand.Status.get -> string?
+Pons.Sonarr.SonarrCommand.Status.init -> void
+Pons.Sonarr.SonarrEpisode.HasMonitoredValue.get -> bool
+Pons.Sonarr.SonarrEpisode.MonitoredState.get -> bool?
+Pons.Sonarr.SonarrEpisode.MonitoredState.init -> void
+Pons.Sonarr.SonarrSeries.HasMonitoredValue.get -> bool
+Pons.Sonarr.SonarrSeries.MonitoredState.get -> bool?
+Pons.Sonarr.SonarrSeries.MonitoredState.init -> void
+static Pons.Sonarr.SonarrCommand.operator !=(Pons.Sonarr.SonarrCommand? left, Pons.Sonarr.SonarrCommand? right) -> bool
+static Pons.Sonarr.SonarrCommand.operator ==(Pons.Sonarr.SonarrCommand? left, Pons.Sonarr.SonarrCommand? right) -> bool

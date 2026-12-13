@@ -6,6 +6,17 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add whitelisted nonsecret coordination-settings reads and nullable scheduler task execution snapshots.
+- Add nullable monitoring/progress state and subtitle-list presence indicators, preserving existing members.
+
+### Changed
+
+- Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; exposed methods remain GET-only.
+- Exclude parser details from secret-bearing settings errors.
+
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

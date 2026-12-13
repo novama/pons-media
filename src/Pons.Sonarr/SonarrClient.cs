@@ -9,7 +9,7 @@ using Pons.Sonarr.Serialization;
 
 namespace Pons.Sonarr;
 
-/// <summary>A read-only client for a Sonarr server.</summary>
+/// <summary>A Sonarr client with reads and explicit monitoring/rescan operations.</summary>
 /// <remarks>Instances support concurrent calls. Settings are captured at construction.
 /// The caller owns the supplied HttpClient. HTTP 404 returns null only for single-resource methods.
 /// API errors and malformed JSON throw SonarrException. Network failures remain HttpRequestException;
@@ -19,6 +19,7 @@ public sealed partial class SonarrClient : ISonarrClient
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Sonarr";
 
+    private readonly HttpClient _httpClient;
     private readonly JsonHttpTransport _transport;
     private readonly Uri _baseAddress;
     private readonly string _apiKey;
@@ -37,6 +38,7 @@ public sealed partial class SonarrClient : ISonarrClient
         {
             throw new OptionsValidationException(Options.DefaultName, typeof(SonarrOptions), validation.Failures);
         }
+        _httpClient = httpClient;
         _transport = new JsonHttpTransport(httpClient);
         _baseAddress = HttpApiUri.WithTrailingSlash(settings.BaseAddress!);
         _apiKey = settings.ApiKey;

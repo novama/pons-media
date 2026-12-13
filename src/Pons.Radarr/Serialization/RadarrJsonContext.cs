@@ -24,4 +24,8 @@ namespace Pons.Radarr.Serialization;
 [JsonSerializable(typeof(IReadOnlyList<RadarrHistoryItem>))]
 [JsonSerializable(typeof(RadarrCollectionDetails))]
 [JsonSerializable(typeof(IReadOnlyList<RadarrCollectionDetails>))]
+[JsonSerializable(typeof(RadarrCommand))]
+[JsonSerializable(typeof(IReadOnlyList<RadarrCommand>))]
+[JsonSerializable(typeof(RadarrRescanRequest))]
+[JsonSerializable(typeof(RadarrMonitoringRequest))]
 internal sealed partial class RadarrJsonContext : JsonSerializerContext;
