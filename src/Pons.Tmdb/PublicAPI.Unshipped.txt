@@ -1,12 +1,1 @@
 #nullable enable
-Pons.Tmdb.TmdbClient.TmdbClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Tmdb.TmdbOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Tmdb.TmdbClient!>! logger) -> void
-Pons.Tmdb.TmdbClientInfo
-Pons.Tmdb.TmdbRegistrationOptions
-Pons.Tmdb.TmdbRegistrationOptions.TmdbRegistrationOptions() -> void
-Pons.Tmdb.TmdbRegistrationOptions.UseStandardResilience.get -> bool
-Pons.Tmdb.TmdbRegistrationOptions.UseStandardResilience.set -> void
-Pons.Tmdb.TmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTmdb(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Tmdb.TmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-Pons.Tmdb.TmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTmdb(System.Action<Pons.Tmdb.TmdbOptions!>! configure, System.Action<Pons.Tmdb.TmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-static Pons.Tmdb.TmdbClientInfo.About.get -> Pons.Http.ApiClientAbout!
-static Pons.Tmdb.TmdbServiceCollectionExtensions.AddTmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Tmdb.TmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
-static Pons.Tmdb.TmdbServiceCollectionExtensions.AddTmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Tmdb.TmdbOptions!>! configure, System.Action<Pons.Tmdb.TmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

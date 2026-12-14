@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
 ### Added
 
 - Add eager BazarrRegistrationOptions overloads to skip Pons standard resilience while preserving enabled defaults.
@@ -17,8 +19,6 @@ All notable changes to this package are documented here. The format follows
 
 ### Changed
 
-- Expand the provider interface with the new operations; custom implementations must implement these members.
-- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 - Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; exposed methods remain GET-only.
 - Exclude parser details from secret-bearing settings errors.
 

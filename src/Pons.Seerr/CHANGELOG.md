@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
 ### Added
 
 - Add eager SeerrRegistrationOptions overloads to skip Pons standard resilience while preserving enabled defaults.
@@ -20,8 +22,6 @@ All notable changes to this package are documented here. The format follows
 ### Changed
 
 - Clarify ambiguous catalog 500 responses and latency; retain and test the default GET retry policy.
-- Expand the provider interface with the new operations; custom implementations must implement these members.
-- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 
 ### Fixed
 
