@@ -8,6 +8,10 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add eager RadarrRegistrationOptions overloads to skip Pons standard resilience while preserving enabled defaults.
+- Add safe Debug operation-completion events and optional ActivitySource tracing across all async entry points.
+- Add logger constructor overloads while retaining existing constructors and quiet logging defaults.
+- Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 - Add explicit queued-command cancellation with 409 refusal semantics and no automatic DELETE replay.
 - Add batch movie monitoring with complete identity preflight and one narrow confirmed write.
 - Add explicit single-movie monitoring with identity preflight and confirmed-state replies.
@@ -17,10 +21,13 @@ All notable changes to this package are documented here. The format follows
 ### Changed
 
 - Expand the provider interface with the new operations; custom implementations must implement these members.
-- Package compatibility validation now uses the published 1.1.0 package as its baseline.
+- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 - Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; GET retries remain enabled.
 - Document uncertain mutation outcomes, snapshot limitations and caller-owned file-version checks.
 
+### Fixed
+
+- Prevent duplicate client pipelines and multiplied retries; reject conflicting registration settings while preserving connection-options composition.
 
 ## [1.1.0] - 2026-12-12
 

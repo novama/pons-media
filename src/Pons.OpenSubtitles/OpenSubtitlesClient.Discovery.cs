@@ -7,7 +7,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Gets subtitle output formats accepted by download conversion.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The output format names.</returns>
-    public async Task<IReadOnlyList<string>> GetFormatsAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<string>> CoreGetFormatsAsync(CancellationToken cancellationToken = default)
     {
         var result = await SendAsync(HttpMethod.Get, "infos/formats", null,
             OpenSubtitlesJsonContext.Default.DataEnvelopeSubtitleFormats, false, cancellationToken).ConfigureAwait(false);
@@ -18,7 +18,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="query">Optional language and feature-type filters.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The discovery results.</returns>
-    public async Task<IReadOnlyList<Feature>> GetPopularFeaturesAsync(SubtitleDiscoveryQuery? query = null,
+    private async Task<IReadOnlyList<Feature>> CoreGetPopularFeaturesAsync(SubtitleDiscoveryQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         var suffix = query?.ToQueryString();
@@ -31,7 +31,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="query">Optional language and feature-type filters.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The discovery results.</returns>
-    public Task<SubtitlePage> GetLatestSubtitlesAsync(SubtitleDiscoveryQuery? query = null,
+    private Task<SubtitlePage> CoreGetLatestSubtitlesAsync(SubtitleDiscoveryQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         var suffix = query?.ToQueryString();
@@ -44,7 +44,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="query">Optional language and feature-type filters.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The discovery results.</returns>
-    public Task<SubtitlePage> GetMostDownloadedSubtitlesAsync(SubtitleDiscoveryQuery? query = null,
+    private Task<SubtitlePage> CoreGetMostDownloadedSubtitlesAsync(SubtitleDiscoveryQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         var suffix = query?.ToQueryString();

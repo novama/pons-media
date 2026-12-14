@@ -12,7 +12,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Gets the authenticated account credit balance.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<AiCredits> GetAiCreditsAsync(CancellationToken cancellationToken = default)
+    private async Task<AiCredits> CoreGetAiCreditsAsync(CancellationToken cancellationToken = default)
     {
         RequireAccount();
         var result = await SendAsync(HttpMethod.Get, "ai/credits", null,
@@ -23,7 +23,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Lists credit packages and checkout links; does not purchase credits.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<IReadOnlyList<AiCreditPackage>> GetAiCreditPackagesAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<AiCreditPackage>> CoreGetAiCreditPackagesAsync(CancellationToken cancellationToken = default)
     {
         RequireAccount();
         var result = await SendAsync(HttpMethod.Get, "ai/credits/buy", null,
@@ -34,7 +34,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Lists available AI translation providers and their languages.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<IReadOnlyList<AiService>> GetTranslationServicesAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<AiService>> CoreGetTranslationServicesAsync(CancellationToken cancellationToken = default)
     {
         var result = await SendAsync(HttpMethod.Get, "ai/info/translation", null,
             OpenSubtitlesJsonContext.Default.DataEnvelopeIReadOnlyListAiService, false, cancellationToken).ConfigureAwait(false);
@@ -44,7 +44,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Lists available AI transcription providers and their languages.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<IReadOnlyList<AiService>> GetTranscriptionServicesAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<AiService>> CoreGetTranscriptionServicesAsync(CancellationToken cancellationToken = default)
     {
         var result = await SendAsync(HttpMethod.Get, "ai/info/transcription", null,
             OpenSubtitlesJsonContext.Default.DataEnvelopeIReadOnlyListAiService, false, cancellationToken).ConfigureAwait(false);
@@ -54,7 +54,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Lists recently processed media for the account.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<IReadOnlyList<AiRecentMedia>> GetAiRecentMediaAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<AiRecentMedia>> CoreGetAiRecentMediaAsync(CancellationToken cancellationToken = default)
     {
         RequireAccount();
         var result = await SendAsync(HttpMethod.Post, "ai/recent_media", null,
@@ -65,7 +65,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Gets the authenticated AI account identity.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<AiUserInfo> GetAiUserInfoAsync(CancellationToken cancellationToken = default)
+    private async Task<AiUserInfo> CoreGetAiUserInfoAsync(CancellationToken cancellationToken = default)
     {
         RequireAccount();
         var result = await SendAsync(HttpMethod.Post, "ai/userinfo", null,
@@ -76,7 +76,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Gets payment records whose fields are unspecified by the official reference.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<IReadOnlyList<JsonElement>> GetAiPaymentHistoryAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<JsonElement>> CoreGetAiPaymentHistoryAsync(CancellationToken cancellationToken = default)
     {
         RequireAccount();
         var result = await SendAsync(HttpMethod.Post, "ai/payment_history", null,
@@ -87,7 +87,7 @@ public sealed partial class OpenSubtitlesClient
     /// <summary>Lists recent translation and transcription activity.</summary>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The provider response.</returns>
-    public async Task<IReadOnlyList<AiActivity>> GetAiRecentActivitiesAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<AiActivity>> CoreGetAiRecentActivitiesAsync(CancellationToken cancellationToken = default)
     {
         RequireAccount();
         var result = await SendAsync(HttpMethod.Post, "ai/recent_activities", null,
@@ -99,7 +99,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="email">An optional receipt email address.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The credit packages; no purchase is made.</returns>
-    public async Task<IReadOnlyList<AiCreditPackage>> GetAiCreditPackagesForReceiptAsync(string? email = null,
+    private async Task<IReadOnlyList<AiCreditPackage>> CoreGetAiCreditPackagesForReceiptAsync(string? email = null,
         CancellationToken cancellationToken = default)
     {
         RequireAccount();
@@ -119,7 +119,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="request">The file, provider and languages.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The initial job state. Poll explicitly using its correlation id.</returns>
-    public Task<AiJob> TranslateAsync(AiTranslationRequest request, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreTranslateAsync(AiTranslationRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
         RequireAccount();
@@ -154,7 +154,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="request">The media file, provider and language.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The initial job state.</returns>
-    public Task<AiJob> TranscribeAsync(AiTranscriptionRequest request, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreTranscribeAsync(AiTranscriptionRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
         RequireAccount();
@@ -170,7 +170,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="request">The media file, provider and language.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The initial job state.</returns>
-    public Task<AiJob> DetectAudioLanguageAsync(AiTranscriptionRequest request, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreDetectAudioLanguageAsync(AiTranscriptionRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
         RequireAccount();
@@ -186,7 +186,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="request">The file and optional duration.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The detection result or initial job state.</returns>
-    public Task<AiJob> DetectLanguageAsync(AiLanguageDetectionRequest request, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreDetectLanguageAsync(AiLanguageDetectionRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
         RequireAccount();
@@ -205,7 +205,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="file">The subtitle upload.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The language and format.</returns>
-    public async Task<SubtitleLanguageDetection> DetectSubtitleLanguageAsync(AiFile file,
+    private async Task<SubtitleLanguageDetection> CoreDetectSubtitleLanguageAsync(AiFile file,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(file);
@@ -223,7 +223,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="usePost">Uses the documented POST status variant instead of GET.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The current state, including provider errors and result data.</returns>
-    public Task<AiJob> GetTranslationStatusAsync(string correlationId, bool usePost = false,
+    private Task<AiJob> CoreGetTranslationStatusAsync(string correlationId, bool usePost = false,
         CancellationToken cancellationToken = default)
     {
         RequireAccount();
@@ -239,7 +239,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="usePost">Uses the documented POST status variant instead of GET.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The current state, including provider errors and result data.</returns>
-    public Task<AiJob> GetTranscriptionStatusAsync(string correlationId, bool usePost = false,
+    private Task<AiJob> CoreGetTranscriptionStatusAsync(string correlationId, bool usePost = false,
         CancellationToken cancellationToken = default)
     {
         RequireAccount();
@@ -254,7 +254,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="correlationId">The job id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The current state, including provider errors and result data.</returns>
-    public Task<AiJob> GetAudioLanguageDetectionStatusAsync(string correlationId, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreGetAudioLanguageDetectionStatusAsync(string correlationId, CancellationToken cancellationToken = default)
     {
         RequireAccount();
         QueryValidation.PathSegment(correlationId, nameof(correlationId));
@@ -268,7 +268,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="correlationId">The job id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The current state, including provider errors and result data.</returns>
-    public Task<AiJob> GetLanguageDetectionStatusAsync(string correlationId, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreGetLanguageDetectionStatusAsync(string correlationId, CancellationToken cancellationToken = default)
     {
         RequireAccount();
         QueryValidation.PathSegment(correlationId, nameof(correlationId));
@@ -282,7 +282,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="correlationId">The job id.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The current state, including provider errors and result data.</returns>
-    public Task<AiJob> GetAiDownloadStatusAsync(string correlationId, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreGetAiDownloadStatusAsync(string correlationId, CancellationToken cancellationToken = default)
     {
         RequireAccount();
         QueryValidation.PathSegment(correlationId, nameof(correlationId));
@@ -296,7 +296,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="request">The form fields and optional file.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The initial job state.</returns>
-    public Task<AiJob> StartAiDownloadAsync(AiDownloadRequest request, CancellationToken cancellationToken = default)
+    private Task<AiJob> CoreStartAiDownloadAsync(AiDownloadRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
         RequireAccount();
@@ -328,7 +328,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="fileName">The file name returned by the job or recent-media list.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The response bytes, including JSON when that is what the provider returns.</returns>
-    public async Task<byte[]> DownloadAiFileAsync(int mediaFileId, string fileName,
+    private async Task<byte[]> CoreDownloadAiFileAsync(int mediaFileId, string fileName,
         CancellationToken cancellationToken = default)
     {
         RequireAccount();

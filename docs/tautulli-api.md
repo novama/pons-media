@@ -1,14 +1,17 @@
 # Tautulli API notes
 
-`Pons.Tautulli` reads Plex activity and viewing statistics through Tautulli, including playback history and
-library/user data.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Tautulli` reads Plex activity and viewing statistics through Tautulli, including playback history and library/user data.
 
 | Item | Value |
 | --- | --- |
 | API | v2 |
+| Base path | `/api/v2` |
 | Documentation | Rolling command reference |
 | Pinned release | Tautulli v2.19.2 |
 | Last checked | 2026-12-10 |
+| Capability groups | `status.read`, `activity.read`, `history.read`, `statistics.read`, `library.read`, `users.read` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -106,11 +109,25 @@ Header authentication requires Tautulli v2.18.0 or later. The reference release 
 live-verified; sampled read compatibility covers v2.19.1. Empty collections do not establish
 all nested payload representations or query combinations.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [API reference](https://docs.tautulli.com/api-reference)
+<!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
 

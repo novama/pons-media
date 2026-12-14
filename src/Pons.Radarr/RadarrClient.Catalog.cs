@@ -6,7 +6,7 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrMovie>> GetCalendarAsync(RadarrCalendarQuery? query = null,
+    private Task<IReadOnlyList<RadarrMovie>> CoreGetCalendarAsync(RadarrCalendarQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new RadarrCalendarQuery();
@@ -35,15 +35,15 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrDiskSpace>> GetDiskSpaceAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<RadarrDiskSpace>> CoreGetDiskSpaceAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("diskspace", Metadata<IReadOnlyList<RadarrDiskSpace>>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrCustomFormat>> GetCustomFormatsAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<RadarrCustomFormat>> CoreGetCustomFormatsAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("customformat", Metadata<IReadOnlyList<RadarrCustomFormat>>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrQualityDefinition>> GetQualityDefinitionsAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<RadarrQualityDefinition>> CoreGetQualityDefinitionsAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("qualitydefinition", Metadata<IReadOnlyList<RadarrQualityDefinition>>(), cancellationToken);
 
 }

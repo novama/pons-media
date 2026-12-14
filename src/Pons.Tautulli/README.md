@@ -71,3 +71,51 @@ Status/media-type strings preserve future values.
 
 [Official API documentation](https://docs.tautulli.com/api-reference) ·
 [Pinned command implementation](https://github.com/Tautulli/Tautulli/blob/v2.19.2/plexpy/webserve.py)
+
+Default transient retries apply to exposed read commands. Unsafe HTTP methods are not automatically
+retried; upstream mutating GET commands are not exposed by this client.
+
+## Local About metadata
+
+Read `TautulliClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = TautulliClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Tautulli.TautulliClient`, using stable event
+`OperationCompleted` (7001; reserved range 7000–7999). ActivitySource `Pons.Tautulli`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Resilience
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<TautulliRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddTautulli(builder.Configuration, "Tautulli", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<TautulliOptions>` for additional connection configuration. See the shared resilience guide above.

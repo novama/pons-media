@@ -9,7 +9,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbListItemStatusResponse> GetListItemStatusAsync(int listId, TmdbListItemStatusQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbListItemStatusResponse> CoreGetListItemStatusAsync(int listId, TmdbListItemStatusQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(listId);
         var parameters = (query ?? new TmdbListItemStatusQuery()).ToParameters(_options.Language);
@@ -24,7 +24,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbListResponse> GetListAsync(int listId, TmdbPageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbListResponse> CoreGetListAsync(int listId, TmdbPageQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(listId);
         var parameters = (query ?? new TmdbPageQuery()).ToParameters(_options.Language);

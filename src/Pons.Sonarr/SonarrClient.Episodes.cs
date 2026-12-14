@@ -5,7 +5,7 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrEpisode>> QueryEpisodesAsync(SonarrEpisodeQuery query,
+    private Task<IReadOnlyList<SonarrEpisode>> CoreQueryEpisodesAsync(SonarrEpisodeQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);

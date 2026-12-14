@@ -5,7 +5,7 @@ namespace Pons.Seerr;
 public sealed partial class SeerrClient
 {
     /// <inheritdoc />
-    public Task<SeerrMediaRequest> CreateRequestAsync(SeerrCreateRequest request, CancellationToken cancellationToken = default)
+    private Task<SeerrMediaRequest> CoreCreateRequestAsync(SeerrCreateRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.MediaId, nameof(request));
@@ -23,7 +23,7 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrMediaRequest> UpdateRequestAsync(int requestId, SeerrUpdateRequest request, CancellationToken cancellationToken = default)
+    private Task<SeerrMediaRequest> CoreUpdateRequestAsync(int requestId, SeerrUpdateRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requestId);
         ArgumentNullException.ThrowIfNull(request);
@@ -46,28 +46,28 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task DeleteRequestAsync(int requestId, CancellationToken cancellationToken = default)
+    private Task CoreDeleteRequestAsync(int requestId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requestId);
         return DeleteRequestCoreAsync(requestId, cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SeerrMediaRequest> ApproveRequestAsync(int requestId, CancellationToken cancellationToken = default)
+    private Task<SeerrMediaRequest> CoreApproveRequestAsync(int requestId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requestId);
         return ActAsync(requestId, "approve", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SeerrMediaRequest> DeclineRequestAsync(int requestId, CancellationToken cancellationToken = default)
+    private Task<SeerrMediaRequest> CoreDeclineRequestAsync(int requestId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requestId);
         return ActAsync(requestId, "decline", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SeerrMediaRequest> RetryRequestAsync(int requestId, CancellationToken cancellationToken = default)
+    private Task<SeerrMediaRequest> CoreRetryRequestAsync(int requestId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requestId);
         return ActAsync(requestId, "retry", cancellationToken);

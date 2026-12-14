@@ -8,16 +8,23 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
+- Add eager BazarrRegistrationOptions overloads to skip Pons standard resilience while preserving enabled defaults.
+- Add safe Debug operation-completion events and optional ActivitySource tracing across all async entry points.
+- Add logger constructor overloads while retaining existing constructors and quiet logging defaults.
+- Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
 - Add whitelisted nonsecret coordination-settings reads and nullable scheduler task execution snapshots.
 - Add nullable monitoring/progress state and subtitle-list presence indicators, preserving existing members.
 
 ### Changed
 
 - Expand the provider interface with the new operations; custom implementations must implement these members.
-- Package compatibility validation now uses the published 1.1.0 package as its baseline.
+- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 - Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; exposed methods remain GET-only.
 - Exclude parser details from secret-bearing settings errors.
 
+### Fixed
+
+- Prevent duplicate client pipelines and multiplied retries; reject conflicting registration settings while preserving connection-options composition.
 
 ## [1.1.0] - 2026-12-12
 

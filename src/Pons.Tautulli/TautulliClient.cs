@@ -2,8 +2,11 @@ using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Pons.Http;
+using Pons.Internal;
 using Pons.Tautulli.Serialization;
 
 namespace Pons.Tautulli;
@@ -13,7 +16,7 @@ namespace Pons.Tautulli;
 /// supplied HttpClient. HTTP errors, unsuccessful API envelopes and invalid JSON throw TautulliException.
 /// Network failures remain HttpRequestException. Cancellation and body deadlines remain OperationCanceledException.
 /// Only the explicitly supported read commands are exposed; Tautulli also has mutating GET commands.</remarks>
-public sealed class TautulliClient : ITautulliClient
+public sealed partial class TautulliClient : ITautulliClient
 {
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Tautulli";
@@ -27,7 +30,19 @@ public sealed class TautulliClient : ITautulliClient
     /// <param name="httpClient">The HTTP pipeline; its base address is not used.</param>
     /// <param name="options">The connection settings.</param>
     public TautulliClient(HttpClient httpClient, IOptions<TautulliOptions> options)
+        : this(httpClient, options, NullLogger<TautulliClient>.Instance)
     {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public TautulliClient(HttpClient httpClient, IOptions<TautulliOptions> options, ILogger<TautulliClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        _diagnostics = new ClientOperationDiagnostics<TautulliClient>(logger);
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(options);
         var settings = options.Value;
@@ -44,15 +59,15 @@ public sealed class TautulliClient : ITautulliClient
     }
 
     /// <inheritdoc />
-    public Task<TautulliServerInfo> GetServerInfoAsync(CancellationToken cancellationToken = default) =>
+    private Task<TautulliServerInfo> CoreGetServerInfoAsync(CancellationToken cancellationToken = default) =>
         ReadAsync("get_tautulli_info", Metadata<TautulliServerInfo>(), [], cancellationToken);
 
     /// <inheritdoc />
-    public Task<TautulliActivity> GetActivityAsync(CancellationToken cancellationToken = default) =>
+    private Task<TautulliActivity> CoreGetActivityAsync(CancellationToken cancellationToken = default) =>
         ReadAsync("get_activity", Metadata<TautulliActivity>(), [], cancellationToken);
 
     /// <inheritdoc />
-    public Task<TautulliHistory> GetHistoryAsync(TautulliHistoryQuery? query = null,
+    private Task<TautulliHistory> CoreGetHistoryAsync(TautulliHistoryQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new TautulliHistoryQuery();
@@ -71,15 +86,15 @@ public sealed class TautulliClient : ITautulliClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<TautulliLibrary>> GetLibrariesAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<TautulliLibrary>> CoreGetLibrariesAsync(CancellationToken cancellationToken = default) =>
         ReadAsync("get_libraries", Metadata<IReadOnlyList<TautulliLibrary>>(), [], cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<TautulliUser>> GetUsersAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<TautulliUser>> CoreGetUsersAsync(CancellationToken cancellationToken = default) =>
         ReadAsync("get_users", Metadata<IReadOnlyList<TautulliUser>>(), [], cancellationToken);
 
     /// <inheritdoc />
-    public Task<TautulliRecentlyAdded> GetRecentlyAddedAsync(int start = 0, int count = 50,
+    private Task<TautulliRecentlyAdded> CoreGetRecentlyAddedAsync(int start = 0, int count = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
@@ -89,14 +104,14 @@ public sealed class TautulliClient : ITautulliClient
     }
 
     /// <inheritdoc />
-    public Task<TautulliMediaItem> GetMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
+    private Task<TautulliMediaItem> CoreGetMetadataAsync(string ratingKey, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(ratingKey);
         return ReadAsync("get_metadata", Metadata<TautulliMediaItem>(), [new("rating_key", ratingKey)], cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<TautulliWatchTimeStats>> GetLibraryWatchTimeStatsAsync(string sectionId, int? days = null,
+    private Task<IReadOnlyList<TautulliWatchTimeStats>> CoreGetLibraryWatchTimeStatsAsync(string sectionId, int? days = null,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sectionId);
@@ -107,7 +122,7 @@ public sealed class TautulliClient : ITautulliClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<TautulliWatchTimeStats>> GetUserWatchTimeStatsAsync(string userId, int? days = null,
+    private Task<IReadOnlyList<TautulliWatchTimeStats>> CoreGetUserWatchTimeStatsAsync(string userId, int? days = null,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
@@ -150,16 +165,25 @@ public sealed class TautulliClient : ITautulliClient
             if (response is null || !string.Equals(response.Result, "success", StringComparison.Ordinal))
             {
                 // Never include provider messages, which may echo credentials or private query values.
-                throw new TautulliException(result.StatusCode, $"Tautulli did not report success for '{command}'.");
+                throw new TautulliException(result.StatusCode, $"Tautulli did not report success for '{command}'.")
+                {
+                    IsInvalidResponse = response is null || string.IsNullOrWhiteSpace(response.Result),
+                };
             }
 
             if (response.Data.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined)
             {
-                throw new TautulliException(result.StatusCode, $"Tautulli answered without data for '{command}'.");
+                throw new TautulliException(result.StatusCode, $"Tautulli answered without data for '{command}'.")
+                {
+                    IsInvalidResponse = true,
+                };
             }
 
             return response.Data.Deserialize(metadata)
-                ?? throw new TautulliException(result.StatusCode, $"Tautulli answered empty data for '{command}'.");
+                ?? throw new TautulliException(result.StatusCode, $"Tautulli answered empty data for '{command}'.")
+                {
+                    IsInvalidResponse = true,
+                };
         }
         catch (JsonException error)
         {

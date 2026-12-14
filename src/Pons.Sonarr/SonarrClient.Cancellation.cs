@@ -6,7 +6,7 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public Task CancelQueuedCommandAsync(int commandId, CancellationToken cancellationToken = default)
+    private Task CoreCancelQueuedCommandAsync(int commandId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(commandId);
         return CancelQueuedCommandCoreAsync(commandId, cancellationToken);

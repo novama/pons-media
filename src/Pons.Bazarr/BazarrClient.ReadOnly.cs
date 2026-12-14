@@ -7,7 +7,7 @@ namespace Pons.Bazarr;
 public sealed partial class BazarrClient
 {
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrMovie>> GetMoviesPageAsync(BazarrLibraryQuery query,
+    private Task<BazarrPage<BazarrMovie>> CoreGetMoviesPageAsync(BazarrLibraryQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -15,7 +15,7 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrSeries>> GetSeriesPageAsync(BazarrLibraryQuery query,
+    private Task<BazarrPage<BazarrSeries>> CoreGetSeriesPageAsync(BazarrLibraryQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -23,7 +23,7 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrMovie>> GetMoviesByIdsAsync(IReadOnlyList<int> ids,
+    private Task<IReadOnlyList<BazarrMovie>> CoreGetMoviesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default)
     {
         var values = SelectionParameters("radarrid[]", ids);
@@ -33,7 +33,7 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrSeries>> GetSeriesByIdsAsync(IReadOnlyList<int> ids,
+    private Task<IReadOnlyList<BazarrSeries>> CoreGetSeriesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default)
     {
         var values = SelectionParameters("seriesid[]", ids);
@@ -43,7 +43,7 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrEpisode>> GetEpisodesByIdsAsync(IReadOnlyList<int> ids,
+    private Task<IReadOnlyList<BazarrEpisode>> CoreGetEpisodesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default)
     {
         var values = SelectionParameters("episodeid[]", ids);
@@ -51,37 +51,37 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrProviderStatus>> GetProviderStatusAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<BazarrProviderStatus>> CoreGetProviderStatusAsync(CancellationToken cancellationToken = default)
     {
         return ReadEnvelopeAsync<IReadOnlyList<BazarrProviderStatus>>("providers", cancellationToken);
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<BazarrMovie> EnumerateMoviesAsync(BazarrLibraryQuery? query = null, int maxPages = 1000,
+    private IAsyncEnumerable<BazarrMovie> CoreEnumerateMoviesAsync(BazarrLibraryQuery? query = null, int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
         query ??= new BazarrLibraryQuery();
         _ = BuildLibraryPath("movies", query);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((start, token) => GetMoviesPageAsync(initial with { Start = start }, token),
+        return EnumeratePagesAsync((start, token) => CoreGetMoviesPageAsync(initial with { Start = start }, token),
             query.Start, query.Length, maxPages, cancellationToken);
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<BazarrSeries> EnumerateSeriesAsync(BazarrLibraryQuery? query = null, int maxPages = 1000,
+    private IAsyncEnumerable<BazarrSeries> CoreEnumerateSeriesAsync(BazarrLibraryQuery? query = null, int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
         query ??= new BazarrLibraryQuery();
         _ = BuildLibraryPath("series", query);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((start, token) => GetSeriesPageAsync(initial with { Start = start }, token),
+        return EnumeratePagesAsync((start, token) => CoreGetSeriesPageAsync(initial with { Start = start }, token),
             query.Start, query.Length, maxPages, cancellationToken);
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<BazarrWantedMovie> EnumerateWantedMoviesAsync(BazarrPageQuery? query = null,
+    private IAsyncEnumerable<BazarrWantedMovie> CoreEnumerateWantedMoviesAsync(BazarrPageQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -89,12 +89,12 @@ public sealed partial class BazarrClient
         ValidatePage(query.Start, query.Length, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((start, token) => GetWantedMoviesAsync(start, initial.Length, token),
+        return EnumeratePagesAsync((start, token) => CoreGetWantedMoviesAsync(start, initial.Length, token),
             query.Start, query.Length, maxPages, cancellationToken);
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<BazarrWantedEpisode> EnumerateWantedEpisodesAsync(BazarrPageQuery? query = null,
+    private IAsyncEnumerable<BazarrWantedEpisode> CoreEnumerateWantedEpisodesAsync(BazarrPageQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -102,12 +102,12 @@ public sealed partial class BazarrClient
         ValidatePage(query.Start, query.Length, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((start, token) => GetWantedEpisodesAsync(start, initial.Length, token),
+        return EnumeratePagesAsync((start, token) => CoreGetWantedEpisodesAsync(start, initial.Length, token),
             query.Start, query.Length, maxPages, cancellationToken);
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<BazarrHistoryItem> EnumerateMovieHistoryAsync(BazarrPageQuery? query = null,
+    private IAsyncEnumerable<BazarrHistoryItem> CoreEnumerateMovieHistoryAsync(BazarrPageQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -115,12 +115,12 @@ public sealed partial class BazarrClient
         ValidatePage(query.Start, query.Length, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((start, token) => GetMovieHistoryAsync(start, initial.Length, token),
+        return EnumeratePagesAsync((start, token) => CoreGetMovieHistoryAsync(start, initial.Length, token),
             query.Start, query.Length, maxPages, cancellationToken);
     }
 
     /// <inheritdoc />
-    public IAsyncEnumerable<BazarrHistoryItem> EnumerateEpisodeHistoryAsync(BazarrPageQuery? query = null,
+    private IAsyncEnumerable<BazarrHistoryItem> CoreEnumerateEpisodeHistoryAsync(BazarrPageQuery? query = null,
         int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
@@ -128,7 +128,7 @@ public sealed partial class BazarrClient
         ValidatePage(query.Start, query.Length, nameof(query));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxPages);
         var initial = query;
-        return EnumeratePagesAsync((start, token) => GetEpisodeHistoryAsync(start, initial.Length, token),
+        return EnumeratePagesAsync((start, token) => CoreGetEpisodeHistoryAsync(start, initial.Length, token),
             query.Start, query.Length, maxPages, cancellationToken);
     }
 

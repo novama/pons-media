@@ -5,6 +5,12 @@ operations exposed by its Pons client and the behavior consumers need to underst
 installation, configuration and usage examples. Fixture provenance belongs in the corresponding
 test-fixture README. Transient test results belong in CI logs or local artifacts.
 
+The introduction, metadata table and official-reference list are generated from
+`metadata/api-clients.json`, which also generates each package's local `ClientInfo.About` declaration.
+Update that file and run `scripts/Update-ApiMetadata.ps1`; do not edit marked generated blocks directly.
+Use `scripts/Update-ApiMetadata.ps1 -Check` to detect drift. Normal provider tests also check compiled
+metadata and generated documentation against the canonical file. See [local About metadata](local-about.md).
+
 ## Title, introduction and metadata
 
 Use `# <Service> API notes`, with the provider's usual product name. Keep version numbers in the metadata
@@ -19,9 +25,11 @@ Use a compact, ordinary metadata table immediately after the introduction:
 | Item | Content |
 | --- | --- |
 | API | The provider's API identifier/version, or its API name/path when no separate version is established |
+| Base path | The API root path, when established; this is not a configured connection address |
 | Documentation | The documentation/specification version when available; identify rolling references briefly |
 | Pinned release | The application release when it pins the contract, distinct from the API/specification version |
 | Last checked | One ISO date (`YYYY-MM-DD`) for the latest actual reference check |
+| Capability groups | Curated library capability identifiers, distinct from server permissions and full endpoint coverage |
 
 Omit unavailable or irrelevant rows rather than inventing versions or adding placeholder text. Preserve the
 scope of the reference check: a version-label check does not establish a full contract review or live

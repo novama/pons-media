@@ -1,14 +1,17 @@
 # Seerr API notes
 
-`Pons.Seerr` reads discovery, media availability, requests, user quotas and service profiles, and exposes
-explicit request and background-job management. Actions can trigger downloads, scans and notifications.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Seerr` reads discovery, media availability, requests, user quotas and service profiles, and exposes explicit request and background-job management. Actions can trigger downloads, scans and notifications.
 
 | Item | Value |
 | --- | --- |
-| API | v1 (`/api/v1`) |
-| Documentation | OpenAPI 3.0.2 document (`info.version: 1.0.0`) |
+| API | v1 |
+| Base path | `/api/v1` |
+| Documentation | OpenAPI 3.0.2 document (info.version: 1.0.0) |
 | Pinned release | Seerr v3.5.2 |
 | Last checked | 2026-12-12 |
+| Capability groups | `status.read`, `catalog.read`, `requests.read`, `requests.manage`, `users.read`, `profiles.read`, `jobs.read`, `jobs.run`, `jobs.cancel` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -154,6 +157,17 @@ TMDb outage. Missing requests and users do answer 404 (`Request not found.`, `Us
 null (Observed). A successful mutation requiring JSON must return a non-null response; the
 delete method handles the documented empty 204 response without attempting JSON deserialization.
 
+These generic catalog 500 responses retain the default transient GET retry policy. The client does not
+interpret their message as proof of not-found, or disable 500 retries for by-ID reads: an upstream outage
+can produce the same response and recover on a later attempt. Actual HTTP 404 still returns null without
+retrying a single-resource lookup. Repeated 500s remain HTTP failures, including the HttpFailure diagnostic
+outcome. Error bodies are not inspected to decide this policy.
+
+Retries add latency. Elapsed time depends on backoff, jitter, server response timing and the application's
+resilience/deadline settings; it is not a fixed duration. Latency-sensitive applications can supply an
+appropriate caller deadline or customize the named Seerr pipeline (`SeerrClient.HttpClientName`). Faster
+failure does not make an ambiguous 500 equivalent to not-found.
+
 Malformed JSON and missing required root values throw SeerrException. Provider exception messages
 exclude raw bodies, keys and query/body values. Network errors and cancellation retain their .NET
 types. The factory-managed standard resilience handler may retry GET failures, but automatic retries
@@ -177,12 +191,26 @@ values, have been checked against a live Seerr v3.5.2 server. Job reads/actions 
 have not been live-verified. These checks do not establish
 every permission combination or every server-side request transition. Legacy Overseerr/Jellyseerr compatibility is not claimed.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [Release-pinned OpenAPI document](https://github.com/seerr-team/seerr/blob/v3.5.2/seerr-api.yml)
 - [API-key settings](https://docs.seerr.dev/using-seerr/settings/general/)
+<!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
 

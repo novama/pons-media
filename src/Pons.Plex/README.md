@@ -15,7 +15,9 @@ A small, resilient client for the [Plex Media Server API](https://developer.plex
 How it works:
 
 - Built on `IHttpClientFactory` with the standard resilience pipeline of `Microsoft.Extensions.Http.Resilience`
-  (Polly): retries with backoff on 429, 5xx and timeouts, a circuit breaker, timeouts per attempt and in total.
+  (Polly): transient reads retry with backoff on 429, 5xx and timeouts; circuit breaking and attempt/total timeouts
+  still apply. Mutations are not automatically retried. A section scan falls back from POST to GET only after
+  HTTP 405; this legacy GET submits work and is explicitly non-retryable in the default pipeline.
 - Asks for JSON, sends the token and the client identification headers (`X-Plex-Client-Identifier`,
   `X-Plex-Product`, `X-Plex-Version`) with every request.
 - `System.Text.Json` source generation: no reflection over the models.
@@ -96,13 +98,19 @@ builder.Services.Configure<HttpStandardResilienceOptions>(PlexClient.HttpClientN
 });
 ```
 
-Or replace it with a pipeline of your own (`RemoveAllResilienceHandlers` is still marked experimental, EXTEXP0001):
+To replace the Pons pipeline, opt out during registration and then configure the named client:
 
 ```csharp
+builder.Services.AddPlex(builder.Configuration, "Plex", registration =>
+{
+    registration.UseStandardResilience = false;
+});
 builder.Services.AddHttpClient(PlexClient.HttpClientName)
-    .RemoveAllResilienceHandlers()
     .AddResilienceHandler("custom", pipeline => pipeline.AddTimeout(TimeSpan.FromSeconds(20)));
 ```
+
+This supported path does not require the experimental removal API. Application-owned policies remain
+responsible for retry and hedging safety. See [resilience registration](../../docs/resilience-registration.md).
 
 This package is not affiliated with or endorsed by Plex.
 
@@ -112,3 +120,48 @@ This package is not affiliated with or endorsed by Plex.
 This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
 IPlexClient for consumer mocks or PlexClient for the concrete implementation. Both expose
 the existing provider operations. The interface uses the same lifetime as the concrete client.
+
+## Local About metadata
+
+Read `PlexClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = PlexClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Plex.PlexClient`, using stable event
+`OperationCompleted` (3001; reserved range 3000–3999). ActivitySource `Pons.Plex`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Registration options
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<PlexRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddPlex(builder.Configuration, "Plex", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<PlexOptions>` for additional connection configuration. See the shared resilience guide above.

@@ -5,7 +5,7 @@ namespace Pons.Bazarr;
 public sealed partial class BazarrClient
 {
     /// <inheritdoc />
-    public Task<BazarrHistoryStatistics> GetHistoryStatisticsAsync(BazarrHistoryStatisticsQuery? query = null,
+    private Task<BazarrHistoryStatistics> CoreGetHistoryStatisticsAsync(BazarrHistoryStatisticsQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new BazarrHistoryStatisticsQuery();
@@ -29,16 +29,16 @@ public sealed partial class BazarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrLanguage>> GetLanguagesAsync(bool? history = null,
+    private Task<IReadOnlyList<BazarrLanguage>> CoreGetLanguagesAsync(bool? history = null,
         CancellationToken cancellationToken = default) =>
         RequiredAsync(HttpApiUri.WithQuery("system/languages", [new("history", Flag(history))]),
             Metadata<IReadOnlyList<BazarrLanguage>>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrTag>> GetMovieTagsAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<BazarrTag>> CoreGetMovieTagsAsync(CancellationToken cancellationToken = default) =>
         ReadEnvelopeAsync<IReadOnlyList<BazarrTag>>("movies/tags", cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrTag>> GetSeriesTagsAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<BazarrTag>> CoreGetSeriesTagsAsync(CancellationToken cancellationToken = default) =>
         ReadEnvelopeAsync<IReadOnlyList<BazarrTag>>("series/tags", cancellationToken);
 }

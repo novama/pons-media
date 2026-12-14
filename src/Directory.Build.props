@@ -44,4 +44,10 @@
     <PackageReference Include="MinVer" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
   </ItemGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Pons.Http'">
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/ClientOperationDiagnostics.cs" Link="Internal/ClientOperationDiagnostics.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/ClientResilienceRegistration.cs" Link="Internal/ClientResilienceRegistration.cs" />
+  </ItemGroup>
 </Project>

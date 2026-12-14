@@ -5,7 +5,7 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrEpisode>> SetEpisodesMonitoredAsync(IReadOnlyList<int> episodeIds, bool monitored,
+    private Task<IReadOnlyList<SonarrEpisode>> CoreSetEpisodesMonitoredAsync(IReadOnlyList<int> episodeIds, bool monitored,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(episodeIds);
@@ -20,7 +20,7 @@ public sealed partial class SonarrClient
     private async Task<IReadOnlyList<SonarrEpisode>> SetEpisodesMonitoredCoreAsync(int[] ids, bool monitored,
         CancellationToken token)
     {
-        var before = await QueryEpisodesAsync(new SonarrEpisodeQuery { EpisodeIds = ids }, token).ConfigureAwait(false);
+        var before = await CoreQueryEpisodesAsync(new SonarrEpisodeQuery { EpisodeIds = ids }, token).ConfigureAwait(false);
         if (!MatchesSelection(before, ids))
         {
             throw new SonarrException("Sonarr did not return the exact episode selection; no monitoring request was sent.");

@@ -30,4 +30,7 @@ public sealed class TautulliException : Exception
 
     /// <summary>Gets the HTTP status code of the response, when there was one.</summary>
     public HttpStatusCode? StatusCode { get; }
+
+    // HTTP 200 can carry either an explicit API refusal or an incomplete envelope.
+    internal bool IsInvalidResponse { get; init; }
 }

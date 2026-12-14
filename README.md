@@ -39,6 +39,18 @@ Pons is not affiliated with or endorsed by the services it calls. Applications t
 must follow that service's terms of use; each package README says what they require (for TMDB, an
 attribution).
 
+Every client exposes local `ClientInfo.About` metadata without credentials or network calls.
+See [local About metadata](docs/local-about.md) for supported fields and how its canonical source
+also generates the API documentation metadata.
+
+Pons offers [safe Debug operation logging and lightweight tracing](docs/observability.md).
+Applications opt in through logging filters or activity listeners; no logging sinks or telemetry
+exporters are configured by the libraries.
+
+Each provider supports [startup-only resilience registration options](docs/resilience-registration.md).
+Existing registrations keep standard resilience enabled; applications can opt out without an experimental
+removal API and install their own named-client policy.
+
 ## Building
 
 ```shell

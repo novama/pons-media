@@ -1,13 +1,15 @@
 # Plex Media Server API notes
 
-`Pons.Plex` accesses library metadata and search on a Plex Media Server, with explicit operations for
-library scans and metadata refreshes.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Plex` accesses library metadata and search on a Plex Media Server, with explicit operations for library scans and metadata refreshes.
 
 | Item | Value |
 | --- | --- |
 | API | Plex Media Server API |
 | Documentation | API specification 1.2.5 (rolling) |
 | Last checked | 2026-12-10 |
+| Capability groups | `status.read`, `library.read`, `catalog.read`, `library.scan`, `metadata.refresh` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -44,6 +46,11 @@ Endpoint: `GET /library/sections/all`.
 | `DELETE /library/sections/{id}/refresh` cancels a scan; 200 with an empty body | Official; Observed |
 | A section that does not exist gets 404 | Observed |
 | `PUT /library/metadata/{ratingKey}/refresh` refreshes one item's metadata; 200 with an empty body | Official; Observed |
+
+The client attempts a section scan with POST, then falls back once to GET only after HTTP 405. The GET
+fallback remains a mutation and carries an internal non-retryable marker honored by the default pipeline,
+including after network failures and timeouts. Ordinary GET reads retain transient retries. A failure after
+dispatch does not establish that the scan was rejected or undone; replacement pipelines own their policy.
 
 ### Items
 
@@ -92,9 +99,23 @@ return an empty page, and rejected scan/refresh operations throw `PlexException`
 The API specification version is distinct from the server application version. Scan HTTP-method compatibility
 can vary between server releases; observed timing and search category counts are not guarantees.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [API specification](https://developer.plex.tv/pms/)
 - [X-Plex-Token authentication](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/)
+<!-- END GENERATED API REFERENCES -->

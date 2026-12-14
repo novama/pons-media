@@ -1,1 +1,12 @@
 #nullable enable
+Pons.Plex.PlexClient.PlexClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Plex.PlexOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Plex.PlexClient!>! logger) -> void
+Pons.Plex.PlexClientInfo
+Pons.Plex.PlexRegistrationOptions
+Pons.Plex.PlexRegistrationOptions.PlexRegistrationOptions() -> void
+Pons.Plex.PlexRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Plex.PlexRegistrationOptions.UseStandardResilience.set -> void
+Pons.Plex.PlexServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddPlex(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Plex.PlexRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Plex.PlexServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddPlex(System.Action<Pons.Plex.PlexOptions!>! configure, System.Action<Pons.Plex.PlexRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Plex.PlexClientInfo.About.get -> Pons.Http.ApiClientAbout!
+static Pons.Plex.PlexServiceCollectionExtensions.AddPlex(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Plex.PlexRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Plex.PlexServiceCollectionExtensions.AddPlex(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Plex.PlexOptions!>! configure, System.Action<Pons.Plex.PlexRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

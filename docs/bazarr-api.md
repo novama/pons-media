@@ -1,13 +1,16 @@
 # Bazarr API notes
 
-`Pons.Bazarr` reads subtitle availability, missing subtitles and subtitle history for media managed by
-Radarr and Sonarr.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.Bazarr` reads subtitle availability, missing subtitles and subtitle history for media managed by Radarr and Sonarr.
 
 | Item | Value |
 | --- | --- |
-| API | Bazarr API (`/api`) |
+| API | Bazarr API |
+| Base path | `/api` |
 | Pinned release | Bazarr v1.6.2 |
 | Last checked | 2026-12-12 |
+| Capability groups | `status.read`, `subtitles.read`, `activity.read`, `profiles.read`, `coordination.read`, `scheduled-tasks.read` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -197,26 +200,37 @@ guarantee or permission to run/cancel global jobs.
 Coordination-settings and scheduler-task reads succeeded against the pinned server with populated flags
 and task execution state. Missing/null flags, incomplete records and privacy failures remain fixture-tested.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Upstream implementation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [Release-pinned API implementation](https://github.com/morpheus65535/bazarr/tree/v1.6.2/bazarr/api)
 - [Authentication and query helpers](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/utils.py)
 - [Movie endpoint implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/movies.py)
 - [Episode endpoint implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/episodes.py)
 - [Provider status implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/providers/providers.py)
 - [Series endpoint implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/series.py)
-
 - [History statistics implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/history/stats.py)
 - [Language catalog implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/languages.py)
 - [Movie tag implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/tags.py)
 - [Series tag implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/tags.py)
-
 - [Movie blacklist implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/blacklist.py)
 - [Episode blacklist implementation](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/episodes/blacklist.py)
-
 - [Settings endpoint](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/settings.py)
 - [Coordination configuration keys](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/config.py)
 - [Scheduler task endpoint](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/tasks.py)
 - [Scheduler task execution snapshots](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/scheduler.py)
+<!-- END GENERATED API REFERENCES -->

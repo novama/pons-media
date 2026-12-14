@@ -1,279 +1,369 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Pons.Bazarr;
 using Pons.OpenSubtitles;
 using Pons.Plex;
-using Pons.Tmdb;
 using Pons.Radarr;
-using Pons.Sonarr;
-using Pons.Bazarr;
-using Pons.Tautulli;
 using Pons.Seerr;
+using Pons.Sonarr;
+using Pons.Tautulli;
+using Pons.Tmdb;
 
-var services = new ServiceCollection();
-services.AddTmdb(o =>
+Pons.Http.ApiClientAbout[] clientMetadata =
+[
+    TmdbClientInfo.About, PlexClientInfo.About, OpenSubtitlesClientInfo.About, RadarrClientInfo.About,
+    SonarrClientInfo.About, BazarrClientInfo.About, TautulliClientInfo.About, SeerrClientInfo.About,
+];
+if (clientMetadata.Select(about => about.PackageId).Distinct(StringComparer.Ordinal).Count() != 8 ||
+    clientMetadata.Any(about => string.IsNullOrWhiteSpace(about.PackageVersion) ||
+        about.Capabilities.Count == 0 || about.OfficialReferences.Count == 0))
 {
-    o.AccessToken = "test";
-    o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
-});
-services.AddPlex(o =>
-{
-    o.BaseAddress = new Uri("https://plex.test/");
-    o.Token = "test";
-    o.ClientIdentifier = "test";
-    o.Product = "PackageSmoke";
-    o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
-});
-services.AddOpenSubtitles(o =>
-{
-    o.ApiKey = "test";
-    o.UserAgent = "PackageSmoke v1";
-    o.MinRequestInterval = TimeSpan.Zero;
-    o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
-    o.Username = "example-user";
-    o.Password = "example-password";
-});
-services.AddHttpClient(TmdbClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new TmdbHandler());
-services.AddHttpClient(PlexClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"MediaContainer":{}}"""));
-services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new OpenSubtitlesHandler());
-services.AddRadarr(o => { o.BaseAddress = new Uri("https://radarr.test/proxy"); o.ApiKey = "test"; });
-services.AddSonarr(o => { o.BaseAddress = new Uri("https://sonarr.test/proxy"); o.ApiKey = "test"; });
-services.AddBazarr(o => { o.BaseAddress = new Uri("https://bazarr.test/proxy"); o.ApiKey = "test"; });
-services.AddHttpClient(RadarrClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new ArrCatalogHandler(sonarr: false));
-services.AddHttpClient(SonarrClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new ArrCatalogHandler(sonarr: true));
-services.AddHttpClient(BazarrClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new BazarrCatalogHandler());
-services.AddTautulli(o => { o.BaseAddress = new Uri("https://tautulli.test/proxy"); o.ApiKey = "test"; });
-services.AddHttpClient(TautulliClient.HttpClientName)
-    .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"response":{"result":"success","data":{}}}"""));
-services.AddSeerr(o => { o.BaseAddress = new Uri("https://seerr.test/proxy"); o.ApiKey = "test"; });
-services.AddHttpClient(SeerrClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => new SeerrHandler());
-using var provider = services.BuildServiceProvider(new ServiceProviderOptions
-{
-    ValidateOnBuild = true,
-    ValidateScopes = true,
-});
-provider.GetRequiredService<IStartupValidator>().Validate();
-using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15));
-if (await provider.GetRequiredService<ITmdbClient>().GetMovieAsync(1, deadline.Token) is null)
-{
-    throw new InvalidOperationException("The packed TMDB client returned no movie.");
+    throw new InvalidOperationException("Installed client About metadata is incomplete.");
 }
 
-var tmdb = provider.GetRequiredService<ITmdbClient>();
-var discovered = await tmdb.DiscoverMoviesAsync(new TmdbDiscoverMoviesQuery { WithGenres = "18|35" }, deadline.Token);
-if (discovered.Results.Single().Id != 42 || discovered.AdditionalData["future"].GetString() != "preserved")
+foreach (var useStandardResilience in new[] { true, false })
 {
-    throw new InvalidOperationException("The packed TMDB discovery response lost data.");
-}
-var changed = await tmdb.GetMovieChangeListAsync(new TmdbChangesQuery
-{
-    StartDate = new DateOnly(2026, 12, 1), EndDate = new DateOnly(2026, 12, 2),
-}, deadline.Token);
-if (changed.Results.Single().Id != 42)
-{
-    throw new InvalidOperationException("The packed TMDB change feed lost its item id.");
-}
-var changes = await tmdb.GetMovieChangesAsync(42, cancellationToken: deadline.Token);
-if (changes.Changes.Single().Items.Single().Value?.GetProperty("text").GetString() != "updated")
-{
-    throw new InvalidOperationException("The packed TMDB change response lost its polymorphic value.");
+    var services = new ServiceCollection();
+    using var operationLogs = new OperationLogCapture();
+    var tracedProviders = new ConcurrentDictionary<string, byte>(StringComparer.Ordinal);
+    using var operationListener = new ActivityListener
+    {
+        ShouldListenTo = source => clientMetadata.Any(about => about.PackageId == source.Name),
+        Sample = (ref ActivityCreationOptions<ActivityContext> options) => ActivitySamplingResult.AllDataAndRecorded,
+        ActivityStopped = activity => tracedProviders.TryAdd(activity.Source.Name, 0),
+    };
+    ActivitySource.AddActivityListener(operationListener);
+    services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Debug).AddProvider(operationLogs));
+    services.AddTmdb(o =>
+    {
+        o.AccessToken = "test";
+        o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
+    }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddPlex(o =>
+    {
+        o.BaseAddress = new Uri("https://plex.test/");
+        o.Token = "test";
+        o.ClientIdentifier = "test";
+        o.Product = "PackageSmoke";
+        o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
+    }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddOpenSubtitles(o =>
+    {
+        o.ApiKey = "test";
+        o.UserAgent = "PackageSmoke v1";
+        o.MinRequestInterval = TimeSpan.Zero;
+        o.ResponseBodyTimeout = TimeSpan.FromSeconds(1);
+        o.Username = "example-user";
+        o.Password = "example-password";
+    }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddHttpClient(TmdbClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new TmdbHandler());
+    services.AddHttpClient(PlexClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"MediaContainer":{}}"""));
+    services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new OpenSubtitlesHandler());
+    services.AddRadarr(o => { o.BaseAddress = new Uri("https://radarr.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddSonarr(o => { o.BaseAddress = new Uri("https://sonarr.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddBazarr(o => { o.BaseAddress = new Uri("https://bazarr.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddHttpClient(RadarrClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new ArrCatalogHandler(sonarr: false));
+    services.AddHttpClient(SonarrClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new ArrCatalogHandler(sonarr: true));
+    services.AddHttpClient(BazarrClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new BazarrCatalogHandler());
+    services.AddTautulli(o => { o.BaseAddress = new Uri("https://tautulli.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddHttpClient(TautulliClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"response":{"result":"success","data":{}}}"""));
+    services.AddSeerr(o => { o.BaseAddress = new Uri("https://seerr.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddHttpClient(SeerrClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => new SeerrHandler());
+    // Composed modules may repeat matching registrations; pipelines must remain singular.
+    services.AddTmdb(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddPlex(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddOpenSubtitles(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddRadarr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddSonarr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddBazarr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddTautulli(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddSeerr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+
+    using var provider = services.BuildServiceProvider(new ServiceProviderOptions
+    {
+        ValidateOnBuild = true,
+        ValidateScopes = true,
+    });
+    provider.GetRequiredService<IStartupValidator>().Validate();
+    foreach (var name in clientMetadata.Select(about => about.PackageId))
+    {
+        var handler = provider.GetRequiredService<IHttpMessageHandlerFactory>().CreateHandler(name);
+        var pipelineCount = 0;
+        while (handler is DelegatingHandler delegating)
+        {
+            if (handler is Microsoft.Extensions.Http.Resilience.ResilienceHandler) pipelineCount++;
+            handler = delegating.InnerHandler!;
+        }
+        if (pipelineCount != (useStandardResilience ? 1 : 0))
+            throw new InvalidOperationException("Installed client resilience registration did not match the selected mode.");
+    }
+
+    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+    if (await provider.GetRequiredService<ITmdbClient>().GetMovieAsync(1, deadline.Token) is null)
+    {
+        throw new InvalidOperationException("The packed TMDB client returned no movie.");
+    }
+
+    var tmdb = provider.GetRequiredService<ITmdbClient>();
+    var discovered = await tmdb.DiscoverMoviesAsync(new TmdbDiscoverMoviesQuery { WithGenres = "18|35" }, deadline.Token);
+    if (discovered.Results.Single().Id != 42 || discovered.AdditionalData["future"].GetString() != "preserved")
+    {
+        throw new InvalidOperationException("The packed TMDB discovery response lost data.");
+    }
+    var changed = await tmdb.GetMovieChangeListAsync(new TmdbChangesQuery
+    {
+        StartDate = new DateOnly(2026, 12, 1), EndDate = new DateOnly(2026, 12, 2),
+    }, deadline.Token);
+    if (changed.Results.Single().Id != 42)
+    {
+        throw new InvalidOperationException("The packed TMDB change feed lost its item id.");
+    }
+    var changes = await tmdb.GetMovieChangesAsync(42, cancellationToken: deadline.Token);
+    if (changes.Changes.Single().Items.Single().Value?.GetProperty("text").GetString() != "updated")
+    {
+        throw new InvalidOperationException("The packed TMDB change response lost its polymorphic value.");
+    }
+
+    await provider.GetRequiredService<IPlexClient>().GetIdentityAsync(deadline.Token);
+    if ((await provider.GetRequiredService<IOpenSubtitlesClient>().GetLanguagesAsync(deadline.Token)).Count != 0)
+    {
+        throw new InvalidOperationException("The packed OpenSubtitles client returned unexpected languages.");
+    }
+
+    var subtitles = provider.GetRequiredService<IOpenSubtitlesClient>();
+    if (!(await subtitles.GetFormatsAsync(deadline.Token)).Contains("webvtt"))
+    {
+        throw new InvalidOperationException("The packed OpenSubtitles client returned no output formats.");
+    }
+    await subtitles.GetPopularFeaturesAsync(cancellationToken: deadline.Token);
+    await subtitles.GetLatestSubtitlesAsync(cancellationToken: deadline.Token);
+    await subtitles.GetMostDownloadedSubtitlesAsync(cancellationToken: deadline.Token);
+    await subtitles.GetTranslationServicesAsync(deadline.Token);
+    await subtitles.GetTranscriptionServicesAsync(deadline.Token);
+    await subtitles.GetDownloadWithOptionsAsync(42, new SubtitleDownloadOptions { SubFormat = "webvtt" }, deadline.Token);
+    await foreach (var subtitle in subtitles.EnumerateSubtitlesAsync(new SubtitleSearch
+    {
+        Languages = [], FeatureId = 42,
+    }, maxPages: 1, cancellationToken: deadline.Token))
+    {
+        throw new InvalidOperationException("The smoke fixture should contain no subtitles.");
+    }
+    var translation = await subtitles.TranslateAsync(new AiTranslationRequest
+    {
+        Api = "example-provider", TranslateTo = "de",
+        File = new AiFile { FileName = "example.srt", Content = Encoding.UTF8.GetBytes("example subtitle") },
+    }, deadline.Token);
+    var translated = await subtitles.GetTranslationStatusAsync(translation.CorrelationId!, usePost: true,
+        cancellationToken: deadline.Token);
+    if (translated.Data?.AdditionalData["future_field"].GetBoolean() != true ||
+        translated.Data.Quality?.GetProperty("valid").GetBoolean() != true)
+    {
+        throw new InvalidOperationException("The packed AI models lost result or extension data.");
+    }
+    await subtitles.DownloadAiFileAsync(42, "example.srt", deadline.Token);
+
+    await provider.GetRequiredService<IRadarrClient>().GetSystemStatusAsync(deadline.Token);
+    await provider.GetRequiredService<ISonarrClient>().GetSystemStatusAsync(deadline.Token);
+    await provider.GetRequiredService<IBazarrClient>().GetSystemStatusAsync(deadline.Token);
+    if (!ReferenceEquals(provider.GetRequiredService<IOpenSubtitlesClient>(), provider.GetRequiredService<OpenSubtitlesClient>()))
+    {
+        throw new InvalidOperationException("The OpenSubtitles interface must share the concrete singleton.");
+    }
+    if (!Pons.Http.HttpApiValidation.IsValidBaseAddress(new Uri("https://example.test/")))
+    {
+        throw new InvalidOperationException("The packed foundation rejected a valid base address.");
+    }
+    await provider.GetRequiredService<ITautulliClient>().GetActivityAsync(deadline.Token);
+    await provider.GetRequiredService<IRadarrClient>().GetMovieFilesAsync(7, deadline.Token);
+    await provider.GetRequiredService<ISonarrClient>().GetEpisodeFilesAsync(7, deadline.Token);
+    await provider.GetRequiredService<IBazarrClient>().GetProviderStatusAsync(deadline.Token);
+    var radarr = provider.GetRequiredService<IRadarrClient>();
+    var sonarr = provider.GetRequiredService<ISonarrClient>();
+    var bazarr = provider.GetRequiredService<IBazarrClient>();
+    if ((await radarr.GetCalendarAsync(cancellationToken: deadline.Token)).Single().DigitalRelease is null ||
+        (await sonarr.GetCalendarAsync(new SonarrCalendarQuery { IncludeSeries = true, IncludeEpisodeImages = true }, deadline.Token)).Single().Series?.Id != 3)
+    {
+        throw new InvalidOperationException("Packed calendar models lost release dates or embedded series.");
+    }
+    if ((await radarr.GetDiskSpaceAsync(deadline.Token)).Single().FreeSpace != 9000000000 ||
+        (await sonarr.GetDiskSpaceAsync(deadline.Token)).Single().FreeSpace != 9000000000)
+    {
+        throw new InvalidOperationException("Packed disk-space models lost 64-bit byte counts.");
+    }
+    if ((await radarr.GetCustomFormatsAsync(deadline.Token)).Single().Specifications.Single().Fields.Single().Value?.GetProperty("pattern").GetString() != "HDR" ||
+        (await sonarr.GetCustomFormatsAsync(deadline.Token)).Single().Specifications.Single().Fields.Single().Value?.GetProperty("pattern").GetString() != "HDR")
+    {
+        throw new InvalidOperationException("Packed custom-format models lost dynamic matching values.");
+    }
+    if ((await radarr.GetQualityDefinitionsAsync(deadline.Token)).Single().MinSize != 1.5 ||
+        (await sonarr.GetQualityDefinitionsAsync(deadline.Token)).Single().MinSize != 1.5 ||
+        (await radarr.GetQualityProfilesAsync(deadline.Token)).Single().FormatItems.Single().Score != -100 ||
+        (await sonarr.GetQualityProfilesAsync(deadline.Token)).Single().MinUpgradeFormatScore != 20)
+    {
+        throw new InvalidOperationException("Packed quality models lost size limits or profile score mappings.");
+    }
+    if ((await bazarr.GetHistoryStatisticsAsync(new BazarrHistoryStatisticsQuery { TimeFrame = "week" }, deadline.Token)).Movies.Single().Date != new DateOnly(2026, 12, 1) ||
+        (await bazarr.GetLanguagesAsync(cancellationToken: deadline.Token)).Single().Enabled != true ||
+        (await bazarr.GetMovieTagsAsync(deadline.Token)).Single().Tag != "Example" ||
+        (await bazarr.GetSeriesTagsAsync(deadline.Token)).Single().Tag != "Example")
+    {
+        throw new InvalidOperationException("Packed Bazarr catalog models lost statistics, languages or tags.");
+    }
+    if ((await radarr.GetCollectionsAsync(cancellationToken: deadline.Token)).Single().Movies.Single().TmdbId != 901 ||
+        (await radarr.GetCollectionsAsync(900, deadline.Token)).Single().TmdbId != 900 ||
+        (await radarr.GetCollectionAsync(4, deadline.Token))?.Id != 4 ||
+        (await sonarr.QueryEpisodesAsync(new SonarrEpisodeQuery { SeriesId = 7, SeasonNumber = 0, IncludeImages = true }, deadline.Token)).Single().Images.Single().CoverType != "screenshot")
+    {
+        throw new InvalidOperationException("Packed collection or filtered-episode responses lost membership or artwork.");
+    }
+    if ((await radarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
+        (await sonarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
+        (await radarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
+        (await sonarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
+        (await radarr.GetHistorySinceAsync(new RadarrHistorySinceQuery { Date = DateTimeOffset.UnixEpoch }, deadline.Token)).Count != 2 ||
+        (await sonarr.GetHistorySinceAsync(new SonarrHistorySinceQuery { Date = DateTimeOffset.UnixEpoch }, deadline.Token)).Count != 2 ||
+        (await bazarr.GetMovieBlacklistAsync(cancellationToken: deadline.Token)).Single().SubtitleId != "example" ||
+        (await bazarr.GetEpisodeBlacklistAsync(cancellationToken: deadline.Token)).Single().EpisodeNumber != "1x2")
+    {
+        throw new InvalidOperationException("Packed diagnostic reads lost counts, scores, events or blacklist aliases.");
+    }
+    await foreach (var item in provider.GetRequiredService<IRadarrClient>().EnumerateMissingMoviesAsync(
+        new RadarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
+    {
+        throw new InvalidOperationException("The smoke fixture should contain no missing movies.");
+    }
+    await foreach (var item in provider.GetRequiredService<ISonarrClient>().EnumerateUpgradeNeededEpisodesAsync(
+        new SonarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
+    {
+        throw new InvalidOperationException("The smoke fixture should contain no cutoff-unmet episodes.");
+    }
+    var seerr = provider.GetRequiredService<ISeerrClient>();
+    if ((await seerr.SearchAsync("Example", cancellationToken: deadline.Token)).Results.Single().MediaType != "tv" ||
+        (await seerr.GetSonarrServerAsync(0, deadline.Token))?.Profiles.Single().Id != 3)
+    {
+        throw new InvalidOperationException("Packed Seerr reads lost media types or service profiles.");
+    }
+    var seerrRequest = await seerr.CreateRequestAsync(new SeerrCreateRequest
+    {
+        MediaType = "tv", MediaId = 1396, Seasons = SeerrSeasonSelection.All,
+    }, deadline.Token);
+    if (seerrRequest.Id != 12)
+    {
+        throw new InvalidOperationException("Packed Seerr request creation returned an unexpected identifier.");
+    }
+    await seerr.UpdateRequestAsync(12, new SeerrUpdateRequest { MediaType = "tv", Seasons = [0, 1] }, deadline.Token);
+    await seerr.ApproveRequestAsync(12, deadline.Token);
+    await seerr.DeclineRequestAsync(12, deadline.Token);
+    await seerr.RetryRequestAsync(12, deadline.Token);
+    await seerr.DeleteRequestAsync(12, deadline.Token);
+    var radarrMonitoring = await radarr.SetMovieMonitoredAsync(7, false, deadline.Token);
+    var radarrBatch = await radarr.SetMoviesMonitoredAsync([7, 8], false, deadline.Token);
+    if (radarrBatch.Count != 2 || radarrBatch.Any(movie => movie.MonitoredState != false))
+    {
+        throw new InvalidOperationException("Packed batch monitoring lost selection or state.");
+    }
+    await radarr.CancelQueuedCommandAsync(13, deadline.Token);
+    await sonarr.CancelQueuedCommandAsync(13, deadline.Token);
+    var sonarrMonitoring = await sonarr.SetEpisodesMonitoredAsync([7, 8], false, deadline.Token);
+    var radarrScan = await radarr.RescanMovieAsync(7, deadline.Token);
+    var sonarrScan = await sonarr.RescanSeriesAsync(7, deadline.Token);
+    if (radarrMonitoring.MonitoredState != false || !radarrMonitoring.HasMonitoredValue ||
+        sonarrMonitoring.Any(e => e.MonitoredState != false) ||
+        (await radarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
+        (await sonarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
+        (await radarr.GetCommandAsync(radarrScan.Id!.Value, deadline.Token))?.Result != "successful" ||
+        (await sonarr.GetCommandAsync(sonarrScan.Id!.Value, deadline.Token))?.Result != "successful")
+    {
+        throw new InvalidOperationException("Packed monitoring/command operations lost confirmation or state.");
+    }
+    var coordination = await bazarr.GetCoordinationSettingsAsync(deadline.Token);
+    var tasks = await bazarr.GetScheduledTasksAsync(deadline.Token);
+    var subtitleSnapshot = (await bazarr.GetMoviesByIdsAsync([7], deadline.Token)).Single();
+    if (coordination.DownloadOnlyMonitoredMovies != true || coordination.DownloadOnlyMonitoredEpisodes != false ||
+        tasks[0].IsRunning != false || tasks[1].IsRunning is not null ||
+        !subtitleSnapshot.HasMissingSubtitlesValue || subtitleSnapshot.MonitoredState != false)
+    {
+        throw new InvalidOperationException("Packed Bazarr snapshots lost false/unknown/empty distinctions.");
+    }
+    var seerrJobs = await seerr.GetJobsAsync(deadline.Token);
+    if (seerrJobs.Single().Interval != "minutes" || seerrJobs.Single().Running != false ||
+        (await seerr.RunJobAsync("example-job", deadline.Token)).Id != "example-job" ||
+        (await seerr.CancelJobAsync("example-job", deadline.Token)).Running != true)
+    {
+        throw new InvalidOperationException("Packed job operations lost provider values or immediate cancellation state.");
+    }
+    var section = new PlexLibrarySection { Locations = [new PlexLocation { Path = "/Movies" }] };
+    if (section.Contains("/movies/a.mkv", caseSensitive: true) || !section.Contains("/movies/a.mkv"))
+    {
+        throw new InvalidOperationException("The packed path-matching API returned an unexpected result.");
+    }
+
+    var invalid = new ServiceCollection();
+    invalid.AddOpenSubtitles(o => { o.ApiKey = "test"; o.UserAgent = "PackageSmoke v1"; o.Username = "someone"; });
+    using var invalidProvider = invalid.BuildServiceProvider();
+    try
+    {
+        invalidProvider.GetRequiredService<IStartupValidator>().Validate();
+        throw new InvalidOperationException("Incomplete credentials passed startup validation.");
+    }
+    catch (OptionsValidationException)
+    {
+        Console.WriteLine("Startup rejected incomplete credentials as expected.");
+    }
+
+    foreach (var about in clientMetadata)
+    {
+        if (!operationLogs.Providers.ContainsKey(about.PackageId) || !tracedProviders.ContainsKey(about.PackageId))
+        {
+            throw new InvalidOperationException("Installed client operation logging or tracing is missing.");
+        }
+    }
+    Console.WriteLine($"Package smoke test passed: all eight clients, standard resilience = {useStandardResilience}, public APIs, diagnostics and startup validation.");
 }
 
-await provider.GetRequiredService<IPlexClient>().GetIdentityAsync(deadline.Token);
-if ((await provider.GetRequiredService<IOpenSubtitlesClient>().GetLanguagesAsync(deadline.Token)).Count != 0)
+sealed class OperationLogCapture : ILoggerProvider
 {
-    throw new InvalidOperationException("The packed OpenSubtitles client returned unexpected languages.");
-}
+    internal ConcurrentDictionary<string, byte> Providers { get; } = new(StringComparer.Ordinal);
+    public ILogger CreateLogger(string categoryName) => new OperationLogger(this, categoryName);
+    public void Dispose() { }
 
-var subtitles = provider.GetRequiredService<IOpenSubtitlesClient>();
-if (!(await subtitles.GetFormatsAsync(deadline.Token)).Contains("webvtt"))
-{
-    throw new InvalidOperationException("The packed OpenSubtitles client returned no output formats.");
+    private sealed class OperationLogger(OperationLogCapture capture, string category) : ILogger
+    {
+        public bool IsEnabled(LogLevel logLevel) => category.StartsWith("Pons.", StringComparison.Ordinal);
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (!IsEnabled(logLevel))
+            {
+                return;
+            }
+            if (logLevel != LogLevel.Debug || eventId.Name != "OperationCompleted" || exception is not null)
+            {
+                throw new InvalidOperationException("Installed client emitted unexpected diagnostic fields or levels.");
+            }
+            var fields = ((IEnumerable<KeyValuePair<string, object?>>)state!).ToDictionary(pair => pair.Key, pair => pair.Value);
+            if (fields.Count != 5 || !fields.ContainsKey("Operation") || !fields.ContainsKey("Outcome") ||
+                !fields.ContainsKey("DurationMs") || !fields.ContainsKey("{OriginalFormat}"))
+            {
+                throw new InvalidOperationException("Installed client diagnostic fields are not allowlisted.");
+            }
+            capture.Providers.TryAdd("Pons." + fields["Provider"], 0);
+        }
+    }
 }
-await subtitles.GetPopularFeaturesAsync(cancellationToken: deadline.Token);
-await subtitles.GetLatestSubtitlesAsync(cancellationToken: deadline.Token);
-await subtitles.GetMostDownloadedSubtitlesAsync(cancellationToken: deadline.Token);
-await subtitles.GetTranslationServicesAsync(deadline.Token);
-await subtitles.GetTranscriptionServicesAsync(deadline.Token);
-await subtitles.GetDownloadWithOptionsAsync(42, new SubtitleDownloadOptions { SubFormat = "webvtt" }, deadline.Token);
-await foreach (var subtitle in subtitles.EnumerateSubtitlesAsync(new SubtitleSearch
-{
-    Languages = [], FeatureId = 42,
-}, maxPages: 1, cancellationToken: deadline.Token))
-{
-    throw new InvalidOperationException("The smoke fixture should contain no subtitles.");
-}
-var translation = await subtitles.TranslateAsync(new AiTranslationRequest
-{
-    Api = "example-provider", TranslateTo = "de",
-    File = new AiFile { FileName = "example.srt", Content = Encoding.UTF8.GetBytes("example subtitle") },
-}, deadline.Token);
-var translated = await subtitles.GetTranslationStatusAsync(translation.CorrelationId!, usePost: true,
-    cancellationToken: deadline.Token);
-if (translated.Data?.AdditionalData["future_field"].GetBoolean() != true ||
-    translated.Data.Quality?.GetProperty("valid").GetBoolean() != true)
-{
-    throw new InvalidOperationException("The packed AI models lost result or extension data.");
-}
-await subtitles.DownloadAiFileAsync(42, "example.srt", deadline.Token);
-
-await provider.GetRequiredService<IRadarrClient>().GetSystemStatusAsync(deadline.Token);
-await provider.GetRequiredService<ISonarrClient>().GetSystemStatusAsync(deadline.Token);
-await provider.GetRequiredService<IBazarrClient>().GetSystemStatusAsync(deadline.Token);
-if (!ReferenceEquals(provider.GetRequiredService<IOpenSubtitlesClient>(), provider.GetRequiredService<OpenSubtitlesClient>()))
-{
-    throw new InvalidOperationException("The OpenSubtitles interface must share the concrete singleton.");
-}
-if (!Pons.Http.HttpApiValidation.IsValidBaseAddress(new Uri("https://example.test/")))
-{
-    throw new InvalidOperationException("The packed foundation rejected a valid base address.");
-}
-await provider.GetRequiredService<ITautulliClient>().GetActivityAsync(deadline.Token);
-await provider.GetRequiredService<IRadarrClient>().GetMovieFilesAsync(7, deadline.Token);
-await provider.GetRequiredService<ISonarrClient>().GetEpisodeFilesAsync(7, deadline.Token);
-await provider.GetRequiredService<IBazarrClient>().GetProviderStatusAsync(deadline.Token);
-var radarr = provider.GetRequiredService<IRadarrClient>();
-var sonarr = provider.GetRequiredService<ISonarrClient>();
-var bazarr = provider.GetRequiredService<IBazarrClient>();
-if ((await radarr.GetCalendarAsync(cancellationToken: deadline.Token)).Single().DigitalRelease is null ||
-    (await sonarr.GetCalendarAsync(new SonarrCalendarQuery { IncludeSeries = true, IncludeEpisodeImages = true }, deadline.Token)).Single().Series?.Id != 3)
-{
-    throw new InvalidOperationException("Packed calendar models lost release dates or embedded series.");
-}
-if ((await radarr.GetDiskSpaceAsync(deadline.Token)).Single().FreeSpace != 9000000000 ||
-    (await sonarr.GetDiskSpaceAsync(deadline.Token)).Single().FreeSpace != 9000000000)
-{
-    throw new InvalidOperationException("Packed disk-space models lost 64-bit byte counts.");
-}
-if ((await radarr.GetCustomFormatsAsync(deadline.Token)).Single().Specifications.Single().Fields.Single().Value?.GetProperty("pattern").GetString() != "HDR" ||
-    (await sonarr.GetCustomFormatsAsync(deadline.Token)).Single().Specifications.Single().Fields.Single().Value?.GetProperty("pattern").GetString() != "HDR")
-{
-    throw new InvalidOperationException("Packed custom-format models lost dynamic matching values.");
-}
-if ((await radarr.GetQualityDefinitionsAsync(deadline.Token)).Single().MinSize != 1.5 ||
-    (await sonarr.GetQualityDefinitionsAsync(deadline.Token)).Single().MinSize != 1.5 ||
-    (await radarr.GetQualityProfilesAsync(deadline.Token)).Single().FormatItems.Single().Score != -100 ||
-    (await sonarr.GetQualityProfilesAsync(deadline.Token)).Single().MinUpgradeFormatScore != 20)
-{
-    throw new InvalidOperationException("Packed quality models lost size limits or profile score mappings.");
-}
-if ((await bazarr.GetHistoryStatisticsAsync(new BazarrHistoryStatisticsQuery { TimeFrame = "week" }, deadline.Token)).Movies.Single().Date != new DateOnly(2026, 12, 1) ||
-    (await bazarr.GetLanguagesAsync(cancellationToken: deadline.Token)).Single().Enabled != true ||
-    (await bazarr.GetMovieTagsAsync(deadline.Token)).Single().Tag != "Example" ||
-    (await bazarr.GetSeriesTagsAsync(deadline.Token)).Single().Tag != "Example")
-{
-    throw new InvalidOperationException("Packed Bazarr catalog models lost statistics, languages or tags.");
-}
-if ((await radarr.GetCollectionsAsync(cancellationToken: deadline.Token)).Single().Movies.Single().TmdbId != 901 ||
-    (await radarr.GetCollectionsAsync(900, deadline.Token)).Single().TmdbId != 900 ||
-    (await radarr.GetCollectionAsync(4, deadline.Token))?.Id != 4 ||
-    (await sonarr.QueryEpisodesAsync(new SonarrEpisodeQuery { SeriesId = 7, SeasonNumber = 0, IncludeImages = true }, deadline.Token)).Single().Images.Single().CoverType != "screenshot")
-{
-    throw new InvalidOperationException("Packed collection or filtered-episode responses lost membership or artwork.");
-}
-if ((await radarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
-    (await sonarr.GetQueueStatusAsync(deadline.Token)).TotalCount != 2 ||
-    (await radarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
-    (await sonarr.GetQueueDetailsAsync(cancellationToken: deadline.Token)).Single().CustomFormatScore != -10 ||
-    (await radarr.GetHistorySinceAsync(new RadarrHistorySinceQuery { Date = DateTimeOffset.UnixEpoch }, deadline.Token)).Count != 2 ||
-    (await sonarr.GetHistorySinceAsync(new SonarrHistorySinceQuery { Date = DateTimeOffset.UnixEpoch }, deadline.Token)).Count != 2 ||
-    (await bazarr.GetMovieBlacklistAsync(cancellationToken: deadline.Token)).Single().SubtitleId != "example" ||
-    (await bazarr.GetEpisodeBlacklistAsync(cancellationToken: deadline.Token)).Single().EpisodeNumber != "1x2")
-{
-    throw new InvalidOperationException("Packed diagnostic reads lost counts, scores, events or blacklist aliases.");
-}
-await foreach (var item in provider.GetRequiredService<IRadarrClient>().EnumerateMissingMoviesAsync(
-    new RadarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
-{
-    throw new InvalidOperationException("The smoke fixture should contain no missing movies.");
-}
-await foreach (var item in provider.GetRequiredService<ISonarrClient>().EnumerateUpgradeNeededEpisodesAsync(
-    new SonarrWantedQuery { Monitored = true }, maxPages: 1, cancellationToken: deadline.Token))
-{
-    throw new InvalidOperationException("The smoke fixture should contain no cutoff-unmet episodes.");
-}
-var seerr = provider.GetRequiredService<ISeerrClient>();
-if ((await seerr.SearchAsync("Example", cancellationToken: deadline.Token)).Results.Single().MediaType != "tv" ||
-    (await seerr.GetSonarrServerAsync(0, deadline.Token))?.Profiles.Single().Id != 3)
-{
-    throw new InvalidOperationException("Packed Seerr reads lost media types or service profiles.");
-}
-var seerrRequest = await seerr.CreateRequestAsync(new SeerrCreateRequest
-{
-    MediaType = "tv", MediaId = 1396, Seasons = SeerrSeasonSelection.All,
-}, deadline.Token);
-if (seerrRequest.Id != 12)
-{
-    throw new InvalidOperationException("Packed Seerr request creation returned an unexpected identifier.");
-}
-await seerr.UpdateRequestAsync(12, new SeerrUpdateRequest { MediaType = "tv", Seasons = [0, 1] }, deadline.Token);
-await seerr.ApproveRequestAsync(12, deadline.Token);
-await seerr.DeclineRequestAsync(12, deadline.Token);
-await seerr.RetryRequestAsync(12, deadline.Token);
-await seerr.DeleteRequestAsync(12, deadline.Token);
-var radarrMonitoring = await radarr.SetMovieMonitoredAsync(7, false, deadline.Token);
-var radarrBatch = await radarr.SetMoviesMonitoredAsync([7, 8], false, deadline.Token);
-if (radarrBatch.Count != 2 || radarrBatch.Any(movie => movie.MonitoredState != false))
-{
-    throw new InvalidOperationException("Packed batch monitoring lost selection or state.");
-}
-await radarr.CancelQueuedCommandAsync(13, deadline.Token);
-await sonarr.CancelQueuedCommandAsync(13, deadline.Token);
-var sonarrMonitoring = await sonarr.SetEpisodesMonitoredAsync([7, 8], false, deadline.Token);
-var radarrScan = await radarr.RescanMovieAsync(7, deadline.Token);
-var sonarrScan = await sonarr.RescanSeriesAsync(7, deadline.Token);
-if (radarrMonitoring.MonitoredState != false || !radarrMonitoring.HasMonitoredValue ||
-    sonarrMonitoring.Any(e => e.MonitoredState != false) ||
-    (await radarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
-    (await sonarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
-    (await radarr.GetCommandAsync(radarrScan.Id!.Value, deadline.Token))?.Result != "successful" ||
-    (await sonarr.GetCommandAsync(sonarrScan.Id!.Value, deadline.Token))?.Result != "successful")
-{
-    throw new InvalidOperationException("Packed monitoring/command operations lost confirmation or state.");
-}
-var coordination = await bazarr.GetCoordinationSettingsAsync(deadline.Token);
-var tasks = await bazarr.GetScheduledTasksAsync(deadline.Token);
-var subtitleSnapshot = (await bazarr.GetMoviesByIdsAsync([7], deadline.Token)).Single();
-if (coordination.DownloadOnlyMonitoredMovies != true || coordination.DownloadOnlyMonitoredEpisodes != false ||
-    tasks[0].IsRunning != false || tasks[1].IsRunning is not null ||
-    !subtitleSnapshot.HasMissingSubtitlesValue || subtitleSnapshot.MonitoredState != false)
-{
-    throw new InvalidOperationException("Packed Bazarr snapshots lost false/unknown/empty distinctions.");
-}
-var seerrJobs = await seerr.GetJobsAsync(deadline.Token);
-if (seerrJobs.Single().Interval != "minutes" || seerrJobs.Single().Running != false ||
-    (await seerr.RunJobAsync("example-job", deadline.Token)).Id != "example-job" ||
-    (await seerr.CancelJobAsync("example-job", deadline.Token)).Running != true)
-{
-    throw new InvalidOperationException("Packed job operations lost provider values or immediate cancellation state.");
-}
-var section = new PlexLibrarySection { Locations = [new PlexLocation { Path = "/Movies" }] };
-if (section.Contains("/movies/a.mkv", caseSensitive: true) || !section.Contains("/movies/a.mkv"))
-{
-    throw new InvalidOperationException("The packed path-matching API returned an unexpected result.");
-}
-
-var invalid = new ServiceCollection();
-invalid.AddOpenSubtitles(o => { o.ApiKey = "test"; o.UserAgent = "PackageSmoke v1"; o.Username = "someone"; });
-using var invalidProvider = invalid.BuildServiceProvider();
-try
-{
-    invalidProvider.GetRequiredService<IStartupValidator>().Validate();
-    throw new InvalidOperationException("Incomplete credentials passed startup validation.");
-}
-catch (OptionsValidationException)
-{
-    Console.WriteLine("Startup rejected incomplete credentials as expected.");
-}
-
-Console.WriteLine("Package smoke test passed: all eight clients and foundation, public APIs and startup validation.");
 
 sealed class TmdbHandler : HttpMessageHandler
 {

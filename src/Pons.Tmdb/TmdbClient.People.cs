@@ -8,7 +8,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbChangedItem>> GetPersonChangeListAsync(TmdbChangesQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbChangedItem>> CoreGetPersonChangeListAsync(TmdbChangesQuery? query = null, CancellationToken cancellationToken = default)
     {
         var parameters = (query ?? new TmdbChangesQuery()).ToParameters(_options.Language);
         var path = "person/changes";
@@ -21,7 +21,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbPersonResult>> GetPopularPeopleAsync(TmdbPageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbPersonResult>> CoreGetPopularPeopleAsync(TmdbPageQuery? query = null, CancellationToken cancellationToken = default)
     {
         var parameters = (query ?? new TmdbPageQuery()).ToParameters(_options.Language);
         var path = "person/popular";
@@ -35,7 +35,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPerson> GetPersonAsync(int personId, TmdbDetailsQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPerson> CoreGetPersonAsync(int personId, TmdbDetailsQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         var parameters = (query ?? new TmdbDetailsQuery()).ToParameters(_options.Language);
@@ -50,7 +50,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbChanges> GetPersonChangesAsync(int personId, TmdbChangesQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbChanges> CoreGetPersonChangesAsync(int personId, TmdbChangesQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         var parameters = (query ?? new TmdbChangesQuery()).ToParameters(_options.Language);
@@ -65,7 +65,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPersonCredits> GetPersonCombinedCreditsAsync(string personId, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPersonCredits> CoreGetPersonCombinedCreditsAsync(string personId, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         TmdbRequestValidation.PathSegment(personId, nameof(personId));
         var parameters = (query ?? new TmdbLanguageQuery()).ToParameters(_options.Language);
@@ -79,7 +79,7 @@ public sealed partial class TmdbClient
     /// <param name="personId">The person id.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbExternalIds> GetPersonExternalIdsAsync(int personId, CancellationToken cancellationToken = default)
+    private Task<TmdbExternalIds> CoreGetPersonExternalIdsAsync(int personId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         IReadOnlyList<KeyValuePair<string, string>> parameters = [];
@@ -93,7 +93,7 @@ public sealed partial class TmdbClient
     /// <param name="personId">The person id.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbImages> GetPersonImagesAsync(int personId, CancellationToken cancellationToken = default)
+    private Task<TmdbImages> CoreGetPersonImagesAsync(int personId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         IReadOnlyList<KeyValuePair<string, string>> parameters = [];
@@ -106,7 +106,7 @@ public sealed partial class TmdbClient
     /// <summary>Reads /person/latest using the documented v3 contract.</summary>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPerson> GetLatestPersonAsync(CancellationToken cancellationToken = default)
+    private Task<TmdbPerson> CoreGetLatestPersonAsync(CancellationToken cancellationToken = default)
     {
         IReadOnlyList<KeyValuePair<string, string>> parameters = [];
         var path = "person/latest";
@@ -120,7 +120,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPersonCredits> GetPersonMovieCreditsAsync(int personId, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPersonCredits> CoreGetPersonMovieCreditsAsync(int personId, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         var parameters = (query ?? new TmdbLanguageQuery()).ToParameters(_options.Language);
@@ -135,7 +135,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPersonCredits> GetPersonTvCreditsAsync(int personId, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPersonCredits> CoreGetPersonTvCreditsAsync(int personId, TmdbLanguageQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         var parameters = (query ?? new TmdbLanguageQuery()).ToParameters(_options.Language);
@@ -150,7 +150,7 @@ public sealed partial class TmdbClient
     /// <param name="query">The catalog query parameters.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbPage<TmdbTaggedImage>> GetPersonTaggedImagesAsync(int personId, TmdbPaginationQuery? query = null, CancellationToken cancellationToken = default)
+    private Task<TmdbPage<TmdbTaggedImage>> CoreGetPersonTaggedImagesAsync(int personId, TmdbPaginationQuery? query = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         var parameters = (query ?? new TmdbPaginationQuery()).ToParameters(_options.Language);
@@ -164,7 +164,7 @@ public sealed partial class TmdbClient
     /// <param name="personId">The person id.</param>
     /// <param name="cancellationToken">Cancels the HTTP request and body read.</param>
     /// <returns>The documented response. HTTP errors, including 404, throw TmdbException.</returns>
-    public Task<TmdbTranslations> GetPersonTranslationsAsync(int personId, CancellationToken cancellationToken = default)
+    private Task<TmdbTranslations> CoreGetPersonTranslationsAsync(int personId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(personId);
         IReadOnlyList<KeyValuePair<string, string>> parameters = [];

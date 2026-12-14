@@ -1,1 +1,47 @@
 #nullable enable
+override Pons.Http.ApiClientAbout.Equals(object? obj) -> bool
+override Pons.Http.ApiClientAbout.GetHashCode() -> int
+override Pons.Http.ApiClientAbout.ToString() -> string!
+override Pons.Http.ApiReference.Equals(object? obj) -> bool
+override Pons.Http.ApiReference.GetHashCode() -> int
+override Pons.Http.ApiReference.ToString() -> string!
+Pons.Http.ApiClientAbout
+Pons.Http.ApiClientAbout.<Clone>$() -> Pons.Http.ApiClientAbout!
+Pons.Http.ApiClientAbout.ApiBasePath.get -> string?
+Pons.Http.ApiClientAbout.ApiBasePath.init -> void
+Pons.Http.ApiClientAbout.ApiClientAbout() -> void
+Pons.Http.ApiClientAbout.ApiNotes.get -> System.Uri!
+Pons.Http.ApiClientAbout.ApiNotes.init -> void
+Pons.Http.ApiClientAbout.ApiVersion.get -> string!
+Pons.Http.ApiClientAbout.ApiVersion.init -> void
+Pons.Http.ApiClientAbout.Capabilities.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Pons.Http.ApiClientAbout.Capabilities.init -> void
+Pons.Http.ApiClientAbout.CoverageSummary.get -> string!
+Pons.Http.ApiClientAbout.CoverageSummary.init -> void
+Pons.Http.ApiClientAbout.DocumentationVersion.get -> string?
+Pons.Http.ApiClientAbout.DocumentationVersion.init -> void
+Pons.Http.ApiClientAbout.Equals(Pons.Http.ApiClientAbout? other) -> bool
+Pons.Http.ApiClientAbout.LastReferenceReview.get -> System.DateOnly
+Pons.Http.ApiClientAbout.LastReferenceReview.init -> void
+Pons.Http.ApiClientAbout.OfficialReferences.get -> System.Collections.Generic.IReadOnlyList<Pons.Http.ApiReference!>!
+Pons.Http.ApiClientAbout.OfficialReferences.init -> void
+Pons.Http.ApiClientAbout.PackageId.get -> string!
+Pons.Http.ApiClientAbout.PackageId.init -> void
+Pons.Http.ApiClientAbout.PackageVersion.get -> string!
+Pons.Http.ApiClientAbout.PackageVersion.init -> void
+Pons.Http.ApiClientAbout.PinnedProviderRelease.get -> string?
+Pons.Http.ApiClientAbout.PinnedProviderRelease.init -> void
+Pons.Http.ApiClientAbout.ProviderName.get -> string!
+Pons.Http.ApiClientAbout.ProviderName.init -> void
+Pons.Http.ApiReference
+Pons.Http.ApiReference.<Clone>$() -> Pons.Http.ApiReference!
+Pons.Http.ApiReference.Address.get -> System.Uri!
+Pons.Http.ApiReference.Address.init -> void
+Pons.Http.ApiReference.ApiReference() -> void
+Pons.Http.ApiReference.Equals(Pons.Http.ApiReference? other) -> bool
+Pons.Http.ApiReference.Title.get -> string!
+Pons.Http.ApiReference.Title.init -> void
+static Pons.Http.ApiClientAbout.operator !=(Pons.Http.ApiClientAbout? left, Pons.Http.ApiClientAbout? right) -> bool
+static Pons.Http.ApiClientAbout.operator ==(Pons.Http.ApiClientAbout? left, Pons.Http.ApiClientAbout? right) -> bool
+static Pons.Http.ApiReference.operator !=(Pons.Http.ApiReference? left, Pons.Http.ApiReference? right) -> bool
+static Pons.Http.ApiReference.operator ==(Pons.Http.ApiReference? left, Pons.Http.ApiReference? right) -> bool

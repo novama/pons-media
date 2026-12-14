@@ -6,11 +6,11 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public Task<SonarrQueueStatus> GetQueueStatusAsync(CancellationToken cancellationToken = default) =>
+    private Task<SonarrQueueStatus> CoreGetQueueStatusAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("queue/status", Metadata<SonarrQueueStatus>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrQueueItem>> GetQueueDetailsAsync(SonarrQueueDetailsQuery? query = null,
+    private Task<IReadOnlyList<SonarrQueueItem>> CoreGetQueueDetailsAsync(SonarrQueueDetailsQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new SonarrQueueDetailsQuery();
@@ -32,7 +32,7 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrHistoryItem>> GetHistorySinceAsync(SonarrHistorySinceQuery query,
+    private Task<IReadOnlyList<SonarrHistoryItem>> CoreGetHistorySinceAsync(SonarrHistorySinceQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);

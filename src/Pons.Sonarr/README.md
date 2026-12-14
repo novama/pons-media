@@ -20,7 +20,7 @@ var status = await client.GetSystemStatusAsync(cancellationToken);
 Required settings: BaseAddress (server root including reverse-proxy prefix, without /api) and
 ApiKey (supply through secrets or environment configuration). No caller-identity defaults.
 ResponseBodyTimeout defaults to 30 seconds. Startup validates options.
-IHttpClientFactory supplies the standard resilience handler. All exposed requests use GET.
+IHttpClientFactory supplies standard resilience by default. Reads may retry; explicit mutations are not automatically replayed.
 Clients support concurrent reads; the supplied HTTP client remains caller-owned.
 
 Supported methods:
@@ -212,3 +212,48 @@ commands only and returns HTTP 409 when cancellation is unavailable, including c
 This does not stop a running rescan, cancel downloads or undo prior work. The default pipeline never
 retries DELETE. Cancellation of the method token stops waiting; it does not issue another server action.
 An interrupted request can have an uncertain outcome, so inspect command state before choosing recovery.
+
+## Local About metadata
+
+Read `SonarrClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = SonarrClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Sonarr.SonarrClient`, using stable event
+`OperationCompleted` (5001; reserved range 5000–5999). ActivitySource `Pons.Sonarr`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Resilience
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<SonarrRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddSonarr(builder.Configuration, "Sonarr", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<SonarrOptions>` for additional connection configuration. See the shared resilience guide above.

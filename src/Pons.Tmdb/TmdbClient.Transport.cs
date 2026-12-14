@@ -23,7 +23,7 @@ public sealed partial class TmdbClient
             new Uri(HttpApiUri.WithTrailingSlash(_options.BaseAddress), path));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.AccessToken);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
+        using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
             cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
         {

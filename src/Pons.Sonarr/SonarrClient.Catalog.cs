@@ -6,7 +6,7 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrEpisode>> GetCalendarAsync(SonarrCalendarQuery? query = null,
+    private Task<IReadOnlyList<SonarrEpisode>> CoreGetCalendarAsync(SonarrCalendarQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new SonarrCalendarQuery();
@@ -38,15 +38,15 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrDiskSpace>> GetDiskSpaceAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<SonarrDiskSpace>> CoreGetDiskSpaceAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("diskspace", Metadata<IReadOnlyList<SonarrDiskSpace>>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrCustomFormat>> GetCustomFormatsAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<SonarrCustomFormat>> CoreGetCustomFormatsAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("customformat", Metadata<IReadOnlyList<SonarrCustomFormat>>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<SonarrQualityDefinition>> GetQualityDefinitionsAsync(CancellationToken cancellationToken = default) =>
+    private Task<IReadOnlyList<SonarrQualityDefinition>> CoreGetQualityDefinitionsAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("qualitydefinition", Metadata<IReadOnlyList<SonarrQualityDefinition>>(), cancellationToken);
 
 }

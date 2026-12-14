@@ -10,7 +10,7 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
-    public async Task<IReadOnlyList<SonarrCommand>> GetCommandsAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<SonarrCommand>> CoreGetCommandsAsync(CancellationToken cancellationToken = default)
     {
         var commands = await RequiredAsync("command", Metadata<IReadOnlyList<SonarrCommand>>(), cancellationToken)
             .ConfigureAwait(false);
@@ -22,14 +22,14 @@ public sealed partial class SonarrClient
     }
 
     /// <inheritdoc />
-    public Task<SonarrCommand?> GetCommandAsync(int commandId, CancellationToken cancellationToken = default)
+    private Task<SonarrCommand?> CoreGetCommandAsync(int commandId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(commandId);
         return GetAsync($"command/{Number(commandId)}", Metadata<SonarrCommand>(), true, cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SonarrCommand> RescanSeriesAsync(int seriesId, CancellationToken cancellationToken = default)
+    private Task<SonarrCommand> CoreRescanSeriesAsync(int seriesId, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(seriesId);
         return RescanCoreAsync(seriesId, cancellationToken);

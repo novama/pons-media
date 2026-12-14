@@ -11,8 +11,10 @@ public sealed class ResilienceTests
 {
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    [Fact]
-    public async Task ConcurrentRequests_ObserveOneSharedInterval()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ConcurrentRequests_ObserveOneSharedInterval(bool useStandardResilience)
     {
         var time = new FakeTimeProvider();
         using var handler = new AttemptHandler(time, retryFirst: false);
@@ -23,7 +25,7 @@ public sealed class ResilienceTests
             o.ApiKey = "key";
             o.UserAgent = "Tests v1";
             o.MinRequestInterval = TimeSpan.FromSeconds(1);
-        });
+        }, registration => registration.UseStandardResilience = useStandardResilience);
         services.AddHttpClient(OpenSubtitlesClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => handler);
         using var provider = services.BuildServiceProvider();
         var client = provider.GetRequiredService<OpenSubtitlesClient>();
@@ -53,7 +55,7 @@ public sealed class ResilienceTests
             o.ApiKey = "key";
             o.UserAgent = "Tests v1";
             o.MinRequestInterval = TimeSpan.FromSeconds(1);
-        });
+        }, registration => registration.UseStandardResilience = !replacePipeline);
         services.AddHttpClient(OpenSubtitlesClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => handler);
         services.Configure<HttpStandardResilienceOptions>(OpenSubtitlesClient.HttpClientName + "-standard", o =>
         {
@@ -63,16 +65,13 @@ public sealed class ResilienceTests
         });
         if (replacePipeline)
         {
-            // The replacement API is experimental; this is the documented customization path.
-#pragma warning disable EXTEXP0001
-            services.AddHttpClient(OpenSubtitlesClient.HttpClientName).RemoveAllResilienceHandlers()
+            services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
                 .AddResilienceHandler("custom", pipeline => pipeline.AddRetry(new HttpRetryStrategyOptions
                 {
                     Delay = TimeSpan.Zero,
                     UseJitter = false,
                     MaxRetryAttempts = 1,
                 }));
-#pragma warning restore EXTEXP0001
         }
 
         using var provider = services.BuildServiceProvider();

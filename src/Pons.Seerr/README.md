@@ -123,3 +123,48 @@ handler exists, and may report Running=false when there is no running observer. 
 global idleness, stopped work or rollback. Both POST actions are explicit and never automatically retried
 by the default pipeline. Inspect state before repeating an uncertain action. These job operations are
 contract-tested and have not been exercised against a live Seerr server.
+
+## Local About metadata
+
+Read `SeerrClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = SeerrClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Seerr.SeerrClient`, using stable event
+`OperationCompleted` (8001; reserved range 8000–8999). ActivitySource `Pons.Seerr`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Resilience
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<SeerrRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddSeerr(builder.Configuration, "Seerr", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<SeerrOptions>` for additional connection configuration. See the shared resilience guide above.

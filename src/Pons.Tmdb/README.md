@@ -19,7 +19,8 @@ state, personal ratings, favorites, watchlists, list editing and API v4 are outs
 How it works:
 
 - Built on `IHttpClientFactory` with the standard resilience pipeline of `Microsoft.Extensions.Http.Resilience`
-  (Polly): retries with backoff on 429, 5xx and timeouts, a circuit breaker, timeouts per attempt and in total.
+  (Polly): GET reads retry with backoff on 429, 5xx and timeouts, with a circuit breaker and attempt/total timeouts.
+  Unsafe HTTP methods are excluded from automatic retries; the client exposes only GET operations.
 - `System.Text.Json` source generation: no reflection over the models.
 - Authenticated with the application's API Read Access Token (Bearer). All operations send GET requests.
 - Existing convenience methods preserve their missing-resource behavior. New explicit operations, including
@@ -126,13 +127,19 @@ builder.Services.Configure<HttpStandardResilienceOptions>(TmdbClient.HttpClientN
 });
 ```
 
-Or replace it with a pipeline of your own (`RemoveAllResilienceHandlers` is still marked experimental, EXTEXP0001):
+To replace the Pons pipeline, opt out during registration and then configure the named client:
 
 ```csharp
+builder.Services.AddTmdb(builder.Configuration, "Tmdb", registration =>
+{
+    registration.UseStandardResilience = false;
+});
 builder.Services.AddHttpClient(TmdbClient.HttpClientName)
-    .RemoveAllResilienceHandlers()
     .AddResilienceHandler("custom", pipeline => pipeline.AddTimeout(TimeSpan.FromSeconds(20)));
 ```
+
+This supported path does not require the experimental removal API. Application-owned policies remain
+responsible for retry and hedging safety. See [resilience registration](../../docs/resilience-registration.md).
 
 ## Attribution
 
@@ -145,3 +152,48 @@ follow the [TMDB API terms of use](https://www.themoviedb.org/api-terms-of-use),
 This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
 ITmdbClient for consumer mocks or TmdbClient for the concrete implementation. Both expose
 the existing provider operations. The interface uses the same lifetime as the concrete client.
+
+## Local About metadata
+
+Read `TmdbClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = TmdbClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Tmdb.TmdbClient`, using stable event
+`OperationCompleted` (1001; reserved range 1000–1999). ActivitySource `Pons.Tmdb`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Registration options
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<TmdbRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddTmdb(builder.Configuration, "Tmdb", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<TmdbOptions>` for additional connection configuration. See the shared resilience guide above.

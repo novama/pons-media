@@ -5,8 +5,10 @@ override Pons.Bazarr.BazarrCoordinationSettings.ToString() -> string!
 override Pons.Bazarr.BazarrScheduledTask.Equals(object? obj) -> bool
 override Pons.Bazarr.BazarrScheduledTask.GetHashCode() -> int
 override Pons.Bazarr.BazarrScheduledTask.ToString() -> string!
+Pons.Bazarr.BazarrClient.BazarrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Bazarr.BazarrOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Bazarr.BazarrClient!>! logger) -> void
 Pons.Bazarr.BazarrClient.GetCoordinationSettingsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrCoordinationSettings!>!
 Pons.Bazarr.BazarrClient.GetScheduledTasksAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrScheduledTask!>!>!
+Pons.Bazarr.BazarrClientInfo
 Pons.Bazarr.BazarrCoordinationSettings
 Pons.Bazarr.BazarrCoordinationSettings.<Clone>$() -> Pons.Bazarr.BazarrCoordinationSettings!
 Pons.Bazarr.BazarrCoordinationSettings.BazarrCoordinationSettings() -> void
@@ -40,6 +42,10 @@ Pons.Bazarr.BazarrMovie.HasMonitoredValue.get -> bool
 Pons.Bazarr.BazarrMovie.HasSubtitlesValue.get -> bool
 Pons.Bazarr.BazarrMovie.MonitoredState.get -> bool?
 Pons.Bazarr.BazarrMovie.MonitoredState.init -> void
+Pons.Bazarr.BazarrRegistrationOptions
+Pons.Bazarr.BazarrRegistrationOptions.BazarrRegistrationOptions() -> void
+Pons.Bazarr.BazarrRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Bazarr.BazarrRegistrationOptions.UseStandardResilience.set -> void
 Pons.Bazarr.BazarrScheduledTask
 Pons.Bazarr.BazarrScheduledTask.<Clone>$() -> Pons.Bazarr.BazarrScheduledTask!
 Pons.Bazarr.BazarrScheduledTask.BazarrScheduledTask() -> void
@@ -60,9 +66,14 @@ Pons.Bazarr.BazarrSeries.HasAudioLanguageValue.get -> bool
 Pons.Bazarr.BazarrSeries.HasMonitoredValue.get -> bool
 Pons.Bazarr.BazarrSeries.MonitoredState.get -> bool?
 Pons.Bazarr.BazarrSeries.MonitoredState.init -> void
+Pons.Bazarr.BazarrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddBazarr(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Bazarr.BazarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Bazarr.BazarrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddBazarr(System.Action<Pons.Bazarr.BazarrOptions!>! configure, System.Action<Pons.Bazarr.BazarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 Pons.Bazarr.IBazarrClient.GetCoordinationSettingsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Bazarr.BazarrCoordinationSettings!>!
 Pons.Bazarr.IBazarrClient.GetScheduledTasksAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Bazarr.BazarrScheduledTask!>!>!
+static Pons.Bazarr.BazarrClientInfo.About.get -> Pons.Http.ApiClientAbout!
 static Pons.Bazarr.BazarrCoordinationSettings.operator !=(Pons.Bazarr.BazarrCoordinationSettings? left, Pons.Bazarr.BazarrCoordinationSettings? right) -> bool
 static Pons.Bazarr.BazarrCoordinationSettings.operator ==(Pons.Bazarr.BazarrCoordinationSettings? left, Pons.Bazarr.BazarrCoordinationSettings? right) -> bool
 static Pons.Bazarr.BazarrScheduledTask.operator !=(Pons.Bazarr.BazarrScheduledTask? left, Pons.Bazarr.BazarrScheduledTask? right) -> bool
 static Pons.Bazarr.BazarrScheduledTask.operator ==(Pons.Bazarr.BazarrScheduledTask? left, Pons.Bazarr.BazarrScheduledTask? right) -> bool
+static Pons.Bazarr.BazarrServiceCollectionExtensions.AddBazarr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Bazarr.BazarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Bazarr.BazarrServiceCollectionExtensions.AddBazarr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Bazarr.BazarrOptions!>! configure, System.Action<Pons.Bazarr.BazarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

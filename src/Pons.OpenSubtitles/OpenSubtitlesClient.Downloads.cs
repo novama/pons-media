@@ -10,7 +10,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="options">The conversion settings.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <returns>The download link and quota.</returns>
-    public Task<SubtitleDownload> GetDownloadWithOptionsAsync(int fileId, SubtitleDownloadOptions options,
+    private Task<SubtitleDownload> CoreGetDownloadWithOptionsAsync(int fileId, SubtitleDownloadOptions options,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(fileId);

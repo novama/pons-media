@@ -6,9 +6,20 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add eager OpenSubtitlesRegistrationOptions overloads to skip Pons standard resilience while preserving enabled defaults.
+- Add safe Debug operation-completion events and optional ActivitySource tracing across all async entry points.
+- Add logger constructor overloads while retaining existing constructors and quiet logging defaults.
+- Add local ClientInfo.About metadata generated with the API documentation from one canonical source.
+
 ### Changed
 
-- Package compatibility validation now uses the published 1.1.0 package as its baseline.
+- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
+
+### Fixed
+
+- Prevent duplicate client pipelines and multiplied retries; reject conflicting registration settings while preserving connection-options composition.
 
 ## [1.1.0] - 2026-12-12
 

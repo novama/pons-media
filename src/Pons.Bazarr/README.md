@@ -20,7 +20,7 @@ var status = await client.GetSystemStatusAsync(cancellationToken);
 Required settings: BaseAddress (server root including reverse-proxy prefix, without /api) and
 ApiKey (supply through secrets or environment configuration). No caller-identity defaults.
 ResponseBodyTimeout defaults to 30 seconds. Startup validates options.
-IHttpClientFactory supplies the standard resilience handler. All exposed requests use GET.
+IHttpClientFactory supplies standard resilience by default. All exposed requests use GET.
 Clients support concurrent reads; the supplied HTTP client remains caller-owned.
 
 Supported methods:
@@ -157,3 +157,48 @@ indicating whether a non-null list was supplied. Store unknown state explicitly 
 
 The default handler disables redirects; GET retries remain enabled and unsafe-method retries are disabled.
 These reads do not provide file leases, transactional snapshots or application handoff/recovery policies.
+
+## Local About metadata
+
+Read `BazarrClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = BazarrClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.Bazarr.BazarrClient`, using stable event
+`OperationCompleted` (6001; reserved range 6000–6999). ActivitySource `Pons.Bazarr`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Resilience
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<BazarrRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddBazarr(builder.Configuration, "Bazarr", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<BazarrOptions>` for additional connection configuration. See the shared resilience guide above.

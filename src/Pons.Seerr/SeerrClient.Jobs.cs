@@ -3,7 +3,7 @@ namespace Pons.Seerr;
 public sealed partial class SeerrClient
 {
     /// <inheritdoc />
-    public async Task<IReadOnlyList<SeerrJob>> GetJobsAsync(CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<SeerrJob>> CoreGetJobsAsync(CancellationToken cancellationToken = default)
     {
         var jobs = await ReadAsync<IReadOnlyList<SeerrJob>>("settings/jobs", cancellationToken).ConfigureAwait(false);
         if (jobs.Any(job => job is null))
@@ -14,14 +14,14 @@ public sealed partial class SeerrClient
     }
 
     /// <inheritdoc />
-    public Task<SeerrJob> RunJobAsync(string jobId, CancellationToken cancellationToken = default)
+    private Task<SeerrJob> CoreRunJobAsync(string jobId, CancellationToken cancellationToken = default)
     {
         ValidateJobId(jobId);
         return JobActionAsync(jobId, "run", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<SeerrJob> CancelJobAsync(string jobId, CancellationToken cancellationToken = default)
+    private Task<SeerrJob> CoreCancelJobAsync(string jobId, CancellationToken cancellationToken = default)
     {
         ValidateJobId(jobId);
         return JobActionAsync(jobId, "cancel", cancellationToken);

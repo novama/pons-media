@@ -173,13 +173,19 @@ builder.Services.Configure<HttpStandardResilienceOptions>(OpenSubtitlesClient.Ht
 });
 ```
 
-Or replace it with a pipeline of your own (`RemoveAllResilienceHandlers` is still marked experimental, EXTEXP0001):
+To replace the Pons pipeline, opt out during registration and then configure the named client:
 
 ```csharp
+builder.Services.AddOpenSubtitles(builder.Configuration, "OpenSubtitles", registration =>
+{
+    registration.UseStandardResilience = false;
+});
 builder.Services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
-    .RemoveAllResilienceHandlers()
     .AddResilienceHandler("custom", pipeline => pipeline.AddTimeout(TimeSpan.FromSeconds(20)));
 ```
+
+This supported path does not require the experimental removal API. Application-owned policies remain
+responsible for retry and hedging safety. See [resilience registration](../../docs/resilience-registration.md).
 
 This package is not affiliated with or endorsed by OpenSubtitles.
 
@@ -189,3 +195,48 @@ This package is not affiliated with or endorsed by OpenSubtitles.
 This package depends on the BCL-only Pons.Http foundation. Register it as usual and resolve
 IOpenSubtitlesClient for consumer mocks or OpenSubtitlesClient for the concrete implementation. Both expose
 the existing provider operations. The interface uses the same lifetime as the concrete client.
+
+## Local About metadata
+
+Read `OpenSubtitlesClientInfo.About` without configuring a client or making a network request:
+
+```csharp
+var about = OpenSubtitlesClientInfo.About;
+Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
+```
+
+The immutable value describes library scope, capability groups and reference versions/dates. It does not
+report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
+for all fields and the shared source of truth used by the API notes.
+
+## Logging and tracing
+
+Operation completions are Debug-only under `Pons.OpenSubtitles.OpenSubtitlesClient`, using stable event
+`OperationCompleted` (2001; reserved range 2000–2999). ActivitySource `Pons.OpenSubtitles`
+provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
+by the library. Neither signal includes request values or exception objects.
+
+See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
+privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
+
+## Registration options
+
+Standard resilience stays enabled by default. Both registration styles accept an immediate
+`Action<OpenSubtitlesRegistrationOptions>` callback to opt out:
+
+```csharp
+builder.Services.AddOpenSubtitles(builder.Configuration, "OpenSubtitles", registration =>
+{
+    registration.UseStandardResilience = false;
+});
+```
+
+The callback runs once during registration and its values are copied; connection settings remain deferred
+and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
+authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
+See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
+overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<OpenSubtitlesOptions>` for additional connection configuration. See the shared resilience guide above.

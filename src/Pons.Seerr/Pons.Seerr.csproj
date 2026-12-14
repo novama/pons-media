@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageValidationBaselineVersion>1.1.0</PackageValidationBaselineVersion>
     <Description>Resilient Seerr API client with typed responses and source-generated JSON.</Description>
     <PackageTags>seerr;media;requests;api;client;resilience</PackageTags>
   </PropertyGroup>

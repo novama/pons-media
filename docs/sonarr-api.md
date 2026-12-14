@@ -1,13 +1,17 @@
 # Sonarr API notes
 
+<!-- BEGIN GENERATED API METADATA -->
 `Pons.Sonarr` reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring changes and rescan submissions.
 
 | Item | Value |
 | --- | --- |
 | API | v3 |
-| Documentation | OpenAPI document (`info.version: 3.0.0`) |
+| Base path | `/api/v3` |
+| Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Sonarr v4.0.20.3014 |
 | Last checked | 2026-12-12 |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `commands.read`, `commands.cancel` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -251,11 +255,25 @@ scheduled or manual work. These operations do not implement application handoff,
 Command listing and an identified command-detail read succeeded with populated responses against the
 pinned server. Missing/unknown command state and unconfirmed mutation results remain fixture-tested.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [Release-pinned OpenAPI document](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/openapi.json)
+<!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
 

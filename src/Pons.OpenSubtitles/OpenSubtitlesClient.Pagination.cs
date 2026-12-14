@@ -10,7 +10,7 @@ public sealed partial class OpenSubtitlesClient
     /// <param name="cancellationToken">Cancels requests and enumeration between items.</param>
     /// <returns>The subtitles in server order.</returns>
     /// <remarks>The results are not a snapshot; concurrent changes can duplicate or omit items.</remarks>
-    public IAsyncEnumerable<Subtitle> EnumerateSubtitlesAsync(SubtitleSearch search, int maxPages = 1000,
+    private IAsyncEnumerable<Subtitle> CoreEnumerateSubtitlesAsync(SubtitleSearch search, int maxPages = 1000,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(search);
@@ -28,7 +28,7 @@ public sealed partial class OpenSubtitlesClient
         for (var pagesRead = 0; pagesRead < maxPages; pagesRead++)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var page = await SearchAsync(search with { Page = pageNumber }, cancellationToken).ConfigureAwait(false);
+            var page = await CoreSearchAsync(search with { Page = pageNumber }, cancellationToken).ConfigureAwait(false);
             if (page.Page != pageNumber || page.TotalPages < 0 || page.TotalCount < 0)
             {
                 throw new OpenSubtitlesException("OpenSubtitles returned inconsistent pagination metadata.");

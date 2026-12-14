@@ -3,9 +3,12 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using Pons.Http;
 using Pons.Bazarr.Serialization;
+using Pons.Http;
+using Pons.Internal;
 
 namespace Pons.Bazarr;
 
@@ -28,7 +31,19 @@ public sealed partial class BazarrClient : IBazarrClient
     /// <param name="httpClient">The HTTP pipeline. Its base address is not used.</param>
     /// <param name="options">The server settings.</param>
     public BazarrClient(HttpClient httpClient, IOptions<BazarrOptions> options)
+        : this(httpClient, options, NullLogger<BazarrClient>.Instance)
     {
+    }
+
+    /// <summary>Creates a client with an application-provided logger.</summary>
+    /// <param name="httpClient">The caller-owned HTTP pipeline.</param>
+    /// <param name="options">The client settings.</param>
+    /// <param name="logger">Receives safe Debug operation-completion events.</param>
+    [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+    public BazarrClient(HttpClient httpClient, IOptions<BazarrOptions> options, ILogger<BazarrClient> logger)
+    {
+        ArgumentNullException.ThrowIfNull(logger);
+        _diagnostics = new ClientOperationDiagnostics<BazarrClient>(logger);
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(options);
         var settings = options.Value;
@@ -44,35 +59,35 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrSystemStatus> GetSystemStatusAsync(CancellationToken cancellationToken = default)
+    private Task<BazarrSystemStatus> CoreGetSystemStatusAsync(CancellationToken cancellationToken = default)
     {
         return ReadEnvelopeAsync<BazarrSystemStatus>(
             "system/status", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrHealthIssue>> GetHealthAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<BazarrHealthIssue>> CoreGetHealthAsync(CancellationToken cancellationToken = default)
     {
         return ReadEnvelopeAsync<IReadOnlyList<BazarrHealthIssue>>(
             "system/health", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrJob>> GetJobsAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<BazarrJob>> CoreGetJobsAsync(CancellationToken cancellationToken = default)
     {
         return ReadEnvelopeAsync<IReadOnlyList<BazarrJob>>(
             "system/jobs", cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrLanguageProfile>> GetLanguageProfilesAsync(CancellationToken cancellationToken = default)
+    private Task<IReadOnlyList<BazarrLanguageProfile>> CoreGetLanguageProfilesAsync(CancellationToken cancellationToken = default)
     {
         return RequiredAsync(
             "system/languages/profiles", Metadata<IReadOnlyList<BazarrLanguageProfile>>(), cancellationToken);
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<BazarrEpisode>> GetEpisodesAsync(int seriesId,
+    private Task<IReadOnlyList<BazarrEpisode>> CoreGetEpisodesAsync(int seriesId,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(seriesId);
@@ -82,7 +97,7 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrMovie>> GetMoviesAsync(int start = 0, int length = 50,
+    private Task<BazarrPage<BazarrMovie>> CoreGetMoviesAsync(int start = 0, int length = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
@@ -94,7 +109,7 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrSeries>> GetSeriesAsync(int start = 0, int length = 50,
+    private Task<BazarrPage<BazarrSeries>> CoreGetSeriesAsync(int start = 0, int length = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
@@ -106,7 +121,7 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrWantedMovie>> GetWantedMoviesAsync(int start = 0, int length = 50,
+    private Task<BazarrPage<BazarrWantedMovie>> CoreGetWantedMoviesAsync(int start = 0, int length = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
@@ -118,7 +133,7 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrWantedEpisode>> GetWantedEpisodesAsync(int start = 0, int length = 50,
+    private Task<BazarrPage<BazarrWantedEpisode>> CoreGetWantedEpisodesAsync(int start = 0, int length = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
@@ -130,7 +145,7 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrHistoryItem>> GetMovieHistoryAsync(int start = 0, int length = 50,
+    private Task<BazarrPage<BazarrHistoryItem>> CoreGetMovieHistoryAsync(int start = 0, int length = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
@@ -142,7 +157,7 @@ public sealed partial class BazarrClient : IBazarrClient
     }
 
     /// <inheritdoc />
-    public Task<BazarrPage<BazarrHistoryItem>> GetEpisodeHistoryAsync(int start = 0, int length = 50,
+    private Task<BazarrPage<BazarrHistoryItem>> CoreGetEpisodeHistoryAsync(int start = 0, int length = 50,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(start);

@@ -6,11 +6,11 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
-    public Task<RadarrQueueStatus> GetQueueStatusAsync(CancellationToken cancellationToken = default) =>
+    private Task<RadarrQueueStatus> CoreGetQueueStatusAsync(CancellationToken cancellationToken = default) =>
         RequiredAsync("queue/status", Metadata<RadarrQueueStatus>(), cancellationToken);
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrQueueItem>> GetQueueDetailsAsync(RadarrQueueDetailsQuery? query = null,
+    private Task<IReadOnlyList<RadarrQueueItem>> CoreGetQueueDetailsAsync(RadarrQueueDetailsQuery? query = null,
         CancellationToken cancellationToken = default)
     {
         query ??= new RadarrQueueDetailsQuery();
@@ -26,7 +26,7 @@ public sealed partial class RadarrClient
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<RadarrHistoryItem>> GetHistorySinceAsync(RadarrHistorySinceQuery query,
+    private Task<IReadOnlyList<RadarrHistoryItem>> CoreGetHistorySinceAsync(RadarrHistorySinceQuery query,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(query);

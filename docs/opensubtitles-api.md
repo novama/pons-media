@@ -1,13 +1,16 @@
 # OpenSubtitles API notes
 
-`Pons.OpenSubtitles` searches subtitle catalogs, requests download conversions and manages explicit AI
-translation, transcription and language-detection jobs. AI job submissions require account credits.
+<!-- BEGIN GENERATED API METADATA -->
+`Pons.OpenSubtitles` searches subtitle catalogs, requests download conversions and manages explicit AI translation, transcription and language-detection jobs. AI job submissions require account credits.
 
 | Item | Value |
 | --- | --- |
 | API | REST v1 |
+| Base path | `/api/v1` |
 | Documentation | v1.0.1 (rolling) |
 | Last checked | 2026-12-11 |
+| Capability groups | `subtitles.search`, `subtitles.download`, `account.read`, `ai-jobs.read`, `ai-jobs.submit`, `ai-jobs.manage` |
+<!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
@@ -196,13 +199,27 @@ AI job, upload, account-history and file operations have not been live-verified;
 credit-package and service-catalog reads have. Authored contract fixtures verify client handling; they do
 not establish server acceptance of every route variant or unspecified field.
 
+## Operation diagnostics
+
+The client offers Debug completion events and optional logical-operation tracing with allowlisted fields.
+Timing includes response reading and validation. These signals do not establish server-side completion
+or mutation rollback. See [logging and operation tracing](observability.md) for opt-in configuration,
+privacy boundaries and the default no-replay policy for unsafe HTTP methods.
+
+
+The standard pipeline is enabled by default and can be skipped through the eager provider-specific
+registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
+for tuning, opting out and the client/application behaviors that remain active.
+
 ## References
 
 ### Official documentation
 
+<!-- BEGIN GENERATED API REFERENCES -->
 - [OpenAPI document](https://opensubtitles.stoplight.io/api/v1/projects/opensubtitles/opensubtitles-api/nodes/open_api.json)
 - [Expanded API reference](https://ai.opensubtitles.com/api-docs)
 - [Help center](https://opensubtitles.tawk.help/article/about-the-api)
+<!-- END GENERATED API REFERENCES -->
 
 ### Community references
 
