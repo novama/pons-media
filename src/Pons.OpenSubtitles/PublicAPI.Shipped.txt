@@ -896,3 +896,14 @@ static Pons.OpenSubtitles.SubtitleRelatedLink.operator !=(Pons.OpenSubtitles.Sub
 static Pons.OpenSubtitles.SubtitleRelatedLink.operator ==(Pons.OpenSubtitles.SubtitleRelatedLink? left, Pons.OpenSubtitles.SubtitleRelatedLink? right) -> bool
 static Pons.OpenSubtitles.SubtitleUploader.operator !=(Pons.OpenSubtitles.SubtitleUploader? left, Pons.OpenSubtitles.SubtitleUploader? right) -> bool
 static Pons.OpenSubtitles.SubtitleUploader.operator ==(Pons.OpenSubtitles.SubtitleUploader? left, Pons.OpenSubtitles.SubtitleUploader? right) -> bool
+Pons.OpenSubtitles.OpenSubtitlesClient.OpenSubtitlesClient(System.Net.Http.IHttpClientFactory! httpClientFactory, Microsoft.Extensions.Options.IOptions<Pons.OpenSubtitles.OpenSubtitlesOptions!>! options, System.TimeProvider! time, Microsoft.Extensions.Logging.ILogger<Pons.OpenSubtitles.OpenSubtitlesClient!>! logger) -> void
+Pons.OpenSubtitles.OpenSubtitlesClientInfo
+Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions
+Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions.OpenSubtitlesRegistrationOptions() -> void
+Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions.UseStandardResilience.get -> bool
+Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions.UseStandardResilience.set -> void
+Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOpenSubtitles(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOpenSubtitles(System.Action<Pons.OpenSubtitles.OpenSubtitlesOptions!>! configure, System.Action<Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.OpenSubtitles.OpenSubtitlesClientInfo.About.get -> Pons.Http.ApiClientAbout!
+static Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.AddOpenSubtitles(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.OpenSubtitles.OpenSubtitlesServiceCollectionExtensions.AddOpenSubtitles(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.OpenSubtitles.OpenSubtitlesOptions!>! configure, System.Action<Pons.OpenSubtitles.OpenSubtitlesRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

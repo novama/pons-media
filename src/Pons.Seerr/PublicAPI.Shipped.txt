@@ -793,3 +793,45 @@ static Pons.Seerr.SeerrUserQuery.operator !=(Pons.Seerr.SeerrUserQuery? left, Po
 static Pons.Seerr.SeerrUserQuery.operator ==(Pons.Seerr.SeerrUserQuery? left, Pons.Seerr.SeerrUserQuery? right) -> bool
 static Pons.Seerr.SeerrUserQuota.operator !=(Pons.Seerr.SeerrUserQuota? left, Pons.Seerr.SeerrUserQuota? right) -> bool
 static Pons.Seerr.SeerrUserQuota.operator ==(Pons.Seerr.SeerrUserQuota? left, Pons.Seerr.SeerrUserQuota? right) -> bool
+override Pons.Seerr.SeerrJob.Equals(object? obj) -> bool
+override Pons.Seerr.SeerrJob.GetHashCode() -> int
+override Pons.Seerr.SeerrJob.ToString() -> string!
+Pons.Seerr.ISeerrClient.CancelJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.ISeerrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrJob!>!>!
+Pons.Seerr.ISeerrClient.RunJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrClient.CancelJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrClient.GetJobsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Seerr.SeerrJob!>!>!
+Pons.Seerr.SeerrClient.RunJobAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Seerr.SeerrJob!>!
+Pons.Seerr.SeerrClient.SeerrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Seerr.SeerrOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Seerr.SeerrClient!>! logger) -> void
+Pons.Seerr.SeerrClientInfo
+Pons.Seerr.SeerrJob
+Pons.Seerr.SeerrJob.<Clone>$() -> Pons.Seerr.SeerrJob!
+Pons.Seerr.SeerrJob.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Seerr.SeerrJob.AdditionalData.set -> void
+Pons.Seerr.SeerrJob.CronSchedule.get -> string?
+Pons.Seerr.SeerrJob.CronSchedule.init -> void
+Pons.Seerr.SeerrJob.Equals(Pons.Seerr.SeerrJob? other) -> bool
+Pons.Seerr.SeerrJob.Id.get -> string?
+Pons.Seerr.SeerrJob.Id.init -> void
+Pons.Seerr.SeerrJob.Interval.get -> string?
+Pons.Seerr.SeerrJob.Interval.init -> void
+Pons.Seerr.SeerrJob.Name.get -> string?
+Pons.Seerr.SeerrJob.Name.init -> void
+Pons.Seerr.SeerrJob.NextExecutionTime.get -> System.DateTimeOffset?
+Pons.Seerr.SeerrJob.NextExecutionTime.init -> void
+Pons.Seerr.SeerrJob.Running.get -> bool?
+Pons.Seerr.SeerrJob.Running.init -> void
+Pons.Seerr.SeerrJob.SeerrJob() -> void
+Pons.Seerr.SeerrJob.Type.get -> string?
+Pons.Seerr.SeerrJob.Type.init -> void
+Pons.Seerr.SeerrRegistrationOptions
+Pons.Seerr.SeerrRegistrationOptions.SeerrRegistrationOptions() -> void
+Pons.Seerr.SeerrRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Seerr.SeerrRegistrationOptions.UseStandardResilience.set -> void
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSeerr(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Seerr.SeerrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddSeerr(System.Action<Pons.Seerr.SeerrOptions!>! configure, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Seerr.SeerrClientInfo.About.get -> Pons.Http.ApiClientAbout!
+static Pons.Seerr.SeerrJob.operator !=(Pons.Seerr.SeerrJob? left, Pons.Seerr.SeerrJob? right) -> bool
+static Pons.Seerr.SeerrJob.operator ==(Pons.Seerr.SeerrJob? left, Pons.Seerr.SeerrJob? right) -> bool
+static Pons.Seerr.SeerrServiceCollectionExtensions.AddSeerr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Seerr.SeerrServiceCollectionExtensions.AddSeerr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Seerr.SeerrOptions!>! configure, System.Action<Pons.Seerr.SeerrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

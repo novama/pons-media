@@ -922,3 +922,62 @@ static Pons.Radarr.RadarrTag.operator !=(Pons.Radarr.RadarrTag? left, Pons.Radar
 static Pons.Radarr.RadarrTag.operator ==(Pons.Radarr.RadarrTag? left, Pons.Radarr.RadarrTag? right) -> bool
 static Pons.Radarr.RadarrWantedQuery.operator !=(Pons.Radarr.RadarrWantedQuery? left, Pons.Radarr.RadarrWantedQuery? right) -> bool
 static Pons.Radarr.RadarrWantedQuery.operator ==(Pons.Radarr.RadarrWantedQuery? left, Pons.Radarr.RadarrWantedQuery? right) -> bool
+override Pons.Radarr.RadarrCommand.Equals(object? obj) -> bool
+override Pons.Radarr.RadarrCommand.GetHashCode() -> int
+override Pons.Radarr.RadarrCommand.ToString() -> string!
+Pons.Radarr.IRadarrClient.CancelQueuedCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Radarr.IRadarrClient.GetCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand?>!
+Pons.Radarr.IRadarrClient.GetCommandsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCommand!>!>!
+Pons.Radarr.IRadarrClient.RescanMovieAsync(int movieId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand!>!
+Pons.Radarr.IRadarrClient.SetMovieMonitoredAsync(int movieId, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrMovie!>!
+Pons.Radarr.IRadarrClient.SetMoviesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! movieIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.RadarrClient.CancelQueuedCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Radarr.RadarrClient.GetCommandAsync(int commandId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand?>!
+Pons.Radarr.RadarrClient.GetCommandsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCommand!>!>!
+Pons.Radarr.RadarrClient.RadarrClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Radarr.RadarrOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Radarr.RadarrClient!>! logger) -> void
+Pons.Radarr.RadarrClient.RescanMovieAsync(int movieId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand!>!
+Pons.Radarr.RadarrClient.SetMovieMonitoredAsync(int movieId, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrMovie!>!
+Pons.Radarr.RadarrClient.SetMoviesMonitoredAsync(System.Collections.Generic.IReadOnlyList<int>! movieIds, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.RadarrClientInfo
+Pons.Radarr.RadarrCommand
+Pons.Radarr.RadarrCommand.<Clone>$() -> Pons.Radarr.RadarrCommand!
+Pons.Radarr.RadarrCommand.AdditionalData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!
+Pons.Radarr.RadarrCommand.AdditionalData.set -> void
+Pons.Radarr.RadarrCommand.Body.get -> System.Text.Json.JsonElement?
+Pons.Radarr.RadarrCommand.Body.init -> void
+Pons.Radarr.RadarrCommand.CommandName.get -> string?
+Pons.Radarr.RadarrCommand.CommandName.init -> void
+Pons.Radarr.RadarrCommand.Duration.get -> string?
+Pons.Radarr.RadarrCommand.Duration.init -> void
+Pons.Radarr.RadarrCommand.Ended.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrCommand.Ended.init -> void
+Pons.Radarr.RadarrCommand.Equals(Pons.Radarr.RadarrCommand? other) -> bool
+Pons.Radarr.RadarrCommand.Id.get -> int?
+Pons.Radarr.RadarrCommand.Id.init -> void
+Pons.Radarr.RadarrCommand.Message.get -> string?
+Pons.Radarr.RadarrCommand.Message.init -> void
+Pons.Radarr.RadarrCommand.Name.get -> string?
+Pons.Radarr.RadarrCommand.Name.init -> void
+Pons.Radarr.RadarrCommand.Queued.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrCommand.Queued.init -> void
+Pons.Radarr.RadarrCommand.RadarrCommand() -> void
+Pons.Radarr.RadarrCommand.Result.get -> string?
+Pons.Radarr.RadarrCommand.Result.init -> void
+Pons.Radarr.RadarrCommand.Started.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrCommand.Started.init -> void
+Pons.Radarr.RadarrCommand.Status.get -> string?
+Pons.Radarr.RadarrCommand.Status.init -> void
+Pons.Radarr.RadarrMovie.HasMonitoredValue.get -> bool
+Pons.Radarr.RadarrMovie.MonitoredState.get -> bool?
+Pons.Radarr.RadarrMovie.MonitoredState.init -> void
+Pons.Radarr.RadarrRegistrationOptions
+Pons.Radarr.RadarrRegistrationOptions.RadarrRegistrationOptions() -> void
+Pons.Radarr.RadarrRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Radarr.RadarrRegistrationOptions.UseStandardResilience.set -> void
+Pons.Radarr.RadarrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddRadarr(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Radarr.RadarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Radarr.RadarrServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddRadarr(System.Action<Pons.Radarr.RadarrOptions!>! configure, System.Action<Pons.Radarr.RadarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Radarr.RadarrClientInfo.About.get -> Pons.Http.ApiClientAbout!
+static Pons.Radarr.RadarrCommand.operator !=(Pons.Radarr.RadarrCommand? left, Pons.Radarr.RadarrCommand? right) -> bool
+static Pons.Radarr.RadarrCommand.operator ==(Pons.Radarr.RadarrCommand? left, Pons.Radarr.RadarrCommand? right) -> bool
+static Pons.Radarr.RadarrServiceCollectionExtensions.AddRadarr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Radarr.RadarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Radarr.RadarrServiceCollectionExtensions.AddRadarr(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Radarr.RadarrOptions!>! configure, System.Action<Pons.Radarr.RadarrRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

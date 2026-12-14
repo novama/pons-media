@@ -343,3 +343,14 @@ static Pons.Tautulli.TautulliUser.operator !=(Pons.Tautulli.TautulliUser? left, 
 static Pons.Tautulli.TautulliUser.operator ==(Pons.Tautulli.TautulliUser? left, Pons.Tautulli.TautulliUser? right) -> bool
 static Pons.Tautulli.TautulliWatchTimeStats.operator !=(Pons.Tautulli.TautulliWatchTimeStats? left, Pons.Tautulli.TautulliWatchTimeStats? right) -> bool
 static Pons.Tautulli.TautulliWatchTimeStats.operator ==(Pons.Tautulli.TautulliWatchTimeStats? left, Pons.Tautulli.TautulliWatchTimeStats? right) -> bool
+Pons.Tautulli.TautulliClient.TautulliClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Tautulli.TautulliOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Tautulli.TautulliClient!>! logger) -> void
+Pons.Tautulli.TautulliClientInfo
+Pons.Tautulli.TautulliRegistrationOptions
+Pons.Tautulli.TautulliRegistrationOptions.TautulliRegistrationOptions() -> void
+Pons.Tautulli.TautulliRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Tautulli.TautulliRegistrationOptions.UseStandardResilience.set -> void
+Pons.Tautulli.TautulliServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTautulli(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Tautulli.TautulliRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Tautulli.TautulliServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddTautulli(System.Action<Pons.Tautulli.TautulliOptions!>! configure, System.Action<Pons.Tautulli.TautulliRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Tautulli.TautulliClientInfo.About.get -> Pons.Http.ApiClientAbout!
+static Pons.Tautulli.TautulliServiceCollectionExtensions.AddTautulli(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Tautulli.TautulliRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Tautulli.TautulliServiceCollectionExtensions.AddTautulli(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Tautulli.TautulliOptions!>! configure, System.Action<Pons.Tautulli.TautulliRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

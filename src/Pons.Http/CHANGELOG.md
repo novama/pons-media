@@ -6,13 +6,11 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
 ### Added
 
 - Add immutable ApiClientAbout and ApiReference records for local provider metadata.
-
-### Changed
-
-- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 
 ## [1.1.0] - 2026-12-12
 

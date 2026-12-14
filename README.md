@@ -72,6 +72,21 @@ directory with exactly one `.nupkg` per package. CI runs this check after packin
 
 Publish Pons.Http before dependent clients, and inspect packed dependency versions before tagging. MinVer advances project-reference versions on repository commits; see the architecture decision for the release constraint.
 
+For a coordinated release, all nine package tags must identify the same merge commit. Validate the
+proposed version locally without creating tags or publishing packages:
+
+```shell
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore -p:MinVerVersionOverride=1.2.0
+dotnet test -c Release --no-build --no-restore -p:MinVerVersionOverride=1.2.0
+dotnet pack -c Release --no-build --no-restore -p:MinVerVersionOverride=1.2.0 -o artifacts/release-1.2.0/packages
+bash .github/scripts/test-packages.sh artifacts/release-1.2.0/packages
+```
+
+Use a fresh output directory for each candidate. Inspect package and dependency versions, then validate
+Avistar against the packed clients through an isolated local feed. Controlled HTTP tests and package
+checks do not replace Avistar's copy-based live-provider rehearsal or verification against published packages.
+
 Each package has its own version and is released on its own by pushing its tag; the release
 workflow builds, tests and publishes only that package to nuget.org.
 

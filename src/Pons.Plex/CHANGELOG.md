@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
 ### Added
 
 - Add eager PlexRegistrationOptions overloads to skip Pons standard resilience while preserving enabled defaults.
@@ -16,7 +18,6 @@ All notable changes to this package are documented here. The format follows
 ### Changed
 
 - Disable unsafe-method retries in the default HTTP pipeline while retaining transient read retries.
-- Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 
 ### Fixed
 
