@@ -19,6 +19,10 @@ All notable changes to this package are documented here. The format follows
 - Disable unsafe-method retries in the default HTTP pipeline while retaining transient read retries.
 - Remove the 1.1.0 compatibility baseline for the intentional API reset; package validation remains enabled. Establish a new baseline after the replacement release is published.
 
+### Fixed
+
+- Prevent duplicate client pipelines and multiplied retries; reject conflicting registration settings while preserving connection-options composition.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

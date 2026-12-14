@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<Sonarr
     protected override void ConfigureConnection(SonarrOptions o) { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = "test-value"; }
     protected override bool Enabled(SonarrRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(SonarrRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(SonarrOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(SonarrOptions options) => options.ResponseBodyTimeout;
 }

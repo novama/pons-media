@@ -20,6 +20,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Fixed
 
+- Prevent duplicate client pipelines and multiplied retries; reject conflicting registration settings while preserving connection-options composition.
 - Prevent automatic retries of the legacy section-scan GET fallback while preserving ordinary read retries.
 
 ## [1.1.0] - 2026-12-12

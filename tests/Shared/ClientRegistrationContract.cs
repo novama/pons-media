@@ -1,3 +1,4 @@
+using System.Net;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
@@ -21,6 +22,132 @@ public abstract class ClientRegistrationContract<TConnection, TRegistration>
     protected abstract bool Enabled(TRegistration options);
     protected abstract void SetEnabled(TRegistration options, bool value);
     protected abstract TimeSpan BodyTimeout(TConnection options);
+    protected abstract void SetBodyTimeout(TConnection options, TimeSpan value);
+
+    [Fact]
+    public void RegistrationChoices_AreIsolatedBetweenServiceCollections()
+    {
+        var enabled = new ServiceCollection();
+        var disabled = new ServiceCollection();
+        Add(enabled, ConfigureConnection, registration => SetEnabled(registration, true));
+        Add(disabled, ConfigureConnection, registration => SetEnabled(registration, false));
+        using var enabledProvider = enabled.BuildServiceProvider();
+        using var disabledProvider = disabled.BuildServiceProvider();
+        CountResilienceHandlers(enabledProvider).ShouldBe(1);
+        CountResilienceHandlers(disabledProvider).ShouldBe(0);
+    }
+
+    [Theory]
+    [InlineData(true, false, false)]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, false)]
+    [InlineData(true, true, true)]
+    [InlineData(false, false, false)]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, false)]
+    [InlineData(false, true, true)]
+    public async Task MatchingRegistrations_ComposeConnectionSettings_WithoutDuplicatingInfrastructure(
+        bool enabled, bool firstConfiguration, bool secondConfiguration)
+    {
+        var services = new ServiceCollection();
+        services.Configure<TConnection>(ConfigureConnection);
+        var callbackOrder = new List<int>();
+        AddWithTimeout(services, enabled, firstConfiguration, 7, callbackOrder);
+        var original = services.ToArray();
+        AddWithTimeout(services, enabled, secondConfiguration, 9, callbackOrder);
+
+        var additional = services.Except(original).ToArray();
+        additional.Length.ShouldBe(1);
+        additional[0].ServiceType.ShouldBe(typeof(IConfigureOptions<TConnection>));
+        callbackOrder.ShouldBeEmpty();
+        var handler = new FailingHandler();
+        services.AddHttpClient(ClientName).ConfigurePrimaryHttpMessageHandler(() => handler);
+        services.Configure<HttpStandardResilienceOptions>(ClientName + "-standard", options =>
+        {
+            options.Retry.Delay = TimeSpan.FromMilliseconds(1);
+            options.Retry.UseJitter = false;
+        });
+        using var provider = services.BuildServiceProvider();
+        BodyTimeout(provider.GetRequiredService<IOptions<TConnection>>().Value).ShouldBe(TimeSpan.FromSeconds(9));
+        callbackOrder.ShouldBe(new[] { firstConfiguration ? 0 : 7, secondConfiguration ? 0 : 9 }.Where(value => value != 0));
+        CountResilienceHandlers(provider).ShouldBe(enabled ? 1 : 0);
+        using var client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(ClientName);
+        using var response = await client.GetAsync("https://example.test/status", TestContext.Current.CancellationToken);
+        response.StatusCode.ShouldBe(HttpStatusCode.ServiceUnavailable);
+        handler.Calls.ShouldBe(enabled ? 4 : 1);
+    }
+
+    [Theory]
+    [InlineData(true, false, false)]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, false)]
+    [InlineData(true, true, true)]
+    [InlineData(false, false, false)]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, false)]
+    [InlineData(false, true, true)]
+    public void ConflictingRegistrations_ThrowWithoutChangingServices(
+        bool firstEnabled, bool firstConfiguration, bool secondConfiguration)
+    {
+        var services = new ServiceCollection();
+        services.Configure<TConnection>(ConfigureConnection);
+        var callbacks = new List<int>();
+        AddWithTimeout(services, firstEnabled, firstConfiguration, 7, callbacks);
+        var original = services.ToArray();
+
+        var error = Should.Throw<InvalidOperationException>(() =>
+            AddWithTimeout(services, !firstEnabled, secondConfiguration, 9, callbacks));
+
+        error.Message.ShouldContain(ClientName);
+        error.Message.ShouldContain($"UseStandardResilience={firstEnabled}");
+        services.ShouldBe(original);
+        using var provider = services.BuildServiceProvider();
+        BodyTimeout(provider.GetRequiredService<IOptions<TConnection>>().Value).ShouldBe(TimeSpan.FromSeconds(7));
+        CountResilienceHandlers(provider).ShouldBe(firstEnabled ? 1 : 0);
+    }
+
+    [Fact]
+    public void RepeatedLegacyRegistrations_KeepOnePipeline()
+    {
+        var services = new ServiceCollection();
+        AddLegacy(services, ConfigureConnection);
+        AddLegacy(services, new ConfigurationBuilder().Build(), "Connection");
+        using var provider = services.BuildServiceProvider();
+        CountResilienceHandlers(provider).ShouldBe(1);
+    }
+
+    private void AddWithTimeout(IServiceCollection services, bool enabled, bool configurationStyle, int seconds,
+        List<int> callbackOrder)
+    {
+        if (configurationStyle)
+        {
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Connection:ResponseBodyTimeout"] = $"00:00:{seconds:D2}",
+            }).Build();
+            Add(services, configuration, "Connection", registration => SetEnabled(registration, enabled));
+        }
+        else
+        {
+            Add(services, options =>
+            {
+                ConfigureConnection(options);
+                SetBodyTimeout(options, TimeSpan.FromSeconds(seconds));
+                callbackOrder.Add(seconds);
+            }, registration => SetEnabled(registration, enabled));
+        }
+    }
+
+    private sealed class FailingHandler : HttpMessageHandler
+    {
+        internal int Calls { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Calls++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
+        }
+    }
 
     [Fact]
     public void RegistrationOptions_DefaultToStandardResilience() => Enabled(new TRegistration()).ShouldBeTrue();

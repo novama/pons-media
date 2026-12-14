@@ -81,6 +81,16 @@ foreach (var useStandardResilience in new[] { true, false })
         .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"response":{"result":"success","data":{}}}"""));
     services.AddSeerr(o => { o.BaseAddress = new Uri("https://seerr.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
     services.AddHttpClient(SeerrClient.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => new SeerrHandler());
+    // Composed modules may repeat matching registrations; pipelines must remain singular.
+    services.AddTmdb(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddPlex(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddOpenSubtitles(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddRadarr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddSonarr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddBazarr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddTautulli(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddSeerr(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
+
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions
     {
         ValidateOnBuild = true,

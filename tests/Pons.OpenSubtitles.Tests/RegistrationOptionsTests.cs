@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<OpenSu
     protected override void ConfigureConnection(OpenSubtitlesOptions o) { o.ApiKey = "test-value"; o.UserAgent = "test-value" + "/1"; o.MinRequestInterval = TimeSpan.Zero; }
     protected override bool Enabled(OpenSubtitlesRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(OpenSubtitlesRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(OpenSubtitlesOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(OpenSubtitlesOptions options) => options.ResponseBodyTimeout;
 }

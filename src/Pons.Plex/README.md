@@ -161,3 +161,7 @@ and validated at startup. This skips only Pons's pipeline. Application handlers,
 authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
 See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
 overload, application-owned replacement handlers and retry safety.
+
+Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
+and compose connection settings in order; conflicting settings throw during registration. Use
+`Configure<PlexOptions>` for additional connection configuration. See the shared resilience guide above.

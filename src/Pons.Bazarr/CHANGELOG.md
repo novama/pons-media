@@ -22,6 +22,9 @@ All notable changes to this package are documented here. The format follows
 - Disable automatic redirects and unsafe-method retries in the default HTTP pipeline; exposed methods remain GET-only.
 - Exclude parser details from secret-bearing settings errors.
 
+### Fixed
+
+- Prevent duplicate client pipelines and multiplied retries; reject conflicting registration settings while preserving connection-options composition.
 
 ## [1.1.0] - 2026-12-12
 

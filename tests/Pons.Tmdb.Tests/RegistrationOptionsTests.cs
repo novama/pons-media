@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<TmdbOp
     protected override void ConfigureConnection(TmdbOptions o) { o.AccessToken = "test-value"; }
     protected override bool Enabled(TmdbRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(TmdbRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(TmdbOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(TmdbOptions options) => options.ResponseBodyTimeout;
 }

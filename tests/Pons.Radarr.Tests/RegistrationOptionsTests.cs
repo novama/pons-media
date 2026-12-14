@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<Radarr
     protected override void ConfigureConnection(RadarrOptions o) { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = "test-value"; }
     protected override bool Enabled(RadarrRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(RadarrRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(RadarrOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(RadarrOptions options) => options.ResponseBodyTimeout;
 }

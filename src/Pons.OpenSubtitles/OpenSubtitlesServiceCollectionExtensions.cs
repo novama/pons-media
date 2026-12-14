@@ -52,6 +52,7 @@ public static class OpenSubtitlesServiceCollectionExtensions
         /// <param name="sectionName">The connection-settings section name.</param>
         /// <param name="configureRegistration">Runs once immediately; this is not an IOptions or reload callback.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         public IServiceCollection AddOpenSubtitles(IConfiguration configuration, string sectionName,
             Action<OpenSubtitlesRegistrationOptions> configureRegistration)
         {
@@ -66,6 +67,7 @@ public static class OpenSubtitlesServiceCollectionExtensions
         /// <param name="configure">Configures connection settings when client options are resolved.</param>
         /// <param name="configureRegistration">Runs once immediately; its values are snapshotted before Pons services are added.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         /// <remarks>Disabling Pons resilience preserves application handlers, body deadlines, authentication,
         /// pacing and operation diagnostics. Replacement retry policies are owned by the application.</remarks>
         public IServiceCollection AddOpenSubtitles(Action<OpenSubtitlesOptions> configure,
@@ -77,6 +79,11 @@ public static class OpenSubtitlesServiceCollectionExtensions
             var registration = new OpenSubtitlesRegistrationOptions();
             configureRegistration(registration);
             var useStandardResilience = registration.UseStandardResilience;
+            if (!ClientResilienceRegistration.TryRegister(services, OpenSubtitlesClient.HttpClientName, useStandardResilience))
+            {
+                services.Configure(configure);
+                return services;
+            }
             services.AddOptions<OpenSubtitlesOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<OpenSubtitlesOptions>, OpenSubtitlesOptionsValidator>());
             services.TryAddSingleton(TimeProvider.System);

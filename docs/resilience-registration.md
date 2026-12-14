@@ -94,6 +94,32 @@ The following remain in effect:
 - Plex's explicit POST → HTTP 405 → GET scan fallback and lazy pagination.
 - Safe Pons operation logging and tracing; HTTP factory loggers remain removed.
 
+## Register once; compose connection settings separately
+
+Prefer one `AddX` call per provider in each service collection. Repeated calls with matching
+`UseStandardResilience` values reuse the existing client infrastructure and handlers; their connection
+configuration callbacks still compose in registration order. This applies to both registration styles,
+including a mixture of configuration sections and connection callbacks. Each registration-options
+callback still runs immediately, once per `AddX` call. Existing overloads select `true`.
+
+Conflicting values throw `InvalidOperationException` during registration, before Pons changes the service
+collection. For example, a default Radarr registration followed by an opt-out reports:
+
+```text
+HttpClient 'Pons.Radarr' was already registered by Pons with UseStandardResilience=True. Register it once, or use matching registration options. Use Configure<TOptions> to adjust connection settings.
+```
+
+The opposite ordering also throws. No later call removes or overrides an earlier resilience choice.
+The guard is local to each service collection and does not remove or deduplicate application-owned
+handlers. Configure additional connection values explicitly through the usual options pattern:
+
+```csharp
+builder.Services.Configure<RadarrOptions>(connection =>
+{
+    connection.ResponseBodyTimeout = TimeSpan.FromSeconds(15);
+});
+```
+
 ## Add an application-owned handler or pipeline
 
 Opt out first, then configure the existing named client. For example, using the application's own

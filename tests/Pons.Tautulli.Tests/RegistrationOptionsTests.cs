@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<Tautul
     protected override void ConfigureConnection(TautulliOptions o) { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = "test-value"; }
     protected override bool Enabled(TautulliRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(TautulliRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(TautulliOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(TautulliOptions options) => options.ResponseBodyTimeout;
 }

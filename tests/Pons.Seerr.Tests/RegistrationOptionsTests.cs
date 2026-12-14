@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<SeerrO
     protected override void ConfigureConnection(SeerrOptions o) { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = "test-value"; }
     protected override bool Enabled(SeerrRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(SeerrRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(SeerrOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(SeerrOptions options) => options.ResponseBodyTimeout;
 }

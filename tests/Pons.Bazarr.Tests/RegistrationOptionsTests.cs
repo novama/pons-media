@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<Bazarr
     protected override void ConfigureConnection(BazarrOptions o) { o.BaseAddress = new Uri("https://private-server.test/"); o.ApiKey = "test-value"; }
     protected override bool Enabled(BazarrRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(BazarrRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(BazarrOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(BazarrOptions options) => options.ResponseBodyTimeout;
 }

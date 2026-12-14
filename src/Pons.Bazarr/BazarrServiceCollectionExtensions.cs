@@ -16,6 +16,7 @@ public static class BazarrServiceCollectionExtensions
         /// <param name="configuration">The application configuration.</param>
         /// <param name="sectionName">The section containing connection settings.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         public IServiceCollection AddBazarr(IConfiguration configuration, string sectionName)
         {
             return services.AddBazarr(configuration, sectionName, static _ => { });
@@ -24,6 +25,7 @@ public static class BazarrServiceCollectionExtensions
         /// <summary>Registers a client with startup validation and standard HTTP resilience.</summary>
         /// <param name="configure">Configures the server address and required API key.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         /// <remarks>Only GET operations are exposed. HTTP failures are retried by the pipeline;
         /// partial body reads are not retried. HTTP loggers are removed to avoid logging media queries.</remarks>
         public IServiceCollection AddBazarr(Action<BazarrOptions> configure)
@@ -36,6 +38,7 @@ public static class BazarrServiceCollectionExtensions
         /// <param name="sectionName">The connection-settings section name.</param>
         /// <param name="configureRegistration">Runs once immediately; this is not an IOptions or reload callback.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         public IServiceCollection AddBazarr(IConfiguration configuration, string sectionName,
             Action<BazarrRegistrationOptions> configureRegistration)
         {
@@ -50,6 +53,7 @@ public static class BazarrServiceCollectionExtensions
         /// <param name="configure">Configures connection settings when client options are resolved.</param>
         /// <param name="configureRegistration">Runs once immediately; its values are snapshotted before Pons services are added.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         /// <remarks>Disabling Pons resilience preserves application handlers, body deadlines, authentication,
         /// pacing and operation diagnostics. Replacement retry policies are owned by the application.</remarks>
         public IServiceCollection AddBazarr(Action<BazarrOptions> configure,
@@ -61,6 +65,11 @@ public static class BazarrServiceCollectionExtensions
             var registration = new BazarrRegistrationOptions();
             configureRegistration(registration);
             var useStandardResilience = registration.UseStandardResilience;
+            if (!ClientResilienceRegistration.TryRegister(services, BazarrClient.HttpClientName, useStandardResilience))
+            {
+                services.Configure(configure);
+                return services;
+            }
             services.AddOptions<BazarrOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<BazarrOptions>, BazarrOptionsValidator>());
             var client = services.AddHttpClient<BazarrClient>(BazarrClient.HttpClientName)

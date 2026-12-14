@@ -44,6 +44,7 @@ public static class PlexServiceCollectionExtensions
         /// <param name="sectionName">The connection-settings section name.</param>
         /// <param name="configureRegistration">Runs once immediately; this is not an IOptions or reload callback.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         public IServiceCollection AddPlex(IConfiguration configuration, string sectionName,
             Action<PlexRegistrationOptions> configureRegistration)
         {
@@ -58,6 +59,7 @@ public static class PlexServiceCollectionExtensions
         /// <param name="configure">Configures connection settings when client options are resolved.</param>
         /// <param name="configureRegistration">Runs once immediately; its values are snapshotted before Pons services are added.</param>
         /// <returns>The service collection.</returns>
+        /// <exception cref="InvalidOperationException">An earlier registration selected different resilience settings.</exception>
         /// <remarks>Disabling Pons resilience preserves application handlers, body deadlines, authentication,
         /// pacing and operation diagnostics. Replacement retry policies are owned by the application.</remarks>
         public IServiceCollection AddPlex(Action<PlexOptions> configure,
@@ -69,6 +71,11 @@ public static class PlexServiceCollectionExtensions
             var registration = new PlexRegistrationOptions();
             configureRegistration(registration);
             var useStandardResilience = registration.UseStandardResilience;
+            if (!ClientResilienceRegistration.TryRegister(services, PlexClient.HttpClientName, useStandardResilience))
+            {
+                services.Configure(configure);
+                return services;
+            }
             services.AddOptions<PlexOptions>().Configure(configure).ValidateDataAnnotations().ValidateOnStart();
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<PlexOptions>, PlexOptionsValidator>());
             var client = services.AddHttpClient<PlexClient>(PlexClient.HttpClientName)

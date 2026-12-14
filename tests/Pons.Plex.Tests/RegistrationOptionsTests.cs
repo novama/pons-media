@@ -17,5 +17,6 @@ public sealed class RegistrationOptionsTests : ClientRegistrationContract<PlexOp
     protected override void ConfigureConnection(PlexOptions o) { o.BaseAddress = new Uri("https://private-server.test/"); o.Token = "test-value"; o.ClientIdentifier = "test-value"; o.Product = "test-value"; }
     protected override bool Enabled(PlexRegistrationOptions options) => options.UseStandardResilience;
     protected override void SetEnabled(PlexRegistrationOptions options, bool value) => options.UseStandardResilience = value;
+    protected override void SetBodyTimeout(PlexOptions options, TimeSpan value) => options.ResponseBodyTimeout = value;
     protected override TimeSpan BodyTimeout(PlexOptions options) => options.ResponseBodyTimeout;
 }
