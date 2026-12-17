@@ -4,256 +4,61 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
-Resilient Radarr API client for .NET 10. Depends on the BCL-only Pons.Http foundation.
-Contract target: **7.0.3.10918 (API v3)**.
-Sampled read-only compatibility and its limits are described in the API notes.
-Coverage limits are recorded in docs/radarr-api.md; this does not establish compatibility with later versions.
+Radarr API v3 client for movies, files, quality rules, queues/history and explicit monitoring and rescan operations.
+
+## Requirements
+
+.NET 10 and access to the configured service. Set the required credentials before running the example.
+
+## Installation
+
+```shell
+dotnet add package Pons.Radarr
+```
+
+## Quick start
+
+This standalone example registers the client and makes one read request. Replace any example server address with your own.
 
 ```csharp
+using Microsoft.Extensions.DependencyInjection;
 using Pons.Radarr;
 
-services.AddRadarr(configuration, RadarrOptions.SectionName);
-var client = serviceProvider.GetRequiredService<IRadarrClient>();
-var status = await client.GetSystemStatusAsync(cancellationToken);
-```
-
-Required settings: BaseAddress (server root including reverse-proxy prefix, without /api) and
-ApiKey (supply through secrets or environment configuration). No caller-identity defaults.
-ResponseBodyTimeout defaults to 30 seconds. Startup validates options.
-IHttpClientFactory supplies standard resilience by default. Reads may retry; explicit mutations are not automatically replayed.
-Clients support concurrent reads; the supplied HTTP client remains caller-owned.
-
-Supported methods:
-
-- GetCalendarAsync
-- GetDiskSpaceAsync
-- GetCustomFormatsAsync
-- GetQualityDefinitionsAsync
-- GetSystemStatusAsync
-- GetHealthAsync
-- GetQualityProfilesAsync
-- GetRootFoldersAsync
-- GetTagsAsync
-- GetMoviesAsync
-- GetMovieAsync
-- LookupMoviesAsync
-- GetQueueAsync
-- GetHistoryAsync
-
-Existing library responses expose selected server fields and ignore unknown fields; new rule/catalog models
-preserve extensions as described below. Collections are empty when
-missing or null. String statuses preserve future values. Fetch pages explicitly:
-page starts at 1; pageSize defaults to 50.
-
-Single-resource methods return null for HTTP 404; other failures throw RadarrException with StatusCode.
-Malformed or empty JSON also throws RadarrException. Network failures remain HttpRequestException;
-cancellation and body deadlines throw OperationCanceledException. Partial reads are never retried.
-Monitoring changes and file-rescan submissions are explicit methods described below. Catalog reads do not start searches or downloads.
-
-Contract source: [tagged OpenAPI](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/openapi.json).
-
-## Extended read-only access
-
-- GetMovieFilesAsync(movieId), GetMovieFileAsync(id) and GetMovieFilesByIdsAsync(ids) expose
-  server-local paths, byte sizes, quality/revision, languages, custom-format scores, codecs, resolution,
-  dynamic range, audio channels and server-formatted runtime. Single-file HTTP 404 returns null.
-  Empty file-ID selections are rejected. No file contents are downloaded.
-- GetMissingMoviesAsync and GetUpgradeNeededMoviesAsync accept RadarrWantedQuery with Page, PageSize,
-  SortKey, SortDescending and optional Monitored. Cutoff-unmet means the server's quality/custom-format rules;
-  it is not a client-calculated quality judgment.
-- GetQueuePageAsync(RadarrQueueQuery) and GetHistoryPageAsync(RadarrHistoryQuery) add identifier filters,
-  sort order, related-resource includes and queue/history-specific filters. Repeated IDs/event codes use
-  repeated query keys. Event code zero is valid; resource IDs must be positive.
-  StatusMessages expose queue/import diagnostics. Existing GetQueueAsync/GetHistoryAsync signatures and defaults remain.
-
-```csharp
-var query = new RadarrWantedQuery { Monitored = true, PageSize = 100 };
-await foreach (var item in client.EnumerateMissingMoviesAsync(
-    query, maxPages: 100, cancellationToken: cancellationToken))
+var services = new ServiceCollection();
+services.AddRadarr(options =>
 {
-    Console.WriteLine(item.Id);
-}
-```
-
-EnumerateQueueAsync, EnumerateHistoryAsync, EnumerateMissingMoviesAsync and
-EnumerateUpgradeNeededMoviesAsync fetch pages only as requested by the consumer.
-Queries start at Page 1 and PageSize 50. Queue sorting defaults to timeleft ascending; history defaults
-to date descending; wanted lists default to movieMetadata.sortTitle ascending. Sort keys use the server field names;
-unsupported keys follow the server's fallback behavior rather than guaranteeing a requested order.
-For wanted lists, omitted Monitored uses the server default (monitored only); false selects unmonitored entries.
-A server-clamped page size is used for subsequent requests. Invalid/non-advancing paging metadata
-throws RadarrException. Empty pages stop enumeration. Page arithmetic uses 64-bit intermediates.
-maxPages defaults to 1000 and must be positive; reaching it while more results are reported throws,
-rather than silently returning an incomplete collection.
-
-Cancellation may be supplied to the method or via WithCancellation; it is checked between yielded items
-and before subsequent requests. Early disposal does not prefetch another page.
-An enumeration is not a transactional snapshot: concurrent library changes may cause missing or duplicate items,
-and a failure can occur after some items have already been yielded. Do not mutate supplied query collections
-while a request/enumeration is running. No caching, background polling, searches or mutations are triggered.
-
-## Calendar, capacity and quality rules
-
-`GetCalendarAsync(RadarrCalendarQuery)` reads upcoming movie releases with optional date, tag and monitoring
-filters. Omitted values use the server defaults. Tag labels or identifiers are sent as a comma-separated
-filter; values containing commas are rejected. Movie results include cinema, digital and physical release timestamps.
-
-`GetDiskSpaceAsync` exposes free/total bytes using 64-bit values. `GetCustomFormatsAsync` exposes matching
-rules, including JSON field values of different types. `GetQualityDefinitionsAsync` exposes quality order
-and size limits in MB/minute. A null maximum remains null.
-
-Quality profiles now expose `MinUpgradeFormatScore` and `FormatItems`. Join each item's `Format` to a
-custom-format definition's `Id`; scores can be negative. Missing/null collections remain empty. These reads
-do not change profiles, search for releases or download media.
-
-`AdditionalData` on the new rule/storage models retains provider extensions. Existing library models still
-expose their documented subset. The [API notes](https://github.com/novama/pons-media/blob/main/docs/radarr-api.md)
-record the reference baseline, response details and limits of sampled live checks.
-
-```csharp
-var upcoming = await client.GetCalendarAsync(new RadarrCalendarQuery
-{
-    Start = new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero),
-    End = new DateTimeOffset(2026, 12, 7, 0, 0, 0, TimeSpan.Zero),
-    IncludeUnmonitored = false,
-}, cancellationToken);
-var formats = await client.GetCustomFormatsAsync(cancellationToken);
-var profiles = await client.GetQualityProfilesAsync(cancellationToken);
-```
-
-## Queue diagnostics and incremental history
-
-`GetQueueStatusAsync` returns the server-reported counters and error/warning flags in a
-`RadarrQueueStatus`. `GetQueueDetailsAsync` returns an unpaginated array of active and pending
-queue entries, with optional movie inclusion. Queue/history models expose languages, custom formats
-and signed custom-format scores; queue entries also expose protocol and added time.
-
-`GetHistorySinceAsync` requires a `RadarrHistorySinceQuery.Date`, serialized in UTC, and accepts an
-optional event code (including zero) and related-resource includes. The server returns an unpaginated
-array ordered by date, including events **at** the supplied timestamp (`Date >= date`). Preserve distinct
-event IDs at the same timestamp. For incremental synchronization, overlap the boundary and deduplicate by
-event ID; the client does not store checkpoints or poll. Activity history is not a complete change feed
-for every library edit, so synchronization also needs periodic library reconciliation.
-
-`GetHistorySinceAsync` is intended for a recent explicit checkpoint, not an unbounded initial library dump.
-
-## Movie collections
-
-`GetCollectionsAsync` reads collections known to Radarr, optionally filtered by a TMDb collection ID.
-`GetCollectionAsync` reads one collection using its Radarr ID and returns null for HTTP 404.
-The list is unpaginated; a TMDb selection with no match is empty. This does not query the full TMDb catalog.
-
-`RadarrCollectionDetails.Movies` contains `RadarrCollectionMovie` entries identified by TMDb movie IDs.
-Members can be absent from the library. `IsExisting`, `IsExcluded` and the server's `MissingMovies`
-count help identify collection gaps; that count excludes existing and excluded members. It does not mean
-the same thing as the library's missing-file list. Ratings retain source-keyed JSON; status/availability
-strings and additional fields are preserved. Missing/null lists become empty.
-
-`SearchOnAdd` and monitoring values report server settings. Reading them does not change settings or
-start searches. The server-computed member Folder is a folder name, not a downloaded file.
-
-```csharp
-var collections = await client.GetCollectionsAsync(cancellationToken: cancellationToken);
-var selected = await client.GetCollectionsAsync(tmdbId: 900, cancellationToken: cancellationToken);
-if (collections.Count > 0)
-{
-    var details = await client.GetCollectionAsync(collections[0].Id, cancellationToken);
-}
-```
-
-## Explicit monitoring and file rescans
-
-`SetMovieMonitoredAsync(movieId, monitored)` updates exactly one movie using the narrow movie editor. It sends only MovieIds and Monitored, preserving unrelated settings.
-The client preflights identity and verifies that the response explicitly confirms the exact selection and
-desired state. Missing, partial or mismatched replies throw RadarrException. These checks are not atomic
-file-version guards; applications must check their own expected file identity around the operation.
-
-`RescanMovieAsync(movieId)` submits only RescanMovie and returns an accepted command ID.
-`GetCommandsAsync` and `GetCommandAsync` expose retained command status independently of download queues.
-Acceptance does not mean completion; missing/unknown statuses or a missing command do not mean successful
-completion. Inspect the result as well as the state. There is no automatic polling, search or monitoring
-change submitted with a rescan; the server's own configuration and concurrent work still apply.
-
-```csharp
-var updated = await client.SetMovieMonitoredAsync(movieId, false, cancellationToken);
-var accepted = await client.RescanMovieAsync(movieId, cancellationToken);
-var command = await client.GetCommandAsync(accepted.Id!.Value, cancellationToken);
-```
-
-These calls mutate server state. The default factory pipeline never automatically retries PUT/POST and
-disables redirects; GET failures may retry. Cancellation or an error after sending does not undo a server
-action. Inspect state before choosing to repeat an uncertain operation. Consumers replacing the pipeline
-or primary handler must preserve their desired replay/redirect policy.
-
-## Presence-aware state
-
-`MonitoredState` on RadarrMovie distinguishes unknown (null) from explicit false.
-`HasMonitoredValue` tests presence. The existing Monitored boolean remains a compatibility view, where
-unknown reads false; use the nullable property for readiness decisions. File DateAdded stays nullable.
-If you persist snapshots, preserve nullable state explicitly. Command statuses/results remain strings;
-unknown values are preserved, and private command bodies/messages are not suitable for indiscriminate logging.
-See the API notes for source contracts, uncertain outcomes and the limits of snapshot-based coordination.
-
-## Explicit queued-command cancellation
-
-`CancelQueuedCommandAsync(commandId)` requests cancellation by ID. The pinned server supports queued
-commands only and returns HTTP 409 when cancellation is unavailable, including commands already started.
-This does not stop a running rescan, cancel downloads or undo prior work. The default pipeline never
-retries DELETE. Cancellation of the method token stops waiting; it does not issue another server action.
-An interrupted request can have an uncertain outcome, so inspect command state before choosing recovery.
-
-## Batch movie monitoring
-
-`SetMoviesMonitoredAsync(movieIds, monitored)` accepts a copied nonempty selection of distinct positive
-IDs. It checks each selected identity with a targeted GET, then performs one narrow PUT. It sends no
-unrelated movie settings and requires a reply identifying exactly the selection with confirmed states.
-Response order follows the server. Preflight reads and validation are not a transaction or file-version lease.
-
-```csharp
-var updated = await client.SetMoviesMonitoredAsync([7, 8], false, cancellationToken);
-```
-
-## Local About metadata
-
-Read `RadarrClientInfo.About` without configuring a client or making a network request:
-
-```csharp
-var about = RadarrClientInfo.About;
-Console.WriteLine($"{about.PackageId} {about.PackageVersion}: {about.ApiVersion}");
-```
-
-The immutable value describes library scope, capability groups and reference versions/dates. It does not
-report connected-server status or full live-test coverage. See [local About metadata](../../docs/local-about.md)
-for all fields and the shared source of truth used by the API notes.
-
-## Logging and tracing
-
-Operation completions are Debug-only under `Pons.Radarr.RadarrClient`, using stable event
-`OperationCompleted` (4001; reserved range 4000–4999). ActivitySource `Pons.Radarr`
-provides optional logical-operation spans. No logging provider, exporter or sampling policy is configured
-by the library. Neither signal includes request values or exception objects.
-
-See [logging and operation tracing](../../docs/observability.md) for configuration examples, outcome codes,
-privacy boundaries and retry policy. Normal Information-level logging remains quiet for Pons operations.
-
-## Resilience
-
-Standard resilience stays enabled by default. Both registration styles accept an immediate
-`Action<RadarrRegistrationOptions>` callback to opt out:
-
-```csharp
-builder.Services.AddRadarr(builder.Configuration, "Radarr", registration =>
-{
-    registration.UseStandardResilience = false;
+    options.BaseAddress = new Uri("http://localhost:7878/");
+    options.ApiKey = Required("RADARR_API_KEY");
 });
+
+using var provider = services.BuildServiceProvider();
+var client = provider.GetRequiredService<IRadarrClient>();
+var status = await client.GetSystemStatusAsync();
+
+static string Required(string name) =>
+    Environment.GetEnvironmentVariable(name) ?? throw new InvalidOperationException($"Set {name}.");
 ```
 
-The callback runs once during registration and its values are copied; connection settings remain deferred
-and validated at startup. This skips only Pons's pipeline. Application handlers, caller/body deadlines,
-authentication, pacing, compatibility fallback, pagination and operation diagnostics remain applicable.
-See [resilience registration](../../docs/resilience-registration.md) for tuning, the connection-action
-overload, application-owned replacement handlers and retry safety.
+## Configuration and usage
 
-Register once per provider. Repeated calls with matching resilience settings reuse client infrastructure
-and compose connection settings in order; conflicting settings throw during registration. Use
-`Configure<RadarrOptions>` for additional connection configuration. See the shared resilience guide above.
+| Option | Purpose |
+| --- | --- |
+| `BaseAddress` | Your server root, including any reverse-proxy prefix, without the API suffix |
+| `ApiKey` | Application API key |
+
+Supply secrets through your application configuration or environment, not source control. Connection settings are validated on resolution and at host startup. The response-body deadline defaults to 30 seconds.
+
+- Catalog reads do not start searches or downloads. Monitoring changes, rescans and queued-command cancellation are explicit operations.
+- Command submission acknowledges acceptance; applications read command status to determine completion. API failures use `RadarrException`.
+- Standard resilience is enabled by default and can be disabled through registration options. Writes are not automatically retried.
+- Debug operation logging and lightweight tracing are optional; the application controls collection and export.
+- Local API/package metadata is available through `RadarrClientInfo.About` without a network call.
+
+## Documentation
+
+- [Client usage guide](https://github.com/novama/pons-media/blob/main/docs/clients/radarr.md)
+- [API contract and endpoint coverage](https://github.com/novama/pons-media/blob/main/docs/radarr-api.md)
+
+## Support and license
+
+Report issues in the [repository](https://github.com/novama/pons-media/issues). MIT license; see [LICENSE](https://github.com/novama/pons-media/blob/main/LICENSE).

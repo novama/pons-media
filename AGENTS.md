@@ -10,7 +10,7 @@
   files. After changing a package version, run `dotnet restore --force-evaluate` and commit the
   updated `packages.lock.json` files.
 - Package versions come from tags `<PackageId>/v<semver>` (MinVer); release steps are in the
-  README's "Releasing" section.
+  [release guide](docs/releasing.md).
 - Each client exposes its provider-specific interface in the same package; prefer composition over a universal client base class. See docs/adr/0001-shared-http-and-service-clients.md.
 - Every client: `IHttpClientFactory` with the standard resilience handler, options validated at
   startup (`ValidateDataAnnotations`, `ValidateOnStart`), registration through one
@@ -37,3 +37,9 @@
 4. The package `CHANGELOG.md` updated under `Unreleased`.
 5. Badges still true: the static badges at the top of each package `README.md` and of the root
    `README.md` name the target framework and platforms. Update them when those change.
+
+## README documentation
+
+Keep repository/package READMEs focused on purpose, installation, a small working example, essential configuration and useful documentation links. Adapt sections to the local audience; fixture READMEs retain relevant provenance.
+Do not include test-run results, coverage/benchmark metrics or unrelated projects as use cases. Keep actual dependencies, required attribution and usage-changing limits. Move detailed usage and maintainer procedures into focused guides.
+Use optional, accurate badges near the title when they help identify package versions, target/runtime, supported platforms or the existing CI workflow.

@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Streamline the package README around setup and essential usage, with focused documentation links.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added
