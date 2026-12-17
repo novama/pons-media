@@ -4,17 +4,42 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
-Focused HTTP infrastructure shared by Pons service clients. It uses only the .NET runtime and does not depend on
-any provider package. Applications normally install the provider package they need; NuGet brings in Pons.Http.
+Small BCL-only HTTP building blocks: address/query helpers, source-generated JSON reading, response-body deadlines, bounded downloads and composable JSON transport.
 
-- `HttpApiValidation` checks base addresses and timer bounds.
-- `HttpApiUri` preserves reverse-proxy prefixes and escapes query names and values, including repeated keys.
-- `HttpResponseReader` reads source-generated JSON or bounded byte arrays with separate body deadlines and cancellation.
-- `JsonHttpTransport` composes with a factory-managed HttpClient and returns HTTP status plus the successful JSON value.
+Provider packages bring this dependency automatically. Install it directly when composing your own HTTP client.
 
-Service clients retain their own authentication, options, DTOs, pagination, exceptions and retry policy. The transport
-does not retry reads or interpret service errors. Callers own requests and HttpClient; the transport owns responses.
-The reader's download-limit failures use HttpRequestException with HttpRequestError.ConfigurationLimitExceeded.
+## Requirements
 
-`ApiClientAbout` and `ApiReference` provide immutable local metadata for each provider's static
-`ClientInfo.About` property. They have no provider or network dependency. See [local About metadata](../../docs/local-about.md).
+.NET 10.
+
+## Installation
+
+```shell
+dotnet add package Pons.Http
+```
+
+## Quick start
+
+```csharp
+using Pons.Http;
+
+var root = HttpApiUri.WithTrailingSlash(new Uri("https://api.example.invalid/v1"));
+var query = HttpApiUri.WithQuery("items", new KeyValuePair<string, string?>("q", "example"));
+var address = new Uri(root, query);
+```
+
+## Usage
+
+- `HttpApiValidation` validates addresses and timer bounds; `HttpApiUri` preserves prefixes and escapes queries.
+- `HttpResponseReader` reads generated JSON metadata or bounded bytes with cancellation and body deadlines.
+- `JsonHttpTransport` composes with a supplied HttpClient and owns its responses. The caller retains ownership of requests and HttpClient.
+- Provider authentication, DTOs, pagination, errors and retry policies belong to the client using the transport. Partial reads are not retried.
+- `ApiClientAbout` and `ApiReference` represent immutable local metadata.
+
+## Documentation
+
+[Local metadata and its contract](https://github.com/novama/pons-media/blob/main/docs/local-about.md).
+
+## Support and license
+
+Report issues in the [repository](https://github.com/novama/pons-media/issues). MIT license; see [LICENSE](https://github.com/novama/pons-media/blob/main/LICENSE).

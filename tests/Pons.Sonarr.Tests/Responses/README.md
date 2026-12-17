@@ -8,8 +8,8 @@ Source: https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/ope
 CatalogReads.json contains synthetic calendar, disk-space, custom-format, quality-definition and enriched
 quality-profile responses authored from the same pinned OpenAPI contract, checked on 2026-12-12. It includes
 64-bit byte counts, fractional and null size limits, dynamic specification values and negative format scores.
-These fixtures are not live recordings. Empty live calendars/formats/profile mappings do not establish
-populated payload compatibility. Tests make no network calls and send GET requests without bodies.
+These fixtures model populated responses independently of installed catalog contents and do not establish
+live-provider compatibility. Tests make no network calls and send GET requests without bodies.
 
 - `DiagnosticReads.json`: synthetic queue summary/detail and history-since responses derived from the
   release-pinned Sonarr OpenAPI and queue/history implementation linked in the API notes. Includes
