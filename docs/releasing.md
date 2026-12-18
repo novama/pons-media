@@ -9,10 +9,10 @@ proposed version locally without creating tags or publishing packages:
 
 ```shell
 dotnet restore --locked-mode
-dotnet build -c Release --no-restore -p:MinVerVersionOverride=1.2.0
-dotnet test -c Release --no-build --no-restore -p:MinVerVersionOverride=1.2.0
-dotnet pack -c Release --no-build --no-restore -p:MinVerVersionOverride=1.2.0 -o artifacts/release-1.2.0/packages
-bash .github/scripts/test-packages.sh artifacts/release-1.2.0/packages
+dotnet build -c Release --no-restore -p:MinVerVersionOverride=1.3.0
+dotnet test -c Release --no-build --no-restore -p:MinVerVersionOverride=1.3.0
+dotnet pack -c Release --no-build --no-restore -p:MinVerVersionOverride=1.3.0 -o artifacts/release-1.3.0/packages
+bash .github/scripts/test-packages.sh artifacts/release-1.3.0/packages
 ```
 
 Use a fresh output directory for each candidate. Inspect package and dependency versions, then validate
