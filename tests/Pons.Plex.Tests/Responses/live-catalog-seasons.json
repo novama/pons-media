@@ -1,0 +1,24 @@
+{
+  "MediaContainer": {
+    "offset": 0,
+    "size": 1,
+    "totalSize": 1,
+    "Metadata": [
+      {
+        "ratingKey": "100",
+        "type": "season",
+        "title": "Recorded season",
+        "parentIndex": 1,
+        "index": 1,
+        "parentRatingKey": "20",
+        "grandparentRatingKey": null,
+        "grandparentTitle": null,
+        "Guid": [
+          {
+            "id": "tmdb://11906"
+          }
+        ]
+      }
+    ]
+  }
+}

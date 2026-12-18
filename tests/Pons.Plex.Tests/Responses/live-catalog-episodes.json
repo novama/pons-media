@@ -1,0 +1,51 @@
+{
+  "MediaContainer": {
+    "offset": 0,
+    "size": 2,
+    "totalSize": 26,
+    "Metadata": [
+      {
+        "ratingKey": "100",
+        "type": "episode",
+        "title": "Recorded episode",
+        "parentIndex": 1,
+        "index": 1,
+        "parentRatingKey": "20",
+        "grandparentRatingKey": "10",
+        "grandparentTitle": "Recorded show",
+        "Guid": [
+          {
+            "id": "imdb://tt0771574"
+          },
+          {
+            "id": "tmdb://958190"
+          },
+          {
+            "id": "tvdb://77907"
+          }
+        ]
+      },
+      {
+        "ratingKey": "101",
+        "type": "episode",
+        "title": "Recorded episode",
+        "parentIndex": 1,
+        "index": 2,
+        "parentRatingKey": "20",
+        "grandparentRatingKey": "10",
+        "grandparentTitle": "Recorded show",
+        "Guid": [
+          {
+            "id": "imdb://tt0895656"
+          },
+          {
+            "id": "tmdb://958191"
+          },
+          {
+            "id": "tvdb://77909"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -55,6 +55,40 @@ public interface IPlexClient
     Task<PlexPage<PlexMetadata>> GetSectionItemsAsync(int sectionId, int start = 0, int size = 50,
         CancellationToken cancellationToken = default);
 
+    /// <summary>Lists a page of section items with optional external catalog ids and a video-type filter.</summary>
+    /// <param name="sectionId">The nonnegative library section id.</param>
+    /// <param name="query">The page and optional response filters.</param>
+    /// <param name="cancellationToken">Cancels the request and response reading.</param>
+    /// <returns>The page; empty for an unknown section.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    /// <exception cref="NotSupportedException">This implementation does not support filtered listings.</exception>
+    /// <remarks>Older custom implementations must implement this method to support it.</remarks>
+    Task<PlexPage<PlexMetadata>> QuerySectionItemsAsync(int sectionId, PlexSectionItemsQuery query,
+        CancellationToken cancellationToken = default) =>
+        Task.FromException<PlexPage<PlexMetadata>>(new NotSupportedException("This Plex client does not support filtered section listings."));
+
+    /// <summary>Lists a page of direct children: seasons of a show or episodes of a season.</summary>
+    /// <param name="ratingKey">The nonempty item key.</param>
+    /// <param name="query">The page and catalog-id options; null uses their defaults.</param>
+    /// <param name="cancellationToken">Cancels the request and response reading.</param>
+    /// <returns>The page; empty for an unknown item or an item without children.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    /// <exception cref="NotSupportedException">This implementation does not support child listings.</exception>
+    Task<PlexPage<PlexMetadata>> GetChildrenAsync(string ratingKey, PlexItemsQuery? query = null,
+        CancellationToken cancellationToken = default) =>
+        Task.FromException<PlexPage<PlexMetadata>>(new NotSupportedException("This Plex client does not support child listings."));
+
+    /// <summary>Lists a page of all leaves below an item, such as every episode of a show.</summary>
+    /// <param name="ratingKey">The nonempty item key.</param>
+    /// <param name="query">The page and catalog-id options; null uses their defaults.</param>
+    /// <param name="cancellationToken">Cancels the request and response reading.</param>
+    /// <returns>One page, not the complete enumeration; empty for an unknown item or no leaves.</returns>
+    /// <exception cref="PlexException">The server answered with an error.</exception>
+    /// <exception cref="NotSupportedException">This implementation does not support leaf listings.</exception>
+    Task<PlexPage<PlexMetadata>> GetAllLeavesAsync(string ratingKey, PlexItemsQuery? query = null,
+        CancellationToken cancellationToken = default) =>
+        Task.FromException<PlexPage<PlexMetadata>>(new NotSupportedException("This Plex client does not support leaf listings."));
+
     /// <summary>Gets an item with its details, external ids, people and files.</summary>
     /// <param name="ratingKey">The <see cref="PlexMetadata.RatingKey" />.</param>
     /// <param name="cancellationToken">Cancels the request.</param>

@@ -130,11 +130,46 @@ public sealed partial class PlexClient : IPlexClient
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
+        return await GetItemsPageAsync($"library/sections/{Number(sectionId)}/all", start, size, false, null,
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    private Task<PlexPage<PlexMetadata>> CoreQuerySectionItemsAsync(int sectionId, PlexSectionItemsQuery query,
+        CancellationToken cancellationToken)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(sectionId);
+        ArgumentNullException.ThrowIfNull(query);
+        if (query.Type is { } type && !Enum.IsDefined(type))
+        {
+            throw new ArgumentOutOfRangeException(nameof(query), "The metadata type must be Movie, Show, Season or Episode.");
+        }
+        return GetItemsPageAsync($"library/sections/{Number(sectionId)}/all", query.Start, query.Size,
+            query.IncludeGuids, query.Type, cancellationToken);
+    }
+
+    private Task<PlexPage<PlexMetadata>> CoreGetChildrenAsync(string ratingKey, PlexItemsQuery? query,
+        CancellationToken cancellationToken) => GetItemItemsAsync(ratingKey, "children", query, cancellationToken);
+
+    private Task<PlexPage<PlexMetadata>> CoreGetAllLeavesAsync(string ratingKey, PlexItemsQuery? query,
+        CancellationToken cancellationToken) => GetItemItemsAsync(ratingKey, "allLeaves", query, cancellationToken);
+
+    private Task<PlexPage<PlexMetadata>> GetItemItemsAsync(string ratingKey, string suffix, PlexItemsQuery? query,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(ratingKey);
+        query ??= new PlexItemsQuery();
+        return GetItemsPageAsync($"library/metadata/{Uri.EscapeDataString(ratingKey)}/{suffix}", query.Start,
+            query.Size, query.IncludeGuids, null, cancellationToken);
+    }
+
+    private async Task<PlexPage<PlexMetadata>> GetItemsPageAsync(string path, int start, int size,
+        bool includeGuids, PlexMetadataType? type, CancellationToken cancellationToken)
+    {
         ArgumentOutOfRangeException.ThrowIfNegative(start);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
         var container = (await SendAsync(HttpMethod.Get,
-                Path($"library/sections/{Number(sectionId)}/all", ("X-Plex-Container-Start", Number(start)),
-                    ("X-Plex-Container-Size", Number(size))),
+                Path(path, ("X-Plex-Container-Start", Number(start)), ("X-Plex-Container-Size", Number(size)),
+                    ("includeGuids", includeGuids ? "1" : null), ("type", Number((int?)type))),
                 PlexJsonContext.Default.PlexEnvelopePlexMetadataContainer, false, cancellationToken).ConfigureAwait(false))
             ?.MediaContainer;
         var items = container?.Metadata ?? [];

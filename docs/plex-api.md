@@ -1,21 +1,23 @@
 # Plex Media Server API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Plex` accesses library metadata and search on a Plex Media Server, with explicit operations for library scans and metadata refreshes.
+`Pons.Plex` accesses paged library metadata, external catalog ids, item children and episode leaves, with search and explicit library scans and metadata refreshes.
 
 | Item | Value |
 | --- | --- |
 | API | Plex Media Server API |
 | Documentation | API specification 1.2.5 (rolling) |
-| Last checked | 2026-12-10 |
+| Last checked | 2026-12-17 |
 | Capability groups | `status.read`, `library.read`, `catalog.read`, `library.scan`, `metadata.refresh` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
 The client exposes server identity/information, library sections, paged items, metadata and search, plus
-explicit section scans, scan cancellation and metadata refreshes. It does not cover the entire server API. See
-the [package README](../src/Pons.Plex/README.md) for public methods and examples.
+explicit section scans, scan cancellation and metadata refreshes. Catalog listings can request external ids
+and filter video kinds; child and leaf listings expose the show/season/episode hierarchy. It does not cover the entire server API. See
+the [client guide](clients/plex.md) for public methods and examples. The latest reference check is
+limited to the added listing routes and parameters; it is not a new review of every existing operation.
 
 ## Authentication
 
@@ -61,6 +63,32 @@ dispatch does not establish that the scan was rejected or undone; replacement pi
 | An item's `guid` is the Plex id (`plex://movie/5d77...`); the ids of other catalogs are in the `Guid` list as `imdb://tt0134273`, `tmdb://8224`, `tvdb://2249` | Observed |
 | A show has `leafCount` (episodes) and `childCount` (seasons) | Official; Observed |
 
+### Catalog ids and episode listings
+
+| Method | Endpoint | Parameters |
+| --- | --- | --- |
+| `GetSectionItemsAsync` | `GET /library/sections/{id}/all` | Existing `start`/`size` behavior, without additional filters |
+| `QuerySectionItemsAsync` | `GET /library/sections/{id}/all` | `PlexSectionItemsQuery`: `Start`, `Size`, `IncludeGuids`, optional `Type` |
+| `GetChildrenAsync` | `GET /library/metadata/{ratingKey}/children` | `PlexItemsQuery`: `Start`, `Size`, `IncludeGuids` |
+| `GetAllLeavesAsync` | `GET /library/metadata/{ratingKey}/allLeaves` | The same page options; every episode below a show, one page per call |
+
+`Type` uses `PlexMetadataType`: Movie=1, Show=2, Season=3 and Episode=4. In a show section,
+Episode requests episodes directly rather than show summaries (**Official; Observed**).
+`IncludeGuids=true` sends `includeGuids=1`; false omits it, preserving server defaults.
+The extra ids are mapped by the existing `Guids` and `ExternalId(catalog)` members (**Client; Observed**).
+The optional response flag is described by [Plexopedia](https://www.plexopedia.com/plex-media-server/api/library/tvshows/)
+(**Community**) and verified with section, child and leaf responses (**Observed**).
+
+Direct children are seasons of a show or episodes of a season; all leaves of a show are episodes.
+Episode `ParentIndex`, `Index` and `GrandparentTitle` describe season, episode and show, with the
+episode's own external ids in `Guid` (**Official; Observed**). Numeric catalog ids belong to the
+returned entity: a TMDB episode id is not the series id (**Client**).
+
+On the checked server, a section filter `guid=tmdb://<existing-id>` returns no items even though the
+same movie's `Guid` list contains that id. Filtering with its `plex://movie/...` id returns the movie;
+a nonexistent external-id control returns no items (**Observed**). External-id filtering is therefore
+not exposed. Build an index from paged listings instead. This observation is not a universal server guarantee.
+
 ### Search
 
 Endpoint: `GET /hubs/search`.
@@ -84,6 +112,15 @@ Endpoint: `GET /hubs/search`.
 
 Section-item requests use `X-Plex-Container-Start` and `X-Plex-Container-Size`; responses report `offset`,
 `size` and `totalSize`. Callers request subsequent pages explicitly (**Official; Client**).
+The new query records default to Start=0, Size=50 and IncludeGuids=false; section Type defaults to null.
+Child/leaf queries may be omitted or null to use defaults. Section queries are required. Negative section ids
+or starts, nonpositive sizes, undefined video types and empty item keys are rejected before HTTP dispatch.
+An empty page ends enumeration. The client preserves the response's total and offset, falling back to the
+requested start and returned count when pagination fields are absent (**Client**).
+
+Catalog ids are optional, including for unmatched items and metadata agents that do not provide them.
+An empty `Guids` list is not evidence that the item is absent from the library. Duplicate catalog ids can
+refer to multiple local items. Paging does not freeze a changing library (**Client**).
 
 ## Errors and limits
 
@@ -91,13 +128,17 @@ Section-item requests use `X-Plex-Container-Start` and `X-Plex-Container-Size`; 
 | --- | --- |
 | A refused token gets 401 | Official |
 
-Missing-resource handling depends on the operation: metadata reads can return null, section-item reads can
+Missing-resource handling depends on the operation: metadata reads can return null, section-item, child and leaf reads can
 return an empty page, and rejected scan/refresh operations throw `PlexException` (**Client**).
 
 ## Compatibility and limitations
 
 The API specification version is distinct from the server application version. Scan HTTP-method compatibility
 can vary between server releases; observed timing and search category counts are not guarantees.
+
+Existing custom implementations of `IPlexClient` remain compatible: the new members have default
+implementations that fail with `NotSupportedException`. Implement the members to support these operations;
+there is no silent per-item metadata fallback. The concrete client implements all three reads.
 
 ## Operation diagnostics
 
@@ -119,3 +160,7 @@ for tuning, opting out and the client/application behaviors that remain active.
 - [API specification](https://developer.plex.tv/pms/)
 - [X-Plex-Token authentication](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/)
 <!-- END GENERATED API REFERENCES -->
+
+### Community references
+
+- [Plexopedia: TV-show listing parameters](https://www.plexopedia.com/plex-media-server/api/library/tvshows/)
