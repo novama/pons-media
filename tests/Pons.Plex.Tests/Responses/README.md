@@ -24,3 +24,16 @@ Recorded from a real Plex Media Server 1.43.6 (API version 1.2.5) on Linux, with
 
 On that server, `POST`, `PUT` and `DELETE` on the refresh calls answered 200 with an empty body,
 and `GET /library/sections/{id}/refresh` was also accepted.
+
+## Catalog and hierarchy listings
+
+`catalog-movies.json`, `catalog-seasons.json` and `catalog-episodes.json` are authored contract fixtures.
+They exercise numeric type filters, page offsets, absent catalog ids and episode hierarchy without
+implying that synthetic identifiers were returned by a server.
+
+`live-catalog-movies.json`, `live-catalog-seasons.json` and `live-catalog-episodes.json` are sanitized
+responses from Plex Media Server 1.43.6 for section `all?includeGuids=1&type=1`, item `children` and
+item `allLeaves`, respectively, with explicit pagination. Only the first two metadata entries are kept.
+Titles and local rating/parent keys are replaced; media paths, server identifiers, account/watch state,
+artwork and unrelated fields are omitted. External catalog ids and season/episode numbers retain their
+wire representation. The retained `totalSize` describes the source page, not the trimmed fixture length.

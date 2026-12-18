@@ -1,0 +1,12 @@
+{
+  "MediaContainer": {
+    "offset": 10,
+    "size": 1,
+    "totalSize": 11,
+    "Metadata": [
+      { "ratingKey": "30", "type": "episode", "title": "Example Episode", "parentRatingKey": "20",
+        "grandparentRatingKey": "10", "grandparentTitle": "Example Show", "parentIndex": 2, "index": 3,
+        "Guid": [{ "id": "tmdb://200" }, { "id": "tvdb://300" }] }
+    ]
+  }
+}

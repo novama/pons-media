@@ -5,7 +5,8 @@ A small, resilient client for the [Plex Media Server API](https://developer.plex
 - the identity and setup of the server;
 - the library sections with their folders, and which section a path belongs to (`PlexLibrarySection.Contains`);
 - a scan of a whole section or of one folder of it, and its cancellation;
-- the items of a section page by page, an item with its external ids, people and files, and a metadata refresh;
+- section items page by page, optionally with external ids and video-type filtering;
+- seasons/episodes through item children and all leaves, plus item details and metadata refresh;
 - search across every section or one.
 
 How it works:
@@ -69,6 +70,96 @@ operating system running your application. Root library folders such as `/` and 
 Search results group items by kind. Besides movies, shows and episodes they can hold tags, such as actors and
 collections: such an item has `Type` `tag`, its name in `Title`, and in `Key` the path that lists the items that
 carry it.
+
+## Build a movie index by catalog id
+
+Use `QuerySectionItemsAsync` with `IncludeGuids=true` to obtain external ids in the same requests as
+the listing. The existing `GetSectionItemsAsync` retains its request shape. This helper assumes a movie
+section id obtained from `GetLibrarySectionsAsync`; it does not rely on localized titles or call metadata
+once per item. Keep a list per id because several Plex items may share one catalog identity.
+
+```csharp
+using Pons.Plex;
+
+static async Task<Dictionary<string, List<PlexMetadata>>> BuildMovieIndexAsync(
+    IPlexClient plex, int sectionId, CancellationToken cancellationToken)
+{
+    var index = new Dictionary<string, List<PlexMetadata>>(StringComparer.Ordinal);
+    var start = 0;
+    while (true)
+    {
+        var page = await plex.QuerySectionItemsAsync(sectionId, new PlexSectionItemsQuery
+        {
+            Start = start,
+            Size = 200,
+            IncludeGuids = true,
+            Type = PlexMetadataType.Movie,
+        }, cancellationToken);
+
+        foreach (var item in page.Items)
+        {
+            if (item.ExternalId("tmdb") is not { } id)
+            {
+                continue; // Keep unmatched items separately if they matter to the application.
+            }
+            if (!index.TryGetValue(id, out var matches))
+            {
+                matches = [];
+                index.Add(id, matches);
+            }
+            matches.Add(item);
+        }
+
+        if (page.Items.Count == 0)
+        {
+            break;
+        }
+        var next = checked(page.Offset + page.Items.Count);
+        if (next <= start)
+        {
+            throw new InvalidOperationException("Plex pagination did not advance.");
+        }
+        if (next >= page.TotalSize)
+        {
+            break;
+        }
+        start = next;
+    }
+    return index;
+}
+```
+
+An absent TMDB id does not prove the movie is missing. `ExternalId("imdb")` and `ExternalId("tvdb")`
+read other catalog ids when supplied. Changes during paging can affect the result; use an application
+refresh strategy when a consistent index matters. The library adds no cache.
+
+## List seasons and episodes
+
+The following assumes an `IPlexClient plex`, a show `ratingKey`, a show `sectionId` and a cancellation token:
+
+```csharp
+var query = new PlexItemsQuery { Start = 0, Size = 100, IncludeGuids = true };
+var seasons = await plex.GetChildrenAsync(ratingKey, query, cancellationToken);
+var episodes = await plex.GetAllLeavesAsync(ratingKey, query, cancellationToken);
+var sectionEpisodes = await plex.QuerySectionItemsAsync(sectionId, new PlexSectionItemsQuery
+{
+    Size = 100,
+    IncludeGuids = true,
+    Type = PlexMetadataType.Episode,
+}, cancellationToken);
+```
+
+Call `GetChildrenAsync` with a season key to get that season's episodes. Every result is one page;
+advance `Start` using the returned offset and item count as in the movie helper. `ParentIndex` is the
+season number, `Index` the episode number (including specials where provided) and `GrandparentTitle`
+the display name of the show. The episode's TMDB id is distinct from the show's TMDB id.
+
+Unknown sections/items return an empty page. External ids may be absent; title matching is not a
+replacement for a missing identifier. On the checked server the `guid` section filter matches Plex
+ids but not an existing external TMDB id, so it is not exposed as an external-id lookup.
+
+Custom `IPlexClient` implementations from 1.2.0 continue to work for their existing operations. They
+must implement the new members to support these listings; their defaults throw `NotSupportedException`.
 
 ## Resilience
 

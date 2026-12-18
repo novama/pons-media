@@ -20,8 +20,8 @@ public static class PlexClientInfo
         ApiBasePath = null,
         DocumentationVersion = "API specification 1.2.5 (rolling)",
         PinnedProviderRelease = null,
-        LastReferenceReview = new DateOnly(2026, 12, 10),
-        CoverageSummary = "Pons.Plex accesses library metadata and search on a Plex Media Server, with explicit operations for library scans and metadata refreshes.",
+        LastReferenceReview = new DateOnly(2026, 12, 17),
+        CoverageSummary = "Pons.Plex accesses paged library metadata, external catalog ids, item children and episode leaves, with search and explicit library scans and metadata refreshes.",
         Capabilities =
         [
             "status.read",

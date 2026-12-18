@@ -64,7 +64,7 @@ foreach (var useStandardResilience in new[] { true, false })
     services.AddHttpClient(TmdbClient.HttpClientName)
         .ConfigurePrimaryHttpMessageHandler(() => new TmdbHandler());
     services.AddHttpClient(PlexClient.HttpClientName)
-        .ConfigurePrimaryHttpMessageHandler(() => new JsonHandler("""{"MediaContainer":{}}"""));
+        .ConfigurePrimaryHttpMessageHandler(() => new PlexCatalogHandler());
     services.AddHttpClient(OpenSubtitlesClient.HttpClientName)
         .ConfigurePrimaryHttpMessageHandler(() => new OpenSubtitlesHandler());
     services.AddRadarr(o => { o.BaseAddress = new Uri("https://radarr.test/proxy"); o.ApiKey = "test"; }, registration => registration.UseStandardResilience = useStandardResilience);
@@ -136,7 +136,19 @@ foreach (var useStandardResilience in new[] { true, false })
         throw new InvalidOperationException("The packed TMDB change response lost its polymorphic value.");
     }
 
-    await provider.GetRequiredService<IPlexClient>().GetIdentityAsync(deadline.Token);
+    var plex = provider.GetRequiredService<IPlexClient>();
+    await plex.GetIdentityAsync(deadline.Token);
+    var plexPages = new[]
+    {
+        await plex.QuerySectionItemsAsync(1, new() { IncludeGuids = true, Type = PlexMetadataType.Episode }, deadline.Token),
+        await plex.GetChildrenAsync("10", new() { IncludeGuids = true }, deadline.Token),
+        await plex.GetAllLeavesAsync("10", new() { IncludeGuids = true }, deadline.Token),
+    };
+    if (plexPages.Any(page => page.TotalSize != 1 || page.Items.Single().ExternalId("tmdb") != "42" ||
+        page.Items[0].ParentIndex != 2 || page.Items[0].Index != 3))
+    {
+        throw new InvalidOperationException("Packed Plex listings lost external ids or episode numbering.");
+    }
     if ((await provider.GetRequiredService<IOpenSubtitlesClient>().GetLanguagesAsync(deadline.Token)).Count != 0)
     {
         throw new InvalidOperationException("The packed OpenSubtitles client returned unexpected languages.");
@@ -362,6 +374,31 @@ sealed class OperationLogCapture : ILoggerProvider
             }
             capture.Providers.TryAdd("Pons." + fields["Provider"], 0);
         }
+    }
+}
+
+sealed class PlexCatalogHandler : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        if (request.Method != HttpMethod.Get)
+        {
+            throw new InvalidOperationException("Packed Plex catalog reads must use GET.");
+        }
+        var target = request.RequestUri!.PathAndQuery;
+        var json = target switch
+        {
+            "/identity" => """{"MediaContainer":{}}""",
+            "/library/sections/1/all?X-Plex-Container-Start=0&X-Plex-Container-Size=50&includeGuids=1&type=4" or
+            "/library/metadata/10/children?X-Plex-Container-Start=0&X-Plex-Container-Size=50&includeGuids=1" or
+            "/library/metadata/10/allLeaves?X-Plex-Container-Start=0&X-Plex-Container-Size=50&includeGuids=1" =>
+                """{"MediaContainer":{"offset":0,"totalSize":1,"Metadata":[{"ratingKey":"20","type":"episode","parentIndex":2,"index":3,"Guid":[{"id":"tmdb://42"}]}]}}""",
+            _ => throw new InvalidOperationException("Unexpected packed Plex catalog request."),
+        };
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(json, Encoding.UTF8, "application/json"),
+        });
     }
 }
 

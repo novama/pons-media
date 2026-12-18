@@ -1,0 +1,51 @@
+{
+  "MediaContainer": {
+    "offset": 0,
+    "size": 2,
+    "totalSize": 1154,
+    "Metadata": [
+      {
+        "ratingKey": "100",
+        "type": "movie",
+        "title": "Recorded movie",
+        "parentIndex": null,
+        "index": null,
+        "parentRatingKey": null,
+        "grandparentRatingKey": null,
+        "grandparentTitle": null,
+        "Guid": [
+          {
+            "id": "imdb://tt0134273"
+          },
+          {
+            "id": "tmdb://8224"
+          },
+          {
+            "id": "tvdb://2249"
+          }
+        ]
+      },
+      {
+        "ratingKey": "101",
+        "type": "movie",
+        "title": "Recorded movie",
+        "parentIndex": null,
+        "index": null,
+        "parentRatingKey": null,
+        "grandparentRatingKey": null,
+        "grandparentTitle": null,
+        "Guid": [
+          {
+            "id": "imdb://tt0085121"
+          },
+          {
+            "id": "tmdb://18587"
+          },
+          {
+            "id": "tvdb://13112"
+          }
+        ]
+      }
+    ]
+  }
+}

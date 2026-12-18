@@ -42,6 +42,27 @@ public sealed partial class PlexClient
             static args => args.Client.CoreGetSectionItemsAsync(args.sectionId, args.start, args.size, args.cancellationToken), cancellationToken);
 
     /// <inheritdoc />
+    public Task<PlexPage<PlexMetadata>> QuerySectionItemsAsync(int sectionId, PlexSectionItemsQuery query,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(QuerySectionItemsAsync),
+            (Client: this, sectionId, query, cancellationToken),
+            static args => args.Client.CoreQuerySectionItemsAsync(args.sectionId, args.query, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task<PlexPage<PlexMetadata>> GetChildrenAsync(string ratingKey, PlexItemsQuery? query = null,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(GetChildrenAsync),
+            (Client: this, ratingKey, query, cancellationToken),
+            static args => args.Client.CoreGetChildrenAsync(args.ratingKey, args.query, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task<PlexPage<PlexMetadata>> GetAllLeavesAsync(string ratingKey, PlexItemsQuery? query = null,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(GetAllLeavesAsync),
+            (Client: this, ratingKey, query, cancellationToken),
+            static args => args.Client.CoreGetAllLeavesAsync(args.ratingKey, args.query, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
     public Task<PlexMetadata?> GetMetadataAsync(string ratingKey,
         CancellationToken cancellationToken = default) =>
         _diagnostics.RunAsync(nameof(GetMetadataAsync),
