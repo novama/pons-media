@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageValidationBaselineVersion>1.2.0</PackageValidationBaselineVersion>
     <Description>Small HTTP building blocks for Pons API clients: validated addresses and deadlines, source-generated JSON reads, bounded downloads and a composable JSON transport.</Description>
     <PackageTags>http;api;client;json;pons</PackageTags>
   </PropertyGroup>

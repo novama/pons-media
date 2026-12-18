@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <PackageValidationBaselineVersion>1.2.0</PackageValidationBaselineVersion>
     <Description>Client for the OpenSubtitles.com REST API: subtitle and feature search, discovery, download conversion, quotas, formats, filename parsing and explicit AI translation, transcription and language detection. Includes VIP sessions, request pacing and the standard resilience pipeline.</Description>
     <PackageTags>opensubtitles;subtitles;srt;moviehash;translation;transcription;api;client;httpclient;resilience</PackageTags>
   </PropertyGroup>

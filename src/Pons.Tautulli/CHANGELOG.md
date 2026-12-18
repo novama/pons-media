@@ -6,8 +6,12 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-17
+
 ### Changed
 
+- Restore package compatibility validation against the published 1.2.0 release.
+- Update the Pons.Http dependency to the coordinated 1.3.0 release.
 - Streamline the package README around setup and essential usage, with focused documentation links.
 
 ## [1.2.0] - 2026-12-14

@@ -6,16 +6,18 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-17
+
 ### Added
 
 - Add `QuerySectionItemsAsync` with `PlexSectionItemsQuery` for opt-in external ids and movie/show/season/episode filters.
 - Add paged `GetChildrenAsync` and `GetAllLeavesAsync` with `PlexItemsQuery`, including optional external ids.
 - Preserve existing custom `IPlexClient` implementations through explicit not-supported default implementations for the new methods. Implement them to use the new listings; existing section-listing behavior is unchanged.
 
-These additions target the next coordinated minor release, 1.3.0. No package or tag is published by this change.
-
 ### Changed
 
+- Restore package compatibility validation against the published 1.2.0 release.
+- Update the Pons.Http dependency to the coordinated 1.3.0 release.
 - Streamline the package README around setup and essential usage, with focused documentation links.
 
 ## [1.2.0] - 2026-12-14
