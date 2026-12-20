@@ -7,6 +7,61 @@ namespace Pons.Radarr.Tests;
 
 public sealed class DiagnosticsTests : ClientDiagnosticsContract
 {
+    [Theory]
+    [InlineData("read", false)]
+    [InlineData("read", true)]
+    [InlineData("failed", false)]
+    [InlineData("failed", true)]
+    [InlineData("search", false)]
+    [InlineData("search", true)]
+    public async Task RecoveryOperations_RecordOnlySafeFields(string operation, bool rejected)
+    {
+        using var root = new Activity("test-root").Start();
+        var stopped = new ConcurrentQueue<Activity>();
+        using var listener = Listen(root, stopped);
+        ActivitySource.AddActivityListener(listener);
+        using var logs = new Capture("Pons.Radarr");
+        var body = operation switch
+        {
+            "read" => "[{\"id\":1987654321,\"title\":\"" + PrivateValue + "\"}]",
+            "failed" => "{}",
+            "search" => "{\"id\":1987654321,\"name\":\"MoviesSearch\",\"message\":\"" + PrivateValue + "\"}",
+            _ => "{\"id\":1987654321,\"name\":\"SeasonSearch\",\"message\":\"" + PrivateValue + "\"}",
+        };
+        using var handler = new Handler(_ => rejected ? Reply(PrivateValue, System.Net.HttpStatusCode.Conflict) : Reply(body));
+        using var services = Build(handler, logs);
+        var client = services.GetRequiredService<IRadarrClient>();
+        var name = operation switch
+        {
+            "read" => nameof(IRadarrClient.GetMoviesByTmdbIdAsync),
+            "failed" => nameof(IRadarrClient.MarkHistoryItemFailedAsync),
+            "search" => nameof(IRadarrClient.SearchMoviesAsync),
+            _ => throw new ArgumentException("Unknown test operation.", nameof(operation)),
+        };
+        Func<Task> invoke = () => operation switch
+        {
+            "read" => client.GetMoviesByTmdbIdAsync(1987654321, Token),
+            "failed" => client.MarkHistoryItemFailedAsync(1987654321, Token),
+            "search" => client.SearchMoviesAsync([1987654321], Token),
+            _ => throw new ArgumentException("Unknown test operation.", nameof(operation)),
+        };
+
+        if (rejected)
+        {
+            await Should.ThrowAsync<RadarrException>(invoke);
+        }
+        else
+        {
+            await invoke();
+        }
+
+        handler.Calls.ShouldBe(1);
+        AssertLog(logs, name, rejected ? "HttpFailure" : "Success");
+        AssertSpan(stopped, root, name, rejected ? "HttpFailure" : "Success");
+        logs.Entries.Single().Text.ShouldNotContain("1987654321");
+        Activity.Current.ShouldBeSameAs(root);
+    }
+
     [Fact]
     public async Task SuccessfulHttpWithUnconfirmedMonitoring_IsNotLoggedAsSuccess()
     {

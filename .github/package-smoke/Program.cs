@@ -291,6 +291,16 @@ foreach (var useStandardResilience in new[] { true, false })
     var sonarrMonitoring = await sonarr.SetEpisodesMonitoredAsync([7, 8], false, deadline.Token);
     var radarrScan = await radarr.RescanMovieAsync(7, deadline.Token);
     var sonarrScan = await sonarr.RescanSeriesAsync(7, deadline.Token);
+    if ((await radarr.GetMoviesByTmdbIdAsync(42, deadline.Token)).Single().Id != 7 ||
+        (await sonarr.GetSeriesByTvdbIdAsync(42, deadline.Token)).Single().Id != 7 ||
+        (await radarr.SearchMoviesAsync([7, 8], deadline.Token)).Name != "MoviesSearch" ||
+        (await sonarr.SearchEpisodesAsync([7, 8], deadline.Token)).Name != "EpisodeSearch" ||
+        (await sonarr.SearchSeasonAsync(7, 0, deadline.Token)).Name != "SeasonSearch")
+    {
+        throw new InvalidOperationException("Packed recovery operations lost filters or command identities.");
+    }
+    await radarr.MarkHistoryItemFailedAsync(12, deadline.Token);
+    await sonarr.MarkHistoryItemFailedAsync(12, deadline.Token);
     if (radarrMonitoring.MonitoredState != false || !radarrMonitoring.HasMonitoredValue ||
         sonarrMonitoring.Any(e => e.MonitoredState != false) ||
         (await radarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
@@ -432,6 +442,15 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
     {
         var path = request.RequestUri!.AbsolutePath;
         var batchMovieSelection = false;
+        string? submittedCommand = null;
+        if (request.Method == HttpMethod.Post && path == "/proxy/api/v3/history/failed/12")
+        {
+            if (request.Content is not null)
+            {
+                throw new InvalidOperationException("Failure marking must be body-free.");
+            }
+            return new HttpResponseMessage(HttpStatusCode.NoContent);
+        }
         if (request.Method == HttpMethod.Delete)
         {
             if (path != "/proxy/api/v3/command/13" || request.Content is not null)
@@ -444,16 +463,30 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
         {
             using var payload = System.Text.Json.JsonDocument.Parse(await request.Content!.ReadAsStringAsync(cancellationToken));
             var root = payload.RootElement;
-            if (root.EnumerateObject().Count() != 2)
+            var isSeasonSearch = path == "/proxy/api/v3/command" &&
+                root.TryGetProperty("name", out var name) && name.GetString() == "SeasonSearch";
+            if (root.EnumerateObject().Count() != (isSeasonSearch ? 3 : 2))
             {
                 throw new InvalidOperationException("Packed handoff writes must use narrow payloads.");
             }
             if (request.Method == HttpMethod.Post && path == "/proxy/api/v3/command")
             {
-                if (root.GetProperty("name").GetString() != (sonarr ? "RescanSeries" : "RescanMovie") ||
-                    root.GetProperty(sonarr ? "seriesId" : "movieId").GetInt32() != 7)
+                submittedCommand = root.GetProperty("name").GetString();
+                var valid = submittedCommand switch
                 {
-                    throw new InvalidOperationException("Unexpected rescan payload.");
+                    "MoviesSearch" when !sonarr => root.GetProperty("movieIds").EnumerateArray()
+                        .Select(id => id.GetInt32()).SequenceEqual([7, 8]),
+                    "EpisodeSearch" when sonarr => root.GetProperty("episodeIds").EnumerateArray()
+                        .Select(id => id.GetInt32()).SequenceEqual([7, 8]),
+                    "SeasonSearch" when sonarr => root.GetProperty("seriesId").GetInt32() == 7 &&
+                        root.GetProperty("seasonNumber").GetInt32() == 0,
+                    "RescanMovie" when !sonarr => root.GetProperty("movieId").GetInt32() == 7,
+                    "RescanSeries" when sonarr => root.GetProperty("seriesId").GetInt32() == 7,
+                    _ => false,
+                };
+                if (!valid)
+                {
+                    throw new InvalidOperationException("Unexpected command payload.");
                 }
             }
             else if (request.Method == HttpMethod.Put && path == (sonarr ? "/proxy/api/v3/episode/monitor" : "/proxy/api/v3/movie/editor"))
@@ -486,7 +519,10 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
             "/proxy/api/v3/movie/7" => """{"id":7,"monitored":true}""",
             "/proxy/api/v3/movie/editor" => batchMovieSelection ? """[{"id":7,"monitored":false},{"id":8,"monitored":false}]""" : """[{"id":7,"monitored":false}]""",
             "/proxy/api/v3/episode/monitor" => """[{"id":7,"monitored":false},{"id":8,"monitored":false}]""",
-            "/proxy/api/v3/command" when request.Method == HttpMethod.Post => sonarr ? """{"id":12,"name":"RescanSeries","status":"queued"}""" : """{"id":12,"name":"RescanMovie","status":"queued"}""",
+            "/proxy/api/v3/movie" when !sonarr && request.RequestUri.Query == "?tmdbId=42" => """[{"id":7}]""",
+            "/proxy/api/v3/series" when sonarr && request.RequestUri.Query == "?tvdbId=42" => """[{"id":7}]""",
+            "/proxy/api/v3/command" when request.Method == HttpMethod.Post =>
+                "{\"id\":12,\"name\":\"" + submittedCommand + "\",\"status\":\"queued\"}",
             "/proxy/api/v3/command" => """[{"id":12,"status":"started"}]""",
             "/proxy/api/v3/command/12" => """{"id":12,"status":"completed","result":"successful"}""",
             "/proxy/api/v3/queue/status" => """{"totalCount":2}""",

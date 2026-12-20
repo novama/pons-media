@@ -211,6 +211,60 @@ var updated = await client.SetMoviesMonitoredAsync([7, 8], false, cancellationTo
 
 
 
+## Catalog identity and explicit search submissions
+
+`GetMoviesByTmdbIdAsync(tmdbId)` queries only the installed library and returns an empty list if absent.
+It avoids downloading the whole library to match one external identifier.
+
+The following example submits a search only after the application has deliberately selected the
+installed movies. It does not mark history as failed or poll automatically.
+
+```csharp
+var movies = await client.GetMoviesByTmdbIdAsync(tmdbId, cancellationToken);
+if (movies.Count > 0)
+{
+    var accepted = await client.SearchMoviesAsync(
+        movies.Select(movie => movie.Id).ToArray(), cancellationToken);
+    var state = await client.GetCommandAsync(accepted.Id!.Value, cancellationToken);
+}
+```
+
+Search ID lists must be nonempty, distinct and positive; Pons copies the selection before I/O.
+A command response confirms acceptance only. Read command status separately and inspect its result;
+completion does not guarantee a grab, download or replacement.
+
+## Selecting history before marking a download failed
+
+Use the existing paged history API rather than title matching or a whole-library read:
+
+```csharp
+var history = await client.GetHistoryAsync(new RadarrHistoryQuery
+{
+    MovieIds = [movieId],
+    EventTypes = [1, 3], // Grabbed and downloadFolderImported in the pinned API.
+    PageSize = 100,
+}, cancellationToken);
+```
+
+Continue through the filtered history when needed. Match the relevant import to a grabbed record using
+its nonempty DownloadId, together with the expected media identity. If correlation is missing or
+ambiguous, stop and let the application decide; do not fall back to the most recent unrelated grab.
+
+After the application has selected the appropriate history record, it can explicitly call
+`MarkHistoryItemFailedAsync(historyId, cancellationToken)`. This sends a body-free POST and accepts
+an empty successful response or the provider's empty JSON object. Error statuses throw RadarrException.
+
+Marking a download failed can blocklist its release and trigger server-managed recovery.
+Do not unconditionally follow it with another search: the server may already have started one.
+These methods are separate primitives, not a transactional `DownloadAgain` workflow. Pons performs
+no local file deletion; server settings and concurrent actions still govern provider-side effects.
+
+The default pipeline does not retry these writes. Applications replacing resilience or wrapping calls
+with retries must preserve that rule. Cancellation, timeouts or network failures after dispatch can
+leave the outcome uncertain; they do not prove rejection or roll back an accepted action. Reconcile
+available server state before deciding whether to repeat a call. Custom implementations of the client
+interface receive NotSupportedException for these new methods until they implement them.
+
 ## Related documentation
 
 - [API contract and coverage](../radarr-api.md)

@@ -8,11 +8,13 @@ public sealed class HandoffResponseBodyTests
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Theory]
-    [InlineData(false)]
-    public async Task ResponseBody_Stalls_IsTimedOut(bool errorResponse)
+    [InlineData("rescan")]
+    [InlineData("search")]
+    [InlineData("season")]
+    public async Task ResponseBody_Stalls_IsTimedOut(string operation)
     {
         using var stream = new BlockingStream();
-        using var handler = new BodyHandler(stream, errorResponse);
+        using var handler = new BodyHandler(stream, false);
         using var http = new HttpClient(handler);
         var options = new SonarrOptions
         {
@@ -24,14 +26,17 @@ public sealed class HandoffResponseBodyTests
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(Token);
         deadline.CancelAfter(TimeSpan.FromSeconds(5));
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.RescanSeriesAsync(7, deadline.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Submit(client, operation, deadline.Token));
 
         deadline.IsCancellationRequested.ShouldBeFalse();
         stream.Disposed.ShouldBeTrue();
     }
 
-    [Fact]
-    public async Task ResponseBody_CallerCancels_ReadIsCanceled()
+    [Theory]
+    [InlineData("rescan")]
+    [InlineData("search")]
+    [InlineData("season")]
+    public async Task ResponseBody_CallerCancels_ReadIsCanceled(string operation)
     {
         using var stream = new BlockingStream();
         using var handler = new BodyHandler(stream, false);
@@ -44,14 +49,22 @@ public sealed class HandoffResponseBodyTests
         };
         var client = new SonarrClient(http, Options.Create(options));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(Token);
-        var operation = client.RescanSeriesAsync(7, deadline.Token);
+        var pending = Submit(client, operation, deadline.Token);
         await stream.ReadStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), Token);
 
         await deadline.CancelAsync();
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => pending);
         stream.Disposed.ShouldBeTrue();
     }
+
+    private static Task Submit(SonarrClient client, string operation, CancellationToken token) => operation switch
+    {
+        "rescan" => client.RescanSeriesAsync(7, token),
+        "search" => client.SearchEpisodesAsync([7], token),
+        "season" => client.SearchSeasonAsync(7, 0, token),
+        _ => throw new ArgumentException("Unknown test operation.", nameof(operation)),
+    };
 
     private sealed class BodyHandler(Stream stream, bool error) : HttpMessageHandler
     {

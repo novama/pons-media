@@ -4,7 +4,7 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
 ![Platforms Windows | Linux | macOS](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4)
 
-Radarr API v3 client for movies, files, quality rules, queues/history and explicit monitoring and rescan operations.
+Radarr API v3 client for movies, files, quality rules and download activity, with explicit monitoring, rescans and download recovery operations.
 
 ## Requirements
 
@@ -48,7 +48,8 @@ static string Required(string name) =>
 
 Supply secrets through your application configuration or environment, not source control. Connection settings are validated on resolution and at host startup. The response-body deadline defaults to 30 seconds.
 
-- Catalog reads do not start searches or downloads. Monitoring changes, rescans and queued-command cancellation are explicit operations.
+- Catalog reads do not start searches or downloads. Monitoring changes, rescans, history failure marking, search submissions and queued-command cancellation are explicit operations.
+- Marking history as failed can trigger server-managed recovery; command acceptance does not guarantee a replacement download.
 - Command submission acknowledges acceptance; applications read command status to determine completion. API failures use `RadarrException`.
 - Standard resilience is enabled by default and can be disabled through registration options. Writes are not automatically retried.
 - Debug operation logging and lightweight tracing are optional; the application controls collection and export.

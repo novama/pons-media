@@ -1,7 +1,7 @@
 # Sonarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Sonarr` reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring changes and rescan submissions.
+`Pons.Sonarr` reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring, rescans, episode/season search submissions and history failure marking.
 
 | Item | Value |
 | --- | --- |
@@ -10,12 +10,12 @@
 | Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Sonarr v4.0.20.3014 |
 | Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `commands.read`, `commands.cancel` |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `commands.read`, `commands.cancel` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
-The client exposes explicit monitoring/rescan operations and GET reads for series, catalog lookup, episodes and files, server status/health, profiles,
+The client exposes explicit monitoring, rescans, searches and history failure marking, with GET reads for series, catalog lookup, episodes and files, server status/health, profiles,
 folders, tags, queue/history, missing/cutoff lists, calendars, disk capacity, custom formats and quality definitions. Catalog lookup does not add or monitor media. See the
 [package README](../src/Pons.Sonarr/README.md) for method names and examples.
 
@@ -75,6 +75,52 @@ a file/resource can change between reads and writes. Caller-owned file-version c
 RescanSeriesAsync returns an accepted command identity, not completion. The client submits no search
 or monitoring command as part of a rescan, performs no automatic polling and acquires no per-file lease.
 Provider configuration and concurrent work still govern what the server does during a scan.
+
+### Catalog identity and explicit download recovery
+
+| Endpoint | Client method | Behavior |
+| --- | --- | --- |
+| `GET /series?tvdbId=...` | GetSeriesByTvdbIdAsync | Installed-library entries matching one positive catalog ID; an empty array means no match |
+| `POST /history/failed/{id}` | MarkHistoryItemFailedAsync | Body-free failure marking of the caller-selected history record |
+| `POST /command` | SearchEpisodesAsync | Submit EpisodeSearch for a nonempty selection of distinct positive episode IDs |
+| `POST /command` | SearchSeasonAsync | Submit SeasonSearch for a positive series ID and nonnegative season number; zero selects specials |
+
+The routes and command shapes are Source contracts from the pinned controllers and command types.
+GetSeriesByTvdbIdAsync filters the installed library, not the remote lookup catalog.
+The series endpoint uses TVDB IDs; `LookupSeriesAsync("tmdb:...")` addresses catalog lookup instead.
+
+Failure marking accepts a successful HTTP status without deserializing a result: the pinned controller
+returns an empty object, and an empty response is also accepted by the client. HTTP errors, including
+404 or 409 when returned, remain SonarrException failures with their status; they are not missing-resource
+successes. An unknown ID is not guaranteed to produce a particular status on every server.
+
+Marking history as failed publishes a server-side failed-download event. It can blocklist a release
+and initiate recovery according to provider settings.
+Sonarr gathers grabbed history by DownloadId, so a season pack or other shared download can affect multiple episodes.
+Pons submits no additional search, delete, monitoring or file operation as part of failure marking.
+Server-side actions and concurrent activity remain outside that guarantee. Removing a blocklist entry
+is not an undo.
+
+Use existing SonarrHistoryQuery filters to inspect imports and grabs: SeriesIds and EpisodeId,
+EventTypes (grabbed = 1, downloadFolderImported = 3) and DownloadId. Page through the selected history
+and correlate an import with its grabbed record by a nonempty DownloadId. Do not silently substitute
+the latest unrelated grab when history is missing or ambiguous. EventType response strings remain open-ended.
+
+Search responses must contain a positive command ID and the expected name (case-insensitive).
+Missing, malformed or mismatched acknowledgments throw SonarrException with an unconfirmed outcome.
+Unknown command states are preserved. Acceptance is not completion, a grab or a replacement download:
+profiles, existing files, blocklists and indexer availability can prevent a replacement.
+
+These POST requests are not replayed by the default resilience pipeline. Custom retry/hedging policies
+and outer workflows must preserve that safety. Network failures remain HttpRequestException;
+caller cancellation and body deadlines remain OperationCanceledException. A failure after dispatch
+does not establish that the server rejected the mutation; inspect state before considering repetition.
+The methods never automatically poll or combine failure marking with a search. Logging and tracing
+contain only the existing safe operation fields, with no IDs, titles or provider response bodies.
+
+The new interface members have default implementations that fail with NotSupportedException.
+Custom implementations remain compatible and must implement each capability they intend to support.
+Offline contract fixtures do not establish live mutation compatibility.
 
 ### Queued-command cancellation
 
@@ -276,6 +322,13 @@ for tuning, opting out and the client/application behaviors that remain active.
 <!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
+
+- [Failure-marking controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/History/HistoryController.cs)
+- [Failed-download effects](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Download/FailedDownloadService.cs)
+- [Search command](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/IndexerSearch/EpisodeSearchCommand.cs)
+- [Season search command](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/IndexerSearch/SeasonSearchCommand.cs)
+- [Installed-series selection](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Series/SeriesController.cs)
+- [Catalog lookup identifiers](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/MetadataSource/SkyHook/SkyHookProxy.cs)
 
 - [Cutoff controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/CutoffController.cs)
 - [Missing controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Wanted/MissingController.cs)

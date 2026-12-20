@@ -1,1 +1,7 @@
 #nullable enable
+Pons.Radarr.IRadarrClient.GetMoviesByTmdbIdAsync(int tmdbId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.IRadarrClient.MarkHistoryItemFailedAsync(int historyId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Radarr.IRadarrClient.SearchMoviesAsync(System.Collections.Generic.IReadOnlyList<int>! movieIds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand!>!
+Pons.Radarr.RadarrClient.GetMoviesByTmdbIdAsync(int tmdbId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrMovie!>!>!
+Pons.Radarr.RadarrClient.MarkHistoryItemFailedAsync(int historyId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Radarr.RadarrClient.SearchMoviesAsync(System.Collections.Generic.IReadOnlyList<int>! movieIds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Radarr.RadarrCommand!>!
