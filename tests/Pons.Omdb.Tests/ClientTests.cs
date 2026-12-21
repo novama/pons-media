@@ -152,24 +152,30 @@ public sealed class ClientTests
     }
 
     [Theory]
-    [InlineData("Invalid API key!", "AuthenticationFailed")]
-    [InlineData("No API key provided.", "AuthenticationFailed")]
-    [InlineData("Request limit reached!", "QuotaExceeded")]
-    [InlineData("Too many results.", "SearchTooBroad")]
-    [InlineData("private-search-and-key", "ProviderError")]
-    public async Task ProviderRejections_PreserveSafeCodeWithoutExposingProviderText(string message, string code)
+    [InlineData(HttpStatusCode.OK, "Invalid API key!", "AuthenticationFailed")]
+    [InlineData(HttpStatusCode.OK, "No API key provided.", "AuthenticationFailed")]
+    [InlineData(HttpStatusCode.OK, "Request limit reached!", "QuotaExceeded")]
+    [InlineData(HttpStatusCode.OK, "Too many results.", "SearchTooBroad")]
+    [InlineData(HttpStatusCode.OK, "private-search-and-key", "ProviderError")]
+    [InlineData(HttpStatusCode.Unauthorized, "Invalid API key!", "AuthenticationFailed")]
+    [InlineData(HttpStatusCode.Unauthorized, "Request limit reached!", "QuotaExceeded")]
+    [InlineData(HttpStatusCode.Forbidden, "No API key provided.", "AuthenticationFailed")]
+    [InlineData(HttpStatusCode.TooManyRequests, "Daily request limit reached!", "QuotaExceeded")]
+    public async Task ProviderRejections_PreserveSafeCodeWithoutExposingProviderText(
+        HttpStatusCode status, string message, string code)
     {
         foreach (var operation in new[] { "search", "id", "title" })
         {
-            using var handler = new RecordedHandler("{\"Response\":\"False\",\"Error\":\"" + message + "\"}");
+            using var handler = new RecordedHandler("{\"Response\":\"False\",\"Error\":\"" + message + "\"}", status);
             using var http = new HttpClient(handler);
 
             var error = await Should.ThrowAsync<OmdbException>(() => Invoke(Create(http), operation, Token));
 
             error.ErrorCode.ShouldBe(code);
-            error.StatusCode.ShouldBe(HttpStatusCode.OK);
+            error.StatusCode.ShouldBe(status);
             error.Message.ShouldNotContain(message);
             error.InnerException.ShouldBeNull();
+            handler.Disposed.ShouldBeTrue();
         }
     }
 
@@ -189,6 +195,31 @@ public sealed class ClientTests
 
         error.StatusCode.ShouldBe(status);
         error.ErrorCode.ShouldBeNull();
+        error.Message.ShouldNotContain("private-body");
+        handler.Disposed.ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("<html>private-body</html>")]
+    [InlineData("""{"Response":"False","Error":"private-body"}""")]
+    [InlineData("""{"Response":"True","Error":"Invalid API key!"}""")]
+    [InlineData("""{"Response":"False","Error":"Movie not found!"}""")]
+    [InlineData("oversized")]
+    public async Task UnclassifiedUnauthorized_PreservesStatusWithoutExposingBody(string body)
+    {
+        if (body == "oversized")
+        {
+            body = """{"Response":"False","Error":"Invalid API key!"}""" + new string(' ', 4096);
+        }
+        using var handler = new RecordedHandler(body, HttpStatusCode.Unauthorized);
+        using var http = new HttpClient(handler);
+
+        var error = await Should.ThrowAsync<OmdbException>(() => Invoke(Create(http), "id", Token));
+
+        error.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+        error.ErrorCode.ShouldBeNull();
+        error.InnerException.ShouldBeNull();
         error.Message.ShouldNotContain("private-body");
         handler.Disposed.ShouldBeTrue();
     }
@@ -237,9 +268,11 @@ public sealed class ClientTests
     }
 
     [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task Resilience_IsOptional_AndProviderErrorsAreNeverRetried(bool enabled)
+    [InlineData(true, HttpStatusCode.OK)]
+    [InlineData(false, HttpStatusCode.OK)]
+    [InlineData(true, HttpStatusCode.Unauthorized)]
+    public async Task Resilience_IsOptional_AndQuotaRejectionsOn200Or401AreNotRetried(
+        bool enabled, HttpStatusCode quotaStatus)
     {
         using var handler = new RecordedHandler("private", HttpStatusCode.ServiceUnavailable) { SucceedAfterFirst = true };
         using var services = Build(handler, enabled);
@@ -256,11 +289,13 @@ public sealed class ClientTests
         }
         handler.Calls.ShouldBe(enabled ? 2 : 1);
 
-        using var quotaHandler = new RecordedHandler("""{"Response":"False","Error":"Request limit reached!"}""");
+        using var quotaHandler = new RecordedHandler(
+            """{"Response":"False","Error":"Request limit reached!"}""", quotaStatus);
         using var quotaServices = Build(quotaHandler, enabled);
         var error = await Should.ThrowAsync<OmdbException>(() =>
             quotaServices.GetRequiredService<IOmdbClient>().SearchAsync(new OmdbSearchQuery { Title = "Example" }, Token));
         error.ErrorCode.ShouldBe("QuotaExceeded");
+        error.StatusCode.ShouldBe(quotaStatus);
         quotaHandler.Calls.ShouldBe(1);
     }
 

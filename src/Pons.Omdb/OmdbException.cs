@@ -29,6 +29,7 @@ public sealed class OmdbException : Exception
     public HttpStatusCode? StatusCode { get; }
 
     /// <summary>Gets a bounded client code: AuthenticationFailed, QuotaExceeded, SearchTooBroad or ProviderError.</summary>
-    /// <remarks>Null indicates an HTTP failure or invalid response rather than a classified provider rejection.</remarks>
+    /// <remarks>Recognized authentication and quota rejections can carry a non-success HTTP status.
+    /// Null means no safe provider code could be assigned.</remarks>
     public string? ErrorCode { get; }
 }

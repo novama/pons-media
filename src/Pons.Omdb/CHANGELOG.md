@@ -13,3 +13,7 @@ All notable changes to this package are documented here. The format follows
 - Distinguish explicit not-found replies from authentication, quota, broad-query and unknown API errors.
 - Normalize unavailable text while preserving provider year intervals and rating scales.
 - Add validated DI registration, optional standard resilience, safe logging/tracing and local About metadata.
+
+### Fixed
+
+- Preserve authentication and quota error codes from recognized JSON bodies on HTTP 401, 403 and 429.

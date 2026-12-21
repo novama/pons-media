@@ -57,8 +57,9 @@ strings. No image is downloaded and no Poster API access is required by the clie
 
 ## Errors and limits
 
-OMDb's published Swagger document omits response schemas. The `Response`/`Error` envelopes and error
-messages below are supported through contract-derived offline fixtures, not a live-provider verification.
+OMDb's published Swagger document omits response schemas. A live request with a synthetic invalid
+key returned HTTP 401 and an `Invalid API key!` error in the JSON body. Offline fixtures cover the
+other error shapes below.
 
 Only `Response: "False"` with exactly `Movie not found!`, `Series not found!` or `Episode not found!`
 is treated as absence: an empty search page or null details. HTTP 404 by itself is an HTTP failure,
@@ -68,13 +69,15 @@ incomplete successful search pages throw OmdbException.
 | Provider error text | Safe OmdbException.ErrorCode |
 | --- | --- |
 | `Invalid API key!`, `No API key provided.` | AuthenticationFailed |
-| `Request limit reached!` | QuotaExceeded |
+| `Request limit reached!`, `Daily request limit reached!` | QuotaExceeded |
 | `Too many results.` | SearchTooBroad |
-| Other provider rejections | ProviderError |
+| Other provider rejections in a successful HTTP response | ProviderError |
 
-Provider-level rejections preserve their successful HTTP status. Their raw text is not copied into
-exception messages or diagnostics. HTTP failures preserve status without reading arbitrary error bodies.
-Network errors remain HttpRequestException; caller cancellation/body deadlines remain
+Rejections preserve the original HTTP status. For HTTP 401, 403 and 429, the client inspects up to
+4 KiB for a JSON failure envelope and assigns a code when it recognizes the authentication or quota
+message. An empty, invalid, oversized or unrecognized body yields the HTTP status with a null error
+code. Raw provider text is excluded from exception messages and diagnostics.
+Network errors remain HttpRequestException. Caller cancellation and body deadlines remain
 OperationCanceledException. The free API key currently has a 1,000-request daily allowance.
 
 The standard pipeline retries transient HTTP/network failures on reads; it does not retry a successful
@@ -84,8 +87,8 @@ and [observability](observability.md).
 
 ## Compatibility and limitations
 
-No authenticated live requests were made for this implementation. The published documentation and
-Swagger supply request contracts; offline fixtures cover response interpretation and failure handling.
+Live verification covered the response to an invalid key. Offline fixtures cover successful responses
+and quota errors. The published documentation and Swagger supply the request contracts.
 A larger or different catalog does not establish higher matching accuracy for a particular title.
 Automatic provider fallback, candidate scoring and caching belong to the consuming application.
 

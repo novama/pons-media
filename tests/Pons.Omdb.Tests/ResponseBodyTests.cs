@@ -8,13 +8,14 @@ public sealed class ResponseBodyTests
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Theory]
-    [InlineData("id")]
+    [InlineData("id", HttpStatusCode.OK)]
     [InlineData("search")]
     [InlineData("title")]
-    public async Task ResponseBody_Stalls_IsTimedOut(string operation)
+    [InlineData("id", HttpStatusCode.Unauthorized)]
+    public async Task ResponseBody_Stalls_IsTimedOut(string operation, HttpStatusCode status = HttpStatusCode.OK)
     {
         using var stream = new BlockingStream();
-        using var handler = new BodyHandler(stream, false);
+        using var handler = new BodyHandler(stream, status);
         using var http = new HttpClient(handler);
         var options = new OmdbOptions
         {
@@ -33,13 +34,14 @@ public sealed class ResponseBodyTests
     }
 
     [Theory]
-    [InlineData("id")]
+    [InlineData("id", HttpStatusCode.OK)]
     [InlineData("search")]
     [InlineData("title")]
-    public async Task ResponseBody_CallerCancels_ReadIsCanceled(string operation)
+    [InlineData("id", HttpStatusCode.Unauthorized)]
+    public async Task ResponseBody_CallerCancels_ReadIsCanceled(string operation, HttpStatusCode status = HttpStatusCode.OK)
     {
         using var stream = new BlockingStream();
-        using var handler = new BodyHandler(stream, false);
+        using var handler = new BodyHandler(stream, status);
         using var http = new HttpClient(handler);
         var options = new OmdbOptions
         {
@@ -66,11 +68,11 @@ public sealed class ResponseBodyTests
         _ => throw new ArgumentException("Unknown test operation.", nameof(operation)),
     };
 
-    private sealed class BodyHandler(Stream stream, bool error) : HttpMessageHandler
+    private sealed class BodyHandler(Stream stream, HttpStatusCode status) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
             CancellationToken cancellationToken) =>
-            Task.FromResult(new HttpResponseMessage(error ? HttpStatusCode.BadRequest : HttpStatusCode.OK)
+            Task.FromResult(new HttpResponseMessage(status)
             {
                 Content = new StreamContent(stream),
             });

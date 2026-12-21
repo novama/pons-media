@@ -21,7 +21,9 @@ public sealed partial class OmdbClient : IOmdbClient
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Omdb";
 
-    private readonly JsonHttpTransport _transport;
+    private const int MaximumErrorBodyBytes = 4096;
+
+    private readonly HttpClient _httpClient;
     private readonly Uri _baseAddress;
     private readonly string _apiKey;
     private readonly TimeSpan _bodyTimeout;
@@ -49,7 +51,7 @@ public sealed partial class OmdbClient : IOmdbClient
         {
             throw new OptionsValidationException(Options.DefaultName, typeof(OmdbOptions), validation.Failures);
         }
-        _transport = new JsonHttpTransport(httpClient);
+        _httpClient = httpClient;
         _baseAddress = HttpApiUri.WithTrailingSlash(settings.BaseAddress);
         _apiKey = settings.ApiKey;
         _bodyTimeout = settings.ResponseBodyTimeout;
@@ -129,19 +131,50 @@ public sealed partial class OmdbClient : IOmdbClient
         var endpoint = HttpApiUri.WithQuery("./", [new("apikey", _apiKey), new("r", "json"), .. parameters]);
         using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_baseAddress, endpoint));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token)
+            .ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            var code = await ReadHttpErrorCodeAsync(response, token).ConfigureAwait(false);
+            var message = "OMDb returned HTTP " + ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture) + ".";
+            throw code is null
+                ? new OmdbException(response.StatusCode, message)
+                : new OmdbException(response.StatusCode, message, code);
+        }
+
         try
         {
-            var response = await _transport.SendAsync(request, metadata, _bodyTimeout, token).ConfigureAwait(false);
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new OmdbException(response.StatusCode,
-                    "OMDb returned HTTP " + ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture) + ".");
-            }
-            return (response.Value ?? throw new OmdbException("OMDb returned an empty JSON response."), response.StatusCode);
+            var value = await HttpResponseReader.ReadJsonAsync(response, metadata, _bodyTimeout, token)
+                .ConfigureAwait(false);
+            return (value ?? throw new OmdbException("OMDb returned an empty JSON response."), response.StatusCode);
         }
         catch (JsonException error)
         {
             throw new OmdbException("OMDb returned invalid JSON.", error);
+        }
+    }
+
+    private async Task<string?> ReadHttpErrorCodeAsync(HttpResponseMessage response, CancellationToken token)
+    {
+        if (response.StatusCode is not (HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden or
+            HttpStatusCode.TooManyRequests))
+        {
+            return null;
+        }
+
+        try
+        {
+            var body = await HttpResponseReader.ReadBytesAsync(response, MaximumErrorBodyBytes, _bodyTimeout, token)
+                .ConfigureAwait(false);
+            var error = JsonSerializer.Deserialize(body, OmdbJsonContext.Default.OmdbErrorResponse);
+            return string.Equals(error?.Response, "False", StringComparison.OrdinalIgnoreCase)
+                ? AuthenticationOrQuotaCode(error?.Error)
+                : null;
+        }
+        catch (Exception error) when (error is JsonException or HttpRequestException or IOException)
+        {
+            // A malformed, oversized or unreadable error body still has a usable HTTP status.
+            return null;
         }
     }
 
@@ -159,16 +192,18 @@ public sealed partial class OmdbClient : IOmdbClient
         {
             return false;
         }
-        var code = error switch
-        {
-            "Invalid API key!" or "No API key provided." => "AuthenticationFailed",
-            "Request limit reached!" => "QuotaExceeded",
-            "Too many results." => "SearchTooBroad",
-            _ => "ProviderError",
-        };
+        var code = AuthenticationOrQuotaCode(error) ??
+            (error == "Too many results." ? "SearchTooBroad" : "ProviderError");
         // Never reflect arbitrary provider error text, which can contain the query or credentials.
         throw new OmdbException(status, "OMDb rejected the request (" + code + ").", code);
     }
+
+    private static string? AuthenticationOrQuotaCode(string? error) => error switch
+    {
+        "Invalid API key!" or "No API key provided." => "AuthenticationFailed",
+        "Request limit reached!" or "Daily request limit reached!" => "QuotaExceeded",
+        _ => null,
+    };
 
     private static bool IsIdentity(string? id, string? title) =>
         id is not null && ImdbIdPattern().IsMatch(id) && !string.IsNullOrWhiteSpace(title);

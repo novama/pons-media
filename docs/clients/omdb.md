@@ -78,6 +78,9 @@ Poster values are addresses only; the library performs no image requests.
 An empty search page/null details means an explicitly recognized provider not-found reply. Other
 provider failures throw OmdbException, even if HTTP status is 200. Inspect `ErrorCode` for
 AuthenticationFailed, QuotaExceeded, SearchTooBroad or ProviderError, and `StatusCode` for HTTP status.
+HTTP 401 can carry either AuthenticationFailed or QuotaExceeded. Inspect the error code to distinguish
+them. For HTTP 401, 403 and 429 without a recognized authentication or quota message, the error code is
+null and the HTTP status is preserved.
 Unknown/malformed success responses fail rather than becoming fabricated empty results. No raw provider
 error text is exposed through messages. Cancellation and network errors preserve their standard types.
 
