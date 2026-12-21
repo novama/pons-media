@@ -87,8 +87,16 @@ and [observability](observability.md).
 
 ## Compatibility and limitations
 
-Live verification covered the response to an invalid key. Offline fixtures cover successful responses
-and quota errors. The published documentation and Swagger supply the request contracts.
+Live verification with an active OMDb key exercised all three operations through `IOmdbClient`:
+
+| Operation | Request | Observed result |
+| --- | --- | --- |
+| `SearchAsync` | *The Matrix*, movie, 1999, page 1 | Six candidates and six total results. The page included *The Matrix* (1999), `tt0133093`. |
+| `GetByImdbIdAsync` | `tt0133093`, full plot | Returned *The Matrix* with the requested IMDb ID, a synopsis and three ratings. |
+| `GetByTitleAsync` | *Breaking Bad*, series, 2008 | Returned `tt0903747`, the 2008–2013 year interval and five seasons. |
+
+These observations apply to the sampled titles. Search counts and ratings can change as OMDb updates
+its catalog. Quota failures remain covered by offline fixtures.
 A larger or different catalog does not establish higher matching accuracy for a particular title.
 Automatic provider fallback, candidate scoring and caching belong to the consuming application.
 
