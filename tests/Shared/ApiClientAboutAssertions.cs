@@ -12,8 +12,8 @@ internal static class ApiClientAboutAssertions
         using var document = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "AboutMetadata", "api-clients.json")));
         var clients = document.RootElement.GetProperty("clients").EnumerateArray().ToArray();
-        clients.Length.ShouldBe(8);
-        clients.Select(c => Text(c, "slug")).Distinct(StringComparer.Ordinal).Count().ShouldBe(8);
+        clients.ShouldNotBeEmpty();
+        clients.Select(c => Text(c, "slug")).Distinct(StringComparer.Ordinal).Count().ShouldBe(clients.Length);
         var source = clients.Single(c => Text(c, "slug") == slug);
         about.ProviderName.ShouldBe(Text(source, "providerName"));
         about.PackageId.ShouldBe("Pons." + Text(source, "packageSuffix"));

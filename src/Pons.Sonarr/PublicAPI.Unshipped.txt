@@ -1,1 +1,9 @@
 #nullable enable
+Pons.Sonarr.ISonarrClient.GetSeriesByTvdbIdAsync(int tvdbId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrSeries!>!>!
+Pons.Sonarr.ISonarrClient.MarkHistoryItemFailedAsync(int historyId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Sonarr.ISonarrClient.SearchEpisodesAsync(System.Collections.Generic.IReadOnlyList<int>! episodeIds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
+Pons.Sonarr.ISonarrClient.SearchSeasonAsync(int seriesId, int seasonNumber, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
+Pons.Sonarr.SonarrClient.GetSeriesByTvdbIdAsync(int tvdbId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrSeries!>!>!
+Pons.Sonarr.SonarrClient.MarkHistoryItemFailedAsync(int historyId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Sonarr.SonarrClient.SearchEpisodesAsync(System.Collections.Generic.IReadOnlyList<int>! episodeIds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!
+Pons.Sonarr.SonarrClient.SearchSeasonAsync(int seriesId, int seasonNumber, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrCommand!>!

@@ -1,0 +1,9 @@
+{
+  "Search": [
+    { "Title": "Example Film", "Year": "2001", "imdbID": "tt1234567", "Type": "movie", "Poster": "N/A" },
+    { "Title": "Example Series", "Year": "2001–2008", "imdbID": "tt12345678", "Type": "series", "Poster": null }
+  ],
+  "totalResults": "12",
+  "Response": "True",
+  "FutureField": true
+}

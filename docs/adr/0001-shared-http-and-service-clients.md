@@ -71,7 +71,7 @@ unchanged. See [resilience registration](../resilience-registration.md).
 
 ## Consequences
 
-Foundation changes require regression checks across all eight clients. Keep it focused: add a shared abstraction
+Foundation changes require regression checks across all provider clients. Keep it focused: add a shared abstraction
 only after multiple real clients need the same behavior. Do not centralize authentication or service models
 merely to reduce line counts. Avoid speculative caching and generic repository patterns in HTTP clients.
 

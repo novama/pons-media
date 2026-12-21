@@ -1,7 +1,7 @@
 # Local client About metadata
 
 Every provider package exposes a static `<Provider>ClientInfo.About` property. It requires no client,
-dependency injection, credentials or network access. All eight properties return the same immutable
+dependency injection, credentials or network access. All provider properties return the same immutable
 `Pons.Http.ApiClientAbout` shape; providers still have independent client interfaces and packages.
 
 ```csharp
@@ -14,7 +14,7 @@ Console.WriteLine(about.LastReferenceReview);
 ```
 
 The other entry points are `TmdbClientInfo`, `PlexClientInfo`, `OpenSubtitlesClientInfo`,
-`SonarrClientInfo`, `BazarrClientInfo`, `TautulliClientInfo` and `SeerrClientInfo`, in their corresponding
+`SonarrClientInfo`, `BazarrClientInfo`, `TautulliClientInfo`, `SeerrClientInfo` and `OmdbClientInfo`, in their corresponding
 `Pons.<Provider>` namespaces. Installing one provider does not install the other providers.
 
 | Property | Meaning |
@@ -53,7 +53,7 @@ After changing the canonical file, run from the repository root:
 ```
 
 The generator uses no network access. It updates the checked-in `*ClientInfo.g.cs` declarations and the
-marked introduction, metadata table and official-reference blocks in all eight `docs/*-api.md` files.
+marked introduction, metadata table and official-reference blocks in all provider `docs/*-api.md` files.
 Edit those blocks through the canonical file. Other reference categories and detailed operation notes
 remain hand-maintained. Do not advance a review date for a formatting change or assume a rolling
 reference has a pinned revision.

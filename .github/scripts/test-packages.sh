@@ -36,7 +36,7 @@ cp "$repository/.github/package-smoke/Program.cs" \
   "$repository/global.json" "$work/"
 
 versions=()
-for id in Http Tmdb Plex OpenSubtitles Radarr Sonarr Bazarr Tautulli Seerr; do
+for id in Http Tmdb Plex OpenSubtitles Radarr Sonarr Bazarr Tautulli Seerr Omdb; do
   packages=("$artifacts/Pons.$id."*.nupkg)
   if (( ${#packages[@]} != 1 )); then
     echo "Expected exactly one Pons.$id package in $artifacts; use a clean artifacts directory." >&2

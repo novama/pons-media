@@ -6,6 +6,12 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add installed-library filtering by TVDB series ID.
+- Add explicit history failure marking and episode and season search submissions without automatic replay or polling.
+- Preserve custom client implementations with unsupported-operation defaults for the new interface members.
+
 ## [1.3.0] - 2026-12-17
 
 ### Changed

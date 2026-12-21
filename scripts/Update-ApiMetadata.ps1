@@ -35,9 +35,9 @@ function Set-GeneratedBlock([string]$text, [string]$name, [string]$content) {
     return $text.Substring(0, $start) + "$begin`n$content`n$end" + $text.Substring($finish + $end.Length)
 }
 
-if ($metadata.clients.Count -ne 8) { throw 'Expected metadata for all eight providers.' }
-if (@($metadata.clients.slug | Sort-Object -Unique).Count -ne 8) { throw 'Provider slugs must be unique.' }
-if (@($metadata.clients.packageSuffix | Sort-Object -Unique).Count -ne 8) { throw 'Provider package names must be unique.' }
+if ($metadata.clients.Count -eq 0) { throw 'Expected provider metadata.' }
+if (@($metadata.clients.slug | Sort-Object -Unique).Count -ne $metadata.clients.Count) { throw 'Provider slugs must be unique.' }
+if (@($metadata.clients.packageSuffix | Sort-Object -Unique).Count -ne $metadata.clients.Count) { throw 'Provider package names must be unique.' }
 foreach ($client in $metadata.clients) {
     if ($client.slug -cnotmatch '^[a-z]+$' -or $client.packageSuffix -cnotmatch '^[A-Z][A-Za-z]+$') {
         throw 'Invalid provider path identifiers.'

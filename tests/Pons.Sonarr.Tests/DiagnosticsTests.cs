@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Pons.Testing;
 
@@ -5,6 +7,63 @@ namespace Pons.Sonarr.Tests;
 
 public sealed class DiagnosticsTests : ClientDiagnosticsContract
 {
+    [Theory]
+    [InlineData("read", false)]
+    [InlineData("read", true)]
+    [InlineData("failed", false)]
+    [InlineData("failed", true)]
+    [InlineData("search", false)]
+    [InlineData("search", true)]
+    [InlineData("season", false)]
+    [InlineData("season", true)]
+    public async Task RecoveryOperations_RecordOnlySafeFields(string operation, bool rejected)
+    {
+        using var root = new Activity("test-root").Start();
+        var stopped = new ConcurrentQueue<Activity>();
+        using var listener = Listen(root, stopped);
+        ActivitySource.AddActivityListener(listener);
+        using var logs = new Capture("Pons.Sonarr");
+        var body = operation switch
+        {
+            "read" => "[{\"id\":1987654321,\"title\":\"" + PrivateValue + "\"}]",
+            "failed" => "{}",
+            "search" => "{\"id\":1987654321,\"name\":\"EpisodeSearch\",\"message\":\"" + PrivateValue + "\"}",
+            _ => "{\"id\":1987654321,\"name\":\"SeasonSearch\",\"message\":\"" + PrivateValue + "\"}",
+        };
+        using var handler = new Handler(_ => rejected ? Reply(PrivateValue, System.Net.HttpStatusCode.Conflict) : Reply(body));
+        using var services = Build(handler, logs);
+        var client = services.GetRequiredService<ISonarrClient>();
+        var name = operation switch
+        {
+            "read" => nameof(ISonarrClient.GetSeriesByTvdbIdAsync),
+            "failed" => nameof(ISonarrClient.MarkHistoryItemFailedAsync),
+            "search" => nameof(ISonarrClient.SearchEpisodesAsync),
+            _ => nameof(ISonarrClient.SearchSeasonAsync),
+        };
+        Func<Task> invoke = () => operation switch
+        {
+            "read" => client.GetSeriesByTvdbIdAsync(1987654321, Token),
+            "failed" => client.MarkHistoryItemFailedAsync(1987654321, Token),
+            "search" => client.SearchEpisodesAsync([1987654321], Token),
+            _ => client.SearchSeasonAsync(1987654321, 0, Token),
+        };
+
+        if (rejected)
+        {
+            await Should.ThrowAsync<SonarrException>(invoke);
+        }
+        else
+        {
+            await invoke();
+        }
+
+        handler.Calls.ShouldBe(1);
+        AssertLog(logs, name, rejected ? "HttpFailure" : "Success");
+        AssertSpan(stopped, root, name, rejected ? "HttpFailure" : "Success");
+        logs.Entries.Single().Text.ShouldNotContain("1987654321");
+        Activity.Current.ShouldBeSameAs(root);
+    }
+
     protected override string Provider => "Sonarr";
     protected override string Operation => "LookupSeriesAsync";
     protected override int EventId => 5001;

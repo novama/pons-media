@@ -27,5 +27,7 @@ namespace Pons.Sonarr.Serialization;
 [JsonSerializable(typeof(SonarrCommand))]
 [JsonSerializable(typeof(IReadOnlyList<SonarrCommand>))]
 [JsonSerializable(typeof(SonarrRescanRequest))]
+[JsonSerializable(typeof(SonarrSearchRequest))]
+[JsonSerializable(typeof(SonarrSeasonSearchRequest))]
 [JsonSerializable(typeof(SonarrMonitoringRequest))]
 internal sealed partial class SonarrJsonContext : JsonSerializerContext;

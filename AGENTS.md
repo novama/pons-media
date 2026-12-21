@@ -2,7 +2,7 @@
 
 ## Repository facts
 
-- Product: Pons, independent NuGet packages (`Pons.*`), eight clients for public web APIs and a BCL-only Pons.Http foundation. Provider packages reference the foundation, never one another. Each
+- Product: Pons, independent NuGet packages (`Pons.*`), nine clients for public web APIs and a BCL-only Pons.Http foundation. Provider packages reference the foundation, never one another. Each
   package lives in `src/<PackageId>/` with its own README, CHANGELOG and public API files; its
   tests live in `tests/<PackageId>.Tests/`.
 - Target framework: `net10.0` only. Language for everything in the repository: English.

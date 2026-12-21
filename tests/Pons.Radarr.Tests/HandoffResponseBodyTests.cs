@@ -8,11 +8,12 @@ public sealed class HandoffResponseBodyTests
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Theory]
-    [InlineData(false)]
-    public async Task ResponseBody_Stalls_IsTimedOut(bool errorResponse)
+    [InlineData("rescan")]
+    [InlineData("search")]
+    public async Task ResponseBody_Stalls_IsTimedOut(string operation)
     {
         using var stream = new BlockingStream();
-        using var handler = new BodyHandler(stream, errorResponse);
+        using var handler = new BodyHandler(stream, false);
         using var http = new HttpClient(handler);
         var options = new RadarrOptions
         {
@@ -24,14 +25,16 @@ public sealed class HandoffResponseBodyTests
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(Token);
         deadline.CancelAfter(TimeSpan.FromSeconds(5));
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.RescanMovieAsync(7, deadline.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Submit(client, operation, deadline.Token));
 
         deadline.IsCancellationRequested.ShouldBeFalse();
         stream.Disposed.ShouldBeTrue();
     }
 
-    [Fact]
-    public async Task ResponseBody_CallerCancels_ReadIsCanceled()
+    [Theory]
+    [InlineData("rescan")]
+    [InlineData("search")]
+    public async Task ResponseBody_CallerCancels_ReadIsCanceled(string operation)
     {
         using var stream = new BlockingStream();
         using var handler = new BodyHandler(stream, false);
@@ -44,14 +47,21 @@ public sealed class HandoffResponseBodyTests
         };
         var client = new RadarrClient(http, Options.Create(options));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(Token);
-        var operation = client.RescanMovieAsync(7, deadline.Token);
+        var pending = Submit(client, operation, deadline.Token);
         await stream.ReadStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), Token);
 
         await deadline.CancelAsync();
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => pending);
         stream.Disposed.ShouldBeTrue();
     }
+
+    private static Task Submit(RadarrClient client, string operation, CancellationToken token) => operation switch
+    {
+        "rescan" => client.RescanMovieAsync(7, token),
+        "search" => client.SearchMoviesAsync([7], token),
+        _ => throw new ArgumentException("Unknown test operation.", nameof(operation)),
+    };
 
     private sealed class BodyHandler(Stream stream, bool error) : HttpMessageHandler
     {

@@ -6,6 +6,12 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add installed-library filtering by TMDB movie ID.
+- Add explicit history failure marking and movie search submissions without automatic replay or polling.
+- Preserve custom client implementations with unsupported-operation defaults for the new interface members.
+
 ## [1.3.0] - 2026-12-17
 
 ### Changed

@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Pons.Bazarr;
 using Pons.OpenSubtitles;
+using Pons.Omdb;
 using Pons.Plex;
 using Pons.Radarr;
 using Pons.Seerr;
@@ -18,8 +19,9 @@ Pons.Http.ApiClientAbout[] clientMetadata =
 [
     TmdbClientInfo.About, PlexClientInfo.About, OpenSubtitlesClientInfo.About, RadarrClientInfo.About,
     SonarrClientInfo.About, BazarrClientInfo.About, TautulliClientInfo.About, SeerrClientInfo.About,
+    OmdbClientInfo.About,
 ];
-if (clientMetadata.Select(about => about.PackageId).Distinct(StringComparer.Ordinal).Count() != 8 ||
+if (clientMetadata.Select(about => about.PackageId).Distinct(StringComparer.Ordinal).Count() != clientMetadata.Length ||
     clientMetadata.Any(about => string.IsNullOrWhiteSpace(about.PackageVersion) ||
         about.Capabilities.Count == 0 || about.OfficialReferences.Count == 0))
 {
@@ -39,6 +41,10 @@ foreach (var useStandardResilience in new[] { true, false })
     };
     ActivitySource.AddActivityListener(operationListener);
     services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Debug).AddProvider(operationLogs));
+    services.AddOmdb(o => o.ApiKey = "test", registration => registration.UseStandardResilience = useStandardResilience);
+    services.AddHttpClient(OmdbClient.HttpClientName)
+        .ConfigurePrimaryHttpMessageHandler(() => new OmdbHandler());
+    services.AddOmdb(static _ => { }, registration => registration.UseStandardResilience = useStandardResilience);
     services.AddTmdb(o =>
     {
         o.AccessToken = "test";
@@ -204,6 +210,27 @@ foreach (var useStandardResilience in new[] { true, false })
     var radarr = provider.GetRequiredService<IRadarrClient>();
     var sonarr = provider.GetRequiredService<ISonarrClient>();
     var bazarr = provider.GetRequiredService<IBazarrClient>();
+    var omdb = provider.GetRequiredService<IOmdbClient>();
+    var candidates = await omdb.SearchAsync(new OmdbSearchQuery
+        { Title = "Example", Type = OmdbMediaType.Movie, Year = 2001 }, deadline.Token);
+    var omdbById = await omdb.GetByImdbIdAsync("tt1234567",
+        new OmdbDetailsQuery { Plot = OmdbPlot.Full }, deadline.Token);
+    var omdbByTitle = await omdb.GetByTitleAsync(new OmdbTitleQuery
+        { Title = "Example", Year = 2001, Type = OmdbMediaType.Movie, Plot = OmdbPlot.Brief }, deadline.Token);
+    if (candidates.Results.Single().ImdbId != "tt1234567" ||
+        omdbById?.ImdbId != "tt1234567" || omdbByTitle?.Poster is not null)
+    {
+        throw new InvalidOperationException("Packed OMDb search, lookup or unavailable-value handling failed.");
+    }
+    // Compile and exercise the query-object examples from both client guides.
+    await radarr.GetHistoryPageAsync(new RadarrHistoryQuery
+    {
+        MovieIds = [7], EventTypes = [1, 3], PageSize = 100,
+    }, deadline.Token);
+    await sonarr.GetHistoryPageAsync(new SonarrHistoryQuery
+    {
+        SeriesIds = [7], EpisodeId = 8, EventTypes = [1, 3], PageSize = 100,
+    }, deadline.Token);
     if ((await radarr.GetCalendarAsync(cancellationToken: deadline.Token)).Single().DigitalRelease is null ||
         (await sonarr.GetCalendarAsync(new SonarrCalendarQuery { IncludeSeries = true, IncludeEpisodeImages = true }, deadline.Token)).Single().Series?.Id != 3)
     {
@@ -291,6 +318,16 @@ foreach (var useStandardResilience in new[] { true, false })
     var sonarrMonitoring = await sonarr.SetEpisodesMonitoredAsync([7, 8], false, deadline.Token);
     var radarrScan = await radarr.RescanMovieAsync(7, deadline.Token);
     var sonarrScan = await sonarr.RescanSeriesAsync(7, deadline.Token);
+    if ((await radarr.GetMoviesByTmdbIdAsync(42, deadline.Token)).Single().Id != 7 ||
+        (await sonarr.GetSeriesByTvdbIdAsync(42, deadline.Token)).Single().Id != 7 ||
+        (await radarr.SearchMoviesAsync([7, 8], deadline.Token)).Name != "MoviesSearch" ||
+        (await sonarr.SearchEpisodesAsync([7, 8], deadline.Token)).Name != "EpisodeSearch" ||
+        (await sonarr.SearchSeasonAsync(7, 0, deadline.Token)).Name != "SeasonSearch")
+    {
+        throw new InvalidOperationException("Packed recovery operations lost filters or command identities.");
+    }
+    await radarr.MarkHistoryItemFailedAsync(12, deadline.Token);
+    await sonarr.MarkHistoryItemFailedAsync(12, deadline.Token);
     if (radarrMonitoring.MonitoredState != false || !radarrMonitoring.HasMonitoredValue ||
         sonarrMonitoring.Any(e => e.MonitoredState != false) ||
         (await radarr.GetCommandsAsync(deadline.Token)).Single().Status != "started" ||
@@ -342,7 +379,25 @@ foreach (var useStandardResilience in new[] { true, false })
             throw new InvalidOperationException("Installed client operation logging or tracing is missing.");
         }
     }
-    Console.WriteLine($"Package smoke test passed: all eight clients, standard resilience = {useStandardResilience}, public APIs, diagnostics and startup validation.");
+    Console.WriteLine($"Package smoke test passed: all {clientMetadata.Length} clients, standard resilience = {useStandardResilience}, public APIs, diagnostics and startup validation.");
+}
+
+sealed class OmdbHandler : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+    {
+        var query = request.RequestUri!.Query.TrimStart('?').Split('&').Select(part => part.Split('=', 2))
+            .ToDictionary(pair => Uri.UnescapeDataString(pair[0]), pair => Uri.UnescapeDataString(pair[1]));
+        if (request.Method != HttpMethod.Get || request.Content is not null ||
+            query["apikey"] != "test" || query["r"] != "json")
+        {
+            throw new InvalidOperationException("Unexpected OMDb package request.");
+        }
+        var body = query.ContainsKey("s")
+            ? """{"Response":"True","Search":[{"Title":"Example","imdbID":"tt1234567","Poster":"N/A"}],"totalResults":"1"}"""
+            : """{"Response":"True","Title":"Example","imdbID":"tt1234567","Poster":"N/A"}""";
+        return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+    }
 }
 
 sealed class OperationLogCapture : ILoggerProvider
@@ -432,6 +487,15 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
     {
         var path = request.RequestUri!.AbsolutePath;
         var batchMovieSelection = false;
+        string? submittedCommand = null;
+        if (request.Method == HttpMethod.Post && path == "/proxy/api/v3/history/failed/12")
+        {
+            if (request.Content is not null)
+            {
+                throw new InvalidOperationException("Failure marking must be body-free.");
+            }
+            return new HttpResponseMessage(HttpStatusCode.NoContent);
+        }
         if (request.Method == HttpMethod.Delete)
         {
             if (path != "/proxy/api/v3/command/13" || request.Content is not null)
@@ -444,16 +508,30 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
         {
             using var payload = System.Text.Json.JsonDocument.Parse(await request.Content!.ReadAsStringAsync(cancellationToken));
             var root = payload.RootElement;
-            if (root.EnumerateObject().Count() != 2)
+            var isSeasonSearch = path == "/proxy/api/v3/command" &&
+                root.TryGetProperty("name", out var name) && name.GetString() == "SeasonSearch";
+            if (root.EnumerateObject().Count() != (isSeasonSearch ? 3 : 2))
             {
                 throw new InvalidOperationException("Packed handoff writes must use narrow payloads.");
             }
             if (request.Method == HttpMethod.Post && path == "/proxy/api/v3/command")
             {
-                if (root.GetProperty("name").GetString() != (sonarr ? "RescanSeries" : "RescanMovie") ||
-                    root.GetProperty(sonarr ? "seriesId" : "movieId").GetInt32() != 7)
+                submittedCommand = root.GetProperty("name").GetString();
+                var valid = submittedCommand switch
                 {
-                    throw new InvalidOperationException("Unexpected rescan payload.");
+                    "MoviesSearch" when !sonarr => root.GetProperty("movieIds").EnumerateArray()
+                        .Select(id => id.GetInt32()).SequenceEqual([7, 8]),
+                    "EpisodeSearch" when sonarr => root.GetProperty("episodeIds").EnumerateArray()
+                        .Select(id => id.GetInt32()).SequenceEqual([7, 8]),
+                    "SeasonSearch" when sonarr => root.GetProperty("seriesId").GetInt32() == 7 &&
+                        root.GetProperty("seasonNumber").GetInt32() == 0,
+                    "RescanMovie" when !sonarr => root.GetProperty("movieId").GetInt32() == 7,
+                    "RescanSeries" when sonarr => root.GetProperty("seriesId").GetInt32() == 7,
+                    _ => false,
+                };
+                if (!valid)
+                {
+                    throw new InvalidOperationException("Unexpected command payload.");
                 }
             }
             else if (request.Method == HttpMethod.Put && path == (sonarr ? "/proxy/api/v3/episode/monitor" : "/proxy/api/v3/movie/editor"))
@@ -486,12 +564,16 @@ sealed class ArrCatalogHandler(bool sonarr) : HttpMessageHandler
             "/proxy/api/v3/movie/7" => """{"id":7,"monitored":true}""",
             "/proxy/api/v3/movie/editor" => batchMovieSelection ? """[{"id":7,"monitored":false},{"id":8,"monitored":false}]""" : """[{"id":7,"monitored":false}]""",
             "/proxy/api/v3/episode/monitor" => """[{"id":7,"monitored":false},{"id":8,"monitored":false}]""",
-            "/proxy/api/v3/command" when request.Method == HttpMethod.Post => sonarr ? """{"id":12,"name":"RescanSeries","status":"queued"}""" : """{"id":12,"name":"RescanMovie","status":"queued"}""",
+            "/proxy/api/v3/movie" when !sonarr && request.RequestUri.Query == "?tmdbId=42" => """[{"id":7}]""",
+            "/proxy/api/v3/series" when sonarr && request.RequestUri.Query == "?tvdbId=42" => """[{"id":7}]""",
+            "/proxy/api/v3/command" when request.Method == HttpMethod.Post =>
+                "{\"id\":12,\"name\":\"" + submittedCommand + "\",\"status\":\"queued\"}",
             "/proxy/api/v3/command" => """[{"id":12,"status":"started"}]""",
             "/proxy/api/v3/command/12" => """{"id":12,"status":"completed","result":"successful"}""",
             "/proxy/api/v3/queue/status" => """{"totalCount":2}""",
             "/proxy/api/v3/queue/details" => """[{"id":1,"customFormatScore":-10}]""",
             "/proxy/api/v3/history/since" => """[{"id":1,"date":"2026-12-01T00:00:00Z"},{"id":2,"date":"2026-12-01T00:00:00Z"}]""",
+            "/proxy/api/v3/history" => """{"page":1,"pageSize":100,"totalRecords":0,"records":[]}""",
             "/proxy/api/v3/calendar" => sonarr
                 ? """[{"id":7,"series":{"id":3},"images":[{"coverType":"screenshot"}]}]"""
                 : """[{"id":7,"digitalRelease":"2026-12-01T00:00:00Z"}]""",

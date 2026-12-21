@@ -3,6 +3,27 @@ namespace Pons.Radarr;
 public sealed partial class RadarrClient
 {
     /// <inheritdoc />
+    public Task<IReadOnlyList<RadarrMovie>> GetMoviesByTmdbIdAsync(int tmdbId,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(GetMoviesByTmdbIdAsync),
+            (Client: this, tmdbId: tmdbId, cancellationToken: cancellationToken),
+            static args => args.Client.CoreGetMoviesByTmdbIdAsync(args.tmdbId, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task MarkHistoryItemFailedAsync(int historyId,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(MarkHistoryItemFailedAsync),
+            (Client: this, historyId: historyId, cancellationToken: cancellationToken),
+            static args => args.Client.CoreMarkHistoryItemFailedAsync(args.historyId, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task<RadarrCommand> SearchMoviesAsync(IReadOnlyList<int> movieIds,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(SearchMoviesAsync),
+            (Client: this, movieIds: movieIds, cancellationToken: cancellationToken),
+            static args => args.Client.CoreSearchMoviesAsync(args.movieIds, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
     public Task CancelQueuedCommandAsync(int commandId,
         CancellationToken cancellationToken = default) =>
         _diagnostics.RunAsync(nameof(CancelQueuedCommandAsync),

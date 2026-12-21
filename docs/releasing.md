@@ -4,7 +4,7 @@ Run release preparation from the repository root. Replace the example version wi
 
 Publish Pons.Http before dependent clients, and inspect packed dependency versions before tagging. MinVer advances project-reference versions on repository commits; see the architecture decision for the release constraint.
 
-For a coordinated release, all nine package tags must identify the same merge commit. Validate the
+For a coordinated release, all ten package tags must identify the same merge commit. Validate the
 proposed version locally without creating tags or publishing packages:
 
 ```shell
@@ -21,6 +21,9 @@ checks do not replace the consuming application's isolated live-provider checks 
 
 Each package has its own version and is released on its own by pushing its tag; the release
 workflow builds, tests and publishes only that package to nuget.org.
+
+A newly introduced package has no published compatibility baseline. Do not set a baseline override
+for it until its first publication; validate existing packages against their published baselines.
 
 1. In a pull request, move the package's `Unreleased` CHANGELOG section to
    `## [x.y.z] - YYYY-MM-DD` and its `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt`.

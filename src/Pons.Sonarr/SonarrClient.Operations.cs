@@ -3,6 +3,34 @@ namespace Pons.Sonarr;
 public sealed partial class SonarrClient
 {
     /// <inheritdoc />
+    public Task<IReadOnlyList<SonarrSeries>> GetSeriesByTvdbIdAsync(int tvdbId,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(GetSeriesByTvdbIdAsync),
+            (Client: this, tvdbId: tvdbId, cancellationToken: cancellationToken),
+            static args => args.Client.CoreGetSeriesByTvdbIdAsync(args.tvdbId, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task MarkHistoryItemFailedAsync(int historyId,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(MarkHistoryItemFailedAsync),
+            (Client: this, historyId: historyId, cancellationToken: cancellationToken),
+            static args => args.Client.CoreMarkHistoryItemFailedAsync(args.historyId, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task<SonarrCommand> SearchEpisodesAsync(IReadOnlyList<int> episodeIds,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(SearchEpisodesAsync),
+            (Client: this, episodeIds: episodeIds, cancellationToken: cancellationToken),
+            static args => args.Client.CoreSearchEpisodesAsync(args.episodeIds, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
+    public Task<SonarrCommand> SearchSeasonAsync(int seriesId, int seasonNumber,
+        CancellationToken cancellationToken = default) =>
+        _diagnostics.RunAsync(nameof(SearchSeasonAsync),
+            (Client: this, seriesId: seriesId, seasonNumber: seasonNumber, cancellationToken: cancellationToken),
+            static args => args.Client.CoreSearchSeasonAsync(args.seriesId, args.seasonNumber, args.cancellationToken), cancellationToken);
+
+    /// <inheritdoc />
     public Task CancelQueuedCommandAsync(int commandId,
         CancellationToken cancellationToken = default) =>
         _diagnostics.RunAsync(nameof(CancelQueuedCommandAsync),

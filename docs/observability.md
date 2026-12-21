@@ -75,6 +75,7 @@ events. Existing constructors use `NullLogger<T>`; standalone callers can use th
 | Pons.Bazarr | 6000–6999 | 6001 | Pons.Bazarr |
 | Pons.Tautulli | 7000–7999 | 7001 | Pons.Tautulli |
 | Pons.Seerr | 8000–8999 | 8001 | Pons.Seerr |
+| Pons.Omdb | 9000–9999 | 9001 | Pons.Omdb |
 
 `OperationCompleted` has only `Provider`, `Operation`, `Outcome` and `DurationMs` structured fields,
 plus the logging framework's original message template. Operation names are fixed public method names,
@@ -158,7 +159,7 @@ details can consider Microsoft's extended HTTP logging and redaction services. P
 dependencies or enable header/body logging. Because named Pons clients remove factory loggers, deliberately
 configure the desired client logging and verify registration ordering and redaction in the application.
 
-With standard resilience enabled, all eight default registrations disable retries for POST, PUT, PATCH, DELETE and CONNECT while keeping
+With standard resilience enabled, all default provider registrations disable retries for POST, PUT, PATCH, DELETE and CONNECT while keeping
 transient read retries. Plex scan submission, metadata refresh and scan cancellation do not receive
 automatic transient retries. A section scan can fall back from POST to GET only after HTTP 405; that
 legacy GET still submits work, so it is explicitly marked non-retryable by the default Plex pipeline.

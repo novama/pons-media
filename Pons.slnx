@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Pons.Omdb/Pons.Omdb.csproj" />
     <Project Path="src/Pons.Seerr/Pons.Seerr.csproj" />
     <Project Path="src/Pons.Tautulli/Pons.Tautulli.csproj" />
     <Project Path="src/Pons.Bazarr/Pons.Bazarr.csproj" />
@@ -11,6 +12,7 @@
     <Project Path="src/Pons.Tmdb/Pons.Tmdb.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Pons.Omdb.Tests/Pons.Omdb.Tests.csproj" />
     <Project Path="tests/Pons.Seerr.Tests/Pons.Seerr.Tests.csproj" />
     <Project Path="tests/Pons.Tautulli.Tests/Pons.Tautulli.Tests.csproj" />
     <Project Path="tests/Pons.Bazarr.Tests/Pons.Bazarr.Tests.csproj" />

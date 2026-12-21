@@ -1,7 +1,7 @@
 # Radarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Radarr` reads Radarr movie libraries, file metadata and download activity, with explicit monitoring changes and rescan submissions.
+`Pons.Radarr` reads Radarr movie libraries, file metadata and download activity, with explicit monitoring, rescans, search submissions and history failure marking.
 
 | Item | Value |
 | --- | --- |
@@ -10,12 +10,12 @@
 | Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Radarr v7.0.3.10918 |
 | Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `commands.read`, `commands.cancel` |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `commands.read`, `commands.cancel` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
 
-The client exposes explicit monitoring/rescan operations and GET reads for movies, catalog lookup, files, server status/health, profiles, folders, tags,
+The client exposes explicit monitoring, rescans, searches and history failure marking, with GET reads for movies, catalog lookup, files, server status/health, profiles, folders, tags,
 queue/history, missing/cutoff lists, calendars, disk capacity, custom formats, quality definitions and collections. Catalog lookup does not add or monitor media. See the [package
 README](../src/Pons.Radarr/README.md) for method names and examples.
 
@@ -75,6 +75,49 @@ a file/resource can change between reads and writes. Caller-owned file-version c
 RescanMovieAsync returns an accepted command identity, not completion. The client submits no search
 or monitoring command as part of a rescan, performs no automatic polling and acquires no per-file lease.
 Provider configuration and concurrent work still govern what the server does during a scan.
+
+### Catalog identity and explicit download recovery
+
+| Endpoint | Client method | Behavior |
+| --- | --- | --- |
+| `GET /movie?tmdbId=...` | GetMoviesByTmdbIdAsync | Installed-library entries matching one positive catalog ID; an empty array means no match |
+| `POST /history/failed/{id}` | MarkHistoryItemFailedAsync | Body-free failure marking of the caller-selected history record |
+| `POST /command` | SearchMoviesAsync | Submit MoviesSearch for a nonempty selection of distinct positive movie IDs |
+
+The routes and command shapes are Source contracts from the pinned controllers and command types.
+GetMoviesByTmdbIdAsync filters the installed library, not the remote lookup catalog.
+
+Failure marking accepts a successful HTTP status without deserializing a result: the pinned controller
+returns an empty object, and an empty response is also accepted by the client. HTTP errors, including
+404 or 409 when returned, remain RadarrException failures with their status; they are not missing-resource
+successes. An unknown ID is not guaranteed to produce a particular status on every server.
+
+Marking history as failed publishes a server-side failed-download event. It can blocklist a release
+and initiate recovery according to provider settings.
+Pons submits no additional search, delete, monitoring or file operation as part of failure marking.
+Server-side actions and concurrent activity remain outside that guarantee. Removing a blocklist entry
+is not an undo.
+
+Use existing RadarrHistoryQuery filters to inspect imports and grabs: MovieIds,
+EventTypes (grabbed = 1, downloadFolderImported = 3) and DownloadId. Page through the selected history
+and correlate an import with its grabbed record by a nonempty DownloadId. Do not silently substitute
+the latest unrelated grab when history is missing or ambiguous. EventType response strings remain open-ended.
+
+Search responses must contain a positive command ID and the expected name (case-insensitive).
+Missing, malformed or mismatched acknowledgments throw RadarrException with an unconfirmed outcome.
+Unknown command states are preserved. Acceptance is not completion, a grab or a replacement download:
+profiles, existing files, blocklists and indexer availability can prevent a replacement.
+
+These POST requests are not replayed by the default resilience pipeline. Custom retry/hedging policies
+and outer workflows must preserve that safety. Network failures remain HttpRequestException;
+caller cancellation and body deadlines remain OperationCanceledException. A failure after dispatch
+does not establish that the server rejected the mutation; inspect state before considering repetition.
+The methods never automatically poll or combine failure marking with a search. Logging and tracing
+contain only the existing safe operation fields, with no IDs, titles or provider response bodies.
+
+The new interface members have default implementations that fail with NotSupportedException.
+Custom implementations remain compatible and must implement each capability they intend to support.
+Offline contract fixtures do not establish live mutation compatibility.
 
 ### Queued-command cancellation
 
@@ -284,6 +327,10 @@ for tuning, opting out and the client/application behaviors that remain active.
 <!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
+
+- [Failure-marking controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/History/HistoryController.cs)
+- [Failed-download effects](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Download/FailedDownloadService.cs)
+- [Search command](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/IndexerSearch/MoviesSearchCommand.cs)
 
 - [Missing controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Wanted/MissingController.cs)
 - [Paging mapper](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Http/PagingResource.cs)
