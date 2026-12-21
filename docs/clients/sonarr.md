@@ -238,7 +238,7 @@ completion does not guarantee a grab, download or replacement.
 Use the existing paged history API rather than title matching or a whole-library read:
 
 ```csharp
-var history = await client.GetHistoryAsync(new SonarrHistoryQuery
+var history = await client.GetHistoryPageAsync(new SonarrHistoryQuery
 {
     SeriesIds = [seriesId],
     EpisodeId = episodeId,

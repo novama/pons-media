@@ -238,7 +238,7 @@ completion does not guarantee a grab, download or replacement.
 Use the existing paged history API rather than title matching or a whole-library read:
 
 ```csharp
-var history = await client.GetHistoryAsync(new RadarrHistoryQuery
+var history = await client.GetHistoryPageAsync(new RadarrHistoryQuery
 {
     MovieIds = [movieId],
     EventTypes = [1, 3], // Grabbed and downloadFolderImported in the pinned API.
