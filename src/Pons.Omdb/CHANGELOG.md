@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-20
+
 ### Added
 
 - Add read-only title search with movie/series filters, release year and explicit pagination.

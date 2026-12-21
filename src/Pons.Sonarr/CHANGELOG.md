@@ -6,11 +6,21 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-20
+
 ### Added
 
 - Add installed-library filtering by TVDB series ID.
 - Add explicit history failure marking and episode and season search submissions without automatic replay or polling.
 - Preserve custom client implementations with unsupported-operation defaults for the new interface members.
+
+### Changed
+
+- Update the Pons.Http dependency to 1.4.0.
+
+### Fixed
+
+- Correct the paged history example to call GetHistoryPageAsync.
 
 ## [1.3.0] - 2026-12-17
 
