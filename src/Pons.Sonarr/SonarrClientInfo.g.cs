@@ -21,7 +21,7 @@ public static class SonarrClientInfo
         DocumentationVersion = "OpenAPI document (info.version: 3.0.0)",
         PinnedProviderRelease = "Sonarr v4.0.20.3014",
         LastReferenceReview = new DateOnly(2026, 12, 12),
-        CoverageSummary = "Pons.Sonarr reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring, rescans, episode/season search submissions and history failure marking.",
+        CoverageSummary = "Pons.Sonarr manages series and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.",
         Capabilities =
         [
             "status.read",
@@ -32,6 +32,11 @@ public static class SonarrClientInfo
             "rescan.submit",
             "search.submit",
             "history.mark-failed",
+            "library.add",
+            "releases.search",
+            "releases.grab",
+            "blocklist.read",
+            "blocklist.remove",
             "commands.read",
             "commands.cancel",
         ],

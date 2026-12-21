@@ -11,7 +11,9 @@ public partial interface ISonarrClient
         Task.FromException<IReadOnlyList<SonarrSeries>>(new NotSupportedException("This Sonarr client does not support catalog ID filtering."));
 
     /// <summary>Explicitly marks a selected history download as failed.</summary>
-    /// <remarks>The server can blocklist the release and trigger a new search according to its settings. A shared download ID can affect multiple episodes.
+    /// <remarks>The server can blocklist the release and trigger a new search according to its settings.
+    /// A season pack can have one grabbed history record per episode with the same download ID.
+    /// Marking one such record as failed can fail the shared download for all those episodes.
     /// Cancellation or a transport failure after dispatch leaves the outcome uncertain. No search command is submitted by this method.</remarks>
     /// <param name="historyId">A positive history identifier selected by the caller.</param>
     /// <param name="cancellationToken">Cancels waiting without undoing a server action.</param>

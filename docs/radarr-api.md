@@ -1,7 +1,7 @@
 # Radarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Radarr` reads Radarr movie libraries, file metadata and download activity, with explicit monitoring, rescans, search submissions and history failure marking.
+`Pons.Radarr` manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.
 
 | Item | Value |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Radarr v7.0.3.10918 |
 | Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `commands.read`, `commands.cancel` |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `library.add`, `releases.search`, `releases.grab`, `blocklist.read`, `blocklist.remove`, `commands.read`, `commands.cancel` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
@@ -318,6 +318,32 @@ The standard pipeline is enabled by default and can be skipped through the eager
 registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
 for tuning, opting out and the client/application behaviors that remain active.
 
+## Adding media and selecting releases
+
+| Method | Endpoint relative to `/api/v3` | Behavior |
+| --- | --- | --- |
+| `AddMovieAsync` | `POST /movie` | Add media by TMDB ID with the chosen profile, root and monitoring settings |
+| `SearchReleasesAsync` | `GET /release?movieId=…` | Query indexers for a movie |
+| `GrabReleaseAsync` | `POST /release` | Submit a cached release by GUID and indexer ID |
+| `GetMovieBlocklistAsync` | `GET /blocklist/movie?movieId=…` | List blocklist entries for one movie |
+| `RemoveBlocklistItemAsync` | `DELETE /blocklist/{id}` | Remove one entry and acknowledge by status |
+
+Add requests default to no search. The response must contain a positive installed ID and the requested
+catalog ID. For HTTP 400 validation responses, the client exposes `AlreadyAdded` or
+`InvalidRootFolder` in `RadarrException.ErrorCode` when recognized. Raw validation text and values
+are excluded from errors. These mappings follow the pinned validation contract and fixtures.
+
+Interactive searches query live indexers. The default resilience pipeline allows 90 seconds for the
+response headers and does not retry the search. Caller deadlines, HTTP client timeouts and separate
+body deadlines still apply. A GUID can carry credentials. The client omits download and magnet URLs and excludes release data
+from its diagnostic events and the release record's `ToString()`.
+
+The pinned server caches releases for 30 minutes. HTTP 404 means the cached release is unavailable.
+HTTP 409 indicates an indexer fetch failure. Search again before explicitly choosing another release.
+Successful grab and blocklist deletion responses acknowledge by status. A grab acknowledgment
+confirms submission only. Removing a blocklist entry does not start a search or undo previous actions.
+Writes and error paths were exercised with offline fixtures.
+
 ## References
 
 ### Official documentation
@@ -327,6 +353,10 @@ for tuning, opting out and the client/application behaviors that remain active.
 <!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
+
+- [Release controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Indexers/ReleaseController.cs)
+- [Blocklist controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Blocklist/BlocklistController.cs)
+- [Add validation](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Validation/Paths/MovieExistsValidator.cs)
 
 - [Failure-marking controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/History/HistoryController.cs)
 - [Failed-download effects](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Download/FailedDownloadService.cs)

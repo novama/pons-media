@@ -155,9 +155,13 @@ public sealed partial class RadarrClient : IRadarrClient
         (JsonTypeInfo<T>)RadarrJsonContext.Default.GetTypeInfo(typeof(T))!;
 
     private async Task<T?> GetAsync<T>(string endpoint, JsonTypeInfo<T> metadata, bool allowNotFound,
-        CancellationToken cancellationToken) where T : class
+        CancellationToken cancellationToken, bool interactiveReleaseSearch = false) where T : class
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_baseAddress, "api/v3/" + endpoint));
+        if (interactiveReleaseSearch)
+        {
+            request.Options.Set(ClientResilienceRegistration.InteractiveReleaseSearch, true);
+        }
         request.Headers.Add("X-Api-Key", _apiKey);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         try
@@ -178,6 +182,10 @@ public sealed partial class RadarrClient : IRadarrClient
         }
         catch (JsonException error)
         {
+            if (interactiveReleaseSearch)
+            {
+                throw new RadarrException("Radarr returned an invalid release response.");
+            }
             throw new RadarrException("Radarr returned an invalid JSON response.", error);
         }
     }

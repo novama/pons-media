@@ -207,6 +207,238 @@ public sealed class RecoveryTests
         handler.Calls.ShouldBe(0);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AddMedia_SendsExplicitOptionsAndSnapshotsTags(bool search)
+    {
+        var tags = new[] { 4, 5 };
+        using var handler = new Handler("""{"id":7,"tmdbId":123}""", HttpStatusCode.Created)
+        {
+            AfterDispatch = () => tags[0] = 99,
+        };
+        using var http = new HttpClient(handler);
+        var request = new RadarrAddMovieRequest
+        {
+            TmdbId = 123,
+            Title = "Example",
+            QualityProfileId = 2,
+            RootFolderPath = "/media",
+            Tags = tags,
+            SearchForMovie = search,
+        };
+
+        var item = await Create(http).AddMovieAsync(request, Token);
+
+        handler.Path.ShouldBe("/proxy/api/v3/movie");
+        handler.Method.ShouldBe(HttpMethod.Post);
+        using var payload = JsonDocument.Parse(handler.Body!);
+        payload.RootElement.GetProperty("tmdbId").GetInt32().ShouldBe(123);
+        payload.RootElement.GetProperty("title").GetString().ShouldBe("Example");
+        payload.RootElement.GetProperty("qualityProfileId").GetInt32().ShouldBe(2);
+        payload.RootElement.GetProperty("rootFolderPath").GetString().ShouldBe("/media");
+        payload.RootElement.GetProperty("monitored").GetBoolean().ShouldBeTrue();
+        payload.RootElement.GetProperty("tags").EnumerateArray().Select(tag => tag.GetInt32()).ShouldBe([4, 5]);
+        var addOptions = payload.RootElement.GetProperty("addOptions");
+        addOptions.GetProperty("searchForMovie").GetBoolean().ShouldBe(search);
+        payload.RootElement.GetProperty("minimumAvailability").GetString().ShouldBe("released");
+        item.Id.ShouldBe(7);
+        item.TmdbId.ShouldBe(123);
+    }
+
+    [Theory]
+    [InlineData("""[{"propertyName":"TmdbId","errorCode":"MovieExistsValidator","attemptedValue":"example-key"}]""", "AlreadyAdded")]
+    [InlineData("""[{"propertyName":"RootFolderPath","errorMessage":"private-root"}]""", "InvalidRootFolder")]
+    [InlineData("""{"error":"private-root"}""", null)]
+    public async Task AddMedia_ReportsOnlyRecognizedValidationCodes(string body, string? code)
+    {
+        using var handler = new Handler(body, HttpStatusCode.BadRequest);
+        using var http = new HttpClient(handler);
+
+        var error = await Should.ThrowAsync<RadarrException>(() => Create(http).AddMovieAsync(AddRequest(), Token));
+
+        error.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        error.ErrorCode.ShouldBe(code);
+        error.ToString().ShouldNotContain("private-root");
+        error.ToString().ShouldNotContain("example-key");
+    }
+
+    [Theory]
+    [InlineData("""{"tmdbId":123}""")]
+    [InlineData("""{"id":7,"tmdbId":124}""")]
+    public async Task AddMedia_UnconfirmedWhenIdentityDoesNotMatch(string body)
+    {
+        using var handler = new Handler(body, HttpStatusCode.Created);
+        using var http = new HttpClient(handler);
+
+        var error = await Should.ThrowAsync<RadarrException>(() => Create(http).AddMovieAsync(AddRequest(), Token));
+
+        error.Message.ShouldContain("unconfirmed");
+        handler.Calls.ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData("movie", "/proxy/api/v3/release?movieId=7")]
+    public async Task InteractiveSearch_HonorsSelectionAndPreservesMapping(string mode, string path)
+    {
+        const string replies = """
+            [
+              {"guid":"magnet:?private-guid","indexerId":2,"title":"Candidate","size":9000000000,"approved":true,
+               "downloadAllowed":true,"downloadUrl":"private-url","magnetUrl":"private-magnet",
+               "infoHash":null,"seeders":null,"rejections":null,"mappedMovieId":7},
+              {"rejected":true,"rejections":["Unknown match"]}
+            ]
+            """;
+        using var handler = new Handler(replies);
+        using var http = new HttpClient(handler);
+
+        var candidates = await FindReleases(Create(http), mode, Token);
+
+        handler.Path.ShouldBe(path);
+        handler.Method.ShouldBe(HttpMethod.Get);
+        handler.Body.ShouldBeNull();
+        candidates.Count.ShouldBe(2);
+        candidates[0].Guid.ShouldBe("magnet:?private-guid");
+        candidates[0].ToString().ShouldNotContain("private");
+        candidates[0].Size.ShouldBe(9000000000);
+        candidates[0].Approved.ShouldBeTrue();
+        candidates[0].InfoHash.ShouldBeNull();
+        candidates[0].Seeders.ShouldBeNull();
+        candidates[0].Rejections.ShouldBeEmpty();
+        candidates[1].Rejected.ShouldBeTrue();
+        candidates[1].Rejections.ShouldBe(["Unknown match"]);
+        candidates[0].MappedMovieId.ShouldBe(7);
+        candidates[1].MappedMovieId.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task InteractiveSearch_AcceptsEmptyList()
+    {
+        using var handler = new Handler("[]");
+        using var http = new HttpClient(handler);
+
+        (await FindReleases(Create(http), "movie", Token)).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Grab_SendsOnlyOpaqueGuidAndIndexerId()
+    {
+        var guid = "magnet:?xt=private-guid&tr=" + new string('x', 4096);
+        using var handler = new Handler("{}");
+        using var http = new HttpClient(handler);
+
+        await Create(http).GrabReleaseAsync(guid, 2, Token);
+
+        handler.Path.ShouldBe("/proxy/api/v3/release");
+        handler.Method.ShouldBe(HttpMethod.Post);
+        using var payload = JsonDocument.Parse(handler.Body!);
+        payload.RootElement.EnumerateObject().Count().ShouldBe(2);
+        payload.RootElement.GetProperty("guid").GetString().ShouldBe(guid);
+        payload.RootElement.GetProperty("indexerId").GetInt32().ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task BlocklistRead_UsesProviderSpecificFilters()
+    {
+        using var handler = new Handler("""[{"id":12,"movieId":7}]""");
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+        var entries = await client.GetMovieBlocklistAsync(7, Token);
+
+        entries.Single().MovieId.ShouldBe(7);
+        handler.Path.ShouldBe("/proxy/api/v3/blocklist/movie?movieId=7");
+        handler.Method.ShouldBe(HttpMethod.Get);
+    }
+
+    [Theory]
+    [InlineData("", HttpStatusCode.NoContent)]
+    [InlineData("{}", HttpStatusCode.OK)]
+    public async Task BlocklistDelete_AcknowledgesSuccessByStatus(string body, HttpStatusCode status)
+    {
+        using var handler = new Handler(body, status);
+        using var http = new HttpClient(handler);
+
+        await Create(http).RemoveBlocklistItemAsync(12, Token);
+
+        handler.Path.ShouldBe("/proxy/api/v3/blocklist/12");
+        handler.Method.ShouldBe(HttpMethod.Delete);
+        handler.Body.ShouldBeNull();
+        handler.Disposed.ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData("grab", HttpStatusCode.NotFound)]
+    [InlineData("grab", HttpStatusCode.Conflict)]
+    [InlineData("delete", HttpStatusCode.NotFound)]
+    public async Task RejectedReleaseOrBlocklistAction_PreservesStatusOnly(string operation, HttpStatusCode status)
+    {
+        using var handler = new Handler("""{"guid":"private-guid","downloadUrl":"private-url","apiKey":"example-key"}""", status);
+        using var http = new HttpClient(handler);
+
+        var error = await Should.ThrowAsync<RadarrException>(() => InvokeReleaseAction(Create(http), operation, Token));
+
+        error.StatusCode.ShouldBe(status);
+        error.ToString().ShouldNotContain("private-");
+        error.ToString().ShouldNotContain("example-key");
+    }
+
+    [Theory]
+    [InlineData("grab")]
+    [InlineData("delete")]
+    [InlineData("find")]
+    [InlineData("add")]
+    public async Task StandardPipeline_DoesNotRepeatExplicitActionsOrIndexerSearch(string operation)
+    {
+        using var handler = new Handler("{}") { Failure = "network" };
+        using var services = Build(handler);
+
+        await Should.ThrowAsync<HttpRequestException>(() =>
+            InvokeReleaseAction(services.GetRequiredService<IRadarrClient>(), operation, Token));
+
+        handler.Calls.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task InvalidReleaseArguments_SendNothing()
+    {
+        using var handler = new Handler("{}");
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+
+        await Should.ThrowAsync<ArgumentException>(() => client.AddMovieAsync(AddRequest() with { Tags = [5, 5] }, Token));
+        await Should.ThrowAsync<ArgumentOutOfRangeException>(() =>
+            client.AddMovieAsync(AddRequest() with { TmdbId = 0 }, Token));
+        await Should.ThrowAsync<ArgumentException>(() =>
+            client.AddMovieAsync(AddRequest() with { MinimumAvailability = "unknown" }, Token));
+        Should.Throw<ArgumentOutOfRangeException>(() => FindReleases(client, "movie", Token, 0));
+        await Should.ThrowAsync<ArgumentException>(() => client.GrabReleaseAsync(" ", 1, Token));
+        await Should.ThrowAsync<ArgumentOutOfRangeException>(() => client.GrabReleaseAsync("id", 0, Token));
+        Should.Throw<ArgumentOutOfRangeException>(() => client.RemoveBlocklistItemAsync(0, Token));
+        handler.Calls.ShouldBe(0);
+    }
+
+    private static RadarrAddMovieRequest AddRequest() => new()
+    {
+        TmdbId = 123,
+        Title = "Example",
+        RootFolderPath = "/media",
+        QualityProfileId = 2,
+    };
+
+    private static Task<IReadOnlyList<RadarrRelease>> FindReleases(
+        IRadarrClient client, string mode, CancellationToken token, int id = 7) => mode == "movie"
+            ? client.SearchReleasesAsync(id, token)
+            : throw new ArgumentException("Unexpected release mode.", nameof(mode));
+
+    private static Task InvokeReleaseAction(IRadarrClient client, string operation, CancellationToken token) => operation switch
+    {
+        "grab" => client.GrabReleaseAsync("private-guid", 2, token),
+        "delete" => client.RemoveBlocklistItemAsync(12, token),
+        "find" => FindReleases(client, "movie", token),
+        "add" => client.AddMovieAsync(AddRequest(), token),
+        _ => throw new ArgumentException("Unexpected release operation.", nameof(operation)),
+    };
+
     private static Task Invoke(IRadarrClient client, string operation, CancellationToken token) => operation switch
     {
         "read" => client.GetMoviesByTmdbIdAsync(123, token),

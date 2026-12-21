@@ -265,6 +265,20 @@ leave the outcome uncertain; they do not prove rejection or roll back an accepte
 available server state before deciding whether to repeat a call. Custom implementations of the client
 interface receive NotSupportedException for these new methods until they implement them.
 
+## Add media and choose a release
+
+Use `AddMovieAsync` with a TMDB ID, title, quality profile and server root folder. Tags must
+be distinct positive IDs. Leave `SearchForMovie` false to add without searching.
+If the server rejects an add, check `ErrorCode` on the provider exception for recognized duplicate or
+root-folder validation failures. After an uncertain add, reconcile by TMDB ID before retrying.
+
+Call `SearchReleasesAsync(movieId)` to see the indexer candidates. Compare the offered GUID,
+indexer ID or info hash against the selected grabbed history record when matching a prior download.
+Use `GetMovieBlocklistAsync` to inspect entries and call `RemoveBlocklistItemAsync(id)` only after explicitly
+selecting the correct entry. Call `GrabReleaseAsync(guid, indexerId)` to submit the selected result.
+On an expired search cache, search again and select a fresh candidate. Inspect server state before
+retrying after an interruption. Keep GUIDs out of logs.
+
 ## Related documentation
 
 - [API contract and coverage](../radarr-api.md)

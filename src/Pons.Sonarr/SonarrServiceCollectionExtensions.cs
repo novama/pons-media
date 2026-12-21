@@ -75,7 +75,8 @@ public static class SonarrServiceCollectionExtensions
             var client = services.AddHttpClient<SonarrClient>(SonarrClient.HttpClientName)
                 .RemoveAllLoggers()
                 .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-            ClientResilienceRegistration.Configure(client, useStandardResilience);
+            ClientResilienceRegistration.Configure(client, useStandardResilience,
+                ClientResilienceRegistration.ConfigureInteractiveReleaseSearch);
             services.TryAddTransient<ISonarrClient>(provider => provider.GetRequiredService<SonarrClient>());
             return services;
         }

@@ -75,4 +75,7 @@ public sealed record SonarrSeries
 
     /// <summary>Gets the Tags value reported by Sonarr.</summary>
     public IReadOnlyList<int> Tags { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the season numbers and monitoring states reported by Sonarr.</summary>
+    public IReadOnlyList<SonarrSeriesSeason> Seasons { get => field ?? []; init; } = [];
 }
