@@ -28,6 +28,12 @@ public sealed class SonarrException : Exception
     /// <param name="message">The message.</param>
     public SonarrException(HttpStatusCode statusCode, string message) : base(message) => StatusCode = statusCode;
 
+    internal SonarrException(HttpStatusCode statusCode, string message, string? errorCode)
+        : this(statusCode, message) => ErrorCode = errorCode;
+
+    /// <summary>Gets a recognized add validation code, such as AlreadyAdded or InvalidRootFolder.</summary>
+    public string? ErrorCode { get; }
+
     /// <summary>Gets the HTTP status code of the response, when there was one.</summary>
     public HttpStatusCode? StatusCode { get; }
 }

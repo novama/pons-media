@@ -21,7 +21,7 @@ public static class RadarrClientInfo
         DocumentationVersion = "OpenAPI document (info.version: 3.0.0)",
         PinnedProviderRelease = "Radarr v7.0.3.10918",
         LastReferenceReview = new DateOnly(2026, 12, 12),
-        CoverageSummary = "Pons.Radarr reads Radarr movie libraries, file metadata and download activity, with explicit monitoring, rescans, search submissions and history failure marking.",
+        CoverageSummary = "Pons.Radarr manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.",
         Capabilities =
         [
             "status.read",
@@ -32,6 +32,11 @@ public static class RadarrClientInfo
             "rescan.submit",
             "search.submit",
             "history.mark-failed",
+            "library.add",
+            "releases.search",
+            "releases.grab",
+            "blocklist.read",
+            "blocklist.remove",
             "commands.read",
             "commands.cancel",
         ],

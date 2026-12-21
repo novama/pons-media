@@ -10,6 +10,9 @@ public sealed class InterfaceCompatibilityTests
 
         await Should.ThrowAsync<NotSupportedException>(() => client.GetSeriesByTvdbIdAsync(1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.MarkHistoryItemFailedAsync(1, token));
+        await Should.ThrowAsync<NotSupportedException>(() => client.GrabReleaseAsync("release", 1, token));
+        await Should.ThrowAsync<NotSupportedException>(() => client.RemoveBlocklistItemAsync(1, token));
+        await Should.ThrowAsync<NotSupportedException>(() => client.SearchEpisodeReleasesAsync(1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchEpisodesAsync([1], token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchSeasonAsync(1, 0, token));
     }

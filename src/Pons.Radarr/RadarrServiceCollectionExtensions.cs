@@ -75,7 +75,8 @@ public static class RadarrServiceCollectionExtensions
             var client = services.AddHttpClient<RadarrClient>(RadarrClient.HttpClientName)
                 .RemoveAllLoggers()
                 .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-            ClientResilienceRegistration.Configure(client, useStandardResilience);
+            ClientResilienceRegistration.Configure(client, useStandardResilience,
+                ClientResilienceRegistration.ConfigureInteractiveReleaseSearch);
             services.TryAddTransient<IRadarrClient>(provider => provider.GetRequiredService<RadarrClient>());
             return services;
         }

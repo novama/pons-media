@@ -1,7 +1,7 @@
 # Sonarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Sonarr` reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring, rescans, episode/season search submissions and history failure marking.
+`Pons.Sonarr` manages series and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.
 
 | Item | Value |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Sonarr v4.0.20.3014 |
 | Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `commands.read`, `commands.cancel` |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `library.add`, `releases.search`, `releases.grab`, `blocklist.read`, `blocklist.remove`, `commands.read`, `commands.cancel` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
@@ -313,6 +313,43 @@ The standard pipeline is enabled by default and can be skipped through the eager
 registration callback. Existing overloads retain their defaults. See [resilience registration](resilience-registration.md)
 for tuning, opting out and the client/application behaviors that remain active.
 
+## Adding media and selecting releases
+
+| Method | Endpoint relative to `/api/v3` | Behavior |
+| --- | --- | --- |
+| `AddSeriesAsync` | `POST /series` | Add media by TVDB ID with the chosen profile, root and monitoring settings |
+| `SearchEpisodeReleasesAsync` | `GET /release?episodeId=…` | Query indexers for an episode |
+| `SearchSeasonReleasesAsync` | `GET /release?seriesId=…&seasonNumber=…` | Query indexers for a season, including season 0 |
+| `GrabReleaseAsync` | `POST /release` | Submit a cached release by GUID and indexer ID |
+| `GetBlocklistPageAsync` | `GET /blocklist?seriesIds=…` | Page through blocklist entries with optional repeated series IDs |
+| `RemoveBlocklistItemAsync` | `DELETE /blocklist/{id}` | Remove one entry and acknowledge by status |
+
+Add requests default to no search. The response must contain a positive installed ID and the requested
+catalog ID. For HTTP 400 validation responses, the client exposes `AlreadyAdded` or
+`InvalidRootFolder` in `SonarrException.ErrorCode` when recognized. Raw validation text and values
+are excluded from errors. These mappings follow the pinned validation contract and fixtures.
+
+Sonarr v4.0.20.3014 sets series-level monitoring to `false` when `addOptions.monitor` is `none`.
+This applies to the default `SonarrAddSeriesRequest`, which sends `Monitor = "none"` and `Monitored = true`.
+To add a monitored series, use `Monitored = true` with a mode such as `Monitor = "future"`.
+[Sonarr add-series service](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Tv/AddSeriesService.cs#L138-L141)
+
+`SonarrSeries.Seasons` exposes season numbers and monitoring state. After adding a series, its episode
+list may remain empty until the server refreshes it.
+
+Interactive searches query live indexers. The default resilience pipeline allows 90 seconds for the
+response headers and does not retry the search. Caller deadlines, HTTP client timeouts and separate
+body deadlines still apply. Sonarr results can include other seasons and unrequested episodes. Use the mapped
+fields and rejection reasons to evaluate candidates. Unmapped fields can be null.
+A GUID can carry credentials. The client omits download and magnet URLs and excludes release data
+from its diagnostic events and the release record's `ToString()`.
+
+The pinned server caches releases for 30 minutes. HTTP 404 means the cached release is unavailable or Sonarr could not resolve its series or episodes.
+HTTP 409 indicates an indexer fetch failure. Search again before explicitly choosing another release.
+Successful grab and blocklist deletion responses acknowledge by status. A grab acknowledgment
+confirms submission only. Removing a blocklist entry does not start a search or undo previous actions.
+Writes and error paths were exercised with offline fixtures.
+
 ## References
 
 ### Official documentation
@@ -322,6 +359,10 @@ for tuning, opting out and the client/application behaviors that remain active.
 <!-- END GENERATED API REFERENCES -->
 
 ### Upstream implementation
+
+- [Release controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Indexers/ReleaseController.cs)
+- [Blocklist controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Blocklist/BlocklistController.cs)
+- [Add validation](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Validation/Paths/SeriesExistsValidator.cs)
 
 - [Failure-marking controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/History/HistoryController.cs)
 - [Failed-download effects](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Download/FailedDownloadService.cs)

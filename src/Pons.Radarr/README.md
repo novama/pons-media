@@ -55,6 +55,9 @@ Supply secrets through your application configuration or environment, not source
 - Debug operation logging and lightweight tracing are optional; the application controls collection and export.
 - Local API/package metadata is available through `RadarrClientInfo.About` without a network call.
 
+The client can add movies, inspect indexer releases and blocklists, explicitly grab a release,
+and remove individual blocklist entries. Adding media starts a search only when requested.
+
 ## Documentation
 
 - [Client usage guide](https://github.com/novama/pons-media/blob/main/docs/clients/radarr.md)

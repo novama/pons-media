@@ -148,7 +148,7 @@
       "documentationVersion": "OpenAPI document (info.version: 3.0.0)",
       "pinnedProviderRelease": "Radarr v7.0.3.10918",
       "lastReferenceReview": "2026-12-12",
-      "coverageSummary": "Pons.Radarr reads Radarr movie libraries, file metadata and download activity, with explicit monitoring, rescans, search submissions and history failure marking.",
+      "coverageSummary": "Pons.Radarr manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.",
       "capabilities": [
         "status.read",
         "catalog.read",
@@ -158,6 +158,11 @@
         "rescan.submit",
         "search.submit",
         "history.mark-failed",
+        "library.add",
+        "releases.search",
+        "releases.grab",
+        "blocklist.read",
+        "blocklist.remove",
         "commands.read",
         "commands.cancel"
       ],
@@ -178,7 +183,7 @@
       "documentationVersion": "OpenAPI document (info.version: 3.0.0)",
       "pinnedProviderRelease": "Sonarr v4.0.20.3014",
       "lastReferenceReview": "2026-12-12",
-      "coverageSummary": "Pons.Sonarr reads Sonarr series, episodes, file metadata and download activity, with explicit monitoring, rescans, episode/season search submissions and history failure marking.",
+      "coverageSummary": "Pons.Sonarr manages series and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.",
       "capabilities": [
         "status.read",
         "catalog.read",
@@ -188,6 +193,11 @@
         "rescan.submit",
         "search.submit",
         "history.mark-failed",
+        "library.add",
+        "releases.search",
+        "releases.grab",
+        "blocklist.read",
+        "blocklist.remove",
         "commands.read",
         "commands.cancel"
       ],

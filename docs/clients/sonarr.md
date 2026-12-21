@@ -268,6 +268,29 @@ leave the outcome uncertain; they do not prove rejection or roll back an accepte
 available server state before deciding whether to repeat a call. Custom implementations of the client
 interface receive NotSupportedException for these new methods until they implement them.
 
+## Add media and choose a release
+
+Use `AddSeriesAsync` with a TVDB ID, title, quality profile and server root folder. Tags must
+be distinct positive IDs. With the default `Monitor = "none"`, Sonarr adds the series as unmonitored
+even though `Monitored` defaults to `true`. To add a monitored series, use `Monitored = true` and choose
+a mode such as `Monitor = "future"`. The default `SearchForMissingEpisodes = false` keeps the add from
+starting a search.
+
+Read `SonarrSeries.Seasons` for season numbers. Episode data may arrive after the server refreshes
+the series.
+If the server rejects an add, check `ErrorCode` on the provider exception for recognized duplicate or
+root-folder validation failures. After an uncertain add, reconcile by TVDB ID before retrying.
+
+Call `SearchEpisodeReleasesAsync(episodeId)` or
+`SearchSeasonReleasesAsync(seriesId, seasonNumber)` to see the indexer candidates. For Sonarr use the mapped series, season and episodes and examine rejections before choosing.
+A pack can produce one history entry per episode with a common `DownloadId`. Marking one entry failed
+can mark that download failed for all of its episodes. Compare the earlier `data.guid` or
+`data.torrentInfoHash` and take the indexer ID from the current release.
+Use `GetBlocklistPageAsync` to inspect entries and call `RemoveBlocklistItemAsync(id)` only after explicitly
+selecting the correct entry. Call `GrabReleaseAsync(guid, indexerId)` to submit the selected result.
+On an expired search cache, search again and select a fresh candidate. Inspect server state before
+retrying after an interruption. Keep GUIDs out of logs.
+
 ## Related documentation
 
 - [API contract and coverage](../sonarr-api.md)

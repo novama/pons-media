@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add series by TVDB ID with opt-in search. The default `none` monitoring mode adds an unmonitored series.
+- Search indexers for episode or season releases and grab a selected cached release.
+- Read paged series blocklist entries and remove one entry by ID.
+- Expose season numbers and monitoring state in series snapshots.
+- Report recognized add validation failures without exposing server paths or response bodies.
+
 ## [1.4.0] - 2026-12-20
 
 ### Added

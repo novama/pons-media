@@ -7,6 +7,28 @@ namespace Pons.Sonarr.Tests;
 
 public sealed class DiagnosticsTests : ClientDiagnosticsContract
 {
+    [Fact]
+    public async Task GrabRelease_DoesNotRecordTheGuidOrResponse()
+    {
+        using var root = new Activity("test-root").Start();
+        var stopped = new ConcurrentQueue<Activity>();
+        using var listener = Listen(root, stopped);
+        ActivitySource.AddActivityListener(listener);
+        using var logs = new Capture("Pons.Sonarr");
+        using var handler = new Handler(_ => Reply(
+            "{\"guid\":\"" + PrivateValue + "\",\"downloadUrl\":\"" + PrivateValue + "\"}",
+            System.Net.HttpStatusCode.NotFound));
+        using var services = Build(handler, logs);
+
+        var error = await Should.ThrowAsync<SonarrException>(() =>
+            services.GetRequiredService<ISonarrClient>().GrabReleaseAsync(PrivateValue, 3, Token));
+
+        error.ToString().ShouldNotContain(PrivateValue);
+        AssertLog(logs, nameof(ISonarrClient.GrabReleaseAsync), "HttpFailure");
+        AssertSpan(stopped, root, nameof(ISonarrClient.GrabReleaseAsync), "HttpFailure");
+        handler.Calls.ShouldBe(1);
+    }
+
     [Theory]
     [InlineData("read", false)]
     [InlineData("read", true)]
