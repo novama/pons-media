@@ -271,9 +271,13 @@ interface receive NotSupportedException for these new methods until they impleme
 ## Add media and choose a release
 
 Use `AddSeriesAsync` with a TVDB ID, title, quality profile and server root folder. Tags must
-be distinct positive IDs. The default `Monitor = "none"` and `SearchForMissingEpisodes = false`
-add a series without monitoring existing episodes or starting a search. Read `SonarrSeries.Seasons`
-for season numbers. Episode data may arrive after the server refreshes the series.
+be distinct positive IDs. With the default `Monitor = "none"`, Sonarr adds the series as unmonitored
+even though `Monitored` defaults to `true`. To add a monitored series, use `Monitored = true` and choose
+a mode such as `Monitor = "future"`. The default `SearchForMissingEpisodes = false` keeps the add from
+starting a search.
+
+Read `SonarrSeries.Seasons` for season numbers. Episode data may arrive after the server refreshes
+the series.
 If the server rejects an add, check `ErrorCode` on the provider exception for recognized duplicate or
 root-folder validation failures. After an uncertain add, reconcile by TVDB ID before retrying.
 

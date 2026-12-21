@@ -15,10 +15,19 @@ public sealed record SonarrAddSeriesRequest
     /// <summary>Gets the root folder on the provider server.</summary>
     public required string RootFolderPath { get; init; }
 
-    /// <summary>Gets whether the provider should monitor the media.</summary>
+    /// <summary>Gets whether to request series-level monitoring. The default is <see langword="true"/>.</summary>
+    /// <remarks>
+    /// Sonarr adds the series as unmonitored when <see cref="Monitor"/> is <c>none</c>, even if this
+    /// property is <see langword="true"/>. To add a monitored series, use <see langword="true"/>
+    /// with a mode such as <c>future</c>.
+    /// </remarks>
     public bool Monitored { get; init; } = true;
 
-    /// <summary>Gets the initial episode monitoring mode. The default is none.</summary>
+    /// <summary>Gets the initial episode monitoring mode. The default is <c>none</c>.</summary>
+    /// <remarks>
+    /// The <c>none</c> mode also makes the series unmonitored. Choose a mode such as <c>future</c>
+    /// with <see cref="Monitored"/> set to <see langword="true"/> to add a monitored series.
+    /// </remarks>
     public string Monitor { get; init; } = "none";
 
     /// <summary>Gets whether to monitor new items: all or none.</summary>

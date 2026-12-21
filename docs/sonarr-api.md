@@ -328,8 +328,14 @@ Add requests default to no search. The response must contain a positive installe
 catalog ID. For HTTP 400 validation responses, the client exposes `AlreadyAdded` or
 `InvalidRootFolder` in `SonarrException.ErrorCode` when recognized. Raw validation text and values
 are excluded from errors. These mappings follow the pinned validation contract and fixtures.
-Sonarr defaults to monitoring no existing episodes and exposes season numbers and monitoring state.
-After adding a series, its episode list may remain empty until the server refreshes it.
+
+Sonarr v4.0.20.3014 sets series-level monitoring to `false` when `addOptions.monitor` is `none`.
+This applies to the default `SonarrAddSeriesRequest`, which sends `Monitor = "none"` and `Monitored = true`.
+To add a monitored series, use `Monitored = true` with a mode such as `Monitor = "future"`.
+[Sonarr add-series service](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Tv/AddSeriesService.cs#L138-L141)
+
+`SonarrSeries.Seasons` exposes season numbers and monitoring state. After adding a series, its episode
+list may remain empty until the server refreshes it.
 
 Interactive searches query live indexers. The default resilience pipeline allows 90 seconds for the
 response headers and does not retry the search. Caller deadlines, HTTP client timeouts and separate
