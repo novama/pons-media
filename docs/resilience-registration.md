@@ -1,6 +1,6 @@
 # Resilience registration
 
-All eight clients add the standard HTTP resilience pipeline by default. Applications can tune that
+All provider clients add the standard HTTP resilience pipeline by default. Applications can tune that
 pipeline or opt out of Pons adding it, without using an experimental removal API. `Pons.Http` is unchanged
 and remains BCL-only; provider packages own this registration behavior.
 
@@ -50,6 +50,7 @@ Each provider has its own public sealed registration-options type:
 | Pons.Bazarr | BazarrRegistrationOptions |
 | Pons.Tautulli | TautulliRegistrationOptions |
 | Pons.Seerr | SeerrRegistrationOptions |
+| Pons.Omdb | OmdbRegistrationOptions |
 
 Every type exposes `UseStandardResilience`, defaulting to `true`. Both registration styles accept a
 separate callback, named `configureRegistration`:

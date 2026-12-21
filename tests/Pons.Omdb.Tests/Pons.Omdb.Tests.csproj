@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Pons.Omdb\Pons.Omdb.csproj" />
+    <None Include="Responses\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,6 +1,24 @@
 {
   "clients": [
     {
+      "slug": "omdb",
+      "packageSuffix": "Omdb",
+      "providerName": "OMDb",
+      "apiVersion": "Query API",
+      "apiBasePath": "/",
+      "documentationVersion": "Swagger 2.0 document (info.version: 1.0; rolling)",
+      "pinnedProviderRelease": null,
+      "lastReferenceReview": "2026-12-20",
+      "coverageSummary": "Pons.Omdb searches title candidates and reads movie/series details by title or IMDb ID. Candidate selection and provider fallback remain application-owned.",
+      "capabilities": ["catalog.search", "catalog.read"],
+      "officialReferences": [
+        { "title": "OMDb parameter reference", "address": "https://www.omdbapi.com/" },
+        { "title": "Published Swagger document", "address": "https://www.omdbapi.com/swagger.json" },
+        { "title": "API keys and free quota", "address": "https://www.omdbapi.com/apikey.aspx" }
+      ],
+      "referenceSection": "Official documentation"
+    },
+    {
       "slug": "tmdb",
       "packageSuffix": "Tmdb",
       "providerName": "TMDB",

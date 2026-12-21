@@ -1,0 +1,193 @@
+#nullable enable
+const Pons.Omdb.OmdbClient.HttpClientName = "Pons.Omdb" -> string!
+const Pons.Omdb.OmdbOptions.SectionName = "Omdb" -> string!
+override Pons.Omdb.OmdbDetailsQuery.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbDetailsQuery.GetHashCode() -> int
+override Pons.Omdb.OmdbDetailsQuery.ToString() -> string!
+override Pons.Omdb.OmdbRating.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbRating.GetHashCode() -> int
+override Pons.Omdb.OmdbRating.ToString() -> string!
+override Pons.Omdb.OmdbSearchPage.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbSearchPage.GetHashCode() -> int
+override Pons.Omdb.OmdbSearchPage.ToString() -> string!
+override Pons.Omdb.OmdbSearchQuery.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbSearchQuery.GetHashCode() -> int
+override Pons.Omdb.OmdbSearchQuery.ToString() -> string!
+override Pons.Omdb.OmdbSearchResult.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbSearchResult.GetHashCode() -> int
+override Pons.Omdb.OmdbSearchResult.ToString() -> string!
+override Pons.Omdb.OmdbTitle.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbTitle.GetHashCode() -> int
+override Pons.Omdb.OmdbTitle.ToString() -> string!
+override Pons.Omdb.OmdbTitleQuery.Equals(object? obj) -> bool
+override Pons.Omdb.OmdbTitleQuery.GetHashCode() -> int
+override Pons.Omdb.OmdbTitleQuery.ToString() -> string!
+Pons.Omdb.IOmdbClient
+Pons.Omdb.IOmdbClient.GetByImdbIdAsync(string! imdbId, Pons.Omdb.OmdbDetailsQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Omdb.OmdbTitle?>!
+Pons.Omdb.IOmdbClient.GetByTitleAsync(Pons.Omdb.OmdbTitleQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Omdb.OmdbTitle?>!
+Pons.Omdb.IOmdbClient.SearchAsync(Pons.Omdb.OmdbSearchQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Omdb.OmdbSearchPage!>!
+Pons.Omdb.OmdbClient
+Pons.Omdb.OmdbClient.GetByImdbIdAsync(string! imdbId, Pons.Omdb.OmdbDetailsQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Omdb.OmdbTitle?>!
+Pons.Omdb.OmdbClient.GetByTitleAsync(Pons.Omdb.OmdbTitleQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Omdb.OmdbTitle?>!
+Pons.Omdb.OmdbClient.OmdbClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Omdb.OmdbOptions!>! options, Microsoft.Extensions.Logging.ILogger<Pons.Omdb.OmdbClient!>! logger) -> void
+Pons.Omdb.OmdbClient.OmdbClient(System.Net.Http.HttpClient! httpClient, Microsoft.Extensions.Options.IOptions<Pons.Omdb.OmdbOptions!>! options) -> void
+Pons.Omdb.OmdbClient.SearchAsync(Pons.Omdb.OmdbSearchQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Omdb.OmdbSearchPage!>!
+Pons.Omdb.OmdbClientInfo
+Pons.Omdb.OmdbDetailsQuery
+Pons.Omdb.OmdbDetailsQuery.<Clone>$() -> Pons.Omdb.OmdbDetailsQuery!
+Pons.Omdb.OmdbDetailsQuery.Equals(Pons.Omdb.OmdbDetailsQuery? other) -> bool
+Pons.Omdb.OmdbDetailsQuery.OmdbDetailsQuery() -> void
+Pons.Omdb.OmdbDetailsQuery.Plot.get -> Pons.Omdb.OmdbPlot
+Pons.Omdb.OmdbDetailsQuery.Plot.init -> void
+Pons.Omdb.OmdbException
+Pons.Omdb.OmdbException.ErrorCode.get -> string?
+Pons.Omdb.OmdbException.OmdbException() -> void
+Pons.Omdb.OmdbException.OmdbException(string! message, System.Exception! innerException) -> void
+Pons.Omdb.OmdbException.OmdbException(string! message) -> void
+Pons.Omdb.OmdbException.OmdbException(System.Net.HttpStatusCode statusCode, string! message) -> void
+Pons.Omdb.OmdbException.StatusCode.get -> System.Net.HttpStatusCode?
+Pons.Omdb.OmdbMediaType
+Pons.Omdb.OmdbMediaType.Movie = 0 -> Pons.Omdb.OmdbMediaType
+Pons.Omdb.OmdbMediaType.Series = 1 -> Pons.Omdb.OmdbMediaType
+Pons.Omdb.OmdbOptions
+Pons.Omdb.OmdbOptions.ApiKey.get -> string!
+Pons.Omdb.OmdbOptions.ApiKey.set -> void
+Pons.Omdb.OmdbOptions.BaseAddress.get -> System.Uri!
+Pons.Omdb.OmdbOptions.BaseAddress.set -> void
+Pons.Omdb.OmdbOptions.OmdbOptions() -> void
+Pons.Omdb.OmdbOptions.ResponseBodyTimeout.get -> System.TimeSpan
+Pons.Omdb.OmdbOptions.ResponseBodyTimeout.set -> void
+Pons.Omdb.OmdbPlot
+Pons.Omdb.OmdbPlot.Brief = 0 -> Pons.Omdb.OmdbPlot
+Pons.Omdb.OmdbPlot.Full = 1 -> Pons.Omdb.OmdbPlot
+Pons.Omdb.OmdbRating
+Pons.Omdb.OmdbRating.<Clone>$() -> Pons.Omdb.OmdbRating!
+Pons.Omdb.OmdbRating.Equals(Pons.Omdb.OmdbRating? other) -> bool
+Pons.Omdb.OmdbRating.OmdbRating() -> void
+Pons.Omdb.OmdbRating.Source.get -> string?
+Pons.Omdb.OmdbRating.Source.init -> void
+Pons.Omdb.OmdbRating.Value.get -> string?
+Pons.Omdb.OmdbRating.Value.init -> void
+Pons.Omdb.OmdbRegistrationOptions
+Pons.Omdb.OmdbRegistrationOptions.OmdbRegistrationOptions() -> void
+Pons.Omdb.OmdbRegistrationOptions.UseStandardResilience.get -> bool
+Pons.Omdb.OmdbRegistrationOptions.UseStandardResilience.set -> void
+Pons.Omdb.OmdbSearchPage
+Pons.Omdb.OmdbSearchPage.<Clone>$() -> Pons.Omdb.OmdbSearchPage!
+Pons.Omdb.OmdbSearchPage.Equals(Pons.Omdb.OmdbSearchPage? other) -> bool
+Pons.Omdb.OmdbSearchPage.OmdbSearchPage() -> void
+Pons.Omdb.OmdbSearchPage.Page.get -> int
+Pons.Omdb.OmdbSearchPage.Page.init -> void
+Pons.Omdb.OmdbSearchPage.Results.get -> System.Collections.Generic.IReadOnlyList<Pons.Omdb.OmdbSearchResult!>!
+Pons.Omdb.OmdbSearchPage.Results.init -> void
+Pons.Omdb.OmdbSearchPage.TotalResults.get -> int
+Pons.Omdb.OmdbSearchPage.TotalResults.init -> void
+Pons.Omdb.OmdbSearchQuery
+Pons.Omdb.OmdbSearchQuery.<Clone>$() -> Pons.Omdb.OmdbSearchQuery!
+Pons.Omdb.OmdbSearchQuery.Equals(Pons.Omdb.OmdbSearchQuery? other) -> bool
+Pons.Omdb.OmdbSearchQuery.OmdbSearchQuery() -> void
+Pons.Omdb.OmdbSearchQuery.Page.get -> int
+Pons.Omdb.OmdbSearchQuery.Page.init -> void
+Pons.Omdb.OmdbSearchQuery.Title.get -> string!
+Pons.Omdb.OmdbSearchQuery.Title.init -> void
+Pons.Omdb.OmdbSearchQuery.Type.get -> Pons.Omdb.OmdbMediaType?
+Pons.Omdb.OmdbSearchQuery.Type.init -> void
+Pons.Omdb.OmdbSearchQuery.Year.get -> int?
+Pons.Omdb.OmdbSearchQuery.Year.init -> void
+Pons.Omdb.OmdbSearchResult
+Pons.Omdb.OmdbSearchResult.<Clone>$() -> Pons.Omdb.OmdbSearchResult!
+Pons.Omdb.OmdbSearchResult.Equals(Pons.Omdb.OmdbSearchResult? other) -> bool
+Pons.Omdb.OmdbSearchResult.ImdbId.get -> string?
+Pons.Omdb.OmdbSearchResult.ImdbId.init -> void
+Pons.Omdb.OmdbSearchResult.OmdbSearchResult() -> void
+Pons.Omdb.OmdbSearchResult.Poster.get -> string?
+Pons.Omdb.OmdbSearchResult.Poster.init -> void
+Pons.Omdb.OmdbSearchResult.Title.get -> string?
+Pons.Omdb.OmdbSearchResult.Title.init -> void
+Pons.Omdb.OmdbSearchResult.Type.get -> string?
+Pons.Omdb.OmdbSearchResult.Type.init -> void
+Pons.Omdb.OmdbSearchResult.Year.get -> string?
+Pons.Omdb.OmdbSearchResult.Year.init -> void
+Pons.Omdb.OmdbServiceCollectionExtensions
+Pons.Omdb.OmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+Pons.Omdb.OmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOmdb(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Omdb.OmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Omdb.OmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOmdb(Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Omdb.OmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOmdb(System.Action<Pons.Omdb.OmdbOptions!>! configure, System.Action<Pons.Omdb.OmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Omdb.OmdbServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddOmdb(System.Action<Pons.Omdb.OmdbOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Pons.Omdb.OmdbTitle
+Pons.Omdb.OmdbTitle.<Clone>$() -> Pons.Omdb.OmdbTitle!
+Pons.Omdb.OmdbTitle.Actors.get -> string?
+Pons.Omdb.OmdbTitle.Actors.init -> void
+Pons.Omdb.OmdbTitle.Awards.get -> string?
+Pons.Omdb.OmdbTitle.Awards.init -> void
+Pons.Omdb.OmdbTitle.Country.get -> string?
+Pons.Omdb.OmdbTitle.Country.init -> void
+Pons.Omdb.OmdbTitle.Director.get -> string?
+Pons.Omdb.OmdbTitle.Director.init -> void
+Pons.Omdb.OmdbTitle.Equals(Pons.Omdb.OmdbTitle? other) -> bool
+Pons.Omdb.OmdbTitle.Genre.get -> string?
+Pons.Omdb.OmdbTitle.Genre.init -> void
+Pons.Omdb.OmdbTitle.ImdbId.get -> string?
+Pons.Omdb.OmdbTitle.ImdbId.init -> void
+Pons.Omdb.OmdbTitle.ImdbRating.get -> string?
+Pons.Omdb.OmdbTitle.ImdbRating.init -> void
+Pons.Omdb.OmdbTitle.ImdbVotes.get -> string?
+Pons.Omdb.OmdbTitle.ImdbVotes.init -> void
+Pons.Omdb.OmdbTitle.Language.get -> string?
+Pons.Omdb.OmdbTitle.Language.init -> void
+Pons.Omdb.OmdbTitle.Metascore.get -> string?
+Pons.Omdb.OmdbTitle.Metascore.init -> void
+Pons.Omdb.OmdbTitle.OmdbTitle() -> void
+Pons.Omdb.OmdbTitle.Plot.get -> string?
+Pons.Omdb.OmdbTitle.Plot.init -> void
+Pons.Omdb.OmdbTitle.Poster.get -> string?
+Pons.Omdb.OmdbTitle.Poster.init -> void
+Pons.Omdb.OmdbTitle.Rated.get -> string?
+Pons.Omdb.OmdbTitle.Rated.init -> void
+Pons.Omdb.OmdbTitle.Ratings.get -> System.Collections.Generic.IReadOnlyList<Pons.Omdb.OmdbRating!>!
+Pons.Omdb.OmdbTitle.Ratings.init -> void
+Pons.Omdb.OmdbTitle.Released.get -> string?
+Pons.Omdb.OmdbTitle.Released.init -> void
+Pons.Omdb.OmdbTitle.Runtime.get -> string?
+Pons.Omdb.OmdbTitle.Runtime.init -> void
+Pons.Omdb.OmdbTitle.Title.get -> string?
+Pons.Omdb.OmdbTitle.Title.init -> void
+Pons.Omdb.OmdbTitle.TotalSeasons.get -> string?
+Pons.Omdb.OmdbTitle.TotalSeasons.init -> void
+Pons.Omdb.OmdbTitle.Type.get -> string?
+Pons.Omdb.OmdbTitle.Type.init -> void
+Pons.Omdb.OmdbTitle.Writer.get -> string?
+Pons.Omdb.OmdbTitle.Writer.init -> void
+Pons.Omdb.OmdbTitle.Year.get -> string?
+Pons.Omdb.OmdbTitle.Year.init -> void
+Pons.Omdb.OmdbTitleQuery
+Pons.Omdb.OmdbTitleQuery.<Clone>$() -> Pons.Omdb.OmdbTitleQuery!
+Pons.Omdb.OmdbTitleQuery.Equals(Pons.Omdb.OmdbTitleQuery? other) -> bool
+Pons.Omdb.OmdbTitleQuery.OmdbTitleQuery() -> void
+Pons.Omdb.OmdbTitleQuery.Plot.get -> Pons.Omdb.OmdbPlot
+Pons.Omdb.OmdbTitleQuery.Plot.init -> void
+Pons.Omdb.OmdbTitleQuery.Title.get -> string!
+Pons.Omdb.OmdbTitleQuery.Title.init -> void
+Pons.Omdb.OmdbTitleQuery.Type.get -> Pons.Omdb.OmdbMediaType?
+Pons.Omdb.OmdbTitleQuery.Type.init -> void
+Pons.Omdb.OmdbTitleQuery.Year.get -> int?
+Pons.Omdb.OmdbTitleQuery.Year.init -> void
+static Pons.Omdb.OmdbClientInfo.About.get -> Pons.Http.ApiClientAbout!
+static Pons.Omdb.OmdbDetailsQuery.operator !=(Pons.Omdb.OmdbDetailsQuery? left, Pons.Omdb.OmdbDetailsQuery? right) -> bool
+static Pons.Omdb.OmdbDetailsQuery.operator ==(Pons.Omdb.OmdbDetailsQuery? left, Pons.Omdb.OmdbDetailsQuery? right) -> bool
+static Pons.Omdb.OmdbRating.operator !=(Pons.Omdb.OmdbRating? left, Pons.Omdb.OmdbRating? right) -> bool
+static Pons.Omdb.OmdbRating.operator ==(Pons.Omdb.OmdbRating? left, Pons.Omdb.OmdbRating? right) -> bool
+static Pons.Omdb.OmdbSearchPage.operator !=(Pons.Omdb.OmdbSearchPage? left, Pons.Omdb.OmdbSearchPage? right) -> bool
+static Pons.Omdb.OmdbSearchPage.operator ==(Pons.Omdb.OmdbSearchPage? left, Pons.Omdb.OmdbSearchPage? right) -> bool
+static Pons.Omdb.OmdbSearchQuery.operator !=(Pons.Omdb.OmdbSearchQuery? left, Pons.Omdb.OmdbSearchQuery? right) -> bool
+static Pons.Omdb.OmdbSearchQuery.operator ==(Pons.Omdb.OmdbSearchQuery? left, Pons.Omdb.OmdbSearchQuery? right) -> bool
+static Pons.Omdb.OmdbSearchResult.operator !=(Pons.Omdb.OmdbSearchResult? left, Pons.Omdb.OmdbSearchResult? right) -> bool
+static Pons.Omdb.OmdbSearchResult.operator ==(Pons.Omdb.OmdbSearchResult? left, Pons.Omdb.OmdbSearchResult? right) -> bool
+static Pons.Omdb.OmdbServiceCollectionExtensions.AddOmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName, System.Action<Pons.Omdb.OmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Omdb.OmdbServiceCollectionExtensions.AddOmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Omdb.OmdbServiceCollectionExtensions.AddOmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Omdb.OmdbOptions!>! configure, System.Action<Pons.Omdb.OmdbRegistrationOptions!>! configureRegistration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Omdb.OmdbServiceCollectionExtensions.AddOmdb(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Pons.Omdb.OmdbOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Pons.Omdb.OmdbTitle.operator !=(Pons.Omdb.OmdbTitle? left, Pons.Omdb.OmdbTitle? right) -> bool
+static Pons.Omdb.OmdbTitle.operator ==(Pons.Omdb.OmdbTitle? left, Pons.Omdb.OmdbTitle? right) -> bool
+static Pons.Omdb.OmdbTitleQuery.operator !=(Pons.Omdb.OmdbTitleQuery? left, Pons.Omdb.OmdbTitleQuery? right) -> bool
+static Pons.Omdb.OmdbTitleQuery.operator ==(Pons.Omdb.OmdbTitleQuery? left, Pons.Omdb.OmdbTitleQuery? right) -> bool
