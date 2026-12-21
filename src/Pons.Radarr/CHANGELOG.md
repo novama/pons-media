@@ -6,12 +6,18 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
 ### Added
 
 - Add movies by TMDB ID with explicit monitoring settings and opt-in search.
 - Search indexers for movie releases and grab a selected cached release.
 - Read movie blocklist entries and remove one entry by ID.
 - Report recognized add validation failures without exposing server paths or response bodies.
+
+### Changed
+
+- Update the Pons.Http dependency to 1.5.0.
 
 ## [1.4.0] - 2026-12-20
 

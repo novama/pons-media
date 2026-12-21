@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageValidationBaselineVersion>1.4.0</PackageValidationBaselineVersion>
     <Description>Read-only OMDb client for title search and IMDb identity lookup.</Description>
     <PackageTags>omdb;imdb;movies;series;api;client</PackageTags>
   </PropertyGroup>

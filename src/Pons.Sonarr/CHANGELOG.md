@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
 ### Added
 
 - Add series by TVDB ID with opt-in search. The default `none` monitoring mode adds an unmonitored series.
@@ -13,6 +15,10 @@ All notable changes to this package are documented here. The format follows
 - Read paged series blocklist entries and remove one entry by ID.
 - Expose season numbers and monitoring state in series snapshots.
 - Report recognized add validation failures without exposing server paths or response bodies.
+
+### Changed
+
+- Update the Pons.Http dependency to 1.5.0.
 
 ## [1.4.0] - 2026-12-20
 
