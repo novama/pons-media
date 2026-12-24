@@ -1,1 +1,5 @@
 #nullable enable
+Pons.Bazarr.BazarrClient.SyncMovieAsync(int radarrId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Bazarr.BazarrClient.SyncSeriesAsync(int sonarrSeriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Bazarr.IBazarrClient.SyncMovieAsync(int radarrId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Bazarr.IBazarrClient.SyncSeriesAsync(int sonarrSeriesId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

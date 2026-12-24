@@ -9,6 +9,9 @@ public sealed record SonarrSeries
     /// <summary>Gets the Id value reported by Sonarr.</summary>
     public int Id { get; init; }
 
+    /// <summary>Gets statistics when supplied by Sonarr. Null means unavailable.</summary>
+    public SonarrSeriesStatistics? Statistics { get; init; }
+
     /// <summary>Gets the Title value reported by Sonarr.</summary>
     public string? Title { get; init; }
 

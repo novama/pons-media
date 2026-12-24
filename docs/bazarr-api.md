@@ -1,15 +1,15 @@
 # Bazarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Bazarr` reads subtitle availability, missing subtitles and subtitle history for media managed by Radarr and Sonarr.
+`Pons.Bazarr` reads subtitle availability, missing subtitles and subtitle history for media managed by Radarr and Sonarr and can explicitly synchronize individual movies and series.
 
 | Item | Value |
 | --- | --- |
 | API | Bazarr API |
 | Base path | `/api` |
 | Pinned release | Bazarr v1.6.2 |
-| Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `subtitles.read`, `activity.read`, `profiles.read`, `coordination.read`, `scheduled-tasks.read` |
+| Last checked | 2026-12-24 |
+| Capability groups | `status.read`, `subtitles.read`, `activity.read`, `profiles.read`, `coordination.read`, `scheduled-tasks.read`, `library.sync` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
@@ -41,6 +41,8 @@ from the release-pinned **Source**:
 | `GET /movies`, `/series`                   | `{ "data": [ ... ], "total": ... }`: library entries              |
 | `GET /episodes`                            | `{ "data": [ ... ] }`: episodes selected by series or episode IDs |
 | `GET /movies/wanted`, `/episodes/wanted`   | Data and total: missing subtitle work                             |
+| `PATCH /movies?radarrid=…&action=sync` | Synchronize one Radarr movie |
+| `PATCH /series?seriesid=…&action=sync` | Synchronize one Sonarr series and its episodes |
 | `GET /movies/history`, `/episodes/history` | Data and total: subtitle history                                  |
 | `GET /movies/blacklist`, `/episodes/blacklist` | Data array: blacklisted subtitle entries without a total |
 | `GET /providers`                           | Data array: provider names, status and retry text                 |
@@ -175,7 +177,7 @@ The response-body deadline is separate from the factory-managed resilience pipel
 not retried. Reading jobs/provider status does not invoke their write operations (**Client**).
 
 The default primary handler disables redirects, and the standard resilience pipeline disables unsafe-method
-retries. Exposed Bazarr methods remain GET-only, with transient read retries enabled. Replacement handlers
+retries. Reads can retry transient failures. Library sync uses PATCH and the standard pipeline makes one attempt. Replacement handlers
 or pipelines must preserve the application's intended credential and replay policy.
 
 ## Compatibility and limitations
@@ -234,3 +236,20 @@ for tuning, opting out and the client/application behaviors that remain active.
 - [Scheduler task endpoint](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/system/tasks.py)
 - [Scheduler task execution snapshots](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/app/scheduler.py)
 <!-- END GENERATED API REFERENCES -->
+
+## Single-item library synchronization
+
+**Source**: [movie API](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/movies/movies.py),
+[series API](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/api/series/series.py),
+[movie sync](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/radarr/sync/movies.py),
+[series sync](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/sonarr/sync/series.py) and
+[episode sync](https://github.com/morpheus65535/bazarr/blob/v1.6.2/bazarr/sonarr/sync/episodes.py).
+
+`SyncMovieAsync` and `SyncSeriesAsync` use a positive upstream ID and the fixed `sync` action. The server
+performs the work before returning HTTP 204. The status confirms the request ended, including cases where Bazarr
+cannot reach the upstream provider or the item is unknown. Confirm resulting state with `GetMoviesByIdsAsync`
+or `GetEpisodesByIdsAsync`.
+
+Series sync can queue subtitle downloads for new or changed episodes with missing subtitles. Movie sync defers the
+subtitle search. The standard pipeline allows 90 seconds for sync response headers and makes one attempt. Other
+operations keep their normal timeouts. The contracts are verified offline and remain unconfirmed live.

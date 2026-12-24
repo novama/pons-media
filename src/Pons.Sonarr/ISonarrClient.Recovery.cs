@@ -22,7 +22,7 @@ public partial interface ISonarrClient
     Task MarkHistoryItemFailedAsync(int historyId, CancellationToken cancellationToken = default) =>
         Task.FromException(new NotSupportedException("This Sonarr client does not support history failure marking."));
 
-    /// <summary>Explicitly submits a search for selected episodes.</summary>
+    /// <summary>Searches each selected episode independently, regardless of series or episode monitoring.</summary>
     /// <remarks>No polling or history mutation is performed. A lost response can leave the submission outcome uncertain.</remarks>
     /// <param name="episodeIds">A nonempty selection of distinct positive episode identifiers, copied before I/O.</param>
     /// <param name="cancellationToken">Cancels waiting without undoing a server action.</param>
@@ -31,8 +31,9 @@ public partial interface ISonarrClient
     Task<SonarrCommand> SearchEpisodesAsync(IReadOnlyList<int> episodeIds, CancellationToken cancellationToken = default) =>
         Task.FromException<SonarrCommand>(new NotSupportedException("This Sonarr client does not support search submissions."));
 
-    /// <summary>Explicitly submits a search for one season, including season zero for specials.</summary>
-    /// <remarks>No polling or history mutation is performed. A lost response can leave the submission outcome uncertain.</remarks>
+    /// <summary>Submits a search for one season, including season zero for specials.</summary>
+    /// <remarks>Release selection requires the series and all matched episodes to be monitored.
+    /// A lost response can leave the submission outcome uncertain.</remarks>
     /// <param name="seriesId">A positive series identifier.</param>
     /// <param name="seasonNumber">A nonnegative season number; zero selects specials.</param>
     /// <param name="cancellationToken">Cancels waiting without undoing a server action.</param>

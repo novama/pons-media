@@ -1,0 +1,95 @@
+# =============================================================================
+# Dependency Lock Repair
+#
+# Purpose:  Prepare a verified, lock-only patch when Dependabot leaves NuGet
+#           lock files out of sync through project references (NU1004).
+# Triggers: NuGet pull requests opened or updated by Dependabot in this repo.
+# Requires: nothing beyond the read-only token. Never pushes or merges a PR.
+# Notes:    CI still restores in locked mode. This workflow is not a required
+#           check; it only supplies a patch for a maintainer to review.
+# =============================================================================
+
+name: Dependency Lock Repair
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: dependency-lock-repair-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  repair:
+    name: Prepare NuGet lock repair
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'dependabot/nuget/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - name: Check out the PR base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Preserve repair helper
+        # Use the helper reviewed on main, even if this Dependabot branch predates it.
+        shell: pwsh
+        run: Copy-Item -LiteralPath .github/scripts/repair-dependency-locks.ps1 -Destination $env:RUNNER_TEMP
+
+      - name: Check out the PR head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Generate the patch against the actual PR head, not the merge commit.
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Verify or repair lock files
+        id: repair
+        shell: pwsh
+        env:
+          DOTNET_CLI_UI_LANGUAGE: en-US
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'dependency-lock-repair'
+          & (Join-Path $env:RUNNER_TEMP 'repair-dependency-locks.ps1') -OutputDirectory $output
+          if (Test-Path -LiteralPath (Join-Path $output 'dependency-locks.patch')) {
+            'patch-created=true' >> $env:GITHUB_OUTPUT
+            $commit = Get-Content -LiteralPath (Join-Path $output 'base-commit.txt')
+            @(
+              '### NuGet lock repair available'
+              "The repaired dependency graph passed locked restore on PR head ``$commit``."
+              'Download the artifact, check out that commit, and review the patch before applying it.'
+              'The normal CI must pass on the resulting commit before merging.'
+            ) >> $env:GITHUB_STEP_SUMMARY
+          } else {
+            'patch-created=false' >> $env:GITHUB_OUTPUT
+            '### NuGet lock files are already consistent' >> $env:GITHUB_STEP_SUMMARY
+          }
+
+      - name: Upload lock repair patch
+        if: steps.repair.outputs.patch-created == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-lock-repair-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/dependency-lock-repair/dependency-locks.patch
+            ${{ runner.temp }}/dependency-lock-repair/base-commit.txt
+          if-no-files-found: error
+          retention-days: 7

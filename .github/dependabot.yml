@@ -7,6 +7,8 @@
 #           updates are ignored, and their patches come in one group.
 #           Every update waits 7 days after its release (cooldown), so a bad
 #           or compromised release is usually caught first.
+#           Dependency Lock Repair provides a reviewed patch for stale NuGet
+#           locks through project references (dependabot-core #13950).
 # =============================================================================
 
 version: 2

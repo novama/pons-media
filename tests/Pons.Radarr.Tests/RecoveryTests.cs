@@ -417,6 +417,142 @@ public sealed class RecoveryTests
         handler.Calls.ShouldBe(0);
     }
 
+    [Theory]
+    [InlineData(RadarrQueueDownloadAction.RemoveWithData, false, false, "true", "false")]
+    [InlineData(RadarrQueueDownloadAction.RemoveWithData, true, false, "true", "false")]
+    [InlineData(RadarrQueueDownloadAction.RemoveWithData, true, true, "true", "false")]
+    [InlineData(RadarrQueueDownloadAction.ChangeCategory, false, false, "false", "true")]
+    [InlineData(RadarrQueueDownloadAction.ChangeCategory, true, false, "false", "true")]
+    [InlineData(RadarrQueueDownloadAction.ChangeCategory, true, true, "false", "true")]
+    [InlineData(RadarrQueueDownloadAction.LeaveInClient, false, false, "false", "false")]
+    [InlineData(RadarrQueueDownloadAction.LeaveInClient, true, false, "false", "false")]
+    [InlineData(RadarrQueueDownloadAction.LeaveInClient, true, true, "false", "false")]
+    public async Task RemoveQueueItem_SendsExplicitActions(RadarrQueueDownloadAction action, bool blocklist,
+        bool skipRedownload, string removeFromClient, string changeCategory)
+    {
+        using var handler = new Handler(skipRedownload ? "{}" : "");
+        using var http = new HttpClient(handler);
+
+        await Create(http).RemoveQueueItemAsync(12, new RadarrQueueRemoval
+        {
+            Download = action,
+            Blocklist = blocklist,
+            SkipRedownload = skipRedownload,
+        }, Token);
+
+        handler.Method.ShouldBe(HttpMethod.Delete);
+        handler.Path.ShouldBe($"/proxy/api/v3/queue/12?removeFromClient={removeFromClient}" +
+            $"&blocklist={(blocklist ? "true" : "false")}&skipRedownload={(skipRedownload ? "true" : "false")}" +
+            $"&changeCategory={changeCategory}");
+        handler.Body.ShouldBeNull();
+        handler.Disposed.ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.BadRequest)]
+    [InlineData(HttpStatusCode.NotFound)]
+    [InlineData(HttpStatusCode.InternalServerError)]
+    public async Task RemoveQueueItem_ReturnsStatusWithoutReplayingOrExposingBody(HttpStatusCode status)
+    {
+        using var handler = new Handler("private queue response", status);
+        using var services = Build(handler);
+        var client = services.GetRequiredService<IRadarrClient>();
+
+        var error = await Should.ThrowAsync<RadarrException>(() => client.RemoveQueueItemAsync(
+            12, new RadarrQueueRemoval { Download = RadarrQueueDownloadAction.LeaveInClient }, Token));
+
+        error.StatusCode.ShouldBe(status);
+        error.ToString().ShouldNotContain("private queue response");
+        handler.Calls.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task RemoveQueueItem_InvalidInputDoesNotSendAnything()
+    {
+        using var handler = new Handler("");
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+        var removal = new RadarrQueueRemoval { Download = RadarrQueueDownloadAction.LeaveInClient };
+
+        await Should.ThrowAsync<ArgumentOutOfRangeException>(() => client.RemoveQueueItemAsync(0, removal, Token));
+        await Should.ThrowAsync<ArgumentNullException>(() => client.RemoveQueueItemAsync(1, null!, Token));
+        await Should.ThrowAsync<ArgumentException>(() => client.RemoveQueueItemAsync(1, removal with { Download = default }, Token));
+        await Should.ThrowAsync<ArgumentException>(() => client.RemoveQueueItemAsync(1, removal with { SkipRedownload = true }, Token));
+        handler.Calls.ShouldBe(0);
+    }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task QueueEnumeration_PreservesUnknownItemFilter(bool? includeUnknown, bool explicitFilter)
+    {
+        using var handler = new Handler("")
+        {
+            Reply = request =>
+            {
+                var path = request.RequestUri!.PathAndQuery;
+                path.Contains("includeUnknownMovieItems=", StringComparison.Ordinal).ShouldBe(explicitFilter);
+                if (includeUnknown.HasValue)
+                {
+                    path.ShouldContain("includeUnknownMovieItems=" + (includeUnknown.Value ? "true" : "false"));
+                }
+                var page = path.Contains("page=1&", StringComparison.Ordinal) ? 1 : 2;
+                return $$"""{"page":{{page}},"pageSize":1,"totalRecords":2,"records":[{"id":{{page}},"movieId":null,"downloadClientHasPostImportCategory":true}]}""";
+            },
+        };
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+        var ids = new List<int>();
+        await foreach (var item in client.EnumerateQueueAsync(
+            new RadarrQueueQuery { PageSize = 1, IncludeUnknownMovieItems = includeUnknown }, cancellationToken: Token))
+        {
+            item.MovieId.ShouldBeNull();
+            item.DownloadClientHasPostImportCategory.ShouldBe(true);
+            ids.Add(item.Id);
+        }
+        ids.ShouldBe([1, 2]);
+        handler.Calls.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Releases_MapSelectionMetadataWithoutExposingItViaToString()
+    {
+        using var handler = new Handler("""
+            [{"guid":"private-guid","languages":[{"id":1,"name":"English"},{"id":2,"name":"French"}],
+              "customFormats":[{"id":8,"name":"Audio"}],"customFormatScore":-20,"history":{"grabbed":"2026-12-23T13:00:00Z"}},
+             {"languages":null,"customFormats":null,"history":null},{}]
+            """);
+        using var http = new HttpClient(handler);
+        var releases = await Create(http).SearchReleasesAsync(7, Token);
+        releases[0].Languages.Select(language => language.Name).ShouldBe(["English", "French"]);
+        releases[0].CustomFormats.Single().Id.ShouldBe(8);
+        releases[0].CustomFormatScore.ShouldBe(-20);
+        releases[0].ToString().ShouldBe(nameof(RadarrRelease));
+        releases[0].History!.Grabbed.ShouldBe(DateTimeOffset.Parse("2026-12-23T13:00:00Z", System.Globalization.CultureInfo.InvariantCulture));
+        releases[0].History!.Failed.ShouldBeNull();
+        releases[1].History.ShouldBeNull();
+        releases[2].History.ShouldBeNull();
+        releases[1].Languages.ShouldBeEmpty();
+        releases[1].CustomFormats.ShouldBeEmpty();
+        releases[2].Languages.ShouldBeEmpty();
+        releases[2].CustomFormats.ShouldBeEmpty();
+    }
+
+    [Theory]
+    [InlineData("""{"id":7,"lastSearchTime":"2026-12-23T00:00:00Z","releaseDate":"2026-12-24T00:00:00Z","isAvailable":false}""", true)]
+    [InlineData("""{"id":7,"lastSearchTime":null,"releaseDate":null,"isAvailable":null}""", false)]
+    [InlineData("""{"id":7}""", false)]
+    public async Task MovieSnapshot_DistinguishesRecordedValues(string body, bool supplied)
+    {
+        using var handler = new Handler(body);
+        using var http = new HttpClient(handler);
+        var movie = (await Create(http).GetMovieAsync(7, Token))!;
+        (movie.LastSearchTime?.Day).ShouldBe(supplied ? 23 : null);
+        (movie.ReleaseDate?.Day).ShouldBe(supplied ? 24 : null);
+        movie.IsAvailable.ShouldBe(supplied ? false : null);
+    }
+
     private static RadarrAddMovieRequest AddRequest() => new()
     {
         TmdbId = 123,
@@ -477,6 +613,7 @@ public sealed class RecoveryTests
         internal bool SucceedAfterFirst { get; init; }
         internal string? Failure { get; init; }
         internal Action? AfterDispatch { get; init; }
+        internal Func<HttpRequestMessage, string>? Reply { get; init; }
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
@@ -499,7 +636,7 @@ public sealed class RecoveryTests
             }
             return new HttpResponseMessage(SucceedAfterFirst && Calls > 1 ? HttpStatusCode.OK : status)
             {
-                Content = new TrackedContent(body, () => Disposed = true),
+                Content = new TrackedContent(Reply?.Invoke(request) ?? body, () => Disposed = true),
             };
         }
     }

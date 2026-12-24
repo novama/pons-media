@@ -9,6 +9,9 @@ public sealed record SonarrEpisode
     /// <summary>Gets the Id value reported by Sonarr.</summary>
     public int Id { get; init; }
 
+    /// <summary>Gets the last recorded indexer search time, when supplied.</summary>
+    public DateTimeOffset? LastSearchTime { get; init; }
+
     /// <summary>Gets the SeriesId value reported by Sonarr.</summary>
     public int SeriesId { get; init; }
 

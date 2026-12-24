@@ -32,6 +32,7 @@ namespace Pons.Sonarr.Serialization;
 [JsonSerializable(typeof(SonarrMonitoringRequest))]
 [JsonSerializable(typeof(SonarrAddValidationError[]))]
 [JsonSerializable(typeof(SonarrAddSeriesPayload))]
+[JsonSerializable(typeof(SonarrSeriesMonitoringRequest))]
 [JsonSerializable(typeof(SonarrGrabReleasePayload))]
 [JsonSerializable(typeof(IReadOnlyList<SonarrRelease>))]
 [JsonSerializable(typeof(SonarrPage<SonarrBlocklistItem>))]

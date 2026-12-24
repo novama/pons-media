@@ -466,6 +466,254 @@ public sealed class RecoveryTests
         handler.Calls.ShouldBe(0);
     }
 
+    [Theory]
+    [InlineData(SonarrQueueDownloadAction.RemoveWithData, false, false, "true", "false")]
+    [InlineData(SonarrQueueDownloadAction.RemoveWithData, true, false, "true", "false")]
+    [InlineData(SonarrQueueDownloadAction.RemoveWithData, true, true, "true", "false")]
+    [InlineData(SonarrQueueDownloadAction.ChangeCategory, false, false, "false", "true")]
+    [InlineData(SonarrQueueDownloadAction.ChangeCategory, true, false, "false", "true")]
+    [InlineData(SonarrQueueDownloadAction.ChangeCategory, true, true, "false", "true")]
+    [InlineData(SonarrQueueDownloadAction.LeaveInClient, false, false, "false", "false")]
+    [InlineData(SonarrQueueDownloadAction.LeaveInClient, true, false, "false", "false")]
+    [InlineData(SonarrQueueDownloadAction.LeaveInClient, true, true, "false", "false")]
+    public async Task RemoveQueueItem_SendsExplicitActions(SonarrQueueDownloadAction action, bool blocklist,
+        bool skipRedownload, string removeFromClient, string changeCategory)
+    {
+        using var handler = new Handler(skipRedownload ? "{}" : "");
+        using var http = new HttpClient(handler);
+
+        await Create(http).RemoveQueueItemAsync(12, new SonarrQueueRemoval
+        {
+            Download = action,
+            Blocklist = blocklist,
+            SkipRedownload = skipRedownload,
+        }, Token);
+
+        handler.Method.ShouldBe(HttpMethod.Delete);
+        handler.Path.ShouldBe($"/proxy/api/v3/queue/12?removeFromClient={removeFromClient}" +
+            $"&blocklist={(blocklist ? "true" : "false")}&skipRedownload={(skipRedownload ? "true" : "false")}" +
+            $"&changeCategory={changeCategory}");
+        handler.Body.ShouldBeNull();
+        handler.Disposed.ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.BadRequest)]
+    [InlineData(HttpStatusCode.NotFound)]
+    [InlineData(HttpStatusCode.InternalServerError)]
+    public async Task RemoveQueueItem_ReturnsStatusWithoutReplayingOrExposingBody(HttpStatusCode status)
+    {
+        using var handler = new Handler("private queue response", status);
+        using var services = Build(handler);
+        var client = services.GetRequiredService<ISonarrClient>();
+
+        var error = await Should.ThrowAsync<SonarrException>(() => client.RemoveQueueItemAsync(
+            12, new SonarrQueueRemoval { Download = SonarrQueueDownloadAction.LeaveInClient }, Token));
+
+        error.StatusCode.ShouldBe(status);
+        error.ToString().ShouldNotContain("private queue response");
+        handler.Calls.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task RemoveQueueItem_InvalidInputDoesNotSendAnything()
+    {
+        using var handler = new Handler("");
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+        var removal = new SonarrQueueRemoval { Download = SonarrQueueDownloadAction.LeaveInClient };
+
+        await Should.ThrowAsync<ArgumentOutOfRangeException>(() => client.RemoveQueueItemAsync(0, removal, Token));
+        await Should.ThrowAsync<ArgumentNullException>(() => client.RemoveQueueItemAsync(1, null!, Token));
+        await Should.ThrowAsync<ArgumentException>(() => client.RemoveQueueItemAsync(1, removal with { Download = default }, Token));
+        await Should.ThrowAsync<ArgumentException>(() => client.RemoveQueueItemAsync(1, removal with { SkipRedownload = true }, Token));
+        handler.Calls.ShouldBe(0);
+    }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task QueueEnumeration_PreservesUnknownItemFilter(bool? includeUnknown, bool explicitFilter)
+    {
+        using var handler = new Handler("")
+        {
+            Reply = request =>
+            {
+                var path = request.RequestUri!.PathAndQuery;
+                path.Contains("includeUnknownSeriesItems=", StringComparison.Ordinal).ShouldBe(explicitFilter);
+                if (includeUnknown.HasValue)
+                {
+                    path.ShouldContain("includeUnknownSeriesItems=" + (includeUnknown.Value ? "true" : "false"));
+                }
+                var page = path.Contains("page=1&", StringComparison.Ordinal) ? 1 : 2;
+                return $$"""{"page":{{page}},"pageSize":1,"totalRecords":2,"records":[{"id":{{page}},"seriesId":null,"downloadClientHasPostImportCategory":true}]}""";
+            },
+        };
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+        var ids = new List<int>();
+        await foreach (var item in client.EnumerateQueueAsync(
+            new SonarrQueueQuery { PageSize = 1, IncludeUnknownSeriesItems = includeUnknown }, cancellationToken: Token))
+        {
+            item.SeriesId.ShouldBeNull();
+            item.EpisodeId.ShouldBeNull();
+            item.DownloadClientHasPostImportCategory.ShouldBe(true);
+            ids.Add(item.Id);
+        }
+        ids.ShouldBe([1, 2]);
+        handler.Calls.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Releases_MapSelectionMetadataWithoutExposingItViaToString()
+    {
+        using var handler = new Handler("""
+            [{"guid":"private-guid","languages":[{"id":1,"name":"English"},{"id":2,"name":"French"}],
+              "customFormats":[{"id":8,"name":"Audio"}],"customFormatScore":-20},
+             {"languages":null,"customFormats":null},{}]
+            """);
+        using var http = new HttpClient(handler);
+        var releases = await Create(http).SearchEpisodeReleasesAsync(7, Token);
+        releases[0].Languages.Select(language => language.Name).ShouldBe(["English", "French"]);
+        releases[0].CustomFormats.Single().Id.ShouldBe(8);
+        releases[0].CustomFormatScore.ShouldBe(-20);
+        releases[0].ToString().ShouldBe(nameof(SonarrRelease));
+        releases[1].Languages.ShouldBeEmpty();
+        releases[1].CustomFormats.ShouldBeEmpty();
+        releases[2].Languages.ShouldBeEmpty();
+        releases[2].CustomFormats.ShouldBeEmpty();
+    }
+
+    [Theory]
+    [InlineData("""{"id":7,"lastSearchTime":"2026-12-23T00:00:00Z"}""", 23)]
+    [InlineData("""{"id":7,"lastSearchTime":null}""", null)]
+    [InlineData("""{"id":7}""", null)]
+    public async Task EpisodeSnapshot_MapsSearchTime(string body, int? day)
+    {
+        using var handler = new Handler(body);
+        using var http = new HttpClient(handler);
+        var episode = (await Create(http).GetEpisodeAsync(7, Token))!;
+        (episode.LastSearchTime?.Day).ShouldBe(day);
+    }
+
+    [Theory]
+    [InlineData("""{"id":7,"seasons":[{"seasonNumber":1}]}""")]
+    [InlineData("""{"id":7,"statistics":null,"seasons":[{"seasonNumber":1,"statistics":null}]}""")]
+    public async Task SeriesStatistics_AllowMissingAndNullStatistics(string body)
+    {
+        using var handler = new Handler(body);
+        using var http = new HttpClient(handler);
+        var series = (await Create(http).GetSeriesAsync(7, Token))!;
+        series.Statistics.ShouldBeNull();
+        series.Seasons.Single().Statistics.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task SeriesStatistics_MapCountsAndAirTimes()
+    {
+        using var handler = new Handler("""
+            {"id":7,"statistics":{"seasonCount":1,"episodeFileCount":3,"episodeCount":6,
+            "totalEpisodeCount":8,"sizeOnDisk":6000000000,"percentOfEpisodes":50},
+            "seasons":[{"seasonNumber":1,"statistics":{"episodeFileCount":3,"episodeCount":6,
+            "totalEpisodeCount":8,"sizeOnDisk":6000000000,"percentOfEpisodes":50,
+            "nextAiring":"2026-12-25T00:00:00Z","previousAiring":"2026-12-23T00:00:00Z"}}]}
+            """);
+        using var http = new HttpClient(handler);
+        var series = (await Create(http).GetSeriesAsync(7, Token))!;
+        var aggregate = series.Statistics!;
+        aggregate.SeasonCount.ShouldBe(1);
+        aggregate.EpisodeFileCount.ShouldBe(3);
+        aggregate.EpisodeCount.ShouldBe(6);
+        aggregate.TotalEpisodeCount.ShouldBe(8);
+        aggregate.SizeOnDisk.ShouldBe(6_000_000_000L);
+        aggregate.PercentOfEpisodes.ShouldBe(50m);
+        var season = series.Seasons.Single().Statistics!;
+        (season.NextAiring?.Day).ShouldBe(25);
+        (season.PreviousAiring?.Day).ShouldBe(23);
+        season.PercentOfEpisodes.ShouldBe(50m);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task WantedEnumeration_PreservesEmbeddedSeriesOnEveryPage(bool cutoff)
+    {
+        using var handler = new Handler("")
+        {
+            Reply = request =>
+            {
+                request.RequestUri!.AbsolutePath.ShouldBe(cutoff ? "/proxy/api/v3/wanted/cutoff" : "/proxy/api/v3/wanted/missing");
+                request.RequestUri.Query.ShouldContain("includeSeries=true");
+                var page = request.RequestUri.Query.Contains("page=1&", StringComparison.Ordinal) ? 1 : 2;
+                return $$"""{"page":{{page}},"pageSize":1,"totalRecords":2,"records":[{"id":{{page}},"series":{"id":7,"title":"Example"} }]}""";
+            },
+        };
+        using var http = new HttpClient(handler);
+        var query = new SonarrWantedQuery { IncludeSeries = true, PageSize = 1 };
+        var client = Create(http);
+        var episodes = cutoff
+            ? client.EnumerateUpgradeNeededEpisodesAsync(query, cancellationToken: Token)
+            : client.EnumerateMissingEpisodesAsync(query, cancellationToken: Token);
+        await foreach (var episode in episodes)
+        {
+            episode.Series!.Title.ShouldBe("Example");
+        }
+        handler.Calls.ShouldBe(2);
+    }
+
+    [Theory]
+    [InlineData("[{\"id\":7,\"monitored\":true}]", true)]
+    [InlineData("[]", false)]
+    [InlineData("[{\"id\":7,\"monitored\":true},{\"id\":8,\"monitored\":true}]", false)]
+    [InlineData("[{\"id\":8,\"monitored\":true}]", false)]
+    [InlineData("[{\"id\":7,\"monitored\":false}]", false)]
+    [InlineData("[{\"id\":7}]", false)]
+    [InlineData("[null]", false)]
+    public async Task SetSeriesMonitored_UsesExactSelectionAndRequiresConfirmation(string after, bool confirmed)
+    {
+        using var handler = new Handler(after, HttpStatusCode.Accepted)
+        {
+            Reply = request =>
+            {
+                if (request.Method == HttpMethod.Get)
+                {
+                    request.RequestUri!.PathAndQuery.ShouldBe("/proxy/api/v3/series/7");
+                    return """{"id":7,"monitored":false}""";
+                }
+                return after;
+            },
+        };
+        using var http = new HttpClient(handler);
+        var client = Create(http);
+        if (confirmed)
+        {
+            (await client.SetSeriesMonitoredAsync(7, true, Token)).Monitored.ShouldBeTrue();
+        }
+        else
+        {
+            var error = await Should.ThrowAsync<SonarrException>(() => client.SetSeriesMonitoredAsync(7, true, Token));
+            error.Message.ShouldContain("unconfirmed");
+        }
+        handler.Calls.ShouldBe(2);
+        handler.Path.ShouldBe("/proxy/api/v3/series/editor");
+        handler.Method.ShouldBe(HttpMethod.Put);
+        using var payload = JsonDocument.Parse(handler.Body!);
+        payload.RootElement.EnumerateObject().Count().ShouldBe(2);
+        payload.RootElement.GetProperty("seriesIds").EnumerateArray().Single().GetInt32().ShouldBe(7);
+        payload.RootElement.GetProperty("monitored").GetBoolean().ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task SetSeriesMonitored_PreflightMustIdentifySeries()
+    {
+        using var handler = new Handler("""{"id":8,"monitored":false}""");
+        using var http = new HttpClient(handler);
+        await Should.ThrowAsync<SonarrException>(() => Create(http).SetSeriesMonitoredAsync(7, true, Token));
+        handler.Calls.ShouldBe(1);
+        handler.Method.ShouldBe(HttpMethod.Get);
+    }
+
     private static SonarrAddSeriesRequest AddRequest() => new()
     {
         TvdbId = 123,
@@ -527,6 +775,7 @@ public sealed class RecoveryTests
         internal bool SucceedAfterFirst { get; init; }
         internal string? Failure { get; init; }
         internal Action? AfterDispatch { get; init; }
+        internal Func<HttpRequestMessage, string>? Reply { get; init; }
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
@@ -549,7 +798,7 @@ public sealed class RecoveryTests
             }
             return new HttpResponseMessage(SucceedAfterFirst && Calls > 1 ? HttpStatusCode.OK : status)
             {
-                Content = new TrackedContent(body, () => Disposed = true),
+                Content = new TrackedContent(Reply?.Invoke(request) ?? body, () => Disposed = true),
             };
         }
     }

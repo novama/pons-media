@@ -20,8 +20,8 @@ public static class BazarrClientInfo
         ApiBasePath = "/api",
         DocumentationVersion = null,
         PinnedProviderRelease = "Bazarr v1.6.2",
-        LastReferenceReview = new DateOnly(2026, 12, 12),
-        CoverageSummary = "Pons.Bazarr reads subtitle availability, missing subtitles and subtitle history for media managed by Radarr and Sonarr.",
+        LastReferenceReview = new DateOnly(2026, 12, 24),
+        CoverageSummary = "Pons.Bazarr reads subtitle availability, missing subtitles and subtitle history for media managed by Radarr and Sonarr and can explicitly synchronize individual movies and series.",
         Capabilities =
         [
             "status.read",
@@ -30,6 +30,7 @@ public static class BazarrClientInfo
             "profiles.read",
             "coordination.read",
             "scheduled-tasks.read",
+            "library.sync",
         ],
         OfficialReferences =
         [

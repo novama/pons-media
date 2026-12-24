@@ -75,7 +75,7 @@ public static class BazarrServiceCollectionExtensions
             var client = services.AddHttpClient<BazarrClient>(BazarrClient.HttpClientName)
                 .RemoveAllLoggers()
                 .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-            ClientResilienceRegistration.Configure(client, useStandardResilience);
+            ClientResilienceRegistration.Configure(client, useStandardResilience, BazarrClient.ConfigureSyncTimeout);
             services.TryAddTransient<IBazarrClient>(provider => provider.GetRequiredService<BazarrClient>());
             return services;
         }

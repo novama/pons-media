@@ -162,3 +162,11 @@ These reads do not provide file leases, transactional snapshots or application h
 - [Resilience configuration](../resilience-registration.md)
 - [Logging and tracing](../observability.md)
 - [Local client metadata](../local-about.md)
+
+## Synchronize a library item
+
+`SyncMovieAsync(radarrId)` refreshes one movie. `SyncSeriesAsync(sonarrSeriesId)` refreshes one series and its
+episodes. Both take upstream IDs. After completion, read the movie or episodes again to confirm the update.
+
+Series sync can queue subtitle downloads for new or changed episodes with missing subtitles. Movie sync defers the
+subtitle search. With standard resilience, sync has a 90-second response-header deadline and runs once.

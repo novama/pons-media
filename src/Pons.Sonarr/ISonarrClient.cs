@@ -57,7 +57,7 @@ public partial interface ISonarrClient
     /// <returns>The resource, or null for HTTP 404.</returns>
     Task<SonarrEpisode?> GetEpisodeAsync(int id, CancellationToken cancellationToken = default);
 
-    /// <summary>Reads Queue from the server.</summary>
+    /// <summary>Reads a queue page with the server defaults, which omit downloads without a matched series.</summary>
     /// <param name="page">The page number, starting at 1.</param>
     /// <param name="pageSize">The positive number of records per page.</param>
     /// <param name="cancellationToken">Cancels the request and response-body read.</param>
@@ -73,7 +73,7 @@ public partial interface ISonarrClient
     Task<SonarrPage<SonarrHistoryItem>> GetHistoryAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Reads a filtered, sorted page of queue without changing existing paging methods.</summary>
+    /// <summary>Reads a filtered, sorted queue page. Set IncludeUnknownSeriesItems to include unmatched downloads.</summary>
     /// <param name="query">The validated paging and service-specific filters.</param>
     /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
     /// <returns>The requested result.</returns>
@@ -121,7 +121,7 @@ public partial interface ISonarrClient
     Task<IReadOnlyList<SonarrEpisodeFile>> GetEpisodeFilesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Lazily reads pages with cancellation and an explicit safety limit; results are not a transactional snapshot.</summary>
+    /// <summary>Enumerates queue pages. Set IncludeUnknownSeriesItems to include unmatched downloads.</summary>
     /// <param name="query">The initial page and filters; collections must not be mutated during enumeration.</param>
     /// <param name="maxPages">The positive page limit; exceeding it throws rather than silently truncating.</param>
     /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>

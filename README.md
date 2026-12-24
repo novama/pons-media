@@ -10,7 +10,7 @@ Independent .NET clients for media, subtitle and library services. Install the p
 
 | Package | Scope | NuGet |
 | --- | --- | --- |
-| [Pons.Bazarr](src/Pons.Bazarr/README.md) | Read-only Bazarr: subtitles, library records, language profiles, provider/task status, wanted items and history | [![NuGet](https://img.shields.io/nuget/v/Pons.Bazarr?label=)](https://www.nuget.org/packages/Pons.Bazarr) |
+| [Pons.Bazarr](src/Pons.Bazarr/README.md) | Bazarr API: subtitle status, library records, profiles, activity and explicit item synchronization | [![NuGet](https://img.shields.io/nuget/v/Pons.Bazarr?label=)](https://www.nuget.org/packages/Pons.Bazarr) |
 | [Pons.Http](src/Pons.Http/README.md) | BCL-only HTTP composition and response reading | [![NuGet](https://img.shields.io/nuget/v/Pons.Http?label=)](https://www.nuget.org/packages/Pons.Http) |
 | [Pons.Omdb](src/Pons.Omdb/README.md) | OMDb: paginated movie/series title search and details by title or IMDb ID | [![NuGet](https://img.shields.io/nuget/v/Pons.Omdb?label=)](https://www.nuget.org/packages/Pons.Omdb) |
 | [Pons.OpenSubtitles](src/Pons.OpenSubtitles/README.md) | OpenSubtitles REST API v1: subtitle search, discovery, downloads, account information and explicit AI jobs | [![NuGet](https://img.shields.io/nuget/v/Pons.OpenSubtitles?label=)](https://www.nuget.org/packages/Pons.OpenSubtitles) |

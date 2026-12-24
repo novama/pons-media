@@ -22,6 +22,9 @@ public sealed record RadarrQueueQuery
     /// <summary>Gets whether to include related movie data.</summary>
     public bool? IncludeMovie { get; init; }
 
+    /// <summary>Gets whether to include downloads without a matched movie. Null uses the server default.</summary>
+    public bool? IncludeUnknownMovieItems { get; init; }
+
     /// <summary>Gets the server-defined queue statuses; empty means no status filter.</summary>
     public IReadOnlyList<string> Statuses { get => field ?? []; init; } = [];
 

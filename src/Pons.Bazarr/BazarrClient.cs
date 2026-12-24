@@ -12,7 +12,7 @@ using Pons.Internal;
 
 namespace Pons.Bazarr;
 
-/// <summary>A read-only client for a Bazarr server.</summary>
+/// <summary>A client for Bazarr reads and explicit library synchronization.</summary>
 /// <remarks>Instances support concurrent calls. Settings are captured at construction.
 /// The caller owns the supplied HttpClient. HTTP 404 returns null only for single-resource methods.
 /// API errors and malformed JSON throw BazarrException. Network failures remain HttpRequestException;
@@ -22,6 +22,7 @@ public sealed partial class BazarrClient : IBazarrClient
     /// <summary>The factory-managed HTTP client name.</summary>
     public const string HttpClientName = "Pons.Bazarr";
 
+    private readonly HttpClient _httpClient;
     private readonly JsonHttpTransport _transport;
     private readonly Uri _baseAddress;
     private readonly string _apiKey;
@@ -52,6 +53,7 @@ public sealed partial class BazarrClient : IBazarrClient
         {
             throw new OptionsValidationException(Options.DefaultName, typeof(BazarrOptions), validation.Failures);
         }
+        _httpClient = httpClient;
         _transport = new JsonHttpTransport(httpClient);
         _baseAddress = HttpApiUri.WithTrailingSlash(settings.BaseAddress!);
         _apiKey = settings.ApiKey;
@@ -177,6 +179,14 @@ public sealed partial class BazarrClient : IBazarrClient
         (await RequiredAsync(endpoint, Metadata<BazarrEnvelope<T>>(), cancellationToken)
             .ConfigureAwait(false)).Data ?? throw new BazarrException("Bazarr answered without a data value.");
 
+    private HttpRequestMessage CreateRequest(HttpMethod method, string endpoint)
+    {
+        var request = new HttpRequestMessage(method, new Uri(_baseAddress, "api/" + endpoint));
+        request.Headers.Add("X-Api-Key", _apiKey);
+        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        return request;
+    }
+
     private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
 
     private static JsonTypeInfo<T> Metadata<T>() =>
@@ -185,9 +195,7 @@ public sealed partial class BazarrClient : IBazarrClient
     private async Task<T?> GetAsync<T>(string endpoint, JsonTypeInfo<T> metadata, bool allowNotFound,
         CancellationToken cancellationToken) where T : class
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_baseAddress, "api/" + endpoint));
-        request.Headers.Add("X-Api-Key", _apiKey);
-        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        using var request = CreateRequest(HttpMethod.Get, endpoint);
         try
         {
             var response = await _transport.SendAsync(request, metadata, _bodyTimeout, cancellationToken)

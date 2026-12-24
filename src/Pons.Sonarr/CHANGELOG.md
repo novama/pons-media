@@ -6,6 +6,12 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Remove individual queue entries with explicit download-client and blocklist actions.
+- Include unmatched downloads in queue pages and expose release languages, custom formats and scores.
+- Expose episode search timestamps, series and season statistics, wanted-series expansion and single-series monitoring.
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

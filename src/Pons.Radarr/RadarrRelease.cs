@@ -56,6 +56,18 @@ public sealed record RadarrRelease
     /// <summary>Gets the MappedMovieId value reported by Radarr.</summary>
     public int? MappedMovieId { get; init; }
 
+    /// <summary>Gets the languages inferred by Radarr from the release.</summary>
+    public IReadOnlyList<RadarrLanguage> Languages { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the custom formats matched by the release.</summary>
+    public IReadOnlyList<RadarrCustomFormat> CustomFormats { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the provider's custom-format score, which may be negative.</summary>
+    public int CustomFormatScore { get; init; }
+
+    /// <summary>Gets the recorded grab and failure timestamps for this release, when supplied.</summary>
+    public RadarrReleaseHistory? History { get; init; }
+
     /// <summary>Returns a diagnostic label without release data.</summary>
     public override string ToString() => nameof(RadarrRelease);
 }

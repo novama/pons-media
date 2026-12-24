@@ -45,7 +45,7 @@ public partial interface IRadarrClient
     /// <returns>The server response. Request subsequent pages explicitly.</returns>
     Task<IReadOnlyList<RadarrMovie>> LookupMoviesAsync(string term, CancellationToken cancellationToken = default);
 
-    /// <summary>Reads Queue from the server.</summary>
+    /// <summary>Reads a queue page with the server defaults, which omit downloads without a matched movie.</summary>
     /// <param name="page">The page number, starting at 1.</param>
     /// <param name="pageSize">The positive number of records per page.</param>
     /// <param name="cancellationToken">Cancels the request and response-body read.</param>
@@ -61,7 +61,7 @@ public partial interface IRadarrClient
     Task<RadarrPage<RadarrHistoryItem>> GetHistoryAsync(int page = 1, int pageSize = 50,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Reads a filtered, sorted page of queue without changing existing paging methods.</summary>
+    /// <summary>Reads a filtered, sorted queue page. Set IncludeUnknownMovieItems to include unmatched downloads.</summary>
     /// <param name="query">The validated paging and service-specific filters.</param>
     /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>
     /// <returns>The requested result.</returns>
@@ -108,7 +108,7 @@ public partial interface IRadarrClient
     Task<IReadOnlyList<RadarrMovieFile>> GetMovieFilesByIdsAsync(IReadOnlyList<int> ids,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Lazily reads pages with cancellation and an explicit safety limit; results are not a transactional snapshot.</summary>
+    /// <summary>Enumerates queue pages. Set IncludeUnknownMovieItems to include unmatched downloads.</summary>
     /// <param name="query">The initial page and filters; collections must not be mutated during enumeration.</param>
     /// <param name="maxPages">The positive page limit; exceeding it throws rather than silently truncating.</param>
     /// <param name="cancellationToken">Cancels requests, body reads and enumeration.</param>

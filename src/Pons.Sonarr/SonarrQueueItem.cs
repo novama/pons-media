@@ -9,6 +9,9 @@ public sealed record SonarrQueueItem
     /// <summary>Gets the Id value reported by Sonarr.</summary>
     public int Id { get; init; }
 
+    /// <summary>Gets whether the download client reports a post-import category. Null means unspecified.</summary>
+    public bool? DownloadClientHasPostImportCategory { get; init; }
+
     /// <summary>Gets the SeriesId value reported by Sonarr.</summary>
     public int? SeriesId { get; init; }
 

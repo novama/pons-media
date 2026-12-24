@@ -33,7 +33,11 @@ services.AddSonarr(options =>
 
 using var provider = services.BuildServiceProvider();
 var client = provider.GetRequiredService<ISonarrClient>();
-var status = await client.GetSystemStatusAsync();
+var wanted = await client.GetMissingEpisodesAsync(new SonarrWantedQuery
+{
+    IncludeSeries = true,
+    SortKey = "episodes.lastSearchTime",
+});
 
 static string Required(string name) =>
     Environment.GetEnvironmentVariable(name) ?? throw new InvalidOperationException($"Set {name}.");
@@ -56,7 +60,8 @@ Supply secrets through your application configuration or environment, not source
 - Local API/package metadata is available through `SonarrClientInfo.About` without a network call.
 
 The client can add series, inspect indexer releases and blocklists, explicitly grab a release,
-and remove individual blocklist entries. Adding media starts a search only when requested.
+and remove individual blocklist entries. Queue queries can include unmatched downloads. Queue removal
+requires an explicit download action, and series monitoring changes target one series.
 
 ## Documentation
 

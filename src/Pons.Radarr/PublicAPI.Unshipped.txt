@@ -1,1 +1,53 @@
 #nullable enable
+override Pons.Radarr.RadarrQueueRemoval.Equals(object? obj) -> bool
+override Pons.Radarr.RadarrQueueRemoval.GetHashCode() -> int
+override Pons.Radarr.RadarrQueueRemoval.ToString() -> string!
+override Pons.Radarr.RadarrReleaseHistory.Equals(object? obj) -> bool
+override Pons.Radarr.RadarrReleaseHistory.GetHashCode() -> int
+override Pons.Radarr.RadarrReleaseHistory.ToString() -> string!
+Pons.Radarr.IRadarrClient.RemoveQueueItemAsync(int id, Pons.Radarr.RadarrQueueRemoval! removal, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Radarr.RadarrClient.RemoveQueueItemAsync(int id, Pons.Radarr.RadarrQueueRemoval! removal, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Radarr.RadarrMovie.IsAvailable.get -> bool?
+Pons.Radarr.RadarrMovie.IsAvailable.init -> void
+Pons.Radarr.RadarrMovie.LastSearchTime.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrMovie.LastSearchTime.init -> void
+Pons.Radarr.RadarrMovie.ReleaseDate.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrMovie.ReleaseDate.init -> void
+Pons.Radarr.RadarrQueueDownloadAction
+Pons.Radarr.RadarrQueueDownloadAction.ChangeCategory = 2 -> Pons.Radarr.RadarrQueueDownloadAction
+Pons.Radarr.RadarrQueueDownloadAction.LeaveInClient = 3 -> Pons.Radarr.RadarrQueueDownloadAction
+Pons.Radarr.RadarrQueueDownloadAction.RemoveWithData = 1 -> Pons.Radarr.RadarrQueueDownloadAction
+Pons.Radarr.RadarrQueueItem.DownloadClientHasPostImportCategory.get -> bool?
+Pons.Radarr.RadarrQueueItem.DownloadClientHasPostImportCategory.init -> void
+Pons.Radarr.RadarrQueueQuery.IncludeUnknownMovieItems.get -> bool?
+Pons.Radarr.RadarrQueueQuery.IncludeUnknownMovieItems.init -> void
+Pons.Radarr.RadarrQueueRemoval
+Pons.Radarr.RadarrQueueRemoval.<Clone>$() -> Pons.Radarr.RadarrQueueRemoval!
+Pons.Radarr.RadarrQueueRemoval.Blocklist.get -> bool
+Pons.Radarr.RadarrQueueRemoval.Blocklist.init -> void
+Pons.Radarr.RadarrQueueRemoval.Download.get -> Pons.Radarr.RadarrQueueDownloadAction
+Pons.Radarr.RadarrQueueRemoval.Download.init -> void
+Pons.Radarr.RadarrQueueRemoval.Equals(Pons.Radarr.RadarrQueueRemoval? other) -> bool
+Pons.Radarr.RadarrQueueRemoval.RadarrQueueRemoval() -> void
+Pons.Radarr.RadarrQueueRemoval.SkipRedownload.get -> bool
+Pons.Radarr.RadarrQueueRemoval.SkipRedownload.init -> void
+Pons.Radarr.RadarrRelease.CustomFormats.get -> System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrCustomFormat!>!
+Pons.Radarr.RadarrRelease.CustomFormats.init -> void
+Pons.Radarr.RadarrRelease.CustomFormatScore.get -> int
+Pons.Radarr.RadarrRelease.CustomFormatScore.init -> void
+Pons.Radarr.RadarrRelease.History.get -> Pons.Radarr.RadarrReleaseHistory?
+Pons.Radarr.RadarrRelease.History.init -> void
+Pons.Radarr.RadarrRelease.Languages.get -> System.Collections.Generic.IReadOnlyList<Pons.Radarr.RadarrLanguage!>!
+Pons.Radarr.RadarrRelease.Languages.init -> void
+Pons.Radarr.RadarrReleaseHistory
+Pons.Radarr.RadarrReleaseHistory.<Clone>$() -> Pons.Radarr.RadarrReleaseHistory!
+Pons.Radarr.RadarrReleaseHistory.Equals(Pons.Radarr.RadarrReleaseHistory? other) -> bool
+Pons.Radarr.RadarrReleaseHistory.Failed.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrReleaseHistory.Failed.init -> void
+Pons.Radarr.RadarrReleaseHistory.Grabbed.get -> System.DateTimeOffset?
+Pons.Radarr.RadarrReleaseHistory.Grabbed.init -> void
+Pons.Radarr.RadarrReleaseHistory.RadarrReleaseHistory() -> void
+static Pons.Radarr.RadarrQueueRemoval.operator !=(Pons.Radarr.RadarrQueueRemoval? left, Pons.Radarr.RadarrQueueRemoval? right) -> bool
+static Pons.Radarr.RadarrQueueRemoval.operator ==(Pons.Radarr.RadarrQueueRemoval? left, Pons.Radarr.RadarrQueueRemoval? right) -> bool
+static Pons.Radarr.RadarrReleaseHistory.operator !=(Pons.Radarr.RadarrReleaseHistory? left, Pons.Radarr.RadarrReleaseHistory? right) -> bool
+static Pons.Radarr.RadarrReleaseHistory.operator ==(Pons.Radarr.RadarrReleaseHistory? left, Pons.Radarr.RadarrReleaseHistory? right) -> bool

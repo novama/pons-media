@@ -18,4 +18,7 @@ public sealed record SonarrWantedQuery
 
     /// <summary>Gets the monitoring filter; null uses the server default of monitored entries only.</summary>
     public bool? Monitored { get; init; }
+
+    /// <summary>Gets whether to embed the series with each episode. Null uses the server default.</summary>
+    public bool? IncludeSeries { get; init; }
 }

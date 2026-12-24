@@ -20,13 +20,14 @@ public static class RadarrClientInfo
         ApiBasePath = "/api/v3",
         DocumentationVersion = "OpenAPI document (info.version: 3.0.0)",
         PinnedProviderRelease = "Radarr v7.0.3.10918",
-        LastReferenceReview = new DateOnly(2026, 12, 12),
-        CoverageSummary = "Pons.Radarr manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.",
+        LastReferenceReview = new DateOnly(2026, 12, 24),
+        CoverageSummary = "Pons.Radarr manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual queue or blocklist entries.",
         Capabilities =
         [
             "status.read",
             "catalog.read",
             "activity.read",
+            "queue.remove",
             "profiles.read",
             "monitoring.write",
             "rescan.submit",
