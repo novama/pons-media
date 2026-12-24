@@ -6,9 +6,15 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-24
+
 ### Added
 
 - Synchronize one Radarr movie or Sonarr series with an explicit, single-attempt request.
+
+### Changed
+
+- Update the Pons.Http dependency to 1.6.0.
 
 ## [1.5.0] - 2026-12-21
 

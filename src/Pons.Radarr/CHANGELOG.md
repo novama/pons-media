@@ -6,11 +6,17 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-24
+
 ### Added
 
 - Remove individual queue entries with explicit download-client and blocklist actions.
 - Include unmatched downloads in queue pages and expose release languages, custom formats and scores.
 - Expose movie search timestamps, availability, release dates and release history.
+
+### Changed
+
+- Update the Pons.Http dependency to 1.6.0.
 
 ## [1.5.0] - 2026-12-21
 

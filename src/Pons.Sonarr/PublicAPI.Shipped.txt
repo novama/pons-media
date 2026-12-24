@@ -1175,3 +1175,88 @@ static Pons.Sonarr.SonarrReleaseEpisode.operator !=(Pons.Sonarr.SonarrReleaseEpi
 static Pons.Sonarr.SonarrReleaseEpisode.operator ==(Pons.Sonarr.SonarrReleaseEpisode? left, Pons.Sonarr.SonarrReleaseEpisode? right) -> bool
 static Pons.Sonarr.SonarrSeriesSeason.operator !=(Pons.Sonarr.SonarrSeriesSeason? left, Pons.Sonarr.SonarrSeriesSeason? right) -> bool
 static Pons.Sonarr.SonarrSeriesSeason.operator ==(Pons.Sonarr.SonarrSeriesSeason? left, Pons.Sonarr.SonarrSeriesSeason? right) -> bool
+override Pons.Sonarr.SonarrQueueRemoval.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrQueueRemoval.GetHashCode() -> int
+override Pons.Sonarr.SonarrQueueRemoval.ToString() -> string!
+override Pons.Sonarr.SonarrSeasonStatistics.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrSeasonStatistics.GetHashCode() -> int
+override Pons.Sonarr.SonarrSeasonStatistics.ToString() -> string!
+override Pons.Sonarr.SonarrSeriesStatistics.Equals(object? obj) -> bool
+override Pons.Sonarr.SonarrSeriesStatistics.GetHashCode() -> int
+override Pons.Sonarr.SonarrSeriesStatistics.ToString() -> string!
+Pons.Sonarr.ISonarrClient.RemoveQueueItemAsync(int id, Pons.Sonarr.SonarrQueueRemoval! removal, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Sonarr.ISonarrClient.SetSeriesMonitoredAsync(int seriesId, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrSeries!>!
+Pons.Sonarr.SonarrClient.RemoveQueueItemAsync(int id, Pons.Sonarr.SonarrQueueRemoval! removal, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Pons.Sonarr.SonarrClient.SetSeriesMonitoredAsync(int seriesId, bool monitored, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Pons.Sonarr.SonarrSeries!>!
+Pons.Sonarr.SonarrEpisode.LastSearchTime.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrEpisode.LastSearchTime.init -> void
+Pons.Sonarr.SonarrQueueDownloadAction
+Pons.Sonarr.SonarrQueueDownloadAction.ChangeCategory = 2 -> Pons.Sonarr.SonarrQueueDownloadAction
+Pons.Sonarr.SonarrQueueDownloadAction.LeaveInClient = 3 -> Pons.Sonarr.SonarrQueueDownloadAction
+Pons.Sonarr.SonarrQueueDownloadAction.RemoveWithData = 1 -> Pons.Sonarr.SonarrQueueDownloadAction
+Pons.Sonarr.SonarrQueueItem.DownloadClientHasPostImportCategory.get -> bool?
+Pons.Sonarr.SonarrQueueItem.DownloadClientHasPostImportCategory.init -> void
+Pons.Sonarr.SonarrQueueQuery.IncludeUnknownSeriesItems.get -> bool?
+Pons.Sonarr.SonarrQueueQuery.IncludeUnknownSeriesItems.init -> void
+Pons.Sonarr.SonarrQueueRemoval
+Pons.Sonarr.SonarrQueueRemoval.<Clone>$() -> Pons.Sonarr.SonarrQueueRemoval!
+Pons.Sonarr.SonarrQueueRemoval.Blocklist.get -> bool
+Pons.Sonarr.SonarrQueueRemoval.Blocklist.init -> void
+Pons.Sonarr.SonarrQueueRemoval.Download.get -> Pons.Sonarr.SonarrQueueDownloadAction
+Pons.Sonarr.SonarrQueueRemoval.Download.init -> void
+Pons.Sonarr.SonarrQueueRemoval.Equals(Pons.Sonarr.SonarrQueueRemoval? other) -> bool
+Pons.Sonarr.SonarrQueueRemoval.SkipRedownload.get -> bool
+Pons.Sonarr.SonarrQueueRemoval.SkipRedownload.init -> void
+Pons.Sonarr.SonarrQueueRemoval.SonarrQueueRemoval() -> void
+Pons.Sonarr.SonarrRelease.CustomFormats.get -> System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrCustomFormat!>!
+Pons.Sonarr.SonarrRelease.CustomFormats.init -> void
+Pons.Sonarr.SonarrRelease.CustomFormatScore.get -> int
+Pons.Sonarr.SonarrRelease.CustomFormatScore.init -> void
+Pons.Sonarr.SonarrRelease.Languages.get -> System.Collections.Generic.IReadOnlyList<Pons.Sonarr.SonarrLanguage!>!
+Pons.Sonarr.SonarrRelease.Languages.init -> void
+Pons.Sonarr.SonarrSeasonStatistics
+Pons.Sonarr.SonarrSeasonStatistics.<Clone>$() -> Pons.Sonarr.SonarrSeasonStatistics!
+Pons.Sonarr.SonarrSeasonStatistics.EpisodeCount.get -> int
+Pons.Sonarr.SonarrSeasonStatistics.EpisodeCount.init -> void
+Pons.Sonarr.SonarrSeasonStatistics.EpisodeFileCount.get -> int
+Pons.Sonarr.SonarrSeasonStatistics.EpisodeFileCount.init -> void
+Pons.Sonarr.SonarrSeasonStatistics.Equals(Pons.Sonarr.SonarrSeasonStatistics? other) -> bool
+Pons.Sonarr.SonarrSeasonStatistics.NextAiring.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrSeasonStatistics.NextAiring.init -> void
+Pons.Sonarr.SonarrSeasonStatistics.PercentOfEpisodes.get -> decimal
+Pons.Sonarr.SonarrSeasonStatistics.PercentOfEpisodes.init -> void
+Pons.Sonarr.SonarrSeasonStatistics.PreviousAiring.get -> System.DateTimeOffset?
+Pons.Sonarr.SonarrSeasonStatistics.PreviousAiring.init -> void
+Pons.Sonarr.SonarrSeasonStatistics.SizeOnDisk.get -> long
+Pons.Sonarr.SonarrSeasonStatistics.SizeOnDisk.init -> void
+Pons.Sonarr.SonarrSeasonStatistics.SonarrSeasonStatistics() -> void
+Pons.Sonarr.SonarrSeasonStatistics.TotalEpisodeCount.get -> int
+Pons.Sonarr.SonarrSeasonStatistics.TotalEpisodeCount.init -> void
+Pons.Sonarr.SonarrSeries.Statistics.get -> Pons.Sonarr.SonarrSeriesStatistics?
+Pons.Sonarr.SonarrSeries.Statistics.init -> void
+Pons.Sonarr.SonarrSeriesSeason.Statistics.get -> Pons.Sonarr.SonarrSeasonStatistics?
+Pons.Sonarr.SonarrSeriesSeason.Statistics.init -> void
+Pons.Sonarr.SonarrSeriesStatistics
+Pons.Sonarr.SonarrSeriesStatistics.<Clone>$() -> Pons.Sonarr.SonarrSeriesStatistics!
+Pons.Sonarr.SonarrSeriesStatistics.EpisodeCount.get -> int
+Pons.Sonarr.SonarrSeriesStatistics.EpisodeCount.init -> void
+Pons.Sonarr.SonarrSeriesStatistics.EpisodeFileCount.get -> int
+Pons.Sonarr.SonarrSeriesStatistics.EpisodeFileCount.init -> void
+Pons.Sonarr.SonarrSeriesStatistics.Equals(Pons.Sonarr.SonarrSeriesStatistics? other) -> bool
+Pons.Sonarr.SonarrSeriesStatistics.PercentOfEpisodes.get -> decimal
+Pons.Sonarr.SonarrSeriesStatistics.PercentOfEpisodes.init -> void
+Pons.Sonarr.SonarrSeriesStatistics.SeasonCount.get -> int
+Pons.Sonarr.SonarrSeriesStatistics.SeasonCount.init -> void
+Pons.Sonarr.SonarrSeriesStatistics.SizeOnDisk.get -> long
+Pons.Sonarr.SonarrSeriesStatistics.SizeOnDisk.init -> void
+Pons.Sonarr.SonarrSeriesStatistics.SonarrSeriesStatistics() -> void
+Pons.Sonarr.SonarrSeriesStatistics.TotalEpisodeCount.get -> int
+Pons.Sonarr.SonarrSeriesStatistics.TotalEpisodeCount.init -> void
+Pons.Sonarr.SonarrWantedQuery.IncludeSeries.get -> bool?
+Pons.Sonarr.SonarrWantedQuery.IncludeSeries.init -> void
+static Pons.Sonarr.SonarrQueueRemoval.operator !=(Pons.Sonarr.SonarrQueueRemoval? left, Pons.Sonarr.SonarrQueueRemoval? right) -> bool
+static Pons.Sonarr.SonarrQueueRemoval.operator ==(Pons.Sonarr.SonarrQueueRemoval? left, Pons.Sonarr.SonarrQueueRemoval? right) -> bool
+static Pons.Sonarr.SonarrSeasonStatistics.operator !=(Pons.Sonarr.SonarrSeasonStatistics? left, Pons.Sonarr.SonarrSeasonStatistics? right) -> bool
+static Pons.Sonarr.SonarrSeasonStatistics.operator ==(Pons.Sonarr.SonarrSeasonStatistics? left, Pons.Sonarr.SonarrSeasonStatistics? right) -> bool
+static Pons.Sonarr.SonarrSeriesStatistics.operator !=(Pons.Sonarr.SonarrSeriesStatistics? left, Pons.Sonarr.SonarrSeriesStatistics? right) -> bool
+static Pons.Sonarr.SonarrSeriesStatistics.operator ==(Pons.Sonarr.SonarrSeriesStatistics? left, Pons.Sonarr.SonarrSeriesStatistics? right) -> bool
