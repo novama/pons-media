@@ -1,7 +1,7 @@
 # Radarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Radarr` manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.
+`Pons.Radarr` manages movies and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual queue or blocklist entries.
 
 | Item | Value |
 | --- | --- |
@@ -9,8 +9,8 @@
 | Base path | `/api/v3` |
 | Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Radarr v7.0.3.10918 |
-| Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `library.add`, `releases.search`, `releases.grab`, `blocklist.read`, `blocklist.remove`, `commands.read`, `commands.cancel` |
+| Last checked | 2026-12-24 |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `queue.remove`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `library.add`, `releases.search`, `releases.grab`, `blocklist.read`, `blocklist.remove`, `commands.read`, `commands.cancel` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
@@ -46,7 +46,8 @@ All paths below are relative to `/api/v3`.
 | `GET /qualitydefinition` | Quality identities, ordering and file-size limits |
 | `GET /collection`, `/collection?tmdbId=...`, `/collection/{id}` | Known collections, TMDb selection and a single Radarr collection |
 | `GET /queue/status` | Queue counters and diagnostic flags |
-| `GET /queue/details` | Active and pending queue entries with optional media filters |
+| `GET /queue/details` | Active and pending queue entries, including unmatched downloads when unfiltered |
+| `DELETE /queue/{id}` | Remove one queue entry using an explicit download action |
 | `GET /history/since` | Activity events at or after an explicit timestamp |
 
 The endpoint contracts come from **Official**. Which operations are exposed, their method names and argument
@@ -383,3 +384,35 @@ Writes and error paths were exercised with offline fixtures.
 
 - [Queued cancellation eligibility](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Messaging/Commands/CommandQueueManager.cs)
 - [Movie read selections](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Movies/MovieController.cs)
+
+## Search snapshots and queue cleanup
+
+**Source**: [queue controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Queue/QueueController.cs),
+[queue details controller](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Queue/QueueDetailsController.cs),
+[release resource](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/Radarr.Api.V3/Indexers/ReleaseResource.cs) and
+[release search service](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/IndexerSearch/ReleaseSearchService.cs).
+
+- `LastSearchTime` records an automatic, manual or interactive search that dispatched to at least one eligible indexer.
+  An indexer can fail, report nothing or return rejected releases. RSS matching does not update the value. Null means
+  no recorded search. A run with no eligible indexers leaves the existing value untouched.
+- `GetQueueAsync` uses the server default of excluding unmatched downloads. `GetQueuePageAsync` and
+  `EnumerateQueueAsync` opt in with `IncludeUnknownMovieItems`. Null omits the flag. An unmatched item has no
+  movie ID. A media ID filter still excludes unmatched items.
+  Unfiltered `GetQueueDetailsAsync` already includes them.
+- Offered release languages are inferred, usually from the release name, and may include `Unknown` or the original
+  language. They do not verify tracks. Custom formats and signed scores reflect provider decisions. Missing or null
+  language and format lists are empty. Radarr may supply matching grab and failure history with either timestamp.
+- Radarr derives `IsAvailable` from minimum availability, release dates and the configured delay. Embedded queue
+  movies ignore the delay. A missing availability flag stays null. `ReleaseDate` may be estimated from the
+  cinema date plus 90 days, or absent. [Movie availability source](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Movies/Movie.cs)
+
+`RemoveQueueItemAsync` explicitly sends all four query flags. `RemoveWithData` deletes the download and its data.
+`ChangeCategory` asks the client to move it to the post-import category. The nullable
+`DownloadClientHasPostImportCategory` reports the server's indication of support. An unsupported action can fail on
+the server. `LeaveInClient` without blocklisting tells Radarr to ignore the tracked download. Blocklisting marks a
+tracked download as failed and can trigger another search unless `SkipRedownload` is set. A pending release can
+be dropped and blocklisted without acting on a download client.
+
+HTTP 404 means the entry is absent. HTTP 400 can mean the selected download client is missing. Success is acknowledged
+by status. The standard pipeline makes one attempt. After an uncertain outcome, read the queue before repeating the
+action. The write contract is verified offline and remains unconfirmed live.

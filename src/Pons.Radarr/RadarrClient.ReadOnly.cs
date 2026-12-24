@@ -151,6 +151,7 @@ public sealed partial class RadarrClient
         }
         values.Add(new("protocol", query.Protocol));
         values.Add(new("includeMovie", Flag(query.IncludeMovie)));
+        values.Add(new("includeUnknownMovieItems", Flag(query.IncludeUnknownMovieItems)));
         return HttpApiUri.WithQuery("queue", [.. values]);
     }
 

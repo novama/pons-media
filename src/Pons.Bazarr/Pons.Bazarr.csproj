@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageValidationBaselineVersion>1.4.0</PackageValidationBaselineVersion>
-    <Description>Read-only, resilient Bazarr API client with typed responses and source-generated JSON.</Description>
+    <Description>Bazarr API client for subtitle reads and explicit library synchronization.</Description>
     <PackageTags>bazarr;media;api;client;resilience</PackageTags>
   </PropertyGroup>
   <ItemGroup>

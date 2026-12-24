@@ -1,6 +1,6 @@
 namespace Pons.Bazarr;
 
-/// <summary>Read-only operations supported by the Bazarr API client.</summary>
+/// <summary>Reads and explicit synchronization supported by the Bazarr API client.</summary>
 public partial interface IBazarrClient
 {
     /// <summary>Reads SystemStatus from the server.</summary>

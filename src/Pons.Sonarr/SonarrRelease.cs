@@ -77,6 +77,15 @@ public sealed record SonarrRelease
     /// <summary>Gets the EpisodeRequested value reported by Sonarr.</summary>
     public bool EpisodeRequested { get; init; }
 
+    /// <summary>Gets the languages inferred by Sonarr from the release.</summary>
+    public IReadOnlyList<SonarrLanguage> Languages { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the custom formats matched by the release.</summary>
+    public IReadOnlyList<SonarrCustomFormat> CustomFormats { get => field ?? []; init; } = [];
+
+    /// <summary>Gets the provider's custom-format score, which may be negative.</summary>
+    public int CustomFormatScore { get; init; }
+
     /// <summary>Returns a diagnostic label without release data.</summary>
     public override string ToString() => nameof(SonarrRelease);
 }

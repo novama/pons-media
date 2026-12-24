@@ -56,7 +56,8 @@ Supply secrets through your application configuration or environment, not source
 - Local API/package metadata is available through `RadarrClientInfo.About` without a network call.
 
 The client can add movies, inspect indexer releases and blocklists, explicitly grab a release,
-and remove individual blocklist entries. Adding media starts a search only when requested.
+and remove individual blocklist entries. Queue queries can include unmatched downloads, and queue removal
+requires an explicit download action.
 
 ## Documentation
 

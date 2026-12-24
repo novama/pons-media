@@ -22,6 +22,9 @@ public sealed record SonarrQueueQuery
     /// <summary>Gets whether to include related series data.</summary>
     public bool? IncludeSeries { get; init; }
 
+    /// <summary>Gets whether to include downloads without a matched series. Null uses the server default.</summary>
+    public bool? IncludeUnknownSeriesItems { get; init; }
+
     /// <summary>Gets the server-defined queue statuses; empty means no status filter.</summary>
     public IReadOnlyList<string> Statuses { get => field ?? []; init; } = [];
 

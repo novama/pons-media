@@ -1,7 +1,7 @@
 # Sonarr API notes
 
 <!-- BEGIN GENERATED API METADATA -->
-`Pons.Sonarr` manages series and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual blocklist entries.
+`Pons.Sonarr` manages series and reads file metadata, download activity, interactive releases and blocklists. Explicit operations add media, submit searches, grab a selected release, mark failures and remove individual queue or blocklist entries.
 
 | Item | Value |
 | --- | --- |
@@ -9,8 +9,8 @@
 | Base path | `/api/v3` |
 | Documentation | OpenAPI document (info.version: 3.0.0) |
 | Pinned release | Sonarr v4.0.20.3014 |
-| Last checked | 2026-12-12 |
-| Capability groups | `status.read`, `catalog.read`, `activity.read`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `library.add`, `releases.search`, `releases.grab`, `blocklist.read`, `blocklist.remove`, `commands.read`, `commands.cancel` |
+| Last checked | 2026-12-24 |
+| Capability groups | `status.read`, `catalog.read`, `activity.read`, `queue.remove`, `profiles.read`, `monitoring.write`, `rescan.submit`, `search.submit`, `history.mark-failed`, `library.add`, `releases.search`, `releases.grab`, `blocklist.read`, `blocklist.remove`, `commands.read`, `commands.cancel` |
 <!-- END GENERATED API METADATA -->
 
 ## Scope and coverage
@@ -39,14 +39,16 @@ Paths are relative to `/api/v3`.
 | `GET /episode`, `/episode/{id}` | Series/season, episode-ID or file-ID selection and one episode |
 | `GET /episodefile?seriesId=...`, `/episodefile/{id}` | File details by series or file identifier |
 | `GET /episodefile?episodeFileIds=...` | Batch selection with repeated file-ID keys |
-| `GET /wanted/missing`, `/wanted/cutoff` | Missing episodes and episodes below cutoff rules |
+| `GET /wanted/missing`, `/wanted/cutoff` | Missing episodes and episodes below cutoff rules, with optional embedded series |
+| `PUT /series/editor` | Set monitoring for one series without changing seasons or episodes |
 | `GET /queue`, `/history` | Paged downloads/imports and history |
 | `GET /calendar` | Scheduled episodes with optional series, file and artwork data |
 | `GET /diskspace` | Filesystem paths, labels and free/total bytes |
 | `GET /customformat` | Custom-format definitions and matching specifications |
 | `GET /qualitydefinition` | Quality identities, ordering and file-size limits |
 | `GET /queue/status` | Queue counters and diagnostic flags |
-| `GET /queue/details` | Active and pending queue entries with optional media filters |
+| `GET /queue/details` | Active and pending queue entries, including unmatched downloads when unfiltered |
+| `DELETE /queue/{id}` | Remove one queue entry using an explicit download action |
 | `GET /history/since` | Activity events at or after an explicit timestamp |
 
 Routes and payload contracts come from **Official**. Package methods and validation are **Client** decisions;
@@ -389,3 +391,60 @@ Writes and error paths were exercised with offline fixtures.
 - [Rescan command](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/MediaFiles/Commands/RescanSeriesCommand.cs)
 
 - [Queued cancellation eligibility](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/Messaging/Commands/CommandQueueManager.cs)
+
+## Search snapshots and queue cleanup
+
+**Source**: [queue controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Queue/QueueController.cs),
+[queue details controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Queue/QueueDetailsController.cs),
+[release resource](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Indexers/ReleaseResource.cs) and
+[release search service](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/IndexerSearch/ReleaseSearchService.cs).
+
+- `LastSearchTime` records an automatic, manual or interactive search that dispatched to at least one eligible indexer.
+  An indexer can fail, report nothing or return rejected releases. RSS matching does not update the value. Null means
+  no recorded search. A run with no eligible indexers leaves the existing value untouched.
+- `GetQueueAsync` uses the server default of excluding unmatched downloads. `GetQueuePageAsync` and
+  `EnumerateQueueAsync` opt in with `IncludeUnknownSeriesItems`. Null omits the flag. An unmatched item has no
+  series ID and can also lack an episode ID. A media ID filter still excludes unmatched items.
+  Unfiltered `GetQueueDetailsAsync` already includes them.
+- Offered release languages are inferred, usually from the release name, and may include `Unknown` or the original
+  language. They do not verify tracks. Custom formats and signed scores reflect provider decisions. Missing or null
+  language and format lists are empty. Compare history GUID or torrent info hash separately to identify an earlier Sonarr grab.
+
+`RemoveQueueItemAsync` explicitly sends all four query flags. `RemoveWithData` deletes the download and its data.
+`ChangeCategory` asks the client to move it to the post-import category. The nullable
+`DownloadClientHasPostImportCategory` reports the server's indication of support. An unsupported action can fail on
+the server. `LeaveInClient` without blocklisting tells Sonarr to ignore the tracked download. Blocklisting marks a
+tracked download as failed and can trigger another search unless `SkipRedownload` is set. A pending release can
+be dropped and blocklisted without acting on a download client.
+For a season pack, inspect all queue entries with the same `DownloadId` before removing any one entry. The action
+applies to the whole tracked download.
+
+HTTP 404 means the entry is absent. HTTP 400 can mean the selected download client is missing. Success is acknowledged
+by status. The standard pipeline makes one attempt. After an uncertain outcome, read the queue before repeating the
+action. The write contract is verified offline and remains unconfirmed live.
+
+### Series statistics, wanted lists and monitoring
+
+`GetAllSeriesAsync` and `GetSeriesAsync` can provide series and season statistics. Embedded or lookup series can
+omit them. Null indicates absence. `EpisodeCount` counts episodes with files and monitored episodes that have aired.
+`TotalEpisodeCount` counts all episodes and `EpisodeFileCount` counts episodes with files. The percentage uses
+`EpisodeCount` as its denominator and returns zero when the denominator is zero. Unmonitoring a missing episode
+can raise the percentage. Series season counts exclude specials.
+**Source**: [statistics repository](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/SeriesStats/SeriesStatisticsRepository.cs),
+[series statistics resource](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Series/SeriesStatisticsResource.cs) and
+[season statistics resource](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Series/SeasonStatisticsResource.cs).
+
+`SonarrWantedQuery.IncludeSeries` requests the embedded series object on missing and cutoff pages. Both enumerators
+preserve the flag. Null uses the server default.
+
+`SetSeriesMonitoredAsync` checks the series ID, sends only `seriesIds` and `monitored` to `PUT /series/editor`,
+and requires the accepted response to identify exactly that series with the requested state. Only the series flag
+changes. Seasons and episodes retain their settings. The standard pipeline makes one write attempt. This write is
+contract-tested offline and remains unconfirmed live. **Source**:
+[series editor controller](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/Sonarr.Api.V3/Series/SeriesEditorController.cs).
+
+`SearchEpisodesAsync` searches each ID separately and bypasses series and episode monitoring checks.
+`SearchSeasonAsync` applies those checks, so a season pack can be rejected if any matched episode is unmonitored.
+**Source**: [episode search](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/IndexerSearch/EpisodeSearchService.cs),
+[season search](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/IndexerSearch/SeasonSearchService.cs) and
+[monitoring specification](https://github.com/Sonarr/Sonarr/blob/v4.0.20.3014/src/NzbDrone.Core/DecisionEngine/Specifications/RssSync/MonitoredEpisodeSpecification.cs).

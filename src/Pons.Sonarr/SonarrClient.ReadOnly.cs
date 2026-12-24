@@ -29,6 +29,7 @@ public sealed partial class SonarrClient
         query ??= new SonarrWantedQuery();
         var values = PageParameters(query.Page, query.PageSize, query.SortKey, query.SortDescending, nameof(query));
         values.Add(new("monitored", Flag(query.Monitored)));
+        values.Add(new("includeSeries", Flag(query.IncludeSeries)));
         return RequiredAsync(HttpApiUri.WithQuery("wanted/missing", [.. values]),
             Metadata<SonarrPage<SonarrEpisode>>(), cancellationToken);
     }
@@ -40,6 +41,7 @@ public sealed partial class SonarrClient
         query ??= new SonarrWantedQuery();
         var values = PageParameters(query.Page, query.PageSize, query.SortKey, query.SortDescending, nameof(query));
         values.Add(new("monitored", Flag(query.Monitored)));
+        values.Add(new("includeSeries", Flag(query.IncludeSeries)));
         values.Add(new("includeEpisodeFile", "true"));
         return RequiredAsync(HttpApiUri.WithQuery("wanted/cutoff", [.. values]),
             Metadata<SonarrPage<SonarrEpisode>>(), cancellationToken);
@@ -153,6 +155,7 @@ public sealed partial class SonarrClient
         }
         values.Add(new("protocol", query.Protocol));
         values.Add(new("includeSeries", Flag(query.IncludeSeries)));
+        values.Add(new("includeUnknownSeriesItems", Flag(query.IncludeUnknownSeriesItems)));
         values.Add(new("includeEpisode", Flag(query.IncludeEpisode)));
         return HttpApiUri.WithQuery("queue", [.. values]);
     }

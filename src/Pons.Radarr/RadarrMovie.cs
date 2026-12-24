@@ -9,6 +9,15 @@ public sealed record RadarrMovie
     /// <summary>Gets the Id value reported by Radarr.</summary>
     public int Id { get; init; }
 
+    /// <summary>Gets the last recorded indexer search time, when supplied.</summary>
+    public DateTimeOffset? LastSearchTime { get; init; }
+
+    /// <summary>Gets the server's availability decision. Null means unspecified.</summary>
+    public bool? IsAvailable { get; init; }
+
+    /// <summary>Gets the server's release date for minimum availability, which may be estimated.</summary>
+    public DateTimeOffset? ReleaseDate { get; init; }
+
     /// <summary>Gets the Title value reported by Radarr.</summary>
     public string? Title { get; init; }
 

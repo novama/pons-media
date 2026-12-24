@@ -12,6 +12,9 @@ public sealed class InterfaceCompatibilityTests
         await Should.ThrowAsync<NotSupportedException>(() => client.MarkHistoryItemFailedAsync(1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.GrabReleaseAsync("release", 1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.RemoveBlocklistItemAsync(1, token));
+        await Should.ThrowAsync<NotSupportedException>(() => client.RemoveQueueItemAsync(1,
+            new SonarrQueueRemoval { Download = SonarrQueueDownloadAction.LeaveInClient }, token));
+        await Should.ThrowAsync<NotSupportedException>(() => client.SetSeriesMonitoredAsync(1, true, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchEpisodeReleasesAsync(1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchEpisodesAsync([1], token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchSeasonAsync(1, 0, token));

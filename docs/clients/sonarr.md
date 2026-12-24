@@ -297,3 +297,36 @@ retrying after an interruption. Keep GUIDs out of logs.
 - [Resilience configuration](../resilience-registration.md)
 - [Logging and tracing](../observability.md)
 - [Local client metadata](../local-about.md)
+
+## Inspect and clean up the download queue
+
+Use `SonarrQueueQuery { IncludeUnknownSeriesItems = true }` with `GetQueuePageAsync` or
+`EnumerateQueueAsync` to include unmatched downloads. Paged reads omit them by default, and an explicit media
+ID filter still excludes them. Unfiltered `GetQueueDetailsAsync` already includes them.
+
+Choose a download action explicitly. For example, this drops a tracked item from the queue and leaves its data in
+the download client.
+
+```csharp
+await client.RemoveQueueItemAsync(queueItem.Id, new SonarrQueueRemoval
+{
+    Download = SonarrQueueDownloadAction.LeaveInClient,
+}, cancellationToken);
+```
+
+`RemoveWithData` deletes the download data. `ChangeCategory` requires support from the download client. Check
+`DownloadClientHasPostImportCategory` first when available. `Blocklist` can start another search for a tracked
+download. Set `SkipRedownload` together with `Blocklist` to suppress that search. For a pending release, the download
+action is irrelevant. Read the queue again if the outcome is uncertain. Check other entries with the same
+`DownloadId` before removing an episode from a season pack. The operation applies to the whole tracked download.
+
+Use `LastSearchTime` to distinguish a recorded search from a missing timestamp. A recorded search can return zero
+usable releases. Offered release languages and custom-format scores help choose among candidates. Languages are
+inferred from release information. Sonarr history can identify an earlier grab by GUID or torrent info hash.
+
+Use `IncludeSeries = true` on a wanted query to read the series alongside each episode. Series and season statistics
+can be absent. Use `TotalEpisodeCount` for the whole season size. The percentage uses `EpisodeCount`, which includes
+episodes with files and monitored episodes that have aired.
+
+`SetSeriesMonitoredAsync` changes the series flag only. `SearchEpisodesAsync` searches selected episodes regardless
+of monitoring. `SearchSeasonAsync` can reject a pack if its series or any episode in the release is unmonitored.

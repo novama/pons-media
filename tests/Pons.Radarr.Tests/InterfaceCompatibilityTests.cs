@@ -12,6 +12,8 @@ public sealed class InterfaceCompatibilityTests
         await Should.ThrowAsync<NotSupportedException>(() => client.MarkHistoryItemFailedAsync(1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.GrabReleaseAsync("release", 1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.RemoveBlocklistItemAsync(1, token));
+        await Should.ThrowAsync<NotSupportedException>(() => client.RemoveQueueItemAsync(1,
+            new RadarrQueueRemoval { Download = RadarrQueueDownloadAction.LeaveInClient }, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchReleasesAsync(1, token));
         await Should.ThrowAsync<NotSupportedException>(() => client.SearchMoviesAsync([1], token));
     }

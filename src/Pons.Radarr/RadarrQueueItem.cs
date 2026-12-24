@@ -9,6 +9,9 @@ public sealed record RadarrQueueItem
     /// <summary>Gets the Id value reported by Radarr.</summary>
     public int Id { get; init; }
 
+    /// <summary>Gets whether the download client reports a post-import category. Null means unspecified.</summary>
+    public bool? DownloadClientHasPostImportCategory { get; init; }
+
     /// <summary>Gets the MovieId value reported by Radarr.</summary>
     public int? MovieId { get; init; }
 

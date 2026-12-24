@@ -7,7 +7,7 @@ public partial interface IRadarrClient
     /// <returns>The server-reported queue summary.</returns>
     Task<RadarrQueueStatus> GetQueueStatusAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Reads active and pending queue details without starting or changing downloads.</summary>
+    /// <summary>Reads active and pending queue details. Without media filters, includes unmatched downloads.</summary>
     /// <param name="query">Optional resource and inclusion filters.</param>
     /// <param name="cancellationToken">Cancels the request and body read.</param>
     /// <returns>The unpaginated queue-detail array.</returns>
