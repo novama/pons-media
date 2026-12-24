@@ -6,6 +6,12 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-24
+
+### Changed
+
+- Align the foundation package with the coordinated 1.6.0 release.
+
 ## [1.5.0] - 2026-12-21
 
 ### Changed
