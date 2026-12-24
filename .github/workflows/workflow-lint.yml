@@ -2,7 +2,7 @@
 # Workflow Lint
 #
 # Purpose:  Check the workflows for mistakes (actionlint, with shellcheck) and
-#           security findings (zizmor), and lint the shell scripts.
+#           security findings (zizmor), lint shell scripts, and test helpers.
 # Triggers: every pull request (it is a required check of the main-branch
 #           ruleset, and a required check that never runs blocks the pull
 #           request), pushes to main that touch .github/, manual
@@ -58,3 +58,7 @@ jobs:
 
       - name: Check shell scripts
         run: shellcheck .github/scripts/*.sh
+
+      - name: Test dependency lock repair
+        shell: pwsh
+        run: ./.github/scripts/test-repair-dependency-locks.ps1
